@@ -7,13 +7,6 @@ import type { Book, ChapterSummary, Inline } from './schema.ts'
 
 export const SITE_NAME = 'Qur’anic Arabic Companion'
 
-/** The books that the reader shows. The others can only be downloaded as a PDF. */
-export const READABLE_BOOKS: readonly number[] = [1]
-
-export function isReadable(book: Book): boolean {
-  return READABLE_BOOKS.includes(book.number)
-}
-
 /** Text without its formatting, for places that can't hold HTML, such as the browser tab. */
 export function plainText(content: Inline[]): string {
   return content
@@ -56,20 +49,16 @@ export interface PageInfo {
 
 /** Every page of the reader. The home page is not in this list. */
 export function readerPages(books: Book[]): PageInfo[] {
-  return books.flatMap((book) => {
-    const page = {
+  return books.flatMap((book) => [
+    {
       path: bookPath(book.number),
       title: bookTitle(book),
       description: `${book.title}: ${book.subtitle}.`,
-    }
-    if (!isReadable(book)) return [page]
-    return [
-      page,
-      ...book.chapters.map((chapter) => ({
-        path: chapterPath(book.number, chapter.id),
-        title: chapterTitle(book, chapter),
-        description: `${chapterLabel(chapter.id) ?? plainText(chapter.title)} of ${book.title}, a free book on the grammar of the Qur’an.`,
-      })),
-    ]
-  })
+    },
+    ...book.chapters.map((chapter) => ({
+      path: chapterPath(book.number, chapter.id),
+      title: chapterTitle(book, chapter),
+      description: `${chapterLabel(chapter.id) ?? plainText(chapter.title)} of ${book.title}, a free book on the grammar of the Qur’an.`,
+    })),
+  ])
 }

@@ -8,8 +8,8 @@ import { createServer, type ViteDevServer } from 'vite'
 import type { App as VueApp } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { createMemoryHistory, type Router } from 'vue-router'
-import { readerPages } from '../src/content/pages.ts'
-import type { Book, Chapter, QuranRef } from '../src/content/schema.ts'
+import { chapterPath, readerPages } from '../src/content/pages.ts'
+import type { Book, Chapter, Inline, QuranRef } from '../src/content/schema.ts'
 
 const web = fileURLToPath(new URL('..', import.meta.url))
 const generated = `${web}src/content/generated/`
@@ -17,11 +17,20 @@ const quran = fileURLToPath(new URL('../../../content/quran/', import.meta.url))
 
 const readJson = <T>(path: string) => JSON.parse(readFileSync(path, 'utf8')) as T
 const books = readJson<Book[]>(`${generated}books.json`)
-const book1 = books[0]!
+/** Every chapter of every book, with its text. */
+const chapters = books.flatMap((book) =>
+  book.chapters.map((summary) => ({
+    book,
+    summary,
+    path: chapterPath(book.number, summary.id),
+    chapter: readJson<Chapter>(`${generated}${book.number}/${summary.id}.json`),
+  })),
+)
 
 let vite: ViteDevServer
 let createSsrApp: (typeof import('vue'))['createSSRApp']
 let App: Parameters<(typeof import('vue'))['createSSRApp']>[0]
+let InlineText: typeof App
 let createAppRouter: (history: ReturnType<typeof createMemoryHistory>) => Router
 
 before(async () => {
@@ -35,6 +44,7 @@ before(async () => {
   })
   createSsrApp = (await import('vue')).createSSRApp
   App = (await vite.ssrLoadModule('/src/App.vue')).default
+  InlineText = (await vite.ssrLoadModule('/src/components/reader/InlineText.vue')).default
   createAppRouter = (await vite.ssrLoadModule('/src/router.ts')).createAppRouter
 })
 after(() => vite.close())
@@ -80,31 +90,97 @@ const asStored = (text: string) =>
   text.replace(/\u08F0/g, '\u0657').replace(/\u08F1/g, '\u065E').replace(/\u08F2/g, '\u0656')
 
 test('every chapter shows its title, sections, notice and links', async () => {
-  for (const [i, summary] of book1.chapters.entries()) {
-    const { main, route } = await open(`/books/1/${summary.id}`)
-    assert.equal(route.name, 'chapter', summary.id)
+  assert.equal(books.length, 6)
+  for (const { book, summary, path } of chapters) {
+    const { main, route } = await open(path)
+    assert.equal(route.name, 'chapter', path)
     assert.match(main, /Written by AI, not checked by a teacher yet\./)
+    assert.equal(main.includes('In this chapter'), summary.sections.length > 0, path)
     for (const { id } of summary.sections) {
-      assert.ok(main.includes(`href="/books/1/${summary.id}#${id}"`), `${summary.id}: link to ${id}`)
-      assert.ok(main.includes(`<h2 id="${id}"`), `${summary.id}: heading ${id}`)
+      assert.ok(main.includes(`href="${path}#${id}"`), `${path}: link to ${id}`)
+      assert.ok(main.includes(`<h2 id="${id}"`), `${path}: heading ${id}`)
     }
-    const [previous, next] = [book1.chapters[i - 1], book1.chapters[i + 1]]
-    assert.equal(main.includes('rel="prev"'), Boolean(previous), summary.id)
-    assert.equal(main.includes('rel="next"'), Boolean(next), summary.id)
-    if (previous) assert.ok(main.includes(`href="/books/1/${previous.id}"`))
-    if (next) assert.ok(main.includes(`href="/books/1/${next.id}"`))
+
+    const pager = /<nav class="pager"[\s\S]*?<\/nav>/.exec(main)![0]
+    const links = [...pager.matchAll(/href="([^"]*)"/g)].map(([, href]) => href)
+    const i = book.chapters.indexOf(summary)
+    const [previous, next] = [book.chapters[i - 1], book.chapters[i + 1]]
+    // The last chapter leads to the next book, and the last book back to its own contents.
+    const after = next ? chapterPath(book.number, next.id) : `/books/${Math.min(book.number + 1, 6)}`
+    assert.deepEqual(links, [...(previous ? [chapterPath(book.number, previous.id)] : []), after], path)
   }
 })
 
+test('the page of every book links to its chapters and its PDF', async () => {
+  for (const book of books) {
+    const { main } = await open(`/books/${book.number}`)
+    assert.ok(main.includes(`href="/books/${book.pdf}"`), book.pdf)
+    const paths = book.chapters.map(({ id }) => chapterPath(book.number, id))
+    assert.match(main, new RegExp(`href="${paths[0]}"[^>]*>\\s*Start reading`))
+    const contents = [...main.matchAll(/<li[^>]*>[\s\S]*?href="([^"]*)"/g)].map(([, href]) => href)
+    assert.deepEqual(contents, paths)
+  }
+})
+
+type ChapterLink = Extract<Inline, { type: 'chapter-link' }>
+const isChapterLink = (node: Inline): node is ChapterLink => typeof node === 'object' && node.type === 'chapter-link'
+
+/** Every piece of running text that has a chapter link directly in it. */
+function linkedTexts(node: unknown): Inline[][] {
+  if (typeof node !== 'object' || node === null) return []
+  const isLinked = Array.isArray(node) && node.some(isChapterLink)
+  return [...(isLinked ? [node as Inline[]] : []), ...Object.values(node).flatMap(linkedTexts)]
+}
+
+test('a link to a chapter goes to that chapter and changes nothing in the text', async () => {
+  const router = createAppRouter(createMemoryHistory())
+  const render = async (content: Inline[]) => {
+    const html = await renderToString(createSsrApp(InlineText, { content }).use(router))
+    return html.replace(/<!--[\s\S]*?-->/g, '')
+  }
+  const textOf = (html: string) => html.replace(/<[^>]*>/g, '')
+  const ids = new Map(chapters.map(({ path, summary }) => [path, summary.id]))
+  let count = 0
+
+  for (const { path, chapter } of chapters) {
+    for (const content of linkedTexts([chapter.opening, chapter.sections])) {
+      const html = await render(content)
+      const links = [...html.matchAll(/<a href="([^"]*)"[^>]*>([^<]*)<\/a>/g)]
+      assert.equal(links.length, content.filter(isChapterLink).length)
+      for (const [, href, text] of links) {
+        assert.notEqual(href, path, `${path} links to itself`)
+        // "Chapter 3" goes to the page whose address ends in 3, and "Chapters 4–5" to 4 and 5.
+        assert.equal(/\d+$/.exec(text!)?.[0], ids.get(href!), `${path}: "${text}" goes to ${href}`)
+      }
+      const withoutLinks = content.flatMap((node) => (isChapterLink(node) ? node.content : [node]))
+      assert.equal(textOf(html), textOf(await render(withoutLinks)))
+      count += links.length
+    }
+  }
+  assert.ok(count > 40, `only ${count} links found`)
+})
+
 test('every Quran quote is exactly the stored text, and nothing else uses its font', async () => {
-  for (const { id } of book1.chapters) {
-    const chapter = readJson<Chapter>(`${generated}1/${id}.json`)
-    const { main } = await open(`/books/1/${id}`)
+  for (const { path, chapter } of chapters) {
+    const { main } = await open(path)
     const shown = [...main.matchAll(/<span class="quran[^"]*"[^>]*>([^<]*)<\/span>/g)]
       .map((match) => match[1]!)
       .filter((text) => !text.startsWith('\u06DD')) // the sign with the number of the āyah
-    assert.deepEqual(shown.map(asStored), references([chapter.opening, chapter.sections]).map(storedWords), id)
+    assert.deepEqual(shown.map(asStored), references([chapter.opening, chapter.sections]).map(storedWords), path)
   }
+})
+
+test('a large Arabic line runs from right to left, unless it has English words in it', async () => {
+  const found = { rtl: 0, ltr: 0 }
+  for (const { path } of chapters) {
+    const { main } = await open(path)
+    for (const [, attributes, line] of main.matchAll(/<p class="big-arabic"([^>]*)>([\s\S]*?)<\/p>/g)) {
+      const direction = attributes!.includes('dir="rtl"') ? 'rtl' : 'ltr'
+      assert.equal(direction, /[a-z]/i.test(visibleText(line!)) ? 'ltr' : 'rtl', `${path}: ${visibleText(line!)}`)
+      found[direction]++
+    }
+  }
+  assert.ok(found.rtl > 10 && found.ltr > 0, JSON.stringify(found))
 })
 
 test('no raw markup is left in the text', async () => {
@@ -139,14 +215,11 @@ test('every link inside the site leads to a page, and to a place on it', async (
   }
 })
 
-test('unknown addresses say so, and a book without a reader offers its PDF', async () => {
-  for (const path of ['/books/1/99', '/books/7', '/books/01', '/books/x', '/books/1/3/4', '/nothing']) {
+test('unknown addresses say so', async () => {
+  for (const path of ['/books/1/99', '/books/2/11', '/books/7', '/books/01', '/books/x', '/books/1/3/4', '/nothing']) {
     const { main, route } = await open(path)
     assert.equal(route.name, 'not-found', path)
     assert.equal(route.path, path)
     assert.match(main, /Page not found[\s\S]*href="\/books\/1"/)
   }
-  const { main, route } = await open('/books/2/1')
-  assert.equal(route.path, '/books/2')
-  assert.match(main, /isn’t in the reader yet[\s\S]*href="\/books\/Book-2-Morphology\.pdf"/)
 })
