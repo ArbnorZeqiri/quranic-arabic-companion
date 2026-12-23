@@ -95,9 +95,8 @@ const phases = [
       <div>
         <h3>The books</h3>
         <p>
-          The books follow the learning path of the <em>Arabic with Husna</em> program by Bayyinah
-          Institute. They are an independent study companion, written separately, and are not
-          affiliated with or endorsed by Bayyinah.
+          The English meanings of āyāt in the books are plain renderings, written to explain the
+          grammar. They are not a published translation.
         </p>
       </div>
     </div>

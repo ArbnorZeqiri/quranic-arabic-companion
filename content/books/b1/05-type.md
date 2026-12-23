@@ -102,7 +102,7 @@ From now on, describe every ism you meet with four answers:
 | أَحْسَنُ (Kahf 7) | rafʿ | singular | masculine | partly flexible |
 | الَّذِينَ (Kahf 2) | naṣb (in place) | plural | masculine | non-flexible |
 
-This four-part description is the heart of the program's method. Practise it on every āyah you recite.
+This four-part description is the heart of the method in these books. Practise it on every āyah you recite.
 
 :::summary Chapter summary
 - **Flexible**: all endings, tanwīn allowed.

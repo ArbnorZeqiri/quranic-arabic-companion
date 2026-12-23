@@ -210,7 +210,7 @@ MEAN: And indeed, We will make whatever is on it bare, barren ground.
 | جُرُزًا | ism | naṣb | singular | masc. | flexible | description: *barren* |
 
 :::quran Reflection
-Compare āyāt 7 and 8. In āyah 7 Allah uses a **verb** (جَعَلْنَا, *We have made*): the adornment is present now. In āyah 8 He uses a **doer noun** (جَاعِلُونَ, *We are the ones who will make*), with إِنَّ and the emphatic لَـ: the end is certain, fixed and inevitable. The same root, in two different word types, carries two different shades of meaning. This is why the program teaches word types before translation.
+Compare āyāt 7 and 8. In āyah 7 Allah uses a **verb** (جَعَلْنَا, *We have made*): the adornment is present now. In āyah 8 He uses a **doer noun** (جَاعِلُونَ, *We are the ones who will make*), with إِنَّ and the emphatic لَـ: the end is certain, fixed and inevitable. The same root, in two different word types, carries two different shades of meaning. This is why these books teach word types before translation.
 :::
 
 AYAH: 18:9

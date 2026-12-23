@@ -16,4 +16,4 @@ The woff2 files in `apps/web/public/fonts/` are subsets of the originals from th
 
 ## The books
 
-The six books in `content/books/` and `apps/web/public/books/` follow the structure of the *Arabic with Husna* program by Bayyinah Institute but are an independent work, not affiliated with or endorsed by Bayyinah. The English meanings of āyāt in them are plain renderings written for the grammar, not a published translation.
+The English meanings of āyāt in the six books (`content/books/` and `apps/web/public/books/`) are plain renderings written for the grammar, not a published translation.

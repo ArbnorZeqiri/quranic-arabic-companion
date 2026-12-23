@@ -1,10 +1,10 @@
 # *Before You Begin
 
-<p class="lead">This book is the first of six companion textbooks that follow the path of the <em>Arabic with Husna</em> program. The program teaches Arabic for one purpose: to understand the speech of Allah in the Qurʾān. These books explain every rule in prose, with reasons, examples and Qurʾānic evidence, so that you can study the grammar on its own as well as alongside the lessons.</p>
+<p class="lead">This book is the first of six textbooks that teach Arabic for one purpose: to understand the speech of Allah in the Qurʾān. They explain every rule in prose, with reasons, examples and Qurʾānic evidence, so that you can study the grammar on your own.</p>
 
 ## What this series covers
 
-The program moves in a deliberate order, and these six books follow it:
+The six books move in a deliberate order:
 
 | Book | Focus | Sūrat al-Kahf |
 |---|---|---|
@@ -18,7 +18,7 @@ The program moves in a deliberate order, and these six books follow it:
 Each book ends with a study of a stretch of Sūrat al-Kahf, using only what has been taught so far. By the end of Book 6 the whole sūrah has been read through the lens of the grammar.
 
 :::note About this text
-These books follow the structure and the teaching order of the program, but the explanations, examples and tables are written fresh. They are not copies of the program's own workbooks, and they are not an official publication of Bayyinah Institute. Where the program uses a distinctive English label (for example *heavy* and *light* words, or *flexible* and *partly flexible*), this book uses it too, and always gives the classical Arabic term beside it so that you can read any other grammar book.
+These books sometimes use an everyday English label (for example *heavy* and *light* words, or *flexible* and *partly flexible*). The classical Arabic term is always given beside it, so that you can read any other grammar book.
 :::
 
 ## How to study with this book
