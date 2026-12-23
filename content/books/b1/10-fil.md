@@ -70,7 +70,7 @@ The verb has **no jarr**; the ism has **no jazm**.
 
 EX: يَعْمَلُونَ | yaʿmalūna | they do: rafʿ, the nūn is present (Kahf 2)
 EX: {q:18:2|لينذر} | li-yundhira | in order to warn: naṣb after لِـ (Kahf 2)
-EX: {q:18:1|ولم يجعل} | wa-lam yajʿal | and He did not make: jazm after لَمْ (Kahf 1)
+EX: {q:18:1|ولم يجعل} | wa lam yajʿal | and He did not make: jazm after لَمْ (Kahf 1)
 EX: {q:18:6|إن لم يؤمنوا} | in lam yuʾminū | if they do not believe: jazm, nūn dropped (Kahf 6)
 
 :::rule The five verbs

@@ -82,7 +82,7 @@ export function parseInline(source: string, quran: QuranText): Inline[] {
         const [whole, surah, ayah, words] = quote
         nodes.push({ type: 'quran', ref: findQuote(quran, Number(surah), Number(ayah), words) })
         position += whole.length
-      } else if (/^([<`}|\\]|\]\(|&\w+;)/.test(text.slice(position))) {
+      } else if (/^([<`}|\\_]|~~|\]\(|&\w+;)/.test(text.slice(position))) {
         throw new Error(`unknown syntax: ${text.slice(position, position + 30)}`)
       } else {
         plain += text[position]

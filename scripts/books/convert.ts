@@ -116,6 +116,7 @@ class ChapterParser {
         if (next >= lines.length) throw new Error('the box is never closed')
         next = lines[next] === '' ? next + 1 : this.read(lines, next, box.blocks)
       }
+      if (!box.blocks.length) throw new Error('the box is empty')
       into.push(box)
       return next + 1
     }
@@ -142,6 +143,7 @@ class ChapterParser {
         return cells.map(this.inline)
       })
       const [header = [], , ...body] = rows // the second row is |---|
+      if (!body.length) throw new Error('the table has no rows')
       into.push({ type: 'table', header, rows: body })
       return start + rows.length
     }
@@ -161,7 +163,7 @@ class ChapterParser {
 
     if (line.startsWith('AR: ')) {
       const [arabic = '', english, ...rest] = splitOutsideBraces(line.slice(4), '||')
-      if (rest.length) throw new Error(`an AR line has at most 2 parts: ${line}`)
+      if (rest.length || english === '') throw new Error(`an AR line has at most 2 parts: ${line}`)
       const content = this.inline(arabic)
       if (!hasArabic(content)) throw new Error(`an AR line starts with the Arabic: ${line}`)
       into.push({ type: 'arabic-line', arabic: content, ...(english && { english: this.inline(english) }) })
@@ -170,7 +172,7 @@ class ChapterParser {
 
     if (line.startsWith('AYAH: ')) {
       const [, surah, ayah] = /^AYAH: (\d+):(\d+)$/.exec(line) ?? []
-      const [, meaning] = /^MEAN: (.+)$/.exec(lines[start + 1] ?? '') ?? []
+      const [, meaning] = /^MEAN: (\S.*)$/.exec(lines[start + 1] ?? '') ?? []
       if (!surah || !ayah || !meaning) throw new Error(`an AYAH line needs a reference and a MEAN line after it: ${line}`)
       const ref = findQuote(this.quran, Number(surah), Number(ayah))
       this.current = start + 1

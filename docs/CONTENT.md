@@ -22,7 +22,7 @@ Each book folder has a `meta.json` (title, colour, file name) and chapter files 
 | `**bold**`, `*italic*`, `\*` | as in Markdown; `<strong>` and `<em>` mean the same |
 | `AYAH: 18:5` then `MEAN: …` | an āyah block: text from the Quran file, meaning in plain English |
 | `{q:2:255}` | inline quote of a whole āyah |
-| `{q:2:255\|لا إله إلا هو}` | inline quote of part of an āyah, located by its letters (vowels ignored) and printed exactly as in the source |
+| `{q:2:255\|لا إله إلا هو}` | inline quote of part of an āyah, located by its letters (written without vowels) and printed exactly as in the source |
 
 Arabic outside these tokens is written by hand in standard spelling with full vowels. Quranic text is never typed by hand: it is always a token.
 
@@ -30,7 +30,7 @@ Arabic outside these tokens is written by hand in standard spelling with full vo
 
 `npm run content` runs `scripts/convert-books.ts`, which writes the books as JSON to `apps/web/src/content/generated/` (not in git). It also runs before the dev server, the typecheck and the build; after changing a book source while the dev server runs, run it again by hand. The types are in `apps/web/src/content/schema.ts`.
 
-- The converter knows only the syntax above. Anything else stops the build with the file and line. Paragraphs, list items and table rows each take one line, and an empty line follows every paragraph, list, table, group of `EX` lines, `AR` line and `AYAH` block.
+- The converter knows only the syntax above. Anything else stops the build with the file and line. Paragraphs, list items and table rows each take one line, and an empty line follows every block except a heading.
 - A chapter's address is its printed number, or `introduction`, `appendix` or `afterword`.
 - A `{q:…}` quote becomes the sūrah, the āyah and the indices of its words, so the app reads the text from `content/quran/`. The letters in the token only locate the quote and never enter the JSON. Write them in standard spelling without vowels. Word by word they must match exactly one place in the āyah; `scripts/books/quran.ts` lists the spellings that may differ from the muṣḥaf.
 - `npm test` checks the syntax rules, turns each converted book back into Markdown to compare it with its source, and checks that chapter addresses stay the same.

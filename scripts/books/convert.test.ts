@@ -55,6 +55,11 @@ test('a quote does not match a different word that looks alike', () => {
     ['جد', 'وَجَدَ'],
     ['لم', 'وَلَمْ'],
     ['من هم', 'مِنْهُمْ'],
+    ['يأتي', 'يُؤْتِي'],
+    ['لأن', 'لَئِنْ'],
+    ['دعو', 'دَعَوۡاْ'],
+    ['ملك', 'مَٰلِكٌ'],
+    ['ورأى', 'وَرَاءَ'],
   ] as const
   for (const [quote, word] of lookalikes) {
     assert.throws(() => findQuote(new Map([[1, [word]]]), 1, 1, quote), /is not in 1:1/, `${quote} is not ${word}`)
@@ -133,6 +138,12 @@ test('a mistake in a source file stops the conversion and names the line', () =>
     ['| A |\n|---|\n| 1 |\n| *2 |', /test\.md:6: .*never closed/],
     [':::rule Title\nText\n\n- a\n- *b\n:::', /test\.md:7: .*never closed/],
     ['XX: a', /unknown syntax/],
+    ['AR: كِتَابٌ ||', /at most 2 parts/],
+    ['AYAH: 18:1\nMEAN:  ', /MEAN/],
+    [':::rule Title\n:::', /the box is empty/],
+    ['| A |\n|---|', /the table has no rows/],
+    ['a _word_', /unknown syntax/],
+    ['a ~~word~~', /unknown syntax/],
     ['> quote', /unknown syntax/],
     ['[text](address)', /unknown syntax/],
     // A line that was wrapped by accident must not become its own block.
@@ -141,6 +152,14 @@ test('a mistake in a source file stops the conversion and names the line', () =>
     ),
   ]
   for (const [text, message] of mistakes) assert.throws(() => blocks(text), message, text)
+})
+
+test('the entry of a book in the list is filled from its meta.json', () => {
+  const values = { ...meta, title: 'Title', short: 'Short', subtitle: 'Sub', ar_title: 'كِتَابٌ', accent: '#123456', file: 'a.pdf', blurb: 'One · <span class="ar">كِتَابٌ</span>' }
+  const { chapters, topics, ...book } = convertBook(values, [{ name: 'test.md', text: '# One\n\n## Part' }], quran).book
+  assert.deepEqual(book, { number: 1, title: 'Title', shortTitle: 'Short', subtitle: 'Sub', arabicTitle: 'كِتَابٌ', accent: '#123456', pdf: 'a.pdf' })
+  assert.deepEqual(topics, [['One'], [{ type: 'arabic', text: 'كِتَابٌ' }]])
+  assert.deepEqual(chapters, [{ id: '1', title: ['One'], sections: [{ id: 'part', title: ['Part'] }] }])
 })
 
 test('chapters are numbered as in the printed book, and sections get readable anchors', () => {
