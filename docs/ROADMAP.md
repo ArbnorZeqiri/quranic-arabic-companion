@@ -13,7 +13,7 @@ Each stage ships something usable and practises a different part of the stack.
 
 Goal: a learner can study all six books on a phone, offline, and open any āyah of al-Kahf to see what the books say about it.
 
-**Not checked by a teacher:** as of 23 December 2026, no person who teaches Arabic has checked the books, and no reviewer is available. The owner decided to publish anyway. Every page that shows a book's text or analyses says so.
+**Written by AI, not checked by a teacher:** AI wrote all six books. As of 23 December 2026, no person who teaches Arabic has checked them, and no reviewer is available. The owner decided to publish anyway. Every page that shows a book's text or analyses says so.
 
 Every merge publishes, so each release is useful by itself. All of them work at 390px without sideways scrolling and by keyboard, and show Arabic right to left.
 

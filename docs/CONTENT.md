@@ -24,7 +24,7 @@ Each book folder has a `meta.json` (title, colour, file name) and chapter files 
 | `{q:2:255}` | inline quote of a whole āyah |
 | `{q:2:255\|لا إله إلا هو}` | inline quote of part of an āyah, located by its letters (written without vowels) and printed exactly as in the source |
 
-Arabic outside these tokens is written by hand in standard spelling with full vowels. Quranic text is never typed by hand: it is always a token.
+AI wrote the Arabic outside these tokens, in standard spelling with full vowels. New Quranic text must always be a token. Many older phrases are not tokens yet: see [issue 13](https://github.com/ArbnorZeqiri/quranic-arabic-companion/issues/13).
 
 ### From Markdown to JSON
 
@@ -73,6 +73,6 @@ Every new data file must be added to `verify-quran.mjs` so its token indices are
 
 `draft` → `reviewed` (a teacher has checked it) → `published`. AI-generated content always starts as `draft`.
 
-## Not checked by a teacher
+## Written by AI, not checked by a teacher
 
-As of 23 December 2026, no person who teaches Arabic has checked the books. The owner decided to publish them anyway, because no reviewer is available, after a review with AI. The site must say so wherever it shows a book's text, its PDF or an analysis taken from it. The mistakes found in that review are corrected in `content/books/`, but not in the PDFs, and the notice must say so until the PDFs are made again. When a person who knows Arabic grammar has checked a book, record here which book and when, and change the notice to name only the books that are left. Ask that person before writing down their name: this repository is public.
+AI wrote all six books and the word analyses taken from them. As of 23 December 2026, no person who teaches Arabic has checked them. The owner decided to publish them anyway, because no reviewer is available, after a review with AI. The site must say both things, that AI wrote them and that no teacher has checked them, wherever it shows a book's text, its PDF or an analysis taken from it. The mistakes found in that review are corrected in `content/books/`, but not in the PDFs, and the notice must say so until the PDFs are made again. The PDFs themselves say neither yet, so put the notice inside each one then. When a person who knows Arabic grammar has checked a book, record here which book and when, and change the notice to name only the books that are left unchecked. That AI wrote the books stays on the site after a check. Ask that person before writing down their name: this repository is public.
