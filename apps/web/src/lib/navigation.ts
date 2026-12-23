@@ -1,5 +1,11 @@
 import { nextTick, reactive } from 'vue'
-import { START_LOCATION, type Router } from 'vue-router'
+import {
+  isNavigationFailure,
+  NavigationFailureType,
+  START_LOCATION,
+  type RouteLocationNormalized,
+  type Router,
+} from 'vue-router'
 import { SITE_NAME } from '@/content/pages'
 
 /** What the page frame shows while a page loads, or when that fails. */
@@ -11,42 +17,64 @@ export const navigation = reactive({
 
 /** Does what a browser does by itself when a link opens a new page. */
 export function followNavigation(router: Router) {
+  let latest: RouteLocationNormalized | undefined
   let timer: number | undefined
   const stopWaiting = () => {
     window.clearTimeout(timer)
     navigation.isSlow = false
   }
 
-  router.beforeEach(() => {
+  router.beforeEach((to) => {
     stopWaiting()
+    latest = to
     timer = window.setTimeout(() => (navigation.isSlow = true), 300)
   })
 
   router.afterEach(async (to, from, failure) => {
+    // A link to the page that is already open. It only matters when an error covers that page.
+    const isSamePage = isNavigationFailure(failure, NavigationFailureType.duplicated)
+    // When someone clicks another link before a page has loaded, the older click ends here too.
+    if (to !== latest && !isSamePage) return
     stopWaiting()
-    if (failure) return
+    if (failure && !(isSamePage && navigation.failed)) return
+
     navigation.failed = undefined
     document.title = to.meta.title ? `${to.meta.title} · ${SITE_NAME}` : SITE_NAME
-    if (from === START_LOCATION) return
-
-    // Move the keyboard focus to the new page or section. Without this it stays on the link
-    // that was clicked, and a screen reader doesn't notice that the page has changed.
-    await nextTick()
-    const target = to.hash
-      ? document.getElementById(to.hash.slice(1))
-      : document.querySelector<HTMLElement>('main h1')
-    if (!target) return
-    if (!target.hasAttribute('tabindex')) target.tabIndex = -1
-    target.focus({ preventScroll: true })
+    if (from !== START_LOCATION) await moveFocus(to.hash)
   })
 
-  router.onError((error, to, from) => {
+  router.onError(async (error, to, from) => {
+    if (to !== latest) return
     stopWaiting()
     console.error(error)
     const address = router.resolve(to.fullPath).href
     // Each new version of the site replaces the files of the old one. A page that was open
     // before then asks for files that are gone, and loading the address afresh fixes that.
-    if (from !== START_LOCATION && navigator.onLine) window.location.assign(address)
-    else navigation.failed = address
+    if (from !== START_LOCATION && navigator.onLine) return openAfresh(address)
+    navigation.failed = address
+    document.title = `This page couldn’t be loaded · ${SITE_NAME}`
+    await moveFocus()
   })
+}
+
+/**
+ * Moves the keyboard focus to the new page or section. Without this it stays on the link that
+ * was clicked, and a screen reader doesn't notice that the page has changed.
+ */
+async function moveFocus(hash = '') {
+  await nextTick()
+  const target = hash
+    ? document.getElementById(hash.slice(1))
+    : document.querySelector<HTMLElement>('main h1')
+  if (!target) return
+  if (!target.hasAttribute('tabindex')) target.tabIndex = -1
+  target.focus({ preventScroll: true })
+}
+
+/** Loads an address from the server, also when it is the current one. */
+export function openAfresh(address: string) {
+  const target = new URL(address, window.location.href)
+  // With a `#section` the browser would only scroll, because the page is the same.
+  if (target.pathname === window.location.pathname) window.location.reload()
+  else window.location.assign(target)
 }

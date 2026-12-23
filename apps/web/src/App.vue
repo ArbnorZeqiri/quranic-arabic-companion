@@ -2,7 +2,7 @@
 import { useTemplateRef } from 'vue'
 import SiteFooter from '@/components/SiteFooter.vue'
 import SiteHeader from '@/components/SiteHeader.vue'
-import { navigation } from '@/lib/navigation'
+import { navigation, openAfresh } from '@/lib/navigation'
 
 const main = useTemplateRef<HTMLElement>('main')
 </script>
@@ -15,7 +15,7 @@ const main = useTemplateRef<HTMLElement>('main')
   <main id="main" ref="main" tabindex="-1">
     <div v-if="navigation.failed" class="failed wrap">
       <h1>This page couldn’t be loaded</h1>
-      <p>Check your internet connection, then <a :href="navigation.failed">try again</a>.</p>
+      <p>Check your internet connection, then <a :href="navigation.failed" @click.prevent="openAfresh(navigation.failed)">try again</a>.</p>
     </div>
     <RouterView v-else />
   </main>
