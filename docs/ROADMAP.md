@@ -25,7 +25,7 @@ Every merge publishes, so each release is useful by itself. All of them work at 
 6. [ ] **Offline.** Installable, with every chapter readable without a connection.
 7. [ ] **Explore al-Kahf 11–110.** Word cards, sentence tables and notes, exactly as far as the books go (see `docs/CONTENT.md`). Each card links to its chapter, and a word that the books don't analyse says so. Extend `verify-quran.mjs` to the new data.
 8. [ ] **Search.** Arabic without vowel marks, by root, and in English.
-9. [ ] **Reference pages.** Pronouns, pointing words, the ten verb families, noun patterns and a glossary, from the appendices.
+9. [x] **Reference pages.** Pronouns, pointing words, the ten verb families, noun patterns, a glossary with a filter, and the rest of the tables in the six appendices, sorted by subject (`/reference`).
 
 If Stage 1 gets too big, cut the reference pages first, then dark mode (but keep text size), then search by root.
 

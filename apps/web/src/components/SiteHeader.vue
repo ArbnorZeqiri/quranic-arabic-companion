@@ -1,9 +1,14 @@
+<script setup lang="ts">
+import { REFERENCE_PATH } from '@/content/pages'
+</script>
+
 <template>
   <header class="site-header">
     <div class="wrap inner">
       <RouterLink class="wordmark" to="/">Qur’anic Arabic Companion</RouterLink>
       <nav aria-label="Main">
         <RouterLink to="/#books">Books</RouterLink>
+        <RouterLink :to="REFERENCE_PATH">Reference</RouterLink>
         <RouterLink to="/#roadmap">Roadmap</RouterLink>
         <RouterLink to="/#sources">Sources</RouterLink>
       </nav>

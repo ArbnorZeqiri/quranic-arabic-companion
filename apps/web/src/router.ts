@@ -1,6 +1,7 @@
 import { createRouter, type RouteLocationNormalized, type RouterHistory } from 'vue-router'
-import { bookTitle, chapterTitle, isReadable } from '@/content/pages'
+import { bookTitle, chapterTitle, isReadable, REFERENCE_TITLE, topicTitle } from '@/content/pages'
 import type { Book, Chapter } from '@/content/schema'
+import type { LoadedTopic } from '@/lib/reference'
 import HomePage from '@/pages/HomePage.vue'
 
 // `meta` is the router's place for extra data about a page. This adds our fields to its type.
@@ -9,12 +10,14 @@ declare module 'vue-router' {
     title?: string
     book?: Book
     chapter?: Chapter
+    topic?: LoadedTopic
   }
 }
 
 // `import()` inside a function puts the page in its own file, fetched on the first visit.
 const BookPage = () => import('@/pages/BookPage.vue')
 const ChapterPage = () => import('@/pages/ChapterPage.vue')
+const TopicPage = () => import('@/pages/TopicPage.vue')
 
 /** The history is a parameter so that the tests can run without a browser. */
 export function createAppRouter(history: RouterHistory) {
@@ -33,6 +36,18 @@ export function createAppRouter(history: RouterHistory) {
         name: 'chapter',
         component: ChapterPage,
         props: (to) => ({ book: to.meta.book, chapter: to.meta.chapter }),
+      },
+      {
+        path: '/reference',
+        name: 'reference',
+        component: () => import('@/pages/ReferenceIndexPage.vue'),
+        meta: { title: REFERENCE_TITLE },
+      },
+      {
+        path: '/reference/:topic',
+        name: 'topic',
+        component: TopicPage,
+        props: (to) => ({ ...to.meta.topic }),
       },
       {
         path: '/:path(.*)*',
@@ -70,6 +85,17 @@ export function createAppRouter(history: RouterHistory) {
     if (!chapter) return notFound(to)
     to.meta.chapter = chapter
     to.meta.title = chapterTitle(book, chapter)
+  })
+
+  // The same for a reference page, whose tables come from the books.
+  router.beforeEach(async (to) => {
+    if (to.name !== 'topic') return
+
+    const { loadTopic } = await import('@/lib/reference')
+    const [loaded] = await Promise.all([loadTopic(String(to.params.topic)), TopicPage()])
+    if (!loaded) return notFound(to)
+    to.meta.topic = loaded
+    to.meta.title = topicTitle(loaded.topic)
   })
 
   return router
