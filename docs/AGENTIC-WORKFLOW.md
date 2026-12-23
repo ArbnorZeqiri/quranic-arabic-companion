@@ -39,3 +39,14 @@ A vague issue gives a vague PR. If an issue can't be written precisely, it isn't
 - Is any Arabic typed by hand? Is any Qurʾānic text not coming from `lib/quran.ts`?
 - Are logical CSS properties used? Does it work at 390px wide and with the keyboard?
 - Would you be able to maintain this code without the agent?
+
+## Reviews on GitHub
+
+`.github/workflows/claude-review.yml` reviews every pull request when it is opened and after each push. The review comes from `claude[bot]`, so the reviewer is not the author. It posts comments and a verdict. It can't approve a pull request in GitHub's sense, and the owner still merges.
+
+It needs two things, set up once by the owner:
+
+1. The [Claude GitHub App](https://github.com/apps/claude), installed on this repository only.
+2. A repository secret named `CLAUDE_CODE_OAUTH_TOKEN`, made with `claude setup-token`. Reviews then count towards the owner's Claude subscription.
+
+Drafts and pull requests from forks are skipped. Forks don't receive the secret.
