@@ -150,7 +150,8 @@ export function buildSearchIndex(books: Book[], chapters: Chapter[]): SearchInde
         case 'ayah': {
           const { surah, ayah } = block.ref
           const isKahf = surah === AL_KAHF
-          passages.push({ ...place, anchor: ayahAnchor(block.ref), ...(isKahf && { ayah }), texts: [] })
+          const title = `${isKahf ? 'Sūrat al-Kahf' : 'Āyah'} ${surah}:${ayah}`
+          passages.push({ ...place, anchor: ayahAnchor(block.ref), ...(isKahf && { ayah }), title: [title], texts: [] })
           // The app searches the āyāt of al-Kahf by itself, so here one would be found twice.
           const text: Plain[] = isKahf ? [] : [{ type: 'quran', ref: block.ref satisfies QuranRef }, ' · ']
           return add([...text, ...plain(block.meaning)])

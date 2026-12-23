@@ -20,8 +20,8 @@ export interface Passage {
   anchor?: string
   /** The āyah of al-Kahf that it is about. */
   ayah?: number
-  /** The heading that it starts with. */
-  title?: SearchText
+  /** The heading that it starts with, or the name of the āyah. */
+  title: SearchText
   /** Paragraphs, list items, table rows and so on. Table headers are left out. */
   texts: SearchText[]
 }

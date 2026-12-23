@@ -13,6 +13,7 @@ import {
   isArabicQuery,
   isIndexLoaded,
   isTooShort,
+  joinRoot,
   loadIndex,
   loadQuotes,
   search,
@@ -26,6 +27,10 @@ const asked = () => [route.query.q].flat()[0]?.trim() ?? ''
 
 const text = ref(asked())
 const query = computed(() => text.value.trim())
+/** Set when someone writes a root letter by letter: the same letters as one word. */
+const joined = computed(() => joinRoot(query.value))
+/** Only a search for an Arabic word looks through the āyāt that the books quote. */
+const needsQuotes = computed(() => isArabicQuery(query.value) && !joined.value)
 
 // ---- the results
 
@@ -36,7 +41,7 @@ watch(
     if (!typed || isTooShort(typed)) return
     failed.value = false
     try {
-      await (isArabicQuery(typed) ? loadQuotes() : loadIndex())
+      await (needsQuotes.value ? loadQuotes() : loadIndex())
     } catch {
       failed.value = true
     }
@@ -51,16 +56,18 @@ const results = computed(() => {
 const total = computed(() => {
   if (!results.value) return 0
   const { roots, ayat, passages } = results.value
-  return roots.reduce((sum, root) => sum + root.results.length, 0) + ayat.length + passages.length
+  const inRoots = roots.reduce((sum, { words, mentions }) => sum + words.length + mentions.length, 0)
+  return inRoots + ayat.length + passages.length
 })
 
 const summary = computed(() => {
   if (!query.value) return ''
   if (isTooShort(query.value)) return 'Type at least two letters.'
   if (!results.value) return failed.value ? '' : 'Loading…'
-  const found = total.value === 1 ? '1 result' : `${total.value || 'No'} results`
-  const isPartial = isArabicQuery(query.value) && !areQuotesLoaded()
-  if (!isPartial) return found
+  // The two invisible characters keep Arabic between the quotation marks from moving them.
+  const what = `for “\u2068${query.value}\u2069”`
+  const found = total.value === 1 ? `1 result ${what}` : `${total.value || 'No'} results ${what}`
+  if (!needsQuotes.value || areQuotesLoaded()) return found
   return failed.value
     ? `${found}. The āyāt that the books quote couldn’t be loaded, so some may be missing.`
     : `${found}. Loading more…`
@@ -159,16 +166,27 @@ const EXAMPLES = {
         This is about the books. The āyāt come from the published Qur’an text.
       </ReviewNotice>
 
-      <SearchGroup v-for="root in results.roots" :key="root.letters" :items="root.results">
-        <template #title>Root <span lang="ar" dir="rtl">{{ root.letters }}</span></template>
-        <template #intro>
-          <p class="intro">
-            Words that the books give this root, and places that mention it. The books name the root of
-            only {{ countWordsWithRoot() }} words, so other words can have this root too.
-          </p>
-        </template>
-        <template #default="{ item }"><SearchResult :result="item" /></template>
-      </SearchGroup>
+      <template v-for="root in results.roots" :key="root.letters">
+        <SearchGroup :items="root.words">
+          <template #title>Words with the root <span lang="ar" dir="rtl">{{ root.letters }}</span></template>
+          <template #intro>
+            <p class="intro">
+              Only words whose root a book states. The books do that for {{ countWordsWithRoot() }} words,
+              so other words can have this root too.
+            </p>
+          </template>
+          <template #default="{ item }"><SearchResult :result="item" /></template>
+        </SearchGroup>
+        <SearchGroup :items="root.mentions">
+          <template #title>Where the books mention <span lang="ar" dir="rtl">{{ root.letters }}</span></template>
+          <template #default="{ item }"><SearchResult :result="item" /></template>
+        </SearchGroup>
+      </template>
+
+      <p v-if="joined">
+        This is the search by root. You can also
+        <RouterLink :to="{ query: { q: joined } }">search for <span lang="ar" dir="rtl">{{ joined }}</span> as a word</RouterLink>.
+      </p>
 
       <SearchGroup :items="results.ayat">
         <template #title>Āyāt of Sūrat al-Kahf</template>
@@ -188,6 +206,11 @@ const EXAMPLES = {
         <template #default="{ item }"><SearchResult :result="item" /></template>
       </SearchGroup>
     </template>
+
+    <p v-if="results && !total && joined">
+      The books don’t say that any word has this root. Other words can still have it, so
+      <RouterLink :to="{ query: { q: joined } }">search for <span lang="ar" dir="rtl">{{ joined }}</span> as a word</RouterLink>.
+    </p>
 
     <section v-if="!query || (results && !total)" class="tips" aria-labelledby="tips-title">
       <h2 id="tips-title">{{ query ? 'Try it another way' : 'Three ways to search' }}</h2>
@@ -217,8 +240,8 @@ const EXAMPLES = {
         <div>
           <dt>By root</dt>
           <dd>
-            Type the three or four root letters, with or without spaces. This finds only words whose root
-            the books name, so try the word itself too.
+            Type the three or four root letters with spaces or hyphens between them. This finds only
+            words whose root a book states, so try the word itself too.
           </dd>
           <dd class="examples">
             <RouterLink v-for="q in EXAMPLES.root" :key="q" lang="ar" dir="rtl" :to="{ query: { q } }">{{ q }}</RouterLink>

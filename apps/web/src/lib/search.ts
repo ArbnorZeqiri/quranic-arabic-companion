@@ -2,7 +2,7 @@ import { shallowReactive } from 'vue'
 import { splitArabic } from '@/content/arabic'
 import { KAHF_AYAH_COUNT } from '@/content/pages'
 import type { QuranRef } from '@/content/schema'
-import type { Passage, SearchIndex, SearchText, StatedRoot } from '@/content/search-index'
+import type { Passage, RootPlace, SearchIndex, SearchText, StatedRoot } from '@/content/search-index'
 import { latinForDisplay } from '@/lib/latin'
 import { mushafForms, normalise, rootLetters } from '@/lib/normalise'
 import { getQuote, getWords, loadSurahs } from '@/lib/quran'
@@ -54,7 +54,7 @@ const prepareQuran = (words: string[]): Letters[] => words.map((word) => mushafF
 
 interface PreparedPassage {
   passage: Passage
-  title?: PreparedText
+  title: PreparedText
   texts: PreparedText[]
 }
 
@@ -90,7 +90,7 @@ export function loadIndex(): Promise<void> {
     loaded.roots = index.roots
     loaded.passages = index.passages.map((passage) => ({
       passage,
-      title: passage.title && prepareText(passage.title),
+      title: prepareText(passage.title),
       texts: passage.texts.map(prepareText),
     }))
   })()
@@ -186,6 +186,8 @@ interface Query {
   isLatin: boolean
   /** The letters, if the query can be a root. */
   root?: string
+  /** Whether it is written as one: with a space or a hyphen between the letters. */
+  isSpelledOut: boolean
 }
 
 /** Signs that only the muṣḥaf uses: a word with one of them was copied from an āyah. */
@@ -193,8 +195,7 @@ const MUSHAF_SIGN = /[\u0670\u0671\u06D6-\u06ED]/
 
 function readQuery(text: string): Query {
   const root = rootLetters(text)
-  // "ك ت ب" means the same as "كتب", so both also find كَتَبَ in the texts.
-  const typed = root ? [text.replace(/[\s\-–،,.]/g, '')] : wordsIn(text)
+  const typed = wordsIn(text)
   return {
     words: typed
       .map((word) => (MUSHAF_SIGN.test(word) ? mushafForms(word) : [normalise(word)]))
@@ -202,6 +203,7 @@ function readQuery(text: string): Query {
     isArabic: /\p{Script=Arabic}/u.test(text),
     isLatin: /\p{Script=Latin}/u.test(text),
     root,
+    isSpelledOut: root !== undefined && typed.length > 1,
   }
 }
 
@@ -233,7 +235,10 @@ export interface PassageResult {
 
 export interface RootResults {
   letters: string
-  results: PassageResult[]
+  /** Only words to which a book gives this root. */
+  words: PassageResult[]
+  /** Places that write out the root without saying which word has it. */
+  mentions: PassageResult[]
 }
 
 export interface SearchResults {
@@ -244,7 +249,16 @@ export interface SearchResults {
 
 export function search(text: string): SearchResults {
   const query = readQuery(text)
-  return { roots: searchRoots(query), ayat: searchKahf(query), passages: searchPassages(query) }
+  const roots = searchRoots(query)
+  // "ك ت ب" asks for the root and nothing else. "كتب" can also be a word or a part of one.
+  if (query.isSpelledOut) return { roots, ayat: [], passages: [] }
+  return { roots, ayat: searchKahf(query), passages: searchPassages(query) }
+}
+
+/** "كتب" for "ك ت ب", and `undefined` for anything that isn't a root written letter by letter. */
+export function joinRoot(text: string): string | undefined {
+  const { root, isSpelledOut } = readQuery(text)
+  return isSpelledOut ? root : undefined
 }
 
 let kahf: Letters[][] | undefined
@@ -261,9 +275,9 @@ function searchKahf(query: Query): AyahResult[] {
 function searchPassages(query: Query): PassageResult[] {
   const found: { order: number; prepared: PreparedPassage; best: number }[] = []
   for (const prepared of loaded.passages ?? []) {
-    // The title of an āyah is only its number, so it doesn't count for more than the text.
+    // The name of an āyah is no real title, so it doesn't count for more than the text.
     const titleOrder = prepared.passage.ayah === undefined ? TITLE_ORDER : TEXT_ORDER
-    let order = titleOrder[prepared.title ? match(prepared.title, query) : NONE] ?? Infinity
+    let order = titleOrder[match(prepared.title, query)] ?? Infinity
     let best = -1
     let bestQuality = NONE
     prepared.texts.forEach((text, i) => {
@@ -280,7 +294,7 @@ function searchPassages(query: Query): PassageResult[] {
       return {
         passage,
         show: () => ({
-          title: toRuns(passage.title ?? [], title && findMarks(title, query)),
+          title: toRuns(passage.title, findMarks(title, query)),
           excerpt: toRuns(passage.texts[text] ?? [], texts[text] && findMarks(texts[text], query), EXCERPT_WORDS),
         }),
       }
@@ -293,22 +307,22 @@ function searchRoots({ root }: Query): RootResults[] {
     .filter(({ letters }) => rootLetters(letters) === root)
     .map(({ letters, places }) => ({
       letters,
-      // first the words that have the root, then the places that only mention it
-      results: [...places.filter((place) => place.words.length), ...places.filter((place) => !place.words.length)].map(
-        ({ passage: number, text: textNumber, words }) => {
-          const { passage } = loaded.passages![number]!
-          const text = passage.texts[textNumber]!
-          return {
-            passage,
-            isWord: words.length > 0,
-            show: () => ({
-              title: toRuns(words.length ? [words.join('، ')] : (passage.title ?? [])),
-              excerpt: toRuns(text, findExact(text, [...words, letters]), EXCERPT_WORDS),
-            }),
-          }
-        },
-      ),
+      words: places.filter(({ words }) => words.length).map((place) => showRoot(letters, place)),
+      mentions: places.filter(({ words }) => !words.length).map((place) => showRoot(letters, place)),
     }))
+}
+
+function showRoot(letters: string, { passage: number, text: textNumber, words }: RootPlace): PassageResult {
+  const { passage } = loaded.passages![number]!
+  const text = passage.texts[textNumber]!
+  return {
+    passage,
+    isWord: words.length > 0,
+    show: () => ({
+      title: toRuns(words.length ? [words.join('، ')] : passage.title),
+      excerpt: toRuns(text, findExact(text, [...words, letters]), EXCERPT_WORDS),
+    }),
+  }
 }
 
 /** How many different words the books give a root. */
@@ -321,10 +335,17 @@ export function countWordsWithRoot(): number {
 /** For each piece of a text, the index of every word to mark. */
 type Marks = number[][]
 
-const findMarks = (text: PreparedText, query: Query): Marks =>
-  text.map((words) =>
-    words.flatMap((letters, i) => (query.words.some((spellings) => compareAny(letters, spellings) < NONE) ? [i] : [])),
-  )
+/**
+ * The words that are, or begin with, a word of the query. A match inside a word is marked only
+ * if there is nothing better: with "nouns" in a text, "pronouns" isn't what someone looked for.
+ */
+function findMarks(text: PreparedText, query: Query): Marks {
+  const isFound = query.words.map((spellings) => {
+    const best = Math.min(...text.flat().map((letters) => compareAny(letters, spellings)))
+    return (letters: Letters) => compareAny(letters, spellings) <= (best === INSIDE ? INSIDE : START)
+  })
+  return text.map((words) => words.flatMap((letters, i) => (isFound.some((test) => test(letters)) ? [i] : [])))
+}
 
 /** The same for words and phrases that must be exactly as given. */
 const findExact = (text: SearchText, phrases: string[]): Marks =>
