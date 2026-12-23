@@ -47,10 +47,10 @@ A vague issue gives a vague PR. If an issue can't be written precisely, it isn't
 It needs two things, set up once by the owner:
 
 1. The [Claude GitHub App](https://github.com/apps/claude), installed on this repository only.
-2. A repository secret named `CLAUDE_CODE_OAUTH_TOKEN`, made with `claude setup-token`. Reviews then count towards the owner's Claude subscription. The token lasts one year, so reviews stop until it is replaced.
+2. A repository secret named `CLAUDE_CODE_OAUTH_TOKEN`, made with `claude setup-token`. Reviews then count towards the owner's Claude subscription. The token lasts one year. After that, reviews stop until it is replaced.
 
 What it doesn't cover:
 
-- **Drafts, forks and bots are skipped.** Forks don't receive the secret, and the action refuses bots. Copilot's pull requests are therefore reviewed in Claude Code, as in step 5.
+- **Drafts, forks and runs started by a bot are skipped.** Forks don't receive the secret, and the action refuses bots. A Copilot pull request is reviewed when the owner marks it ready, but not after Copilot's own pushes, so review those in Claude Code, as in step 5.
 - **It doesn't use the `arabic-content-reviewer` sub-agent.** Run that in Claude Code when Arabic is involved.
 - **A pull request that changes this workflow may not be reviewed, even though its check passes.** Look for the verdict comment, not only the green check.
