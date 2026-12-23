@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { RouterLink } from 'vue-router'
 import DataTable from './DataTable.vue'
 import InlineText from './InlineText.vue'
 import QuranText from '@/components/QuranText.vue'
+import { ayahAnchor, ayahPath } from '@/content/pages'
 import type { Block } from '@/content/schema'
 import { getSurahName, toArabicDigits } from '@/lib/quran'
 
@@ -44,14 +46,17 @@ defineProps<{ blocks: Block[] }>()
       <p v-if="block.english"><InlineText :content="block.english" /></p>
     </div>
 
-    <figure v-else-if="block.type === 'ayah'" class="ayah">
+    <figure v-else-if="block.type === 'ayah'" :id="ayahAnchor(block.ref)" class="ayah">
       <p class="ayah-text" lang="ar" dir="rtl">
         <QuranText :place="block.ref" />
         <span v-if="!block.ref.words" class="quran ayah-end" aria-hidden="true">{{ '\u06DD' + toArabicDigits(block.ref.ayah) }}</span>
       </p>
       <figcaption>
         <p class="meaning"><InlineText :content="block.meaning" /></p>
-        <p class="place">{{ getSurahName(block.ref.surah) }} {{ block.ref.surah }}:{{ block.ref.ayah }}</p>
+        <p class="place">
+          <component :is="block.ref.surah === 18 ? RouterLink : 'span'" :to="ayahPath(block.ref.ayah)">
+            {{ getSurahName(block.ref.surah) }} {{ block.ref.surah }}:{{ block.ref.ayah }}</component>
+        </p>
       </figcaption>
     </figure>
 

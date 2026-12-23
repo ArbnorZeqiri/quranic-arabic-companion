@@ -82,3 +82,24 @@ export interface Book {
   topics: Inline[][]
   chapters: ChapterSummary[]
 }
+
+/**
+ * Where the books explain an āyah of al-Kahf. It holds only places: the page takes the text
+ * from the chapter.
+ */
+export interface KahfAyah {
+  ayah: number
+  book: number
+  chapter: string
+  /** Missing when the āyah stands before the first section of the chapter. */
+  section?: string
+  /** The āyāt that share this explanation, in order. Usually only this one. */
+  ayat: number[]
+  /** The blocks after the āyah that explain it, as the two arguments of `slice`. */
+  blocks: [start: number, end: number]
+  /**
+   * For each row of the word table, the words of this āyah that it describes, by index. A row
+   * about another of the `ayat` has none. Missing when the book has no word table here.
+   */
+  rows?: number[][]
+}

@@ -2,7 +2,9 @@
 // `npm run dev`, `npm run typecheck` and `npm run build` run it first. The output is not in git.
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { plainText } from '../apps/web/src/content/pages.ts'
 import { convertBook, type BookMeta } from './books/convert.ts'
+import { mapKahf } from './books/kahf.ts'
 import type { QuranText } from './books/quran.ts'
 
 const root = join(import.meta.dirname, '..')
@@ -27,6 +29,9 @@ const books = readdirSync(join(root, 'content/books'))
   })
   .sort((a, b) => a.book.number - b.book.number)
 
+const all = books.flatMap(({ chapters }) => chapters)
+const kahf = mapKahf(all.filter(({ title }) => plainText(title).startsWith('Sūrat al-Kahf, Āyāt')), quran)
+
 // Everything is converted before the old output goes, so a mistake in a source keeps it.
 rmSync(output, { recursive: true, force: true })
 for (const { chapters } of books) {
@@ -37,8 +42,9 @@ for (const { chapters } of books) {
   }
 }
 writeFileSync(join(output, 'books.json'), JSON.stringify(books.map(({ book }) => book)))
+writeFileSync(join(output, 'kahf.json'), JSON.stringify(kahf))
 
-const all = books.flatMap(({ chapters }) => chapters)
 const count = (type: string) => JSON.stringify(all).split(`"type":"${type}"`).length - 1
 console.log(`✓ ${books.length} books, ${all.length} chapters, ${count('ayah')} āyah blocks`)
 console.log(`✓ ${count('quran')} Quran quotes placed`)
+console.log(`✓ ${kahf.length} āyāt of al-Kahf explained, ${kahf.filter(({ rows }) => rows).length} of them with a word table`)

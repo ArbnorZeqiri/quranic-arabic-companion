@@ -54,7 +54,9 @@ interface WordPart {
 }
 ```
 
-Converting the Kahf chapters of the six books is a Stage 1 task. They cover all 110 āyāt, but not every word:
+This file is only used on the landing page. The pages of the āyāt (`/kahf/:ayah`) take their cards from the word tables in the Kahf chapters, so there is no second copy to keep in step. `apps/web/src/data/kahf-roots.ts` adds the roots that Book 2 states for words in āyāt 1–10, with the place where it states them.
+
+The Kahf chapters of the six books cover all 110 āyāt, but not every word:
 
 | Āyāt | Book | What it gives |
 |---|---|---|
@@ -67,7 +69,7 @@ Converting the Kahf chapters of the six books is a Stage 1 task. They cover all 
 
 A few neighbouring āyāt share one analysis (for example 89 and 90). The app shows only what the books say. A fact that they don't give, such as a root, is left out, and a word that they don't analyse is labelled as such.
 
-Every new data file must be added to `verify-quran.mjs` so its token indices are checked.
+Every new data file with token indices must be added to `verify-quran.mjs` so that they are checked.
 
 ## Review states (Stage 3)
 

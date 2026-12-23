@@ -3,7 +3,7 @@
  * `vite.config.ts` uses them in Node to write one HTML file per page. So this file imports
  * nothing that only works in one of the two.
  */
-import type { Book, ChapterSummary, Inline } from './schema.ts'
+import type { Book, ChapterSummary, Inline, QuranRef } from './schema.ts'
 
 export const SITE_NAME = 'Qur’anic Arabic Companion'
 
@@ -40,6 +40,23 @@ export function chapterPath(book: number, chapter: string): string {
   return `${bookPath(book)}/${chapter}`
 }
 
+export const KAHF_PATH = '/kahf'
+export const KAHF_AYAH_COUNT = 110
+
+/** The page of an āyah of Sūrat al-Kahf. */
+export function ayahPath(ayah: number): string {
+  return `${KAHF_PATH}/${ayah}`
+}
+
+/** The place in a chapter where an āyah is shown in full. */
+export function ayahAnchor({ surah, ayah }: QuranRef): string {
+  return `ayah-${surah}-${ayah}`
+}
+
+export function ayahTitle(ayah: number): string {
+  return `Sūrat al-Kahf, āyah ${ayah}`
+}
+
 export function bookTitle(book: Book): string {
   return `Book ${book.number}: ${book.shortTitle}`
 }
@@ -54,8 +71,28 @@ export interface PageInfo {
   description: string
 }
 
-/** Every page of the reader. The home page is not in this list. */
-export function readerPages(books: Book[]): PageInfo[] {
+/** Every page except the home page. */
+export function allPages(books: Book[]): PageInfo[] {
+  return [...readerPages(books), ...kahfPages()]
+}
+
+function kahfPages(): PageInfo[] {
+  const ayat = Array.from({ length: KAHF_AYAH_COUNT }, (_, i) => i + 1)
+  return [
+    {
+      path: KAHF_PATH,
+      title: 'Sūrat al-Kahf, āyah by āyah',
+      description: 'What six free books on the grammar of the Qur’an say about each of the 110 āyāt of Sūrat al-Kahf.',
+    },
+    ...ayat.map((ayah) => ({
+      path: ayahPath(ayah),
+      title: ayahTitle(ayah),
+      description: `The words and grammar of Sūrat al-Kahf 18:${ayah}, as far as six free books explain them.`,
+    })),
+  ]
+}
+
+function readerPages(books: Book[]): PageInfo[] {
   return books.flatMap((book) => {
     const page = {
       path: bookPath(book.number),

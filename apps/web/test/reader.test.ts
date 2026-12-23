@@ -8,8 +8,9 @@ import { createServer, type ViteDevServer } from 'vite'
 import type { App as VueApp } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { createMemoryHistory, type Router } from 'vue-router'
-import { readerPages } from '../src/content/pages.ts'
-import type { Book, Chapter, QuranRef } from '../src/content/schema.ts'
+import { kahfRoots } from '../src/data/kahf-roots.ts'
+import { allPages, plainText } from '../src/content/pages.ts'
+import type { Block, Book, Chapter, Inline, KahfAyah, QuranRef } from '../src/content/schema.ts'
 
 const web = fileURLToPath(new URL('..', import.meta.url))
 const generated = `${web}src/content/generated/`
@@ -108,7 +109,7 @@ test('every Quran quote is exactly the stored text, and nothing else uses its fo
 })
 
 test('no raw markup is left in the text', async () => {
-  for (const { path } of readerPages(books)) {
+  for (const { path } of allPages(books)) {
     const { main } = await open(path)
     const text = visibleText(main)
     const found = /\{q:|\*\*|:::|\bEX:|\bAYAH:|\bMEAN:|\|\||undefined|\[object|&lt;|NaN/.exec(text)
@@ -119,9 +120,11 @@ test('no raw markup is left in the text', async () => {
 test('every link inside the site leads to a page, and to a place on it', async () => {
   const pages = new Map<string, string>()
   const links = new Set<string>()
-  for (const path of ['/', ...readerPages(books).map((page) => page.path)]) {
+  for (const path of ['/', ...allPages(books).map((page) => page.path)]) {
     const { html } = await open(path)
     pages.set(path, html)
+    const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((match) => match[1])
+    assert.equal(new Set(ids).size, ids.length, `${path} uses an id twice`)
     for (const [, href] of html.matchAll(/<a [^>]*href="(\/[^"]*|#[^"]*)"/g)) {
       links.add(href!.startsWith('#') ? path + href : href!)
     }
@@ -139,8 +142,53 @@ test('every link inside the site leads to a page, and to a place on it', async (
   }
 })
 
+test('the page of an āyah shows its stored words, and the cards that the book gives them', async () => {
+  const kahf = readJson<KahfAyah[]>(`${generated}kahf.json`)
+  for (const { ayah, book, chapter: id, section, blocks, rows } of kahf) {
+    const { main } = await open(`/kahf/${ayah}`)
+    const words = storedWords({ surah: 18, ayah }).split(' ')
+    const verse = /<section class="verse"[\s\S]*?<\/section>/.exec(main)![0]
+    const hasCards = rows?.some((row) => row.length)
+    const shown = hasCards
+      ? [...verse.matchAll(/<button[^>]*>([^<]*)<\/button>/g)].map((match) => match[1]!)
+      : /<span class="quran" [^>]*>([^<]*)</.exec(verse)![1]!.split(' ')
+    assert.deepEqual(shown.map(asStored), words, `18:${ayah}`)
+
+    const chapter = readJson<Chapter>(`${generated}${book}/${id}.json`)
+    const all = section ? chapter.sections.find((s) => s.id === section)!.blocks : chapter.opening
+    const table = all.slice(...blocks).find((block) => block.type === 'table') as Extract<Block, { type: 'table' }>
+    const cards = [...main.matchAll(/<article[^>]*><h3[^>]*>([\s\S]*?)<\/h3>/g)].map((match) => visibleText(match[1]!))
+    const first = Math.min(...(rows ?? []).flat())
+    const expected = (rows ?? []).flatMap((row, i) => (row.includes(first) ? [plainText(table.rows[i]![0]!)] : []))
+    assert.deepEqual(cards.map((text) => text.trim()), expected, `cards of 18:${ayah}`)
+    assert.ok(main.includes(`href="/books/${book}/${id}#ayah-18-${ayah}"`), `18:${ayah} links to its chapter`)
+    assert.match(main, /Written by AI, not checked by a teacher yet\./)
+  }
+})
+
+test('each root comes from the place in Book 2 that the data names', () => {
+  const kahf = readJson<KahfAyah[]>(`${generated}kahf.json`)
+  const cells = (blocks: Block[]) => blocks.flatMap((block) => (block.type === 'table' ? block.rows : []))
+  for (const { ayah, label, root, family, chapter: id, section } of kahfRoots) {
+    const { chapter, section: part, blocks } = kahf.find((place) => place.ayah === ayah)!
+    const source = readJson<Chapter>(`${generated}1/${chapter}.json`)
+    const explanation = source.sections.find((s) => s.id === part)!.blocks.slice(...blocks)
+    const labels = cells(explanation).map((row) => plainText(row[0]!))
+    assert.equal(labels.filter((text) => text === label).length, 1, `${label} is one row of 18:${ayah}`)
+
+    const book2 = readJson<Chapter>(`${generated}2/${id}.json`)
+    const place = section ? book2.sections.find((s) => s.id === section)!.blocks : book2.opening
+    if (family) {
+      const row = cells(place).map((r) => r.map((cell: Inline[]) => plainText(cell))).find((r) => r.includes(root))
+      assert.ok(row?.includes(family), `Book 2 lists ${root} under Family ${family}`)
+    } else {
+      assert.ok(JSON.stringify(place).includes(root), `Book 2 names ${root} in ${id}#${section}`)
+    }
+  }
+})
+
 test('unknown addresses say so, and a book without a reader offers its PDF', async () => {
-  for (const path of ['/books/1/99', '/books/7', '/books/01', '/books/x', '/books/1/3/4', '/nothing']) {
+  for (const path of ['/books/1/99', '/books/7', '/books/01', '/books/x', '/books/1/3/4', '/kahf/0', '/kahf/111', '/kahf/x', '/nothing']) {
     const { main, route } = await open(path)
     assert.equal(route.name, 'not-found', path)
     assert.equal(route.path, path)
