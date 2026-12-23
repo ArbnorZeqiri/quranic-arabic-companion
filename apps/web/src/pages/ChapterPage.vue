@@ -148,6 +148,11 @@ article section {
   gap: 1.25rem;
 }
 
+/* more than on other pages, so the vowel marks of wrapped Arabic lines don't touch */
+article {
+  line-height: 1.8;
+}
+
 article section {
   margin-block-start: 1.75rem;
 }
