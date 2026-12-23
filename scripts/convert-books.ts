@@ -2,7 +2,7 @@
 // `npm run dev`, `npm run typecheck` and `npm run build` run it first. The output is not in git.
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { convertBook, type BookMeta } from './books/convert.ts'
+import { convertBook, countChapters, type BookMeta } from './books/convert.ts'
 import type { QuranText } from './books/quran.ts'
 
 const root = join(import.meta.dirname, '..')
@@ -15,7 +15,7 @@ for (const file of readdirSync(join(root, 'content/quran')).filter((name) => nam
   quran.set(surah.id, surah.verses.map((verse) => verse.text))
 }
 
-const books = readdirSync(join(root, 'content/books'))
+const sources = readdirSync(join(root, 'content/books'))
   .filter((name) => /^b\d+$/.test(name))
   .map((name) => {
     const folder = join(root, 'content/books', name)
@@ -23,9 +23,13 @@ const books = readdirSync(join(root, 'content/books'))
       .filter((file) => file.endsWith('.md'))
       .sort()
       .map((file) => ({ name: `content/books/${name}/${file}`, text: readFileSync(join(folder, file), 'utf8') }))
-    return convertBook(readJson<BookMeta>(join(folder, 'meta.json')), files, quran)
+    return { meta: readJson<BookMeta>(join(folder, 'meta.json')), files }
   })
-  .sort((a, b) => a.book.number - b.book.number)
+  .sort((a, b) => a.meta.num - b.meta.num)
+
+// Counted before the conversion, because a book can name a chapter of a later book.
+const chapterCounts = new Map(sources.map(({ meta, files }) => [meta.num, countChapters(files)]))
+const books = sources.map(({ meta, files }) => convertBook(meta, files, quran, chapterCounts))
 
 // Everything is converted before the old output goes, so a mistake in a source keeps it.
 rmSync(output, { recursive: true, force: true })
@@ -41,4 +45,4 @@ writeFileSync(join(output, 'books.json'), JSON.stringify(books.map(({ book }) =>
 const all = books.flatMap(({ chapters }) => chapters)
 const count = (type: string) => JSON.stringify(all).split(`"type":"${type}"`).length - 1
 console.log(`✓ ${books.length} books, ${all.length} chapters, ${count('ayah')} āyah blocks`)
-console.log(`✓ ${count('quran')} Quran quotes placed`)
+console.log(`✓ ${count('quran')} Quran quotes placed, ${count('chapter-link')} links between chapters`)
