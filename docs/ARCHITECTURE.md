@@ -44,11 +44,11 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 | `/books/1` | contents of a book, and its PDF |
 | `/books/1/3` | a chapter; also `introduction`, `appendix` and `afterword` |
 
-- **Which books it shows:** `READABLE_BOOKS` in `apps/web/src/content/pages.ts`. The others have a page with their contents and PDF.
+- **Links between chapters:** the converter finds the chapter numbers in the books’ text (see `docs/CONTENT.md`), so the app only renders them. The last chapter of a book links to the next book.
 - **Loading:** `apps/web/src/router.ts` loads a chapter and the sūrahs it quotes before the page opens, so a page never shows without its text and a link to a section can scroll to it.
 - **Rendering:** `components/reader/BlockList.vue` has one branch for each kind of block in the schema, and `InlineText.vue` one for each kind of text. `QuranText.vue` is the only component that shows āyāt.
 - **GitHub Pages** only serves files that exist. The build therefore writes an `index.html` for every page, with its own title and description, and a `404.html` that opens the app for any other address.
-- **Tests:** `apps/web/test/reader.test.ts` renders every page in Node. It checks that each Quran quote equals the stored text, that no markup is left over and that every internal link leads somewhere.
+- **Tests:** `apps/web/test/reader.test.ts` renders every page in Node. It checks that each Quran quote equals the stored text, that no markup is left over, that every internal link leads somewhere and that the links to chapters don’t change the text.
 
 ## API (Stage 3)
 

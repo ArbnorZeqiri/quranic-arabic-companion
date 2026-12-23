@@ -22,6 +22,10 @@ export type Inline =
   | string
   | { type: 'arabic'; text: string }
   | { type: 'strong' | 'em'; content: Inline[] }
+  /** An Arabic phrase in several pieces, because some of it is bold. It reads from right to left. */
+  | { type: 'phrase'; content: Inline[] }
+  /** "Chapter 3" in the text of a book. `chapter` is the `id` of that chapter. */
+  | { type: 'chapter-link'; book: number; chapter: string; content: Inline[] }
   | { type: 'quran'; ref: QuranRef }
 
 export type BoxKind = 'rule' | 'note' | 'tip' | 'warn' | 'quran' | 'summary'

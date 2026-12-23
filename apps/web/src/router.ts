@@ -1,5 +1,5 @@
 import { createRouter, type RouteLocationNormalized, type Router, type RouterHistory } from 'vue-router'
-import { bookTitle, chapterTitle, isReadable } from '@/content/pages'
+import { bookTitle, chapterTitle } from '@/content/pages'
 import type { Book, Chapter } from '@/content/schema'
 import HomePage from '@/pages/HomePage.vue'
 
@@ -68,7 +68,6 @@ export function createAppRouter(history: RouterHistory, follow?: (router: Router
     to.meta.title = bookTitle(book)
     if (to.name === 'book') return
 
-    if (!isReadable(book)) return { name: 'book', params: { book: book.number }, replace: true }
     const [chapter] = await Promise.all([
       loadChapter(book.number, String(to.params.chapter)),
       ChapterPage(),
