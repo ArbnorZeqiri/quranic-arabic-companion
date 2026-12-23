@@ -10,6 +10,7 @@
 
 - [ ] Does one thing, and only what the issue or plan asked for
 - [ ] `npm run verify:quran`, `npm run typecheck` and `npm run build` pass
+- [ ] `content/quran/` is unchanged, including `SHA256SUMS`, or only adds a sūrah as its README describes
 - [ ] Docs updated if behaviour or structure changed
 
 If the UI changed:
@@ -21,4 +22,5 @@ If Arabic is involved:
 
 - [ ] No Qurʾānic text typed by hand; āyāt come from `lib/quran.ts`
 - [ ] Other Arabic has full vowel marks, and analyses come from `content/books/`
-- [ ] Reviewed with the `arabic-content-reviewer` sub-agent
+- [ ] New word-analysis files are registered in `scripts/verify-quran.mjs`
+- [ ] Reviewer: ran the `arabic-content-reviewer` sub-agent
