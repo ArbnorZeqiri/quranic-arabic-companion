@@ -63,7 +63,9 @@ const phases = [
     <p id="review-status" class="notice">
       <strong>Not checked by a teacher yet.</strong> No one who teaches Arabic has checked the books
       or the word analyses. They were reviewed with AI, which can miss mistakes, so compare anything
-      important with a teacher or a trusted grammar book. Found a mistake?
+      important with a teacher or a trusted grammar book. The PDFs still contain the mistakes that
+      this review found: see the <a :href="`${repoUrl}/pull/14/files`">list of corrections</a>.
+      Found another mistake?
       <a :href="`${repoUrl}/issues/new`">Report it on GitHub</a>.
     </p>
     <BookShelf />

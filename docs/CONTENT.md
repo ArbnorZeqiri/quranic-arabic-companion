@@ -50,4 +50,4 @@ The Kahf chapters of the six books contain the analyses for all 110 āyāt in ta
 
 ## Not checked by a teacher
 
-As of 23 December 2026, no person who teaches Arabic has checked the books. The owner decided to publish them anyway, because no reviewer is available, after a review with AI. The site must say so wherever it shows a book's text, its PDF or an analysis taken from it. Remove the notice for a book only when a person who knows Arabic grammar has checked it, and record here who and when.
+As of 23 December 2026, no person who teaches Arabic has checked the books. The owner decided to publish them anyway, because no reviewer is available, after a review with AI. The site must say so wherever it shows a book's text, its PDF or an analysis taken from it. The mistakes found in that review are corrected in `content/books/`, but not in the PDFs, and the notice must say so until the PDFs are made again. Remove the notice for a book only when a person who knows Arabic grammar has checked it, and record here who and when.
