@@ -82,8 +82,9 @@ const phases = [
         <h3>The Qur’an</h3>
         <p>
           Every āyah is shown exactly as published by the King Fahd Complex for the Printing of the
-          Holy Qur’an (Madinah muṣḥaf, riwāyah of Ḥafṣ), via QuranEnc. The text is checked
-          automatically on every build and is never written or edited by AI.
+          Holy Qur’an (Madinah muṣḥaf, riwāyah of Ḥafṣ), via
+          <a href="https://quranenc.com/en/home">QuranEnc.com</a>. The text is checked automatically on
+          every build and is never written or edited by AI.
         </p>
         <p>
           The stored text is an unmodified copy from
