@@ -47,6 +47,9 @@ const phases = [
             <a class="btn btn-gold" :href="`${base}books/Book-1-Foundations.pdf`" download>Download Book 1</a>
             <a class="btn btn-line" href="#books">See all six books</a>
           </div>
+          <p class="actions-note">
+            The books have <a href="#review-status">not been checked by a teacher yet</a>.
+          </p>
         </div>
         <AyahExplorer />
       </section>
@@ -59,6 +62,14 @@ const phases = [
       The books follow a fixed path: words, then their patterns, then sentences, then the harder
       forms of each. Every book closes with a stretch of Sūrat al-Kahf read with only what that
       book has taught, so by the end of Book 6 you have read all 110 āyāt.
+    </p>
+    <p id="review-status" class="notice">
+      <strong>Not checked by a teacher yet.</strong> No one who teaches Arabic has checked the books
+      or the word analyses. They were reviewed with AI, which can miss mistakes, so compare anything
+      important with a teacher or a trusted grammar book. The PDFs still contain the mistakes that
+      this review found: see <a :href="`${repoUrl}/pull/14`">what was corrected</a>.
+      Found another mistake?
+      <a :href="`${repoUrl}/issues/new`">Report it on GitHub</a>.
     </p>
     <BookShelf />
   </section>
@@ -115,6 +126,15 @@ const phases = [
 </template>
 
 <style scoped>
+.notice {
+  max-inline-size: var(--measure);
+  margin-block: 0 2.5rem;
+  scroll-margin-block-start: 1rem;
+  padding: 0.9rem 1.1rem;
+  border-inline-start: 3px solid var(--gold);
+  background: var(--paper-edge);
+}
+
 .skip {
   position: absolute;
   inset-inline-start: 1rem;
@@ -186,6 +206,17 @@ h1 {
 .lead {
   font-size: 1.12rem;
   color: #d6dfec;
+}
+
+.actions-note {
+  grid-column: 1 / -1;
+  margin-block: 0;
+  font-size: var(--small);
+  color: #a9b9d3;
+}
+
+.actions-note a {
+  color: inherit;
 }
 
 .actions {
