@@ -16,7 +16,7 @@ const phases = [
   },
   {
     name: 'Ask',
-    text: 'An account that keeps your progress on every device, and a tutor that answers questions about a word only from the checked content of the books, with a link to the chapter it came from.',
+    text: 'An account that keeps your progress on every device, and a tutor that answers questions about a word only from the books, with a link to the chapter it came from.',
   },
 ]
 </script>
@@ -93,10 +93,10 @@ const phases = [
       <div>
         <h3>The Qur’an</h3>
         <p>
-          Every āyah is shown exactly as published by the King Fahd Complex for the Printing of the
-          Holy Qur’an (Madinah muṣḥaf, riwāyah of Ḥafṣ), via
+          Every āyah on this page is shown exactly as published by the King Fahd Complex for the
+          Printing of the Holy Qur’an (Madinah muṣḥaf, riwāyah of Ḥafṣ), via
           <a href="https://quranenc.com/en/home">QuranEnc.com</a>. The text is checked automatically on
-          every build and is never written or edited by AI.
+          every build and is never written or edited by AI. This check doesn’t cover the PDFs.
         </p>
         <p>
           The stored text is an unmodified copy from
@@ -112,8 +112,9 @@ const phases = [
           explain the grammar. They are not a published translation.
         </p>
         <p>
-          Some short phrases from āyāt in the books’ explanations were typed, not copied from the
-          checked text. One of them, from 18:50, has a letter missing in the PDF of Book 4.
+          In the explanations and tables, AI also wrote out many phrases from āyāt itself instead of
+          copying them from the checked text. In Book 4’s PDF, a word from 18:50 on page 16 is missing
+          the letter fa.
         </p>
       </div>
     </div>
