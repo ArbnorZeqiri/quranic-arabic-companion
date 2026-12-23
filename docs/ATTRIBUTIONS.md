@@ -2,7 +2,7 @@
 
 ## Qurʾān text
 
-The Uthmani text of the Qurʾān (riwāyah of Ḥafṣ) as published by the King Fahd Complex for the Printing of the Holy Qurʾān, obtained from The Noble Qurʾān Encyclopedia (https://quranenc.com) through the npm package **quran-json** by Risan Bagja Pradana (https://github.com/risan/quran-json), which is distributed under the **Creative Commons Attribution-ShareAlike 4.0** licence. The text in `content/quran/` is an unmodified copy.
+The Uthmani text of the Qurʾān (riwāyah of Ḥafṣ) as published by the King Fahd Complex for the Printing of the Holy Qurʾān, obtained from The Noble Qurʾān Encyclopedia (https://quranenc.com) through the npm package **quran-json** 3.1.2 by Risan Bagja Pradana (https://github.com/risan/quran-json/tree/v3.1.2), which is distributed under the **Creative Commons Attribution-ShareAlike 4.0** licence. The text in `content/quran/` is an unmodified copy.
 
 Before publishing the app widely, re-check the current terms of QuranEnc and of quran-json, and consider whether to switch to the Tanzil Uthmani text (https://tanzil.net), which may be copied verbatim with attribution and a link to tanzil.net.
 
