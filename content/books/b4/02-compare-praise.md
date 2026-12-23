@@ -119,12 +119,12 @@ A verb can carry a doer and one or two object pronouns. Read them from the insid
 | أَشْهَدْتُهُمْ (51) | أَشْهَدْ + تُ (doer) + هُمْ (object) | *I made them witness* |
 | جِئْتُمُونَا (48) | جِئْ + تُمْ (doer) + و + نَا (object) | *you have come to Us* |
 | أَنْزَلْنَاهُ (45) | أَنْزَلْ + نَا (doer) + هُ (object) | *We sent it down* |
-| أَتَتَّخِذُونَهُ (50) | أَ + تَتَّخِذُونَ (doer: wāw) + هُ (object) | *will you take him?* |
+| {q:18:50|أفتتخذونه} (50) | أَ + فَـ + تَتَّخِذُونَ (doer: wāw) + هُ (object) | *will you then take him?* |
 | مُوَاقِعُوهَا (53) | مُوَاقِعُو(نَ) + هَا | *ones who will fall into it*: a doer noun owned by a pronoun |
 | أَحْصَاهَا (49) | أَحْصَى + هَا | *it has counted it* |
 
 :::quran A pronoun at the centre of faith: Kahf 38
-{q:18:38|لكنا هو الله ربي} reads *lākinna huwa Allāhu rabbī*. لٰكِنَّا is لٰكِنْ + أَنَا *but as for me*, merged (the alif is written but not pronounced in continuous recitation). Then follows a nominal sentence inside a nominal sentence: أَنَا (mubtadaʾ) → هُوَ (the pronoun of the matter, a second mubtadaʾ) → اللّٰهُ (a third mubtadaʾ or khabar) → رَبِّي (khabar). Literally: *But as for me: it is this: Allah is my Lord.* Every layer is a pronoun or name pressing the same truth forward against the friend's denial.
+{q:18:38|لكنا هو الله ربي} reads *lākinna huwa Allāhu rabbī*. لٰكِنَّا is لٰكِنْ + أَنَا *but as for me*, merged (the alif is written but not pronounced in continuous recitation). Then follows a nominal sentence inside a nominal sentence: أَنَا (mubtadaʾ) → هُوَ (the pronoun of the matter, a second mubtadaʾ) → اللّٰهُ (a third mubtadaʾ) → رَبِّي (khabar). Literally: *But as for me: it is this: Allah is my Lord.* Others read هُوَ as *He*, the One who created you (Kahf 37), with اللّٰهُ as its khabar: *But as for me, He is Allah, my Lord.* Every layer is a pronoun or name pressing the same truth forward against the friend's denial.
 :::
 
 # Shades of the Verb
@@ -134,7 +134,7 @@ A verb can carry a doer and one or two object pronouns. Read them from the insid
 Arabic tenses express **aspect** (completed vs ongoing) more than strict time. The Qurʾān exploits this constantly:
 
 1. **Past verbs for future events**, to show they are as certain as if they had happened. The scene of the Last Day in Kahf 47–49 is told almost entirely in the past: وَحَشَرْنَاهُمْ *and We will gather them* (literally *have gathered*), وَعُرِضُوا *they will be presented*, وَوُضِعَ الْكِتَابُ *and the record will be placed*.
-2. **Present verbs for past events**, to make a scene vivid, as if the listener were watching: وَتَرَى الشَّمْسَ إِذَا طَلَعَتْ تَزَاوَرُ… (Kahf 17); فَتَرَى الْمُجْرِمِينَ مُشْفِقِينَ (Kahf 49).
+2. **Present verbs for past events**, to make a scene vivid, as if the listener were watching: وَتَرَى الشَّمْسَ إِذَا طَلَعَتْ تَزَاوَرُ… (Kahf 17); {q:18:18|ونقلبهم ذات اليمين} (Kahf 18).
 3. **كَانَ + present verb** for repeated or continuous past action: كَانُوا يَعْمَلُونَ *they used to do* (Book 5).
 4. **كَانَ with Allah's attributes** expresses permanence, not mere past: {q:18:45|وكان الله على كل شيء مقتدرا} *Allah is ever All-Powerful over all things*.
 
@@ -161,8 +161,10 @@ A present or command verb can take the **heavy** nūn ـَنَّ or the **light*
 | dual | يَفْعَلَانِّ | اِفْعَلَانِّ |
 | fem. plural | يَفْعَلْنَانِّ | اِفْعَلْنَانِّ |
 
+In a verb that ends in an alif, such as يَخْشَى *he fears*, the wāw and the yāʾ do not drop: تَخْشَوُنَّ، تَخْشَيِنَّ.
+
 :::rule When is the nūn required?
-In the **answer of an oath** with a positive present verb about the future, the لَـ and the nūn are both required: وَاللّٰهِ لَأَفْعَلَنَّ *by Allah, I will surely do it*. In commands, prohibitions, questions and wishes it is optional and adds emphasis.
+In the **answer of an oath** with a positive present verb about the future, the لَـ and the nūn are both required when nothing stands between the لَـ and the verb: وَاللّٰهِ لَأَفْعَلَنَّ *by Allah, I will surely do it*. In commands, prohibitions, questions and wishes it is optional and adds emphasis.
 :::
 
 EX: {q:18:36|لأجدن خيرا منها منقلبا} | la-ajidanna | I will surely find better than it as a place of return (Kahf 36)

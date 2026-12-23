@@ -265,7 +265,7 @@ MEAN: When the young men took refuge in the cave and said, "Our Lord, grant us m
 **Grammar notes.** الْفِتْيَةُ is a broken plural of فَتًى, on a pattern used for *a small number* (Chapter 3). The verb أَوَى is singular although its doer is plural, because the doer comes after it (Chapter 12). رَبَّنَا is a call (*O our Lord*) with the particle يَا left out; the called word is manṣūb because it is a muḍāf.
 
 :::quran Reflection
-The young men's prayer asks for two things: رَحْمَةً *mercy*, given **from Your presence** (مِنْ لَدُنْكَ, a closeness beyond ordinary means), and رَشَدًا *right direction* in their affair. They had left everything; they asked first for mercy and then for guidance in what to do next. It is a prayer worth memorising with its grammar: two commands, two objects, two fragments of jarr.
+The young men's prayer asks for two things: رَحْمَةً *mercy*, given **from Your presence** (مِنْ لَدُنْكَ, a closeness beyond ordinary means), and رَشَدًا *right direction* in their affair. They had left everything; they asked first for mercy and then for guidance in what to do next. It is a prayer worth memorising with its grammar: two commands, three objects, three fragments of jarr.
 :::
 
 ## Review: what you can now see in these ten āyāt

@@ -6,7 +6,7 @@ A passive verb is used when the doer is unknown, obvious, or deliberately left u
 
 ### Building the passive
 
-The passive is made by changing the **vowels** of the active verb. Its letters do not change.
+The passive is made by changing the **vowels** of the active verb. Its root letters stay the same, but a long vowel changes with them (قَاتَلَ → قُوتِلَ). Roots with a weak letter have their own forms, such as قِيلَ *it was said* (Book 6).
 
 :::rule The vowel rule
 - **Past passive**: the first letter takes **ḍammah**, the letter before the last takes **kasrah**. Any letter between them that had a vowel also takes ḍammah. فَعَلَ → فُعِلَ; اِسْتَخْرَجَ → اُسْتُخْرِجَ.
@@ -27,7 +27,7 @@ The passive is made by changing the **vowels** of the active verb. Its letters d
 In Family III, the long ā after the first letter becomes a long ū in the past passive: قَاتَلَ → قُوتِلَ *he was fought*. Families VII and IX have no passive.
 
 :::warn Family I present passive and Family IV present passive look identical
-يُنْزَلُ can be the passive of Family I نَزَلَ or of Family IV أَنْزَلَ. Meaning usually decides. Similarly, the present active of Family IV (يُنْزِلُ) and its passive (يُنْزَلُ) differ only in the vowel before the last letter.
+يُسْمَعُ can be the passive of Family I سَمِعَ *hear* or of Family IV أَسْمَعَ *make hear*. Meaning usually decides. Similarly, the present active of Family IV (يُنْزِلُ) and its passive (يُنْزَلُ) differ only in the vowel before the last letter.
 :::
 
 ### The stand-in doer (نَائِبُ الْفَاعِلِ)
@@ -41,7 +41,7 @@ When the verb is passive, the object of the active sentence takes the doer's pla
 
 EX: {q:18:18|ولملئت منهم رعبا} | wa la-muliʾta | and you would have been filled with terror of them (Kahf 18)
 EX: {q:2:183|كتب عليكم الصيام} | kutiba… aṣ-ṣiyāmu | fasting has been prescribed for you
-EX: {q:18:99|ونفخ في الصور} | wa nufikha fī aṣ-ṣūri | and the trumpet will be blown (Kahf 99)
+EX: {q:18:99|ونفخ في الصور} | wa nufikha fī aṣ-ṣūri | and the trumpet will be blown (Kahf 99): here the phrase فِي الصُّورِ stands in for the doer
 
 In {q:18:99|ونفخ في الصور} the passive past نُفِخَ speaks of a future event as if it had already happened, a common Qurʾānic way of expressing certainty.
 
@@ -94,7 +94,7 @@ AR: وَلَمُلِئْتَ || وَ + لَـ + مُلِئْتَ: *and you would
 
 Use the signs from Book 1. A word with tanwīn or الْ is an ism. A word that ends in a past doer ending (ـتُ، ـنَا، ـُوا…) or begins with a present prefix in a verb pattern is a fiʿl.
 
-Be careful with مُـ: it begins doer and done-to nouns (مُؤْمِنٌ، مُنْذَرٌ), never verbs. And be careful with أَ at the start: it may be the prefix *I* of a present verb (أَعْلَمُ *I know*), the hamzah of a Family IV past (أَنْزَلَ), a comparative noun (أَعْلَمُ *more knowing*), a broken plural (أَصْحَابٌ), or the question particle.
+Be careful with مُـ: it begins doer and done-to nouns (مُؤْمِنٌ، مُنْذَرٌ). A verb can begin with it only when the mīm is a root letter, as in مُلِئْتَ. And be careful with أَ at the start: it may be the prefix *I* of a present verb (أَعْلَمُ *I know*), the hamzah of a Family IV past (أَنْزَلَ), a comparative noun (أَعْلَمُ *more knowing*), a broken plural (أَصْحَابٌ), or the question particle.
 
 ## Step 3: Find the root
 

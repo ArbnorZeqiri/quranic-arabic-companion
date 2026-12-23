@@ -12,7 +12,7 @@ A singular ism refers to one person or thing. It shows its status with the basic
 | Naṣb | مُسْلِمًا | الْمُسْلِمَ |
 | Jarr | مُسْلِمٍ | الْمُسْلِمِ |
 
-Note the spelling of the naṣb tanwīn: an extra alif is written after it (مُسْلِمًا), except after tāʾ marbūṭah (رَحْمَةً) and after a hamzah preceded by an alif (سَمَاءً).
+Note the spelling of the naṣb tanwīn: an extra alif is written after it (مُسْلِمًا), except after tāʾ marbūṭah (رَحْمَةً), after a hamzah preceded by an alif (سَمَاءً) or written on one (نَبَأً), and in words that end in ـًى (هُدًى).
 
 ## The dual (مُثَنًّى)
 
@@ -69,7 +69,7 @@ EX: خَلَقَ السَّمَاوَاتِ | khalaqa as-samāwāti | He created
 When you see ـَاتِ after a verb, do not assume jarr. Ask what the word is *doing*. If it is the object, it is manṣūb, and the kasrah is simply how this plural shows naṣb.
 :::
 
-This plural is used for female human beings (مُؤْمِنَاتٌ *believing women*), but also for many words ending in ة (آيَةٌ → آيَاتٌ *signs*; صَالِحَةٌ → صَالِحَاتٌ *righteous deeds*), for many borrowed words, and for some masculine non-human things (سَمَاءٌ → سَمَاوَاتٌ).
+This plural is used for female human beings (مُؤْمِنَاتٌ *believing women*), but also for many words ending in ة (آيَةٌ → آيَاتٌ *signs*; صَالِحَةٌ → صَالِحَاتٌ *righteous deeds*), for many borrowed words, and for some masculine non-human things (حَمَّامٌ → حَمَّامَاتٌ *baths*).
 
 ### 3. The broken plural (جَمْعُ التَّكْسِيرِ)
 
@@ -121,7 +121,7 @@ A few points to remember when you translate:
 
 - The dual is used *exactly* for two. ذَوَاتَا أَفْنَانٍ (*having branches*) describes the two gardens of Sūrat ar-Raḥmān: the dual tells you the number without a numeral.
 - Some broken plurals carry a nuance of number. Patterns such as فِتْيَةٌ (Kahf 10) and أَفْعُلٌ are "plurals of a few" (جَمْعُ قِلَّةٍ, three to ten); others are "plurals of many".
-- Allah often speaks of Himself with the plural pronoun نَحْنُ *We* (إِنَّا أَنْزَلْنَاهُ *We sent it down*). This is the plural of majesty and power, not of number.
+- Allah often speaks of Himself with the plural pronoun نَحْنُ *We*: {q:15:9|إنا نحن نزلنا الذكر} *it is We who sent down the Reminder*. This is the plural of majesty and power, not of number.
 
 :::summary Chapter summary
 - Three numbers: **singular**, **dual** (ـَانِ / ـَيْنِ), **plural**.

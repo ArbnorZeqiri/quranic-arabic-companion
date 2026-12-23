@@ -66,20 +66,20 @@ To *weigh* a word, replace its root letters with ف، ع، ل, and keep everythi
 
 If a root letter is doubled in the word (with a shaddah), the corresponding scale letter is doubled too: عَلَّمَ = فَعَّلَ. If a root has four letters, a second lām is added: زَلْزَلَ = فَعْلَلَ.
 
-Why does this matter? Because **the pattern carries meaning**. Every word on فَاعِلٌ is a doer (كَاتِبٌ *writer*, عَالِمٌ *knower*, رَاحِمٌ *one who shows mercy*). Every word on مَفْعُولٌ is the one the action falls on (مَكْتُوبٌ *written*, مَعْلُومٌ *known*). Once you have weighed a word, you know what kind of word it is.
+Why does this matter? Because **the pattern carries meaning**. A word on فَاعِلٌ is normally a doer (كَاتِبٌ *writer*, عَالِمٌ *knower*, رَاحِمٌ *one who shows mercy*). A word on مَفْعُولٌ is normally the one the action falls on (مَكْتُوبٌ *written*, مَعْلُومٌ *known*). Once you have weighed a word, you know what kind of word it is.
 
 ## Finding the root letters
 
-The root is hidden among *added letters*. Classical grammarians noticed that only ten letters are ever added to roots, and gathered them in a memorable word:
+The root is hidden among *added letters*. Classical grammarians noticed that, apart from a doubled root letter, only ten letters are ever added to roots, and gathered them in a memorable word:
 
 AR: سَأَلْتُمُونِيهَا || "You asked me for it": س، أ، ل، ت، م، و، ن، ي، ه، ا
 
-Any letter **not** in this word is certainly a root letter. A letter that **is** in this word may be either a root letter or an added one; you decide by comparing related words.
+Any letter **not** in this word is a root letter, with two exceptions: a root letter can be doubled (the second ط of قَطَّعَ is added), and the added tāʾ of Family VIII can turn into ط or د (Chapter 5). A letter that **is** in this word may be either a root letter or an added one; you decide by comparing related words.
 
 ### Step-by-step method
 
 1. **Strip the outer layers.** Remove الْ, attached pronouns (ـهُ، ـهُمْ، ـكُمْ، ـنَا…), case endings and tanwīn, and the particles بِـ، لِـ، وَ، فَـ، كَـ، سَـ.
-2. **Strip verb prefixes and suffixes.** Remove the present prefixes يَـ، تَـ، أَ، نَـ and the doer endings ـُونَ، ـَانِ، ـُوا، ـْتُ، ـْنَا، ـَتْ…
+2. **Strip verb prefixes and suffixes.** Remove the present prefixes يَـ، تَـ، أَ، نَـ and the verb endings ـُونَ، ـَانِ، ـُوا، ـْتُ، ـْنَا، ـَتْ…
 3. **Look for pattern letters.** A مُـ at the start of a noun (مُؤْمِنٌ، مُسْتَقِيمٌ) is usually added. So are اِسْتَـ، اِنْـ، تَـ at the start of verbs, the long alif of فَاعِلٌ, the wāw of مَفْعُولٌ, the yāʾ of فَعِيلٌ.
 4. **Count what is left.** You should have three letters (sometimes four). If you have only two, one root letter is weak (و، ي) or doubled and has disappeared or merged; Book 6 shows how to recover it.
 5. **Check with a related word.** يَعْبُدُونَ → ع ب د; confirm with عَبْدٌ *servant*.
@@ -103,5 +103,5 @@ A root's meaning is not a single English word; it is a field of related ideas. �
 - Most roots have **three letters**; some have four.
 - The **scale** فَعَلَ stands for the root letters: fāʾ, ʿayn, lām. To weigh a word, replace its root letters and keep everything else.
 - The pattern carries meaning: فَاعِلٌ is a doer, مَفْعُولٌ is the one acted on, and so on.
-- Added letters come only from **سَأَلْتُمُونِيهَا**. Strip the outer layers, then the pattern letters, to find the root.
+- Added letters come from **سَأَلْتُمُونِيهَا**, or double a root letter. Strip the outer layers, then the pattern letters, to find the root.
 :::

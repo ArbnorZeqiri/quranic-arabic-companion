@@ -22,19 +22,19 @@ Every three-letter root belongs to one of the following types, judged by its let
 The first three types are grouped as **strong** (صَحِيحٌ), because their letters are consonants that do not vanish. The weak types (مُعْتَلٌّ) are those with و or ي.
 
 :::tip The names describe the shape
-**Mithāl** (*resembling*) because its present tense resembles a sound verb's; **ajwaf** (*hollow*) because its middle is empty; **nāqiṣ** (*deficient*) because it loses its last letter in jazm; **lafīf** (*wrapped*) because it is wrapped in two weak letters.
+**Mithāl** (*resembling*) because its past tense resembles a sound verb's; **ajwaf** (*hollow*) because its middle is empty; **nāqiṣ** (*deficient*) because it loses its last letter in jazm; **lafīf** (*wrapped*) because it is wrapped in two weak letters.
 :::
 
 ## Why weak letters change: the core rules
 
-و and ي are partly vowels. Arabic dislikes certain combinations of them, and resolves them in predictable ways. Five rules explain most changes:
+و and ي are partly vowels. Arabic dislikes certain combinations of them, and resolves them in predictable ways. Five rules explain most changes. They have exceptions: in the dual دَعَوَا, for example, the wāw stays.
 
 :::rule Rule 1: a weak letter with a vowel, after a fatḥah, becomes alif
 قَوَلَ → قَالَ; بَيَعَ → بَاعَ; دَعَوَ → دَعَا; رَمَيَ → رَمَى.
 :::
 
 :::rule Rule 2: two sukūns cannot meet; the long vowel drops
-When a long vowel meets a sukūn, the long vowel is shortened or dropped: يَقُولْ → يَقُلْ (jazm); قَالْتُ → قُلْتُ; يَدْعُوْ → يَدْعُ (jazm).
+When a long vowel meets a sukūn, the long vowel is shortened or dropped: يَقُولْ → يَقُلْ (jazm); قَالْتُ → قُلْتُ; يَبِيعْ → يَبِعْ (jazm).
 :::
 
 :::rule Rule 3: vowel harmony
@@ -57,7 +57,7 @@ Keep these five rules in mind; the rest of this book is their application.
 
 ## Where the hamzah sits
 
-The hamzah is written on a "seat" chosen by its own vowel and the vowel before it. The strongest vowel wins: **kasrah > ḍammah > fatḥah > sukūn**.
+The hamzah is written on a "seat" chosen by its own vowel and the vowel before it. The strongest vowel wins: **kasrah > ḍammah > fatḥah > sukūn**. At the end of a word only the vowel **before** it counts: قَرَأَ، يَقْرَأُ.
 
 | Strongest vowel | Seat | Examples |
 |---|---|---|
@@ -65,6 +65,7 @@ The hamzah is written on a "seat" chosen by its own vowel and the vowel before i
 | ḍammah | ؤ | يُؤْمِنُ، رُؤُوسٌ، سُؤَالٌ |
 | fatḥah | أ | سَأَلَ، يَسْأَلُ |
 | after a long vowel or sukūn at the end | ء (alone) | سَمَاءٌ، شَيْءٌ، جُزْءٌ |
+| fatḥah after a long ā | ء (alone) | تَسَاءَلَ |
 
 At the start of a word the hamzah sits on alif: أَ / أُ above, إِ below.
 
@@ -83,7 +84,7 @@ EX: {q:18:84|وآتيناه من كل شيء سببا} | ātaynāhu | and We gav
 
 ## Verbs that drop the hamzah
 
-Four very common verbs drop their hamzah in certain forms:
+Five very common verbs drop their hamzah in certain forms:
 
 | Verb | Present | Command | Note |
 |---|---|---|---|
@@ -91,10 +92,10 @@ Four very common verbs drop their hamzah in certain forms:
 | أَكَلَ *eat* | يَأْكُلُ | كُلْ | كُلُوا وَاشْرَبُوا |
 | أَمَرَ *command* | يَأْمُرُ | مُرْ (and وَأْمُرْ after وَ) | |
 | سَأَلَ *ask* | يَسْأَلُ | سَلْ or اسْأَلْ | {q:2:211|سل بني إسرائيل} *ask the Children of Israel* |
-| رَأَى *see* | يَرَى (hamzah dropped) | رَ | see Chapter 6 |
+| رَأَى *see* | يَرَى (hamzah dropped) | رَ | see Chapter 8 |
 
 :::warn أَخَذَ in Family VIII
-The hamzah of أَخَذَ merges into the tāʾ of Family VIII: اِئْتَخَذَ → اِتَّخَذَ *to take (for oneself)*. This verb is very common in Sūrat al-Kahf (4, 15, 21, 50, 56, 61, 63, 77, 86, 102, 106).
+The hamzah of أَخَذَ merges into the tāʾ of Family VIII: اِئْتَخَذَ → اِتَّخَذَ *to take (for oneself)*. (Others derive it from the root ت خ ذ, from تَخِذَ *take*.) This verb is very common in Sūrat al-Kahf (4, 15, 21, 50, 56, 61, 63, 77, 86, 102, 106).
 :::
 
 # Doubled Roots (الْمُضَاعَفُ)
@@ -143,7 +144,7 @@ EX: {q:5:54|من يرتد منكم عن دينه} | yartadda | whoever of you tu
 | VIII | اِرْتَدَّ | يَرْتَدُّ | {q:18:64|فارتدا على آثارهما} (Kahf 64) |
 | X | اِسْتَمَدَّ | يَسْتَمِدُّ | |
 
-In Families II and III the doubling is never merged with the pattern: حَفَّفَ، حَاجَّ (يُحَاجُّ *argue*).
+In Family II the two letters never merge, because the middle letter is already doubled: حَفَّفَ. In Family III they do: حَاجَجَ → حَاجَّ (يُحَاجُّ *argue*).
 
 ### Identical letters across the root and an ending
 

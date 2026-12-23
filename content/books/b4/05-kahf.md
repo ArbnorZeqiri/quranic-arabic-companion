@@ -8,7 +8,7 @@ AYAH: 18:32
 MEAN: And present to them the example of two men: to one of them We gave two gardens of grapevines, which We bordered with date palms, and between them We placed crops.
 
 - اضْرِبْ لَهُمْ مَثَلًا: *strike for them an example*, the Arabic idiom for presenting a parable. مَثَلًا is the object.
-- رَجُلَيْنِ is a **substitute** (Chapter 4) for مَثَلًا: *an example: two men*. It copies the naṣb (dual ـَيْنِ).
+- رَجُلَيْنِ is a **substitute** (Chapter 7) for مَثَلًا: *an example: two men*. It copies the naṣb (dual ـَيْنِ).
 - جَعَلْنَا لِأَحَدِهِمَا جَنَّتَيْنِ is a sentence after an indefinite noun, so it **describes** رَجُلَيْنِ. أَحَدِ is a muḍāf to the dual pronoun هُمَا.
 - مِنْ أَعْنَابٍ is the **explanatory** مِنْ: gardens *consisting of* grapevines.
 - حَفَفْنَاهُمَا comes from the doubled root ح ف ف; before the consonant ending ـنَا the two fāʾs separate (Book 6).
@@ -16,7 +16,7 @@ MEAN: And present to them the example of two men: to one of them We gave two gar
 AYAH: 18:33
 MEAN: Each of the two gardens yielded its produce and did not fall short of it in anything, and We caused a river to gush forth between them.
 
-- كِلْتَا الْجَنَّتَيْنِ: **كِلْتَا** with a noun owner is fixed on alif. It is singular in form, so the verb آتَتْ and the pronoun in أُكُلَهَا are **feminine singular** (Chapter 1).
+- كِلْتَا الْجَنَّتَيْنِ: **كِلْتَا** with a noun owner keeps its alif, so its rafʿ is implied. It is singular in form, so the verb آتَتْ and the pronoun in أُكُلَهَا are **feminine singular** (Chapter 1).
 - وَلَمْ تَظْلِمْ مِنْهُ شَيْئًا: ظَلَمَ here means *to diminish*. The pronoun ـهُ is masculine for الْأُكُلُ.
 - فَجَّرْنَا is Family II: *We made gush forth abundantly*. خِلَالَهُمَا is a place word: *in between them*.
 
@@ -28,7 +28,7 @@ MEAN: And he had abundant fruit. So he said to his companion while conversing wi
 - أَنَا أَكْثَرُ مِنْكَ مَالًا وَأَعَزُّ نَفَرًا: two **comparatives with مِنْ**, each followed by a **tamyīz**. أَعَزُّ is from ع ز ز (أَعْزَزُ → أَعَزُّ).
 
 :::quran The first word he says is أَنَا
-The proud man opens with أَنَا *I*. The humble companion will open his reply, in āyah 38, with لٰكِنَّا هُوَ اللّٰهُ رَبِّي: *but as for me, He is Allah, my Lord*. The grammar of the two speeches mirrors two hearts.
+The proud man opens with أَنَا *I*. The humble companion will answer, in āyah 38, with لٰكِنَّا هُوَ اللّٰهُ رَبِّي: *but as for me, He is Allah, my Lord*. The grammar of the two speeches mirrors two hearts.
 :::
 
 AYAH: 18:35
@@ -43,7 +43,7 @@ MEAN: "And I do not think the Hour will come. And even if I am brought back to m
 
 - أَظُنُّ السَّاعَةَ قَائِمَةً: ظَنَّ with **two objects**, originally السَّاعَةُ قَائِمَةٌ.
 - وَلَئِنْ رُدِدْتُ: the لَـ before إِنْ signals an **oath**. رُدِدْتُ is the passive of رَدَّ (doubled root, separated before ـتُ).
-- لَأَجِدَنَّ: when an oath and a condition meet, the answer belongs to **whichever comes first**. Here the oath comes first (لَـ), so the answer has the oath's marks: لَـ and the **heavy nūn** (Chapter 2).
+- لَأَجِدَنَّ: when an oath and a condition meet, the answer belongs to **whichever comes first**. Here the oath comes first (لَـ), so the answer has the oath's marks: لَـ and the **heavy nūn** (Chapter 5).
 - خَيْرًا مِنْهَا is the object; مُنْقَلَبًا is a **tamyīz** (a Family VII place noun: *a place of turning back*).
 
 AYAH: 18:37
@@ -58,13 +58,13 @@ AYAH: 18:38
 MEAN: "But as for me, He is Allah, my Lord, and I do not associate anyone with my Lord."
 
 - لٰكِنَّا = لٰكِنْ أَنَا, merged; the alif is written but not pronounced in continuous recitation.
-- أَنَا → هُوَ → اللّٰهُ رَبِّي: a nominal sentence (هُوَ اللّٰهُ رَبِّي, with هُوَ as the **pronoun of the matter**) serving as the khabar of أَنَا (Chapter 2).
+- أَنَا → هُوَ → اللّٰهُ رَبِّي: a nominal sentence (هُوَ اللّٰهُ رَبِّي, with هُوَ as the **pronoun of the matter**) serving as the khabar of أَنَا (Chapter 4).
 - وَلَا أُشْرِكُ بِرَبِّي أَحَدًا: the present verb with لَا: *I never associate*, a lasting stance. رَبِّي is repeated rather than replaced by a pronoun, to dwell on the word.
 
 AYAH: 18:39
 MEAN: "And why, when you entered your garden, did you not say, 'What Allah wills (is what comes to be); there is no power except through Allah'? If you see me less than you in wealth and children,"
 
-- لَوْلَا + a past verb = **rebuke**: *why did you not…?* (Chapter 3). The time clause إِذْ دَخَلْتَ جَنَّتَكَ is placed between لَوْلَا and its verb قُلْتَ.
+- لَوْلَا + a past verb = **rebuke**: *why did you not…?* (Chapter 6). The time clause إِذْ دَخَلْتَ جَنَّتَكَ is placed between لَوْلَا and its verb قُلْتَ.
 - مَا شَاءَ اللّٰهُ: مَا is relative (*what Allah wills*), with an understood khabar (*is what happens*), or conditional.
 - لَا قُوَّةَ إِلَّا بِاللّٰهِ: **لَا of the whole kind** with an emptied exception: *no power at all, except through Allah*.
 - إِنْ تَرَنِ: a conditional. تَرَ is تَرَى in jazm (its alif dropped); ـنِ is the **nūn of protection** with the yāʾ of *me* dropped in writing.
@@ -91,7 +91,7 @@ MEAN: And his fruit was encompassed (by ruin), and he began turning his hands ov
 - فَأَصْبَحَ يُقَلِّبُ كَفَّيْهِ: the information of أَصْبَحَ is a verbal sentence. كَفَّيْهِ: a dual, nūn dropped as muḍāf.
 - عَلَى مَا أَنْفَقَ فِيهَا: مَا is relative or maṣdar-forming: *over what he spent / over his spending*.
 - وَهِيَ خَاوِيَةٌ عَلَى عُرُوشِهَا: a **ḥāl** sentence: *while it was fallen in upon its trellises*.
-- يَا لَيْتَنِي: **يَا of lament** before لَيْتَ (Chapter 4); its ism is ـنِي and its khabar the sentence لَمْ أُشْرِكْ…
+- يَا لَيْتَنِي: **يَا of lament** before لَيْتَ (Chapter 8); its ism is ـنِي and its khabar the sentence لَمْ أُشْرِكْ…
 
 AYAH: 18:43
 MEAN: And he had no band to help him other than Allah, nor was he able to help himself.
@@ -105,7 +105,7 @@ MEAN: There, protection belongs to Allah, the True. He is best in reward and bes
 
 - هُنَالِكَ: a place pointer meaning *at that point, in such a situation*.
 - لِلّٰهِ الْحَقِّ: الْحَقِّ is a **description** of اللّٰهِ, copying its jarr.
-- خَيْرٌ ثَوَابًا وَخَيْرٌ عُقْبًا: **خَيْرٌ** as a comparative with a tamyīz (Chapter 2).
+- خَيْرٌ ثَوَابًا وَخَيْرٌ عُقْبًا: **خَيْرٌ** as a comparative with a tamyīz (Chapter 3).
 
 ## The parable of worldly life
 
@@ -117,7 +117,7 @@ MEAN: And present to them the example of the life of this world: it is like wate
 - أَنْزَلْنَاهُ مِنَ السَّمَاءِ: a sentence **describing** the indefinite مَاءٍ.
 - فَاخْتَلَطَ بِهِ نَبَاتُ الْأَرْضِ: Family VIII, *mingled*; فَـ shows immediate sequence.
 - فَأَصْبَحَ هَشِيمًا تَذْرُوهُ الرِّيَاحُ: هَشِيمًا is the information of أَصْبَحَ; تَذْرُوهُ الرِّيَاحُ describes it, with a **feminine** verb for the non-human plural.
-- وَكَانَ اللّٰهُ… مُقْتَدِرًا: كَانَ with Allah = **permanence** (Chapter 2).
+- وَكَانَ اللّٰهُ… مُقْتَدِرًا: كَانَ with Allah = **permanence** (Chapter 5).
 
 :::quran Three verbs, one lifetime
 أَنْزَلْنَاهُ (the rain falls), فَاخْتَلَطَ (the plants grow lush), فَأَصْبَحَ هَشِيمًا (they wither). The two فَـ particles compress growth and decay into a breath, just as worldly life feels in hindsight.
@@ -138,7 +138,7 @@ MEAN: And (warn of) the Day when We will set the mountains in motion, and you wi
 
 - وَيَوْمَ: a time word, manṣūb as the object of an understood verb (*remember*, *warn of*). It is owned by the sentence نُسَيِّرُ الْجِبَالَ.
 - نُسَيِّرُ: Family II, *We will cause to move*. بَارِزَةً: a **ḥāl** after تَرَى of sight.
-- وَحَشَرْنَاهُمْ: a **past** verb for a future event: certainty (Chapter 2).
+- وَحَشَرْنَاهُمْ: a **past** verb for a future event: certainty (Chapter 5).
 - فَلَمْ نُغَادِرْ: Family III, *leave behind*; لَمْ for the past, in a scene projected forward.
 
 AYAH: 18:48
@@ -148,14 +148,14 @@ MEAN: And they will be presented before your Lord in rows: "You have certainly c
 - صَفًّا: a **maṣdar used as a ḥāl**: *in rows*.
 - لَقَدْ جِئْتُمُونَا: understood before it: *it will be said*. The لَـ of oath with قَدْ. In جِئْتُمُونَا the wāw appears between ـتُمْ and the object ـنَا.
 - كَمَا خَلَقْنَاكُمْ: كَـ + **maṣdar-forming مَا**: *like Our creating you*. أَوَّلَ مَرَّةٍ is a time word.
-- أَلَّنْ = أَنْ + لَنْ, a **lightened أَنَّ** after the verb of claiming زَعَمْتُمْ (Chapter 3).
+- أَلَّنْ = أَنْ + لَنْ, a **lightened أَنَّ** after the verb of claiming زَعَمْتُمْ (Chapter 6).
 
 AYAH: 18:49
 MEAN: And the record will be placed, and you will see the criminals fearful of what is in it, and they will say, "Oh, woe to us! What is with this book? It leaves nothing small or great except that it has counted it." And they will find what they did present (before them), and your Lord does not wrong anyone.
 
 - وَوُضِعَ الْكِتَابُ: passive past for the future; فَتَرَى: a **present** verb making the scene vivid.
 - مُشْفِقِينَ: a **ḥāl** (Family IV doer noun). مِمَّا = مِنْ + مَا.
-- يَا وَيْلَتَنَا: يَا of lament; وَيْلَةَ is a muḍāf, so manṣūb (Chapter 4).
+- يَا وَيْلَتَنَا: يَا of lament; وَيْلَةَ is a muḍāf, so manṣūb (Chapter 8).
 - مَالِ هٰذَا الْكِتَابِ: question **مَا** + لِـ: *what is (wrong) with this book?* The muṣḥaf writes the لِـ separately from its noun.
 - لَا يُغَادِرُ صَغِيرَةً وَلَا كَبِيرَةً إِلَّا أَحْصَاهَا: a **ḥāl** sentence. After إِلَّا comes a verbal sentence, also a ḥāl: *except having counted it*. Note the **repeated لَا**.
 - وَوَجَدُوا مَا عَمِلُوا حَاضِرًا: حَاضِرًا is a ḥāl or a second object of وَجَدَ.
@@ -168,7 +168,7 @@ MEAN: And (remember) when We said to the angels, "Prostrate to Ādam," and they 
 - كَانَ مِنَ الْجِنِّ: a fresh sentence that **explains** the refusal.
 - أَفَتَتَّخِذُونَهُ: question hamzah (rebuke) + فَـ + Family VIII verb + object pronoun. Its two objects are ـهُ (joined by وَذُرِّيَّتَهُ) and أَوْلِيَاءَ (partly flexible plural, pattern أَفْعِلَاءُ).
 - وَهُمْ لَكُمْ عَدُوٌّ: a ḥāl. عَدُوٌّ (pattern فَعُولٌ) can describe a singular or a plural.
-- بِئْسَ لِلظَّالِمِينَ بَدَلًا: **بِئْسَ** with a hidden doer explained by the **tamyīz** بَدَلًا (Chapter 2).
+- بِئْسَ لِلظَّالِمِينَ بَدَلًا: **بِئْسَ** with a hidden doer explained by the **tamyīz** بَدَلًا (Chapter 3).
 
 AYAH: 18:51
 MEAN: I did not make them witness the creation of the heavens and the earth, nor the creation of themselves, and I was not one to take those who lead astray as supporters.
@@ -239,7 +239,7 @@ AYAH: 18:59
 MEAN: And those towns: We destroyed them when they did wrong, and We set for their destruction an appointed time.
 
 - وَتِلْكَ الْقُرَى: a pointer and its pointed-to, used as the mubtadaʾ. تِلْكَ is **feminine singular** for the non-human plural الْقُرَى (a short-alif noun).
-- أَهْلَكْنَاهُمْ: the khabar. The pronoun هُمْ is **masculine plural** because it refers to the *people* of the towns: agreement by meaning (Chapter 2).
+- أَهْلَكْنَاهُمْ: the khabar. The pronoun هُمْ is **masculine plural** because it refers to the *people* of the towns: agreement by meaning (Chapter 4).
 - لَمَّا ظَلَمُوا: لَمَّا + past verb = *when* (a time with a cause).
 - لِمَهْلِكِهِمْ: a maṣdar or time noun on مَفْعِلٌ from ه ل ك: *their destruction, the time of their destruction*.
 

@@ -83,7 +83,7 @@ The feminine plural forms يَكْتُبْنَ and تَكْتُبْنَ are **no
 
 ## The command
 
-The command (أَمْرٌ) is formed from the present verb in the *you* forms: remove the prefix تَـ, put the verb in jazm, and add a joining hamzah at the front if the word would otherwise start with a sukūn.
+The command (أَمْرٌ) is formed from the present verb in the *you* forms: remove the prefix تَـ, give the verb the endings of jazm, and add a joining hamzah at the front if the word would otherwise start with a sukūn. Family IV verbs (Book 2) take a hamzah with fatḥah instead: أَنْزِلْ *send down!*, آتِ *give!*
 
 EX: تَكْتُبُ ← اُكْتُبْ | uktub | write! (to one man)
 EX: تَكْتُبُونَ ← اُكْتُبُوا | uktubū | write! (to a group)
@@ -91,17 +91,17 @@ EX: تَكْتُبِينَ ← اُكْتُبِي | uktubī | write! (to one wom
 EX: {q:96:1|اقرأ باسم ربك} | iqraʾ | read! recite!
 EX: {q:18:10|ربنا آتنا من لدنك رحمة} | ātinā | give us! (Kahf 10)
 
-A prohibition (*do not…*) uses لَا with the present verb in jazm: لَا تَكْتُبْ *do not write*; {q:18:23|ولا تقولن لشيء} *and never say about anything…* (Kahf 23).
+A prohibition (*do not…*) uses لَا with the present verb in jazm: لَا تَكْتُبْ *do not write*; {q:18:23|ولا تقولن لشيء} *and never say about anything…* (Kahf 23), where the emphatic nūn fixes the verb on fatḥah, so it is only in the place of jazm.
 
 ## The passive verb
 
 A passive verb hides its doer: *it was written*. The past passive pattern is فُعِلَ (كُتِبَ *it was written*), and the present passive is يُفْعَلُ (يُكْتَبُ *it is written*). The person or thing the action fell on becomes marfūʿ as the **stand-in doer**:
 
-EX: {q:2:183|كتب عليكم الصيام} | kutiba ʿalaykum aṣ-ṣiyāmu | fasting has been prescribed for you: الصِّيَامُ is marfūʿ
+EX: {q:2:183|كتب عليكم الصيام} | kutiba ʿalaykumu aṣ-ṣiyāmu | fasting has been prescribed for you: الصِّيَامُ is marfūʿ
 EX: {q:18:110|يوحى إلي} | yūḥā ilayya | it is revealed to me (Kahf 110)
 
 :::summary Chapter summary
-- **Past** (كَتَبَ): doer shown by endings. **Present** (يَكْتُبُ): doer shown by prefixes (and some endings). **Command** (اُكْتُبْ): from the present, in jazm.
+- **Past** (كَتَبَ): doer shown by endings. **Present** (يَكْتُبُ): doer shown by prefixes (and some endings). **Command** (اُكْتُبْ): from the present, with the endings of jazm.
 - The present verb has **rafʿ** (default), **naṣb** (after أَنْ، لَنْ، كَيْ، لِـ) and **jazm** (after لَمْ، لَمَّا، لِـ of command، لَا of prohibition، إِنْ).
 - The **five verbs** keep the nūn for rafʿ and drop it for naṣb and jazm.
 - **Passive**: فُعِلَ / يُفْعَلُ; the stand-in doer is marfūʿ.

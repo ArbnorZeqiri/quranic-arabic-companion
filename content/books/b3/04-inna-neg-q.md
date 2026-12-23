@@ -7,7 +7,7 @@
 | إِنَّ | emphasis: *indeed, truly* | {q:2:153|إن الله مع الصابرين} |
 | أَنَّ | *that*: turns the sentence into a part of a larger one | {q:18:21|ليعلموا أن وعد الله حق} |
 | كَأَنَّ | *as if, as though* | {q:61:4|كأنهم بنيان مرصوص} |
-| لٰكِنَّ | *but, rather* (correction) | {q:2:12|ولكن لا يشعرون} |
+| لٰكِنَّ | *but, rather* (correction) | {q:2:251|ولكن الله ذو فضل على العالمين} |
 | لَيْتَ | *if only* (a wish, often impossible) | {q:18:42|يليتني لم أشرك بربي أحدا} |
 | لَعَلَّ | *perhaps, so that* (hope or expectation) | {q:2:183|لعلكم تتقون} |
 
@@ -22,7 +22,7 @@ EX: {q:18:30|إنا لا نضيع أجر من أحسن عملا} | innā lā nu�
 EX: {q:18:2|أن لهم أجرا حسنا} | anna lahum ajran | semi-sentence khabar fronted, indefinite ism after it (Kahf 2)
 
 :::rule Word order after إِنَّ
-The ism comes directly after the particle. The khabar may come **before** the ism only if it is a semi-sentence (jārr-majrūr or time/place word): إِنَّ لَكَ أَجْرًا *indeed for you is a reward*. If the ism is indefinite, this fronting is required.
+The ism comes directly after the particle. The khabar may come **before** the ism only if it is a semi-sentence (jārr-majrūr or time/place word): إِنَّ لَكَ أَجْرًا *indeed for you is a reward*. If the ism is a bare indefinite word, this fronting is required.
 :::
 
 ## The emphatic لَـ (اللَّامُ الْمُزَحْلَقَةُ)
@@ -57,7 +57,7 @@ EX: {q:49:10|إنما المؤمنون إخوة} | innamā al-muʾminūna | the 
 | لَا | present verb; nominal sentence; whole category | present / general; no effect on the verb | لَا يَعْلَمُونَ *they do not know* |
 | لَمْ | present verb (jazm) | **past**: *did not* | {q:18:1|ولم يجعل له عوجا} |
 | لَمَّا | present verb (jazm) | *has not yet* (but expected) | {q:49:14|ولما يدخل الإيمان في قلوبكم} |
-| لَنْ | present verb (naṣb) | **future**, emphatic: *will never* | {q:18:14|لن ندعو من دونه إلها} |
+| لَنْ | present verb (naṣb) | **future**, emphatic: *will not*, often *will never* | {q:18:14|لن ندعو من دونه إلها} |
 | مَا | past verb, present verb, nominal sentence | no effect (in Ḥijāzī usage it acts like لَيْسَ) | {q:18:5|ما لهم به من علم} |
 | إِنْ | usually with إِلَّا | *not* | {q:18:5|إن يقولون إلا كذبا} |
 | لَيْسَ | nominal sentence | a verb: *is not* (Book 5) | {q:42:11|ليس كمثله شيء} |
@@ -85,7 +85,7 @@ After a negation, a **مِنْ** before an indefinite noun extends the negation 
 | أَنَّى | how? from where? when? | {q:3:37|أنى لك هذا} |
 | لِمَ / لِمَاذَا | why? | لِمَ تَقُولُونَ مَا لَا تَفْعَلُونَ |
 
-Question words other than أَ and هَلْ are isms. They have a position in their sentence: in مَنْ رَبُّكَ, مَنْ is the khabar (fronted); in كَمْ لَبِثْتُمْ, كَمْ is a time word (*how long did you stay?*).
+Question words other than أَ and هَلْ are isms. They have a position in their sentence: in مَنْ رَبُّكَ, مَنْ is the khabar (fronted) or, for others, the mubtadaʾ; in كَمْ لَبِثْتُمْ, كَمْ is a time word (*how long did you stay?*).
 
 ### Questions that are not asking
 
@@ -93,7 +93,7 @@ The Qurʾān often uses a question for another purpose: to **deny** (*who is mor
 
 ## Emphasis (التَّوْكِيدُ)
 
-Arabic has a rich toolbox for emphasis. In order of increasing strength, a speaker might use:
+Arabic has a rich toolbox for emphasis. A speaker might use:
 
 1. **إِنَّ** at the start of a nominal sentence.
 2. **إِنَّ + لَـ**: إِنَّا لَجَاعِلُونَ.

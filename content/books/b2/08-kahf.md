@@ -14,7 +14,7 @@ MEAN: So We cast (a covering of sleep) over their ears in the cave for a number 
 | ضَرَبْنَا | ض ر ب | I (ضَرَبَ يَضْرِبُ) | past, نَحْنُ | *struck*; with عَلَى آذَانِهِمْ: *sealed their hearing* |
 | آذَانِ | أ ذ ن | أَفْعَالٌ | broken plural of أُذُنٌ | *ears*; أَأْذَانٌ merged into آذَانٌ |
 | الْكَهْفِ | ك ه ف | فَعْلٌ | noun | *the cave* |
-| سِنِينَ | س ن و | plural of سَنَةٌ | declined like a sound m. plural | *years*; naṣb as a time word |
+| سِنِينَ | س ن و / س ن ه | plural of سَنَةٌ | declined like a sound m. plural | *years*; naṣb as a time word |
 | عَدَدًا | ع د د | فَعَلٌ | noun | *number*: years that could be counted, many years |
 
 :::quran A striking image
@@ -44,7 +44,7 @@ MEAN: We narrate to you their story in truth. They were young men who believed i
 | فِتْيَةٌ | ف ت ي | فِعْلَةٌ | broken plural of فَتًى | *a few young men* |
 | آمَنُوا | أ م ن | IV (آمَنَ يُؤْمِنُ إِيمَانًا) | past, هُمْ | *they believed*; أَأْمَنَ → آمَنَ |
 | رَبِّ | ر ب ب | فَعْلٌ | noun | *Lord, the one who nurtures* |
-| زِدْنَا | ز ي د | I (زَادَ يَزِيدُ), hollow | past, نَحْنُ | *We increased*; the long ā shortens before ـنَا |
+| زِدْنَا | ز ي د | I (زَادَ يَزِيدُ), hollow | past, نَحْنُ | *We increased*; the long ā drops before ـنَا, and the kasrah recalls the yāʾ |
 | هُدًى | ه د ي | فُعَلٌ | verbal noun | *guidance* |
 
 :::quran Who are the young men?

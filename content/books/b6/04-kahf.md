@@ -57,7 +57,7 @@ MEAN: He said, "As for the one who does wrong, we will punish him; then he will 
 | Word | Root | Family / pattern | Form | Weakness and note |
 |---|---|---|---|---|
 | ظَلَمَ | ظ ل م | I | past, هُوَ | in the place of jazm after conditional مَنْ |
-| نُعَذِّبُهُ | ع ذ ب | II | present, نَحْنُ | after سَوْفَ (so فَـ is needed in the answer) |
+| نُعَذِّبُهُ | ع ذ ب | II | present, نَحْنُ | after سَوْفَ; the فَـ is the one that follows أَمَّا |
 | يُرَدُّ | ر د د | I passive (رُدَّ يُرَدُّ) | present passive, هُوَ | doubled, merged |
 | عَذَابًا | ع ذ ب | فَعَالٌ | noun | an emphasising maṣdar, described |
 | نُكْرًا | ن ك ر | فُعْلٌ | noun | *terrible, unheard of* |
@@ -236,7 +236,7 @@ MEAN: (They are) those whose effort is lost in the life of this world, while the
 | صُنْعًا | ص ن ع | فُعْلٌ | verbal noun | object |
 
 :::quran Two verbs from the same letters
-وَهُمْ **يَحْسَبُونَ** أَنَّهُمْ **يُحْسِنُونَ** صُنْعًا: *they think* (ح س ب) that *they do well* (ح س ن). The two verbs share three letters in the same order, differing only in the last. The near-identical sound underlines the self-deception: their reckoning has become their only "good deed".
+وَهُمْ **يَحْسَبُونَ** أَنَّهُمْ **يُحْسِنُونَ** صُنْعًا: *they think* (ح س ب) that *they do well* (ح س ن). The two roots share their first two letters and differ only in the last. The near-identical sound underlines the self-deception: their reckoning has become their only "good deed".
 :::
 
 AYAH: 18:105

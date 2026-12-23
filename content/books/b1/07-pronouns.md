@@ -60,11 +60,11 @@ The pronoun's status comes from **what it is attached to**:
 
 EX: {q:18:1|على عبده} | ʿalā ʿabdihi | upon His servant: ـهِ is jarr, the owner of عَبْدِ
 EX: {q:18:7|لنبلوهم} | li-nabluwahum | so that We test them: ـهُمْ is naṣb, the object
-EX: {q:18:6|فلعلك باخع نفسك} | la-ʿallaka | perhaps you: ـكَ is naṣb after لَعَلَّ
+EX: {q:18:6|فلعلك باخع نفسك} | fa-laʿallaka | perhaps you: ـكَ is naṣb after لَعَلَّ
 
 ### The sound change ـهُ → ـهِ
 
-After a kasrah or a yāʾ, the pronouns ـهُ، ـهُمَا، ـهُمْ، ـهُنَّ change their *u* to *i* for ease of pronunciation: لَهُ *for him* but بِهِ *with him*; عَلَيْهِمْ *upon them*, فِيهِ *in it*. This is only a sound change; the pronoun is the same.
+After a kasrah or a yāʾ with sukūn, the pronouns ـهُ، ـهُمَا، ـهُمْ، ـهُنَّ change their *u* to *i* for ease of pronunciation: لَهُ *for him* but بِهِ *with him*; عَلَيْهِمْ *upon them*, فِيهِ *in it*. This is only a sound change; the pronoun is the same. (Ḥafṣ keeps the *u* in two places: Kahf 63 and 48:10.)
 
 ### The yāʾ of the speaker and the nūn of protection
 

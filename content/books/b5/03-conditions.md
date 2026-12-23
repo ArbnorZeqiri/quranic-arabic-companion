@@ -43,7 +43,7 @@ AR: اسْمِيَّةٌ طَلَبِيَّةٌ وَبِجَامِدٍ ۞ وَب
 | With سَـ / سَوْفَ | {q:9:28|وإن خفتم عيلة فسوف يغنيكم الله من فضله} |
 
 :::rule No فَـ needed
-If the answer is a simple present verb (يَرْجُمُوكُمْ) or a past verb without قَدْ, it needs no فَـ, and it is directly in jazm: إِنْ يَظْهَرُوا عَلَيْكُمْ يَرْجُمُوكُمْ.
+If the answer is a simple present verb, it needs no فَـ, and it is directly in jazm: {q:18:20|إن يظهروا عليكم يرجموكم}. A past verb with a future meaning needs no فَـ either, and it is in the place of jazm: {q:17:7|إن أحسنتم أحسنتم لأنفسكم} *if you do good, you do good for yourselves*.
 :::
 
 ## Jazm in answer to a request
@@ -57,7 +57,7 @@ EX: {q:2:40|وأوفوا بعهدي أوف بعهدكم} | ūfi | fulfil My cove
 
 ### إِذَا *when (in the future), whenever*
 
-إِذَا is a time word that carries a sense of condition. It does **not** cause jazm, it is usually followed by a **past** verb, and it refers to something expected to happen.
+إِذَا is a time word that carries a sense of condition. It does **not** cause jazm, it is usually followed by a **past** verb, and it usually refers to something expected to happen. In a story, often after حَتَّى, it also tells of past events, as in Kahf 71.
 
 EX: {q:110:1|إذا جاء نصر الله والفتح} | idhā jāʾa | when the help of Allah and the victory come
 EX: {q:18:71|حتى إذا ركبا في السفينة خرقها} | ḥattā idhā rakibā | until, when they boarded the ship, he made a hole in it (Kahf 71)
@@ -67,11 +67,11 @@ The sentence after إِذَا is its muḍāf ilayhi (jarr position); the answer
 
 #### The إِذَا of surprise (إِذَا الْفُجَائِيَّةُ)
 
-إِذَا followed by a **nominal** sentence, usually after فَـ, means *and suddenly, and lo!*: {q:20:20|فإذا هي حية تسعى} *and lo, it was a snake, moving swiftly*.
+إِذَا followed by a **nominal** sentence, usually after فَـ, means *and suddenly, and lo!*: {q:20:20|فإذا هي حية تسعى} *and lo, it was a snake, moving swiftly*. It can also take the place of فَـ before the answer of a condition, as in 30:36.
 
 ### لَوْ *if (it were so)*
 
-لَوْ introduces a condition that is **unreal or impossible**: it did not happen, or cannot. Its answer usually begins with **لَـ** (if positive).
+لَوْ introduces a condition that is **unreal or impossible**: it did not happen, or cannot. (وَلَوْ can also mean *even if*.) Its answer usually begins with **لَـ** (if positive).
 
 EX: {q:18:18|لو اطلعت عليهم لوليت منهم فرارا} | law iṭṭalaʿta… la-wallayta | had you looked upon them, you would have fled (Kahf 18)
 EX: {q:18:77|لو شئت لاتخذت عليه أجرا} | law shiʾta la-ttakhadhta | had you wished, you could have taken a payment for it (Kahf 77)
@@ -79,7 +79,7 @@ EX: {q:21:22|لو كان فيهما آلهة إلا الله لفسدتا} | law
 
 ### لَوْلَا *were it not for*
 
-لَوْلَا + an **ism** (mubtadaʾ, with its khabar left out): *were it not for X, Y would have happened*. The answer takes لَـ.
+لَوْلَا + an **ism** (mubtadaʾ, with its khabar left out): *were it not for X, Y would have happened*. A positive answer usually takes لَـ.
 
 EX: {q:2:251|ولولا دفع الله الناس بعضهم ببعض لفسدت الأرض} | wa lawlā dafʿu Allāhi | were it not for Allah's repelling some people by others, the earth would have been corrupted
 
@@ -87,7 +87,7 @@ EX: {q:2:251|ولولا دفع الله الناس بعضهم ببعض لفسد�
 
 ### لَمَّا *when (in the past)*
 
-لَمَّا + a **past** verb means *when, as soon as*: the first event triggered the second. Its answer is also a past verb.
+لَمَّا + a **past** verb means *when, as soon as*: the first event triggered the second. Its answer is usually a past verb too.
 
 EX: {q:18:61|فلما بلغا مجمع بينهما نسيا حوتهما} | fa-lammā balaghā… nasiyā | then when they reached the junction between them, they forgot their fish (Kahf 61)
 EX: {q:18:62|فلما جاوزا قال لفتاه} | fa-lammā jāwazā qāla | and when they had passed beyond (it), he said to his boy (Kahf 62)
@@ -97,7 +97,7 @@ Distinguish it from لَمَّا + a **present** verb in jazm, *not yet* (Book 3
 
 ### أَمَّا… فَـ *as for… then*
 
-أَمَّا introduces a topic and is always followed by فَـ in what is said about it. It has the meaning *whatever the case may be, as for X…*
+أَمَّا introduces a topic and is followed by فَـ in what is said about it. (In the Qurʾān the فَـ drops only together with a verb of saying that is left out, as in 3:106.) It has the meaning *whatever the case may be, as for X…*
 
 EX: {q:18:79|أما السفينة فكانت لمساكين} | ammā as-safīnatu fa-kānat | as for the ship, it belonged to poor people (Kahf 79)
 EX: {q:18:80|وأما الغلام فكان أبواه مؤمنين} | wa ammā al-ghulāmu fa-kāna | and as for the boy, his parents were believers (Kahf 80)
@@ -133,7 +133,7 @@ Restriction says *only X* or *X and nothing else*. The Qurʾān uses five main t
 | A definite khabar | ذٰلِكَ الْفَوْزُ الْعَظِيمُ *that is the great triumph* (no other) |
 
 :::quran The restriction in the last āyah
-The sūrah's final āyah opens with إِنَّمَا twice: إِنَّمَا أَنَا بَشَرٌ مِثْلُكُمْ… أَنَّمَا إِلٰهُكُمْ إِلٰهٌ وَاحِدٌ. The first restricts the Prophet ﷺ to humanity (he is a man, not a god); the second restricts divinity to Allah alone. The whole of Sūrat al-Kahf, with its trials of faith, wealth, knowledge and power, comes to rest in these two restrictions.
+The sūrah's final āyah opens with إِنَّمَا and then أَنَّمَا: إِنَّمَا أَنَا بَشَرٌ مِثْلُكُمْ… أَنَّمَا إِلٰهُكُمْ إِلٰهٌ وَاحِدٌ. The first restricts the Prophet ﷺ to humanity (he is a man, not a god); the second restricts divinity to Allah alone. The whole of Sūrat al-Kahf, with its trials of faith, wealth, knowledge and power, comes to rest in these two restrictions.
 :::
 
 ## The lām of denial (لَامُ الْجُحُودِ)
@@ -148,14 +148,14 @@ EX: {q:8:33|وما كان الله ليعذبهم وأنت فيهم} | mā kāna
 |---|---|---|
 | Particle of jarr: *until* | jarr on the ism | {q:97:5|حتى مطلع الفجر} *until the rising of dawn* |
 | Before a present verb: *until, so that* | naṣb (through an understood أَنْ) | {q:18:60|حتى أبلغ مجمع البحرين} *until I reach the junction of the two seas* (Kahf 60) |
-| Before إِذَا or a sentence: *until, when…* | none; starts a new sentence | {q:18:74|حتى إذا لقيا غلاما فقتله} *until, when they met a boy, he killed him* (Kahf 74) |
+| Before إِذَا or a sentence: *until, when…* | none; starts a new sentence | {q:18:74|حتى إذا لقيا غلاما فقتله} *until, when they met a boy and he killed him, …* (Kahf 74) |
 | Joining: *even* | copies status | أَكَلْتُ السَّمَكَةَ حَتَّى رَأْسَهَا *I ate the fish, even its head* |
 
 EX: {q:18:70|حتى أحدث لك منه ذكرا} | ḥattā uḥditha | until I myself mention it to you: naṣb (Kahf 70)
 
 ### أَوْ meaning *until, unless*
 
-After a statement of continuing, أَوْ with a present verb in naṣb can mean *until* or *unless*. In {q:18:60|حتى أبلغ مجمع البحرين أو أمضي حقبا}, أَمْضِيَ is manṣūb: *until I reach the junction of the two seas, or (else) I continue for a long period*.
+After a statement of continuing, أَوْ with a present verb in naṣb can mean *until* or *unless*. Some read {q:18:60|حتى أبلغ مجمع البحرين أو أمضي حقبا} this way: *…unless I continue for a long period*. Others take أَوْ as a plain *or* that joins أَمْضِيَ to أَبْلُغَ: *until I reach the junction of the two seas, or continue for a long period*. In both, أَمْضِيَ is manṣūb.
 
 :::summary Chapter summary
 - **Restriction**: negation + إِلَّا، إِنَّمَا، fronting، separating pronoun، definite khabar.

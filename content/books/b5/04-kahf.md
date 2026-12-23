@@ -59,7 +59,7 @@ MEAN: Mūsā said to him, "May I follow you, on (the condition) that you teach m
 - رُشْدًا: the second object of تُعَلِّمَ.
 
 :::quran The manners of a student
-A prophet speaks to a teacher: a question rather than a demand (هَلْ أَتَّبِعُكَ), a condition he places on himself (عَلَى أَنْ), the humility of the partitive مِنْ (*some of* what you know), and the passive عُلِّمْتَ, which acknowledges that the teacher's knowledge was itself *taught* by Allah.
+A prophet speaks to a teacher: a question rather than a demand (هَلْ أَتَّبِعُكَ), his hope to be taught, put as the condition for following (عَلَى أَنْ), the humility of the partitive مِنْ (*some of* what you know), and the passive عُلِّمْتَ, which acknowledges that the teacher's knowledge was itself *taught* by Allah.
 :::
 
 AYAH: 18:67
@@ -112,11 +112,11 @@ MEAN: He said, "Do not take me to task for what I forgot, and do not cover me wi
 ## The boy
 
 AYAH: 18:74
-MEAN: So they set out, until, when they met a boy, he killed him. (Mūsā) said, "Have you killed a pure soul, not (in retaliation) for a soul? You have certainly done something terrible."
+MEAN: So they set out, until, when they met a boy and he killed him, (Mūsā) said, "Have you killed a pure soul, not (in retaliation) for a soul? You have certainly done something terrible."
 
 - حَتَّى إِذَا لَقِيَا غُلَامًا فَقَتَلَهُ: unlike āyah 71, the killing is joined to the meeting with **فَـ**: it followed the meeting at once. Many grammarians therefore take قَالَ أَقَتَلْتَ… as the answer of إِذَا here.
 - نَفْسًا زَكِيَّةً: described and description (feminine). بِغَيْرِ نَفْسٍ: *without (her having taken) a soul*.
-- شَيْئًا نُكْرًا: *something terrible*. Commentators note that نُكْرًا is stronger than إِمْرًا in āyah 71: a hole can be mended, a life cannot be returned.
+- شَيْئًا نُكْرًا: *something terrible*. Some commentators hold that نُكْرًا is stronger than إِمْرًا in āyah 71: a hole can be mended, a life cannot be returned. Others hold the opposite: sinking the ship would have drowned many, not one.
 
 AYAH: 18:75
 MEAN: He said, "Did I not tell you that you will never be able to have patience with me?"

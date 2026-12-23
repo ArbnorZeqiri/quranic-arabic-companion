@@ -27,7 +27,7 @@ Many masculine descriptions become feminine simply by adding ة: مُسْلِم�
 
 ### 2. The short alif: ـَى (أَلِفٌ مَقْصُورَةٌ)
 
-An alif written in the shape of a dotless yāʾ at the end of certain patterns, especially فُعْلَى:
+An alif written in the shape of a dotless yāʾ at the end of certain patterns, especially فُعْلَى. After a yāʾ it is written as an ordinary alif, as in الدُّنْيَا:
 
 EX: الدُّنْيَا | ad-dunyā | the nearer world, this life
 EX: الْحُسْنَى | al-ḥusnā | the best, the most beautiful
@@ -44,7 +44,7 @@ EX: صَحْرَاءُ | ṣaḥrāʾu | desert
 EX: بَيْضَاءُ | bayḍāʾu | white (feminine)
 EX: حَمْرَاءُ | ḥamrāʾu | red (feminine)
 
-Again, ـَاءُ is only a feminine sign when it is added. In سَمَاءٌ *sky* and مَاءٌ *water* the hamzah is part of the root.
+Again, ـَاءُ is only a feminine sign when it is added. In سَمَاءٌ *sky* and مَاءٌ *water* the hamzah stands for a root letter.
 
 ## Feminine without a sign
 
@@ -87,7 +87,7 @@ This rule unlocks a great deal of Qurʾānic grammar:
 When a plural refers to **non-human things** (signs, gardens, deeds, mountains, days), the words that agree with it are usually **feminine singular**.
 :::
 
-EX: {q:18:33|كلتا الجنتين آتت أكلها} | kiltā al-jannatayni ātat ukulahā | both gardens gave **its** (fem. sing.) produce
+EX: {q:10:1|تلك آيات الكتاب الحكيم} | tilka āyātu al-kitābi | those are the signs of the wise Book: تِلْكَ is feminine singular
 EX: الْجِبَالُ سُيِّرَتْ | al-jibālu suyyirat | the mountains were set moving: verb in feminine singular
 EX: آيَاتٌ بَيِّنَاتٌ | āyātun bayyinātun | clear signs: here the adjective is a feminine plural, which is also allowed
 

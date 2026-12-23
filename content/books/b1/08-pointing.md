@@ -22,7 +22,7 @@ The هَا at the front is a ḥarf of alerting (*look!*). The small alif after 
 | Dual, naṣb/jarr | ذَيْنِكَ | تَيْنِكَ |
 | Plural (both genders) | أُولٰئِكَ *those* | أُولٰئِكَ *those* |
 
-The ـكَ at the end is not a pronoun here; it is a sign of distance, and it sometimes changes to match the person addressed (ذٰلِكُمْ *that, O you all*). The *w* in أُولٰئِكَ is written but not pronounced: *ulāʾika*.
+The ـكَ at the end is not a pronoun here; it is a particle of address, so it sometimes changes to match the person addressed (ذٰلِكُمْ *that, O you all*). The *w* in أُولٰئِكَ is written but not pronounced: *ulāʾika*.
 
 ## Distance can be honour
 
@@ -41,10 +41,10 @@ EX: {q:3:140|وتلك الأيام نداولها بين الناس} | wa tilka 
 
 ## Two structures with pointing words
 
-A pointing word followed by an ism can form two very different structures. The difference depends entirely on **whether the ism after it has الْ**.
+A pointing word followed by an ism can form two very different structures. The difference usually depends on **whether the ism after it has الْ**.
 
 :::rule The الْ test
-**Pointer + ism with الْ** → a fragment: *this book*. **Pointer + ism without الْ** → a sentence: *this is a book*.
+**Pointer + ism with الْ** → usually a fragment: *this book*. **Pointer + ism without الْ** → usually a sentence: *this is a book*.
 :::
 
 EX: هٰذَا الْكِتَابُ | hādhā al-kitābu | this book (a fragment, not yet a sentence)
@@ -53,6 +53,8 @@ EX: {q:18:6|بهذا الحديث} | bi-hādhā al-ḥadīthi | in this speech (
 EX: {q:18:15|هؤلاء قومنا اتخذوا من دونه آلهة} | hāʾulāʾi qawmunā | these, our people, have taken gods besides Him (Kahf 15)
 
 The fragment (pointer + الْ word) is the fifth of the five fragments studied in Chapter 11. In it, the ism after the pointer simply follows the pointer's status: in بِهٰذَا الْحَدِيثِ the word الْحَدِيثِ is majrūr because هٰذَا is in the place of jarr after بِـ.
+
+Meaning can overrule the test. {q:2:2|ذلك الكتاب} can be read as a fragment, *that Book*, or as a sentence, *That is the Book*. And in Kahf 15, قَوْمُنَا has no الْ, but it is definite, so it can follow its pointer: *these, our people*.
 
 ## Place pointers
 
@@ -64,5 +66,5 @@ EX: {q:18:44|هنالك الولاية لله الحق} | hunālika | there (in 
 - **Near**: هٰذَا، هٰذِهِ، هٰذَانِ / هٰذَيْنِ، هَاتَانِ / هَاتَيْنِ، هٰؤُلَاءِ.
 - **Far**: ذٰلِكَ، تِلْكَ، ذَانِكَ / ذَيْنِكَ، تَانِكَ / تَيْنِكَ، أُولٰئِكَ.
 - Far pointers can express **honour**. Non-human plurals take تِلْكَ / هٰذِهِ.
-- Pointer + **الْ** word = fragment (*this book*); pointer + **no الْ** = sentence (*this is a book*).
+- Pointer + **الْ** word = usually a fragment (*this book*); pointer + **no الْ** = usually a sentence (*this is a book*).
 :::

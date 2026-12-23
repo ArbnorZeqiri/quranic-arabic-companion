@@ -81,7 +81,7 @@ EX: {q:18:28|ولا تطع من أغفلنا قلبه} | qalbahu | his heart: ق
 EX: بَنُو إِسْرَائِيلَ | banū isrāʾīla | the Children of Israel: بَنُونَ → بَنُو (nūn dropped)
 
 :::note Words that are neither heavy nor light
-A word with **الْ** is not heavy (it has no tanwīn) and not light (it has الْ, so it cannot be owned). Partly flexible words and non-flexible words do not take tanwīn by nature, so their lack of tanwīn tells you nothing. The heavy/light test is a tool for flexible isms.
+A word with **الْ** never has tanwīn, and it is not light either, because a word with الْ is not normally owned. Partly flexible words and non-flexible words do not take tanwīn by nature, so their lack of tanwīn tells you nothing. The same goes for a word that is called (يَا رَجُلُ) and for the ism after the لَا that denies a whole kind (Book 3). The heavy/light test is a tool for flexible isms.
 :::
 
 ## Definiteness and translation

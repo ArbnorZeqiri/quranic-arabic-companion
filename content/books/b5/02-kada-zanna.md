@@ -4,8 +4,8 @@
 
 | Group | Verbs | Khabar | Meaning |
 |---|---|---|---|
-| Nearness (الْمُقَارَبَةُ) | كَادَ، أَوْشَكَ، كَرَبَ | present verb, usually **without** أَنْ (with كَادَ) | *almost, was about to* |
-| Hope (الرَّجَاءُ) | عَسَى، حَرَى، اخْلَوْلَقَ | present verb, usually **with** أَنْ | *perhaps, it may be that* |
+| Nearness (الْمُقَارَبَةُ) | كَادَ، أَوْشَكَ، كَرَبَ | present verb, usually **without** أَنْ after كَادَ and كَرَبَ, usually **with** it after أَوْشَكَ | *almost, was about to* |
+| Hope (الرَّجَاءُ) | عَسَى، حَرَى، اخْلَوْلَقَ | present verb, usually **with** أَنْ after عَسَى, always after the other two | *perhaps, it may be that* |
 | Beginning (الشُّرُوعُ) | جَعَلَ، طَفِقَ، أَخَذَ، أَنْشَأَ، بَدَأَ | present verb, **never** with أَنْ | *began to* |
 
 EX: {q:2:20|يكاد البرق يخطف أبصارهم} | yakādu… yakhṭafu | the lightning almost snatches away their sight
@@ -15,11 +15,15 @@ EX: {q:18:24|عسى أن يهدين ربي} | ʿasā an yahdiyani | perhaps my L
 EX: {q:18:40|فعسى ربي أن يؤتين} | fa-ʿasā rabbī an yuʾtiyani | then perhaps my Lord will give me (Kahf 40)
 
 :::note كَادَ with a negation
-مَا كَادَ يَفْعَلُ means *he almost did not do it*, i.e. he did it, but with difficulty: {q:2:71|فذبحوها وما كادوا يفعلون} *so they slaughtered it, though they almost did not*.
+The context decides what مَا كَادَ يَفْعَلُ means. It can be *he almost did not do it*, i.e. he did it, but with difficulty: {q:2:71|فذبحوها وما كادوا يفعلون} *so they slaughtered it, though they almost did not*. It can also be *he could hardly do it*: {q:18:93|لا يكادون يفقهون قولا} *they could hardly understand speech* (Kahf 93).
+:::
+
+:::note عَسَى followed directly by أَنْ
+In Kahf 40, رَبِّي is the ism of عَسَى and the أَنْ-clause is its khabar. In 2:216 and Kahf 24, أَنْ follows عَسَى directly, and the usual view is that the whole clause is then the doer of عَسَى (Book 3).
 :::
 
 :::quran عَسَى from Allah
-When Allah Himself says عَسَى, the scholars explain that it is not uncertainty but a **promise**: from the Generous, *perhaps* means *it will be*. When people say it, as the young companion does in Kahf 40, it expresses their hope.
+When Allah Himself says عَسَى, the scholars explain that it is not uncertainty but a **promise**: from the Generous, *perhaps* means *it will be*. When people say it, as the believing companion does in Kahf 40, it expresses their hope.
 :::
 
 Kahf 77 uses a related idea with a different verb: جِدَارًا يُرِيدُ أَنْ يَنْقَضَّ *a wall that wanted to collapse*, that is, *was about to collapse*. The verb of wanting is used figuratively for *nearness*.
@@ -39,7 +43,7 @@ Kahf 77 uses a related idea with a different verb: جِدَارًا يُرِيد
 | السَّاعَةُ قَائِمَةٌ | {q:18:36|وما أظن الساعة قائمة} *I do not think the Hour will come* (Kahf 36) |
 | أَنَا صَابِرٌ | {q:18:69|ستجدني إن شاء الله صابرا} *you will find me, if Allah wills, patient* (Kahf 69) |
 | هُمْ أَيْقَاظٌ | {q:18:18|وتحسبهم أيقاظا} *you would think them awake* (Kahf 18) |
-| هُوَ أَوْلِيَاءُ | {q:18:50|أفتتخذونه وذريته أولياء} *will you take him and his offspring as allies?* (Kahf 50) |
+| هُوَ وَذُرِّيَّتُهُ أَوْلِيَاءُ | {q:18:50|أفتتخذونه وذريته أولياء} *will you take him and his offspring as allies?* (Kahf 50) |
 | مَا عَلَى الْأَرْضِ زِينَةٌ | {q:18:7|إنا جعلنا ما على الأرض زينة لها} (Kahf 7) |
 
 ### ظَنَّ can mean certainty

@@ -4,7 +4,7 @@
 
 ## 1. The verbal noun (الْمَصْدَرُ)
 
-The maṣdar names the action or state itself, without time and without a doer: *the helping, the knowing, the sending down*. In Family I its patterns vary (Chapter 3); in Families II–X they are fixed (Chapters 4–5).
+The maṣdar names the action or state itself, without time and without a doer: *the helping, the knowing, the sending down*. In Family I its patterns vary (Chapter 3); in Families II–X they are almost always fixed (Chapters 4–5).
 
 The maṣdar has three common uses in the Qurʾān:
 
@@ -24,7 +24,7 @@ The doer noun describes **the one who does** the action.
 | Family | Pattern | Example |
 |---|---|---|
 | I | فَاعِلٌ | كَاتِبٌ *writer*, عَالِمٌ *knower*, بَاسِطٌ *stretching out* (Kahf 18) |
-| II–X | مُـ + present stem, kasrah before last letter | مُعَلِّمٌ، مُقَاتِلٌ، مُؤْمِنٌ، مُتَعَلِّمٌ، مُنْطَلِقٌ، مُهْتَدٍ، مُسْتَغْفِرٌ |
+| II–X | مُـ + present stem, kasrah before last letter (IX: مُفْعَلٌّ) | مُعَلِّمٌ، مُقَاتِلٌ، مُؤْمِنٌ، مُتَعَلِّمٌ، مُنْطَلِقٌ، مُهْتَدٍ، مُسْتَغْفِرٌ |
 
 ### Doer noun or verb?
 
@@ -43,7 +43,7 @@ The done-to noun describes **the one to whom the action is done**.
 | Family | Pattern | Example |
 |---|---|---|
 | I | مَفْعُولٌ | مَكْتُوبٌ *written*, مَعْلُومٌ *known*, مَغْضُوبٌ *(the one) upon whom is anger* |
-| II–X | مُـ + present stem, **fatḥah** before last letter | مُعَلَّمٌ، مُنْزَلٌ، مُرْسَلٌ، مُسْتَقَرٌّ |
+| II–X | مُـ + present stem, **fatḥah** before last letter | مُعَلَّمٌ، مُنْزَلٌ، مُرْسَلٌ، مُسْتَخْرَجٌ |
 
 EX: {q:1:7|غير المغضوب عليهم} | al-maghḍūbi | those who have earned (Allah's) anger
 EX: الْمُرْسَلُونَ | al-mursalūna | the ones sent: messengers (Family IV)
@@ -129,7 +129,7 @@ Adding **ـِيٌّ** (feminine **ـِيَّةٌ**) to a noun makes an adjective
 :::summary Chapter summary
 | Kind | Family I | Families II–X |
 |---|---|---|
-| Verbal noun | varies | fixed per family |
+| Verbal noun | varies | almost always fixed per family |
 | Doer | فَاعِلٌ | مُـ…ـِـ… |
 | Done-to | مَفْعُولٌ | مُـ…ـَـ… |
 | Quality | فَعِيلٌ، فَعِلٌ، فَعَلٌ، فَعْلَانُ، أَفْعَلُ… | — |

@@ -1,6 +1,6 @@
 # Families II, III and IV: The Four-Letter Families
 
-<p class="lead">Families II–X are the <em>augmented</em> verbs (الْمَزِيدُ فِيهِ): the three root letters plus one, two or three added letters. Unlike Family I, every augmented family is completely regular. Its past, present, verbal noun, doer and done-to are fixed, so once you know a family's row you can build or recognise any verb in it. Families II, III and IV each add <strong>one</strong> letter, giving a four-letter past. That is why their present tense begins with <strong>yu-</strong>.</p>
+<p class="lead">Families II–X are the <em>augmented</em> verbs (الْمَزِيدُ فِيهِ): the three root letters plus one, two or three added letters. Unlike Family I, every augmented family is almost completely regular. Its past, present, doer and done-to are fixed, and its verbal noun nearly always is, so once you know a family's row you can build or recognise any verb in it. Families II, III and IV each add <strong>one</strong> letter, giving a four-letter past. That is why their present tense begins with <strong>yu-</strong>.</p>
 
 ## Family II: فَعَّلَ (doubling the middle letter)
 
@@ -14,6 +14,8 @@
 | بَشَّرَ | يُبَشِّرُ | تَبْشِيرٌ | مُبَشِّرٌ | مُبَشَّرٌ | بَشِّرْ |
 
 Passive: فُعِّلَ / يُفَعَّلُ (عُلِّمَ *he was taught*, يُعَلَّمُ *he is taught*).
+
+Family II has a second verbal noun, **تَفْعِلَةٌ**. It is used when the last root letter is weak (زَكَّى → تَزْكِيَةٌ *purifying*), often when it is a hamzah (هَيَّأَ → تَهْيِئَةٌ *preparing*), and with some other verbs (ذَكَّرَ → تَذْكِرَةٌ *reminder*).
 
 ### Meanings of Family II
 
@@ -103,7 +105,7 @@ All three have **yu-** in the present and **mu-** in the participles. Look at wh
 | مُخْرِجٌ / مُخْرَجٌ | IV | sukūn on the first root letter |
 
 :::rule Doer and done-to in all augmented families
-In Families II–X, the doer and done-to are formed from the present: replace the prefix with **مُـ**. The **doer** has a **kasrah** before the last root letter; the **done-to** has a **fatḥah**. مُعَلِّمٌ *teacher* / مُعَلَّمٌ *taught*; مُنْزِلٌ *one who sends down* / مُنْزَلٌ *sent down*.
+In Families II–X, the doer and done-to are formed from the present: replace the prefix with **مُـ**. The **doer** has a **kasrah** before the last root letter; the **done-to** has a **fatḥah**. مُعَلِّمٌ *teacher* / مُعَلَّمٌ *taught*; مُنْزِلٌ *one who sends down* / مُنْزَلٌ *sent down*. In Family IX the last two letters merge, so its doer is مُفْعَلٌّ (Chapter 5).
 :::
 
 :::summary Chapter summary
