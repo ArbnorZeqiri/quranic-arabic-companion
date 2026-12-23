@@ -4,12 +4,12 @@ import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { after, before, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { createServer, type ViteDevServer } from 'vite'
+import { createServer, type InlineConfig, type ViteDevServer } from 'vite'
 import type { App as VueApp } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { createMemoryHistory, type Router } from 'vue-router'
 import { chapterPath, readerPages } from '../src/content/pages.ts'
-import type { Book, Chapter, Inline, QuranRef } from '../src/content/schema.ts'
+import type { Block, Book, Chapter, Inline, QuranRef } from '../src/content/schema.ts'
 
 const web = fileURLToPath(new URL('..', import.meta.url))
 const generated = `${web}src/content/generated/`
@@ -27,25 +27,29 @@ const chapters = books.flatMap((book) =>
   })),
 )
 
+const options: InlineConfig = {
+  root: web,
+  configFile: `${web}vite.config.ts`,
+  logLevel: 'error',
+  appType: 'custom',
+  server: { middlewareMode: true, ws: false, watch: null },
+  optimizeDeps: { noDiscovery: true },
+}
 let vite: ViteDevServer
 let createSsrApp: (typeof import('vue'))['createSSRApp']
 let App: Parameters<(typeof import('vue'))['createSSRApp']>[0]
 let InlineText: typeof App
 let createAppRouter: (history: ReturnType<typeof createMemoryHistory>) => Router
+let latinForDisplay: (text: string) => string
 
 before(async () => {
-  vite = await createServer({
-    root: web,
-    configFile: `${web}vite.config.ts`,
-    logLevel: 'error',
-    appType: 'custom',
-    server: { middlewareMode: true, ws: false, watch: null },
-    optimizeDeps: { noDiscovery: true },
-  })
+  // The deploy workflow sets another base, which the addresses in these tests don't have.
+  vite = await createServer({ ...options, base: '/' })
   createSsrApp = (await import('vue')).createSSRApp
   App = (await vite.ssrLoadModule('/src/App.vue')).default
   InlineText = (await vite.ssrLoadModule('/src/components/reader/InlineText.vue')).default
   createAppRouter = (await vite.ssrLoadModule('/src/router.ts')).createAppRouter
+  latinForDisplay = (await vite.ssrLoadModule('/src/lib/latin.ts')).latinForDisplay
 })
 after(() => vite.close())
 
@@ -76,7 +80,7 @@ function references(node: unknown): QuranRef[] {
 const surahs = new Map(
   readdirSync(quran)
     .filter((file) => /^\d+-.*\.json$/.test(file))
-    .map((file) => [parseInt(file), readJson<{ verses: { id: number; text: string }[] }>(quran + file)]),
+    .map((file) => [parseInt(file), readJson<{ transliteration: string; verses: { id: number; text: string }[] }>(quran + file)]),
 )
 
 /** The words as they are stored, read here without the app's own code. */
@@ -183,6 +187,58 @@ test('a large Arabic line runs from right to left, unless it has English words i
   assert.ok(found.rtl > 10 && found.ltr > 0, JSON.stringify(found))
 })
 
+/** The text that a reader must see, in order. Written without the app's own components. */
+function expectedText(node: Inline | Block | (Inline | Block)[] | Inline[][]): string {
+  if (typeof node === 'string') return latinForDisplay(node)
+  if (Array.isArray(node)) return node.map((part) => expectedText(part)).join('')
+  switch (node.type) {
+    case 'arabic':
+      return node.text
+    case 'quran':
+      return storedWords(node.ref)
+    case 'strong':
+    case 'em':
+    case 'chapter-link':
+    case 'paragraph':
+    case 'heading':
+      return expectedText(node.content)
+    case 'list':
+      return expectedText(node.items)
+    case 'table':
+      return expectedText([node.header, ...node.rows].flat())
+    case 'examples':
+      return node.rows.map((row) => expectedText([row.arabic, row.transliteration ?? [], row.english])).join('')
+    case 'arabic-line':
+      return expectedText([node.arabic, node.english ?? []])
+    case 'box':
+      return expectedText(node.title) + expectedText(node.blocks)
+    case 'ayah': {
+      const { surah, ayah, words } = node.ref
+      const sign = words ? '' : `\u06DD${ayah.toLocaleString('ar-EG', { useGrouping: false })}`
+      const { transliteration: name } = surahs.get(surah)!
+      return `${storedWords(node.ref)}${sign}${expectedText(node.meaning)}${name}${surah}:${ayah}`
+    }
+  }
+}
+
+test('a chapter shows all of its text, in order', async () => {
+  // Spaces don't count: the tags between two pieces of text decide how far apart they are.
+  const compact = (text: string) => text.replace(/\s+/g, '')
+  // "&amp;" comes last, or "&amp;lt;" would be decoded twice.
+  const decoded = (text: string) => text.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&')
+  for (const { path, chapter } of chapters) {
+    const { main } = await open(path)
+    const article = /<article[^>]*><p class="notice"[\s\S]*?<\/p>([\s\S]*)<\/article>/.exec(main)![1]!
+    const shown = compact(asStored(decoded(visibleText(article))))
+    const parts = [chapter.opening, ...chapter.sections.flatMap(({ title, blocks }) => [title, blocks])]
+    const expected = compact(parts.map((part) => expectedText(part)).join(''))
+    let same = 0
+    while (same < expected.length && expected[same] === shown[same]) same++
+    const start = Math.max(same - 40, 0) // a short message, because the texts are long
+    assert.ok(shown === expected, `${path}: "${shown.slice(start, same + 20)}" must be "${expected.slice(start, same + 20)}"`)
+  }
+})
+
 test('no raw markup is left in the text', async () => {
   for (const { path } of readerPages(books)) {
     const { main } = await open(path)
@@ -212,6 +268,16 @@ test('every link inside the site leads to a page, and to a place on it', async (
     const page = pages.get(path || '/')
     assert.ok(page, `${link} is not a page`)
     if (hash) assert.ok(page.includes(` id="${hash}"`), `${link} has no such place`)
+  }
+})
+
+test('the address of a file contains the folder that the site is published in', async () => {
+  const server = await createServer({ ...options, base: '/folder/' })
+  try {
+    const { publicUrl } = await server.ssrLoadModule('/src/lib/site.ts')
+    assert.equal(publicUrl('books/a.pdf'), '/folder/books/a.pdf')
+  } finally {
+    await server.close()
   }
 })
 

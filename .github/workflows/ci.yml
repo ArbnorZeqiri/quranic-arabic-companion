@@ -42,5 +42,10 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      # With the same settings as the workflow that publishes the site, so that a problem
+      # there shows up before the merge.
       - name: Build
         run: npm run build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+          VITE_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
