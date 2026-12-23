@@ -7,8 +7,8 @@ The Uthmani text of the Qurʾān (riwāyah of Ḥafṣ) as published by the King
 Terms as read on 23 December 2026:
 
 - **quran-json 3.1.2:** the licence file and README say CC BY-SA 4.0, and the npm package metadata says CC BY 4.0. We follow the stricter one, CC BY-SA 4.0, which the project's current `main` branch also states in its `package.json`.
-- **QuranEnc** (https://quranenc.com/en/home/about) allows its **translations** to be republished if the content is not changed, QuranEnc.com is named as the source, the version is given, notes are reported to them, the copy is kept up to date, and no inappropriate advertisements are shown with it. No separate terms for the Arabic text were found, so we follow these where they apply.
-- **King Fahd Complex:** an archived page from May 2024 (https://web.archive.org/web/20240518045023/https://dm.qurancomplex.gov.sa/copyright/) allows free use of its digital muṣḥaf, including on websites and in software. The page is no longer on their site, and no replacement was found.
+- **QuranEnc** (https://quranenc.com/en/home/about) allows its **translations** to be republished if the content is not changed, the publisher and the source (QuranEnc.com) are named, the version is given, notes are reported to them, the copy is kept up to date, and no inappropriate advertisements are shown with it. No separate terms for the Arabic text were found. We name and link QuranEnc.com and keep the stored text unchanged, but it is not their latest version (see below).
+- **King Fahd Complex:** its page on the digital muṣḥaf (https://qurancomplex.gov.sa/mushaf-printing, in Arabic, in the section on usage rights) allows free use, including on websites and in software. This covers vector drawings of the pages, not a digital text like ours. No terms for the text were found. The page also notes Saudi rules on printing and importing muṣḥafs.
 
 On the same day, all 110 āyāt of Sūrat al-Kahf were compared with the text QuranEnc serves. Every letter and vowel mark is the same. QuranEnc has since removed 14 joining strokes (tatweel, U+0640) and added 5 no-break spaces, in 16 āyāt.
 
