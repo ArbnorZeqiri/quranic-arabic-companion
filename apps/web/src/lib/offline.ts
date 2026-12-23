@@ -48,6 +48,9 @@ function watchForUpdates(registration: ServiceWorkerRegistration) {
 
 /** Starts the new version, and loads this page again with it. */
 export function update() {
+  const waiting = registration?.waiting
+  // Another tab may have started the new version already. Then this page only has to load again.
+  if (!waiting) return window.location.reload()
   navigator.serviceWorker.addEventListener('controllerchange', () => window.location.reload(), { once: true })
-  registration?.waiting?.postMessage('start')
+  waiting.postMessage('start')
 }
