@@ -1,6 +1,6 @@
 # Common and Proper: Definiteness, الْ, Heavy and Light
 
-<p class="lead">Beyond the four foundational properties, every ism is either <strong>common</strong> (indefinite, نَكِرَةٌ: <em>a</em> book) or <strong>proper</strong> (definite, مَعْرِفَةٌ: <em>the</em> book, or a name). Definiteness controls how fragments are built, how adjectives agree, and how a sentence is formed. This chapter also introduces the program's very practical idea of <em>heavy</em> and <em>light</em> words.</p>
+<p class="lead">Beyond the four foundational properties, every ism is either <strong>common</strong> (indefinite, نَكِرَةٌ: <em>a</em> book) or <strong>proper</strong> (definite, مَعْرِفَةٌ: <em>the</em> book, or a name). Definiteness controls how fragments are built, how adjectives agree, and how a sentence is formed. This chapter also introduces the very practical idea of <em>heavy</em> and <em>light</em> words.</p>
 
 ## Indefinite (نَكِرَةٌ)
 
@@ -60,7 +60,7 @@ The alif of الْ is a *joining* hamzah (Before You Begin). At the start of spe
 
 ## Heavy and light words
 
-The program uses two everyday words to describe the end of an ism, and they make the iḍāfah (Chapter 11) easy to spot.
+Two everyday words describe the end of an ism, and they make the iḍāfah (Chapter 11) easy to spot.
 
 - A word is **heavy** when it ends in **tanwīn** or in the **extra nūn** of the dual and sound masculine plural (ـَانِ، ـَيْنِ، ـُونَ، ـِينَ).
 - A word is **light** when it has **lost** that tanwīn or nūn, and has **no الْ**.

@@ -78,7 +78,7 @@ Each trial is answered the same way: by attributing what one has to Allah. The y
 
 - **Reread** each Kahf chapter aloud, this time without the tables, and describe each word yourself.
 - **Apply the same method** to the sūrahs you recite most often: al-Fātiḥah, the last tenth of the Qurʾān, Sūrat Yāsīn, al-Mulk.
-- **Return to the program's lessons** for the areas you found hardest, and to its exercises for practice.
+- **Return to the chapters** you found hardest, and work through their examples again.
 - **Begin a classical text** at an introductory level, such as *al-Ājurrūmiyyah* in grammar and a beginner's ṣarf primer, whose terms you now know.
 - **Keep a notebook** of every root you meet, with its words, patterns and the āyāt they come from. Over a year it will become your own dictionary of the Qurʾān.
 

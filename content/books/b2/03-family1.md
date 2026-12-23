@@ -52,7 +52,7 @@ These are tendencies, not laws.
 
 ## The row of Family I (الصَّرْفُ الصَّغِيرُ)
 
-The program trains students to recite a fixed **row** of words for each verb. It packs the whole word family into one breath. Here is the row for نَصَرَ:
+Learn to recite a fixed **row** of words for each verb. It packs the whole word family into one breath. Here is the row for نَصَرَ:
 
 | Item | Arabic name | Pattern | Example | Meaning |
 |---|---|---|---|---|

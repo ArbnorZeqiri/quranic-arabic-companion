@@ -1,6 +1,6 @@
 # Fragments: When Words Join
 
-<p class="lead">Words rarely work alone. Two or more words often combine into a unit that acts like a single, larger word. The program calls such a unit a <strong>fragment</strong>: more than a word, but less than a complete sentence. Grammarians call it a <em>murakkab nāqiṣ</em> (مُرَكَّبٌ نَاقِصٌ), an incomplete combination. Learning to see fragments is the single biggest step from reading words to reading āyāt.</p>
+<p class="lead">Words rarely work alone. Two or more words often combine into a unit that acts like a single, larger word. These books call such a unit a <strong>fragment</strong>: more than a word, but less than a complete sentence. Grammarians call it a <em>murakkab nāqiṣ</em> (مُرَكَّبٌ نَاقِصٌ), an incomplete combination. Learning to see fragments is the single biggest step from reading words to reading āyāt.</p>
 
 There are five common fragments built with isms:
 
@@ -148,7 +148,7 @@ AR: {q:18:44|لله الحق} || to Allah, the True: الْحَقِّ describes 
 
 AR: كِتَابُ اللّٰهِ الْعَظِيمُ || the great Book of Allah: الْعَظِيمُ (rafʿ) describes كِتَابُ, not اللّٰهِ
 
-Read the status: الْعَظِيمُ is rafʿ, like كِتَابُ, so it describes the Book. If it were الْعَظِيمِ (jarr), it would describe اللّٰهِ. Status solves the puzzle, which is exactly why the program insists on it.
+Read the status: الْعَظِيمُ is rafʿ, like كِتَابُ, so it describes the Book. If it were الْعَظِيمِ (jarr), it would describe اللّٰهِ. Status solves the puzzle, which is exactly why these books insist on it.
 
 ## Fragment 5: The pointer and the pointed-to
 
