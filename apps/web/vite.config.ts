@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import { offline } from './offline/plugin.ts'
 import { readerPages, SITE_NAME } from './src/content/pages.ts'
 import type { Book } from './src/content/schema.ts'
 
@@ -89,7 +90,7 @@ function escapeHtml(text: string): string {
 // BASE_PATH is set by the GitHub Pages workflow (e.g. "/quranic-arabic-companion/").
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
-  plugins: [quranTextOnly(), vue(), htmlPerPage()],
+  plugins: [quranTextOnly(), vue(), htmlPerPage(), offline()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
