@@ -312,6 +312,7 @@ input {
 
 .summary {
   font-weight: 500;
+  overflow-wrap: anywhere; /* it repeats what was typed, which can be one very long word */
 }
 
 .intro {

@@ -3,7 +3,7 @@ import { splitArabic } from '../../apps/web/src/content/arabic.ts'
 import type { Inline } from '../../apps/web/src/content/schema.ts'
 import { findQuote, type QuranText } from './quran.ts'
 
-/** What is needed to link "Chapter 3" in the text of a book to that chapter. */
+/** What is needed to link "Chapter 3" or "Book 5" in the text of a book to its page. */
 export interface ChapterNumbers {
   /** The book that the text is in. */
   book: number
@@ -11,13 +11,18 @@ export interface ChapterNumbers {
   counts: Map<number, number>
 }
 
-/** "Chapter 3" and "Chapters 4–5", also after "Book 2, ". The plural needs a second number. */
-const CHAPTERS = /((?:\bBook \d+, )?\b(?:Chapter \d+|Chapters \d+(?:(?:–|, | and )\d+)+))/
+/**
+ * "Chapter 3" and "Chapters 4–5", also after "Book 2, ", and otherwise "Book 5" and "Books 1 and 2".
+ * The plural needs a second number.
+ */
+const MENTIONS =
+  /((?:\bBook \d+, )?\b(?:Chapter \d+|Chapters \d+(?:(?:–|, | and )\d+)+)|\bBook \d+|\bBooks \d+(?:(?:–|, | and | to )\d+)+)/
 
-function linkChapters(text: string, { book, counts }: ChapterNumbers): Inline[] {
+function linkMentions(text: string, { book, counts }: ChapterNumbers): Inline[] {
   // split() with a capture group keeps the matches: they land at the odd positions.
-  return text.split(CHAPTERS).flatMap((part, i): Inline[] => {
+  return text.split(MENTIONS).flatMap((part, i): Inline[] => {
     if (i % 2 === 0) return [part]
+    if (!part.includes('Chapter')) return linkBooks(part, book, counts)
     const target = Number(/^Book (\d+)/.exec(part)?.[1] ?? book)
     // Each number becomes a link, the first one with its words: "Chapters 4", "–", "5".
     return part.split(/((?:^.*?Chapters? )?\d+)/).map((piece, j): Inline => {
@@ -28,6 +33,16 @@ function linkChapters(text: string, { book, counts }: ChapterNumbers): Inline[] 
       }
       return { type: 'chapter-link', book: target, chapter, content: [piece] }
     })
+  })
+}
+
+/** The same for "Books 1 and 2". A book has no links to itself. */
+function linkBooks(mention: string, book: number, counts: Map<number, number>): Inline[] {
+  return mention.split(/((?:^Books? )?\d+)/).map((piece, i): Inline => {
+    if (i % 2 === 0) return piece
+    const target = Number(/\d+$/.exec(piece)![0])
+    if (!counts.has(target)) throw new Error(`there is no Book ${target}`)
+    return target === book ? piece : { type: 'chapter-link', book: target, content: [piece] }
   })
 }
 
@@ -43,12 +58,23 @@ function checkBookOfChapters(text: string) {
 }
 
 function splitText(text: string, chapters?: ChapterNumbers): Inline[] {
-  return splitArabic(text)
+  const parts = splitArabic(text)
     .flatMap((part, i): Inline[] => {
       if (i % 2) return [{ type: 'arabic', text: part }]
-      return chapters ? linkChapters(part, chapters) : [part]
+      return chapters ? linkMentions(part, chapters) : [part]
     })
     .filter((part) => part !== '')
+  return joinStrings(parts)
+}
+
+/** Text that turned out to have no link in the middle becomes one string again. */
+function joinStrings(parts: Inline[]): Inline[] {
+  return parts.reduce<Inline[]>((joined, part) => {
+    const last = joined.at(-1)
+    if (typeof part === 'string' && typeof last === 'string') joined[joined.length - 1] = last + part
+    else joined.push(part)
+    return joined
+  }, [])
 }
 
 const isComma = (node: Inline) => typeof node === 'object' && node.type === 'arabic' && /^[،؛]$/.test(node.text)
