@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import PdfLink from '@/components/PdfLink.vue'
 import InlineText from '@/components/reader/InlineText.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
 import { chapterLabel, chapterPath } from '@/content/pages'
 import type { Book } from '@/content/schema'
 import { latinForDisplay } from '@/lib/latin'
-import { publicUrl, repoUrl } from '@/lib/site'
+import { repoUrl } from '@/lib/site'
 
 const { book } = defineProps<{ book: Book }>()
 
 const first = computed(() => book.chapters[0])
-const pdf = computed(() => publicUrl(`books/${book.pdf}`))
 </script>
 
 <template>
@@ -24,7 +24,7 @@ const pdf = computed(() => publicUrl(`books/${book.pdf}`))
         <RouterLink v-if="first" class="btn btn-main" :to="chapterPath(book.number, first.id)">
           Start reading
         </RouterLink>
-        <a class="btn btn-second" :href="pdf" download>Download the PDF</a>
+        <PdfLink class="btn-second" :file="book.pdf">Download the PDF</PdfLink>
       </div>
     </header>
 

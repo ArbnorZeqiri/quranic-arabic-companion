@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, useTemplateRef } from 'vue'
+import PdfLink from '@/components/PdfLink.vue'
 import { bookPath } from '@/content/pages'
 import { books } from '@/data/books'
-import { publicUrl } from '@/lib/site'
 
 const active = ref(0)
 const tabs = useTemplateRef<HTMLButtonElement[]>('spines')
@@ -76,9 +76,7 @@ function onKey(event: KeyboardEvent, i: number) {
         <RouterLink class="btn btn-main" :to="bookPath(book.number)">
           Read Book {{ book.number }}
         </RouterLink>
-        <a class="btn" :href="publicUrl(`books/${book.file}`)" download>
-          Download Book {{ book.number }} (PDF)
-        </a>
+        <PdfLink :file="book.file">Download Book {{ book.number }} (PDF)</PdfLink>
       </div>
     </div>
   </div>

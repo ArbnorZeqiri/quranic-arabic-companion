@@ -61,6 +61,15 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 - **Adding a table to an appendix:** put its section in a topic too. `apps/web/test/reference.test.ts` fails if an appendix section belongs to no topic or to two, or if a place doesn't exist. Section ids come from the headings in the books, so a changed heading needs a change here.
 - **The glossary's filter** (`lib/filter.ts`) ignores capitals, vowel marks and the signs on letters. The glossary has no Latin spelling of its terms, so the filter works one out from the vowels to compare with. That spelling is never shown.
 
+### Offline
+
+- **What is saved:** on the first visit, a service worker (`apps/web/offline/service-worker.js`) saves the whole app on the device, about 1.5 MB to download. The PDFs are not saved.
+- **The list of files** comes from the build: `offline/plugin.ts` writes `sw.js` with the name and checksum of every file. A new version downloads only the files that changed.
+- **Newest first:** a page comes from the network, and from the device when there is no connection or no answer within three seconds. The other files come from the device, because their name or checksum changes with their content.
+- **New versions** wait until someone chooses "Update now" or until no page of the app is open. So nothing changes while someone reads.
+- **To switch it off,** publish a `sw.js` that deletes its caches and calls `self.registration.unregister()`. Removing the file is not enough: devices that have it keep it.
+- **In the dev server** there is no service worker. Test it with `npm run build` and `npm run preview`.
+
 ## API (Stage 3)
 
 NestJS modules: `auth`, `progress`, `reviews`, `tutor`. PostgreSQL with Prisma. The tutor module calls a language model with retrieved passages from the books only, and returns the chapter references it used. Model keys stay server-side.

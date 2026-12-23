@@ -2,6 +2,7 @@
 import { useTemplateRef } from 'vue'
 import SiteFooter from '@/components/SiteFooter.vue'
 import SiteHeader from '@/components/SiteHeader.vue'
+import UpdateNotice from '@/components/UpdateNotice.vue'
 import { navigation, openAfresh } from '@/lib/navigation'
 
 const main = useTemplateRef<HTMLElement>('main')
@@ -21,6 +22,7 @@ const main = useTemplateRef<HTMLElement>('main')
   </main>
 
   <SiteFooter />
+  <UpdateNotice />
 </template>
 
 <style scoped>

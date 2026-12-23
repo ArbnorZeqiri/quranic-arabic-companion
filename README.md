@@ -14,6 +14,7 @@ Learn the grammar of the Qurʾān one word at a time. The project has two parts:
 | Reader for all six books | Done |
 | A page for every āyah of al-Kahf | Done |
 | Reference tables and glossary | Done |
+| Works without a connection | Done |
 | Search | Next ([roadmap](docs/ROADMAP.md)) |
 | Drills and flashcards | Planned |
 | Accounts, sync, tutor (NestJS API) | Planned |

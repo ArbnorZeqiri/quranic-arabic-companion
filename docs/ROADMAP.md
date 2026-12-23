@@ -22,7 +22,7 @@ Every merge publishes, so each release is useful by itself. All of them work at 
 3. [x] **Read Books 2–6** in the same reader, with links between chapters: “see Chapter 6” opens that chapter, and the end of a book leads to the next one.
 4. [ ] **Keep my place.** Continue where you stopped and mark chapters as read, stored on the device.
 5. [ ] **Text size and dark mode.** Arabic and English sizes change separately.
-6. [ ] **Offline.** Installable, with every chapter readable without a connection.
+6. [x] **Offline.** Installable, with every chapter readable without a connection. The PDFs still need one.
 7. [x] **Explore al-Kahf 11–110.** Word cards, sentence tables and notes, exactly as far as the books go (see `docs/CONTENT.md`). Each page links to its chapter, and a word that the books don't analyse says so.
 8. [ ] **Search.** Arabic without vowel marks, by root, and in English.
 9. [x] **Reference pages.** Pronouns, pointing words, the ten verb families, noun patterns, a glossary with a filter, and the rest of the tables in the six appendices, sorted by subject (`/reference`).
