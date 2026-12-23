@@ -112,7 +112,7 @@ const phases = [
           explain the grammar. They are not a published translation.
         </p>
         <p>
-          In the explanations and tables, AI also wrote out many phrases from āyāt itself instead of
+          In the explanations and tables, AI also wrote out many phrases from āyāt, instead of
           copying them from the checked text. In Book 4’s PDF, a word from 18:50 on page 16 is missing
           the letter fa.
         </p>
