@@ -32,11 +32,11 @@ EX: {q:18:13|وزدناهم هدى} | hudan | We increased them in guidance: na�
 EX: {q:18:55|إذ جاءهم الهدى} | al-hudā | when guidance came to them: rafʿ, implied (Kahf 55)
 EX: {q:18:57|وإن تدعهم إلى الهدى} | ilā al-hudā | to guidance: jarr, implied (Kahf 57)
 
-Its dual and plural restore a real letter: فَتًى → فَتَيَانِ؛ مُصْطَفًى → مُصْطَفَوْنَ.
+Its dual turns the alif back into a real letter: فَتًى → فَتَيَانِ؛ مُصْطَفًى → مُصْطَفَيَانِ. Its sound masculine plural drops the alif and keeps the fatḥah before the ending: مُصْطَفَوْنَ.
 
 ### 2. The short-yāʾ noun (الِاسْمُ الْمَنْقُوصُ)
 
-A noun ending in a yāʾ preceded by kasrah: الْقَاضِي *the judge*, الدَّاعِي *the caller*, الْمُهْتَدِي *the guided one*. Rafʿ and jarr are implied; **naṣb is visible**. Without الْ, the yāʾ drops in rafʿ and jarr and is replaced by tanwīn: قَاضٍ.
+A noun ending in a yāʾ preceded by kasrah: الْقَاضِي *the judge*, الدَّاعِي *the caller*, الْمُهْتَدِي *the guided one*. Rafʿ and jarr are implied; **naṣb is visible**. When it has no الْ and is not a muḍāf, the yāʾ drops in rafʿ and jarr and is replaced by tanwīn: قَاضٍ. As a muḍāf it keeps the yāʾ: قَاضِي الْمَدِينَةِ *the judge of the city*.
 
 | Status | Without الْ | With الْ |
 |---|---|---|
@@ -49,11 +49,11 @@ EX: {q:18:17|فهو المهتد} | al-muhtadi | he is the (rightly) guided: raf
 
 ### 3. Nouns before the yāʾ of *my*
 
-Before the speaker's ـِي, every noun ends in kasrah, so its status is implied: رَبِّي (Kahf 22, 24, 38) is rafʿ in رَبِّي أَعْلَمُ, jarr in بِرَبِّي, and so on.
+Before the speaker's ـِي, a noun ends in kasrah, so its status is implied: رَبِّي (Kahf 22, 24, 38) is rafʿ in رَبِّي أَعْلَمُ, jarr in بِرَبِّي, and so on. (Nouns that end in a long vowel keep it, and the yāʾ takes a fatḥah: فَتَايَ *my young man*.)
 
 ### 4. The long-alif noun (الِاسْمُ الْمَمْدُودُ)
 
-A noun ending in ـَاءُ: سَمَاءٌ، مَاءٌ، صَحْرَاءُ، شُرَكَاءُ. Its ending is fully visible. If the hamzah is a feminine sign (صَحْرَاءُ) or part of a plural pattern (شُرَكَاءُ), the word is partly flexible.
+A noun ending in ـَاءُ: سَمَاءٌ، بِنَاءٌ، صَحْرَاءُ، شُرَكَاءُ. Its ending is fully visible. If the hamzah is a feminine sign (صَحْرَاءُ) or part of a plural pattern (شُرَكَاءُ), the word is partly flexible.
 
 ## Words that are always owned
 
@@ -72,7 +72,7 @@ These remain indefinite even when owned by a definite word, and they take the st
 
 ### كِلَا and كِلْتَا *both*
 
-كِلَا (masculine) and كِلْتَا (feminine) are always owned. With a **noun** as their owner they are fixed on alif in every status; with a **pronoun** they behave like a dual (ـَا in rafʿ, ـَيْ in naṣb and jarr).
+كِلَا (masculine) and كِلْتَا (feminine) are always owned. With a **noun** as their owner they keep their alif in every status, so the status is only implied; with a **pronoun** they behave like a dual (ـَا in rafʿ, ـَيْ in naṣb and jarr).
 
 EX: {q:18:33|كلتا الجنتين آتت أكلها} | kiltā al-jannatayni | both gardens yielded their produce: كِلْتَا is singular in form, so the verb آتَتْ and the pronoun ـهَا are singular (Kahf 33)
 EX: رَأَيْتُ كِلَيْهِمَا | kilayhimā | I saw both of them (with a pronoun: ـَيْ)
@@ -95,7 +95,7 @@ Names follow the flexibility rules of Book 1. A few reminders from these āyāt:
 :::summary Chapter summary
 - **Short-alif nouns** (هُدًى، فَتًى): all statuses implied. **Short-yāʾ nouns** (قَاضٍ / الْقَاضِي): rafʿ and jarr implied, naṣb visible. Before **ـِي**, all statuses are implied.
 - **كُلٌّ، بَعْضٌ، غَيْرٌ، مِثْلٌ**: owned words; غَيْرٌ and مِثْلٌ stay indefinite.
-- **كِلَا / كِلْتَا**: fixed with a noun owner; dual-like with a pronoun; singular agreement.
+- **كِلَا / كِلْتَا**: status implied with a noun owner; dual-like with a pronoun; singular agreement.
 - **ذُو، ذَاتُ، أُولُو**: *possessor(s) of*, always owned.
 :::
 
@@ -146,7 +146,7 @@ EX: {q:74:30|عليها تسعة عشر} | tisʿata ʿashara | over it are ninet
 
 ## 20 to 99
 
-The tens (عِشْرُونَ، ثَلَاثُونَ … تِسْعُونَ) decline like sound masculine plurals and do not change for gender. Units before them take reverse gender and are joined with وَ: خَمْسَةٌ وَعِشْرُونَ رَجُلًا. The counted noun is **singular and manṣūb**.
+The tens (عِشْرُونَ، ثَلَاثُونَ … تِسْعُونَ) decline like sound masculine plurals and do not change for gender. Units before them are joined with وَ: خَمْسَةٌ وَعِشْرُونَ رَجُلًا. The units 3–9 take reverse gender, while 1 and 2 agree with the noun: وَاحِدٌ وَعِشْرُونَ رَجُلًا. The counted noun is **singular and manṣūb**.
 
 EX: {q:7:142|وواعدنا موسى ثلاثين ليلة} | thalāthīna laylatan | and We appointed for Mūsā thirty nights
 
@@ -160,7 +160,7 @@ The usual rule would give ثَلَاثَ مِائَةِ سَنَةٍ *three hund
 
 ## Ordinal numbers
 
-*First, second, third…* are on the pattern فَاعِلٌ (except أَوَّلُ / أُولَى): ثَانٍ، ثَالِثٌ، رَابِعٌ، خَامِسٌ، سَادِسٌ، سَابِعٌ، ثَامِنٌ، تَاسِعٌ، عَاشِرٌ. They are ordinary adjectives and agree with their noun in gender. As a muḍāf to a group, an ordinal means *the one who makes them X*: رَابِعُهُمْ *the fourth of them* (Kahf 22).
+*First, second, third…* are on the pattern فَاعِلٌ (except أَوَّلُ / أُولَى): ثَانٍ، ثَالِثٌ، رَابِعٌ، خَامِسٌ، سَادِسٌ، سَابِعٌ، ثَامِنٌ، تَاسِعٌ، عَاشِرٌ. They are ordinary adjectives and agree with their noun in gender. As a muḍāf to a group that is one smaller, an ordinal means *the one who makes them X*: رَابِعُهُمْ *the fourth of them* (Kahf 22), who makes three into four. As a muḍāf to its own number it means *one of X*: خَامِسُ خَمْسَةٍ *one of five*.
 
 :::summary Chapter summary
 | Number | Position | Gender | Counted noun |
@@ -168,6 +168,6 @@ The usual rule would give ثَلَاثَ مِائَةِ سَنَةٍ *three hund
 | 1–2 | after the noun | agrees | (the noun itself) |
 | 3–10 | before (muḍāf) | **reverse** | plural, jarr |
 | 11–19 | before | units reverse (except 11, 12); عَشَرَ agrees | singular, naṣb |
-| 20–99 | before | tens fixed; units reverse | singular, naṣb |
+| 20–99 | before | tens fixed; units 3–9 reverse, 1 and 2 agree | singular, naṣb |
 | 100, 1000 | before (muḍāf) | fixed | singular, jarr |
 :::

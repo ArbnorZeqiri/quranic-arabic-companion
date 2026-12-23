@@ -25,7 +25,7 @@ Repeating a word or sentence: {q:89:21|دكا دكا} *crushed, crushed*; {q:94:
 
 ### Emphasis by meaning (الْمَعْنَوِيُّ)
 
-Special words placed after a noun, carrying a pronoun that refers back to it, and copying its status:
+Special words placed after a noun, usually carrying a pronoun that refers back to it, and copying its status:
 
 | Word | Meaning | Example |
 |---|---|---|
@@ -68,7 +68,7 @@ When you see a noun followed by a description, an emphasiser, a substitute or a 
 ## The status of the called noun
 
 :::rule Two cases
-1. A called noun that is a **single word** (not owned) and **specific**: a name, or a common noun addressed to a particular person, is fixed on **ḍammah**, without tanwīn: يَا مُوسَى، يَا نُوحُ، يَا رَجُلُ.
+1. A called noun that is a **single word** (not owned) and **specific**: a name, or a common noun addressed to a particular person, is fixed on **ḍammah**, without tanwīn: يَا مُوسَى، يَا نُوحُ، يَا رَجُلُ. (A dual or a sound masculine plural is fixed on its alif or wāw instead: يَا مُسْلِمُونَ.)
 2. A called noun that is a **muḍāf**, or **resembles a muḍāf** (a word followed by its complement), or is **indefinite and unspecific**, is **manṣūb**: يَا عَبْدَ اللّٰهِ، رَبَّنَا، يَا أَهْلَ الْكِتَابِ.
 :::
 
@@ -78,7 +78,7 @@ EX: {q:11:48|ينوح اهبط بسلام} | yā Nūḥu | O Nūḥ: a single na
 
 ## Calling a noun with الْ: يَا أَيُّهَا
 
-يَا cannot come directly before a noun with الْ. Arabic places أَيُّهَا (or أَيَّتُهَا for feminines) between them: يَا أَيُّهَا النَّاسُ *O mankind*; {q:89:27|يأيتها النفس المطمئنة} *O reassured soul*. The noun after أَيُّهَا is marfūʿ, as a description of أَيُّ.
+يَا cannot come directly before a noun with الْ, except in the name of Allah: يَا اللّٰهُ. With other nouns Arabic places أَيُّهَا (or أَيَّتُهَا for feminines) between them: يَا أَيُّهَا النَّاسُ *O mankind*; {q:89:27|يأيتها النفس المطمئنة} *O reassured soul*. The noun after أَيُّهَا is marfūʿ, as a description of أَيُّ.
 
 ## اللّٰهُمَّ
 

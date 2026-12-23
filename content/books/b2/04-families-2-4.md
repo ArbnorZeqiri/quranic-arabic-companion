@@ -15,6 +15,8 @@
 
 Passive: فُعِّلَ / يُفَعَّلُ (عُلِّمَ *he was taught*, يُعَلَّمُ *he is taught*).
 
+Family II has a second verbal noun, **تَفْعِلَةٌ**. It is used when the last root letter is weak (زَكَّى → تَزْكِيَةٌ *purifying*), often when it is a hamzah (هَيَّأَ → تَهْيِئَةٌ *preparing*), and with some other verbs (ذَكَّرَ → تَذْكِرَةٌ *reminder*).
+
 ### Meanings of Family II
 
 The doubled letter "intensifies" the root. In practice this gives several related meanings:
@@ -103,7 +105,7 @@ All three have **yu-** in the present and **mu-** in the participles. Look at wh
 | مُخْرِجٌ / مُخْرَجٌ | IV | sukūn on the first root letter |
 
 :::rule Doer and done-to in all augmented families
-In Families II–X, the doer and done-to are formed from the present: replace the prefix with **مُـ**. The **doer** has a **kasrah** before the last root letter; the **done-to** has a **fatḥah**. مُعَلِّمٌ *teacher* / مُعَلَّمٌ *taught*; مُنْزِلٌ *one who sends down* / مُنْزَلٌ *sent down*.
+In Families II–X, the doer and done-to are formed from the present: replace the prefix with **مُـ**. The **doer** has a **kasrah** before the last root letter; the **done-to** has a **fatḥah**. مُعَلِّمٌ *teacher* / مُعَلَّمٌ *taught*; مُنْزِلٌ *one who sends down* / مُنْزَلٌ *sent down*. In Family IX the last two letters merge, so its doer is مُفْعَلٌّ (Chapter 5).
 :::
 
 :::summary Chapter summary

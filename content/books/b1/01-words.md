@@ -25,14 +25,14 @@ Notice that *mercy* (رَحْمَةٌ) is an ism even though it describes someth
 
 Grammarians listed signs that prove a word is an ism. If any one of them is present, the word cannot be a verb or a particle.
 
-1. **Tanwīn** (the *-un, -in, -an* ending): كِتَابٌ، كِتَابٍ، كِتَابًا. Only isms carry tanwīn.
+1. **Tanwīn** (the *-un, -in, -an* ending): كِتَابٌ، كِتَابٍ، كِتَابًا. Only isms carry tanwīn. (One particle is written as if it had tanwīn: إِذًا *in that case*, as in Kahf 14 and 20.)
 2. **The definite article الْ**: الْكِتَابُ *the book*. A verb never takes الْ.
 3. **Being in the jarr status**, especially after a particle of jarr such as فِي or مِنْ: فِي الْبَيْتِ *in the house*. Only isms can be majrūr.
 4. **Being called** with يَا: يَا رَبِّ *O my Lord*. You can only call an ism.
 5. **Being spoken about**: if something is said *about* a word, that word is an ism. In {q:48:29|محمد رسول الله}, something is said about مُحَمَّدٌ, so it is an ism.
 
 :::rule The quickest test
-If a word has **tanwīn** or **الْ**, it is an ism. If it comes straight after **فِي، مِنْ، إِلَى، عَلَى، عَنْ، بِـ، لِـ** or **كَـ**, it is an ism.
+If a word has **tanwīn** or **الْ**, it is an ism. If it comes straight after **فِي، مِنْ، إِلَى، عَلَى، عَنْ، بِـ، لِـ** or **كَـ**, it is an ism. (Only لِـ can also stand before a present verb: *in order to*, *let…*.)
 :::
 
 ## The fiʿl (فِعْلٌ)
@@ -58,7 +58,7 @@ A single Arabic verb contains three pieces of information: the **action** (writi
 6. **Being a command**: a word that orders, such as اِقْرَأْ *read!*, is a verb.
 
 :::warn A common confusion
-Words such as رَاحِمٌ *one who shows mercy*, مَكْتُوبٌ *written*, and كِتَابَةٌ *writing* come from the same root as the verb كَتَبَ, but they are **isms**. They carry tanwīn and can take الْ. A word's meaning may involve an action, yet if it has no built-in time, it is an ism.
+Words such as كَاتِبٌ *writer*, مَكْتُوبٌ *written*, and كِتَابَةٌ *writing* come from the same root as the verb كَتَبَ, but they are **isms**. They carry tanwīn and can take الْ. A word's meaning may involve an action, yet if it has no built-in time, it is an ism.
 :::
 
 ## The ḥarf (حَرْفٌ)
@@ -83,7 +83,7 @@ If someone said only *in*, you would wait for more: *in what?* That waiting is t
 The ḥarf is recognised by elimination. If a word takes none of the signs of an ism and none of the signs of a fiʿl, it is a ḥarf. In practice there are only a few dozen ḥurūf in common use, and you will simply learn them as a list (Chapter 9).
 
 :::note Why the word "letter"?
-The word حَرْفٌ also means *a letter of the alphabet*. Many particles are a single letter (بِـ، لِـ، وَ، فَـ، كَـ), and the name stuck for the whole family. When this book says *ḥarf* in a grammar sense, it means a particle.
+The word حَرْفٌ also means *an edge* and *a letter of the alphabet*. Grammarians explain the name by the first meaning: a particle stands at the edge of the sentence and is not one of its main parts. Many particles are also a single letter (بِـ، لِـ، وَ، فَـ، كَـ). When this book says *ḥarf* in a grammar sense, it means a particle.
 :::
 
 ## Telling them apart in practice
@@ -91,7 +91,7 @@ The word حَرْفٌ also means *a letter of the alphabet*. Many particles are 
 When you meet an unfamiliar word, ask these questions in order:
 
 1. Does it have **الْ** or **tanwīn**, or does it follow a particle of jarr? → **ism**.
-2. Does it have a **doer ending** (ـتُ، ـتَ، ـنَا، ـُوا، ـتْ), a **present-tense prefix** (يَـ، تَـ، أَ، نَـ) on a verb pattern, or does it come after **قَدْ، سَـ، سَوْفَ، لَمْ، لَنْ**? → **fiʿl**.
+2. Does it have a **past-tense ending** (ـتُ، ـتَ، ـنَا، ـُوا، ـتْ), a **present-tense prefix** (يَـ، تَـ، أَ، نَـ) on a verb pattern, or does it come after **قَدْ، سَـ، سَوْفَ، لَمْ، لَنْ**? → **fiʿl**.
 3. Is it one of the known short connecting words? → **ḥarf**.
 4. Still unsure? Ask: *does it have a time built in?* If yes, fiʿl. Does it make sense on its own? If yes, ism. Otherwise ḥarf.
 

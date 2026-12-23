@@ -17,7 +17,7 @@ MEAN: And likewise We caused them to be found, so that (people) would know that 
 | 4 | وَأَنَّ السَّاعَةَ لَا رَيْبَ فِيهَا | N (under أَنَّ) | السَّاعَةَ / the sentence لَا رَيْبَ فِيهَا | joined to 3 |
 | 4a | لَا رَيْبَ فِيهَا | N (inside) | رَيْبَ / فِيهَا | rafʿ, khabar of أَنَّ; linked by ـهَا |
 | 5 | إِذْ يَتَنَازَعُونَ بَيْنَهُمْ أَمْرَهُمْ | V | يَتَنَازَعُ + wāw | jarr, owned by إِذْ |
-| 6 | فَقَالُوا | V | قَالَ + wāw | none (joined to 5's context) |
+| 6 | فَقَالُوا | V | قَالَ + wāw | jarr, joined to 5; or none, as a fresh start |
 | 7 | ابْنُوا عَلَيْهِمْ بُنْيَانًا | V (command) | ابْنُوا + wāw | naṣb, quoted by قَالُوا |
 | 8 | رَبُّهُمْ أَعْلَمُ بِهِمْ | N | رَبُّ / أَعْلَمُ | none (a comment set within the speech) |
 | 9 | قَالَ الَّذِينَ غَلَبُوا عَلَى أَمْرِهِمْ | V | قَالَ / الَّذِينَ | none |
@@ -51,7 +51,7 @@ MEAN: Some will say, "Three, and their dog was the fourth of them"; others will 
 **Points of grammar.**
 
 - Each claim omits its mubtadaʾ: *(they are) three*. The following nominal sentence (رَابِعُهُمْ كَلْبُهُمْ) describes the indefinite number.
-- In 9, إِلَّا follows a negative and the general word is not mentioned, so قَلِيلٌ takes the position it would have had without إِلَّا: the **doer** of يَعْلَمُ (Chapter 2, the excepted).
+- In 9, إِلَّا follows a negative and the general word is not mentioned, so قَلِيلٌ takes the position it would have had without إِلَّا: the **doer** of يَعْلَمُ (Chapter 3, the excepted).
 - In 10, إِلَّا مِرَاءً is the same construction: مِرَاءً is an emphasising maṣdar of تُمَارِ, described by ظَاهِرًا.
 - تُمَارِ and تَسْتَفْتِ are in jazm after لَا of prohibition; both have lost a final yāʾ (Book 6).
 
@@ -121,7 +121,7 @@ MEAN: And recite what has been revealed to you of the Book of your Lord. No one 
 | 3 | لَا مُبَدِّلَ لِكَلِمَاتِهِ | N | مُبَدِّلَ / لِكَلِمَاتِهِ | none |
 | 4 | وَلَنْ تَجِدَ مِنْ دُونِهِ مُلْتَحَدًا | V | تَجِدَ + hidden أَنْتَ | joined to 3 |
 
-**Points of grammar.** اُتْلُ is the command of تَلَا يَتْلُو, with its final wāw dropped in jazm. مِنْ كِتَابِ رَبِّكَ explains the vague مَا (*what…, namely of the Book*). مُبَدِّلَ is a Family II doer noun (*one who alters*) fixed on fatḥah after لَا of the whole kind. مُلْتَحَدًا is a Family VIII done-to noun used as a place: *a place one turns aside to, a refuge*.
+**Points of grammar.** اُتْلُ is the command of تَلَا يَتْلُو, with its final wāw dropped, as in jazm. مِنْ كِتَابِ رَبِّكَ explains the vague مَا (*what…, namely of the Book*). مُبَدِّلَ is a Family II doer noun (*one who alters*) fixed on fatḥah after لَا of the whole kind. مُلْتَحَدًا is a Family VIII done-to noun used as a place: *a place one turns aside to, a refuge*.
 
 AYAH: 18:28
 MEAN: And keep yourself patiently with those who call upon their Lord morning and evening, desiring His face. And do not let your eyes pass beyond them, desiring the adornment of the worldly life. And do not obey one whose heart We have made heedless of Our remembrance, who follows his own desire, and whose affair is ever in excess.
@@ -163,7 +163,7 @@ MEAN: And say, "The truth is from your Lord: so whoever wills, let him believe; 
 
 **Points of grammar.**
 
-- In 6, نَارًا is indefinite, so the sentence after it is a **description** (*a Fire whose walls…*). Its verb أَحَاطَ is masculine though سُرَادِقٌ is plural, because the doer follows.
+- In 6, نَارًا is indefinite, so the sentence after it is a **description** (*a Fire whose walls…*). Its verb أَحَاطَ is masculine singular, like its doer سُرَادِقٌ *a surrounding wall*.
 - In 7, both verbs are in jazm: يَسْتَغِيثُوا (Family X, *seek relief*) as the condition, يُغَاثُوا (Family IV passive, *be given relief*) as its answer. The morphology carries the bitter irony: they *seek* relief, and they *are given* "relief".
 - كَالْمُهْلِ is a semi-sentence describing مَاءٍ (*water like molten metal*), and يَشْوِي الْوُجُوهَ is a second description.
 - مُرْتَفَقًا is a tamyīz: *evil as a resting place*.
@@ -210,4 +210,4 @@ Set āyāt 29 and 31 side by side. Of the Fire: **بِئْسَ** الشَّرَ�
 - **لَا of the whole kind**: لَا رَيْبَ فِيهَا، لَا مُبَدِّلَ لِكَلِمَاتِهِ.
 - Sentences as **khabar**, **ḥāl** (يُرِيدُونَ وَجْهَهُ، تُرِيدُ زِينَةَ…), **description** (أَحَاطَ بِهِمْ سُرَادِقُهَا، يَشْوِي الْوُجُوهَ), **object** (quoted speech), and **owned by إِذْ / إِذَا**.
 - Sentences with **no position**: connecting sentences of الَّذِينَ / مَنْ / مَا, and the answer of an oath (لَنَتَّخِذَنَّ).
-- **Manṣūb details**: time words (غَدًا، ثَلَاثَ مِائَةٍ), ḥāl (مُتَّكِئِينَ), tamyīz (رَشَدًا، مُرْتَفَقًا), emphasising maṣdar (مِرَاءً ظَاهِرًا), the excepted (إِلَّا قَلِيلٌ، إِلَّا أَنْ يَشَاءَ اللّٰهُ).
+- **Manṣūb details**: time words (غَدًا، ثَلَاثَ مِائَةٍ), ḥāl (مُتَّكِئِينَ), tamyīz (رَشَدًا، مُرْتَفَقًا), emphasising maṣdar (مِرَاءً ظَاهِرًا), the excepted (إِلَّا أَنْ يَشَاءَ اللّٰهُ).

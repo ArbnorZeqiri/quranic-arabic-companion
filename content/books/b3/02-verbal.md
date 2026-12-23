@@ -4,7 +4,7 @@
 
 ## The doer (الْفَاعِلُ)
 
-The doer is the ism that performs the action or is described by the verb. It is always **marfūʿ** and always comes **after** its verb. (If an ism comes before the verb, it is no longer the doer: it is a mubtadaʾ, and the verb carries its own pronoun doer.)
+The doer is the ism that performs the action or is described by the verb. It is always **marfūʿ** (or in the place of rafʿ) and always comes **after** its verb. (If an ism comes before the verb, it is no longer the doer: it is a mubtadaʾ, and the verb carries its own pronoun doer.)
 
 The doer can be:
 
@@ -38,7 +38,7 @@ The object is the ism on which the action falls. It is **manṣūb**. A verb tha
 The default order is **verb – doer – object**: خَلَقَ اللّٰهُ الْإِنْسَانَ. The order may change:
 
 - **Object before doer**: when the doer is long or important to delay, or when the object is a pronoun. {q:2:124|وإذ ابتلى إبراهيم ربه} *and when his Lord tested Ibrāhīm*: the object إِبْرَاهِيمَ comes before the doer رَبُّهُ, which must come last because it contains a pronoun referring to Ibrāhīm.
-- **Object before the verb**: for emphasis or restriction. {q:1:5|إياك نعبد} *You alone we worship*. {q:2:87|ففريقا كذبتم وفريقا تقتلون} *a party you denied, and a party you kill*.
+- **Object before the verb**: for emphasis or restriction. {q:1:5|إياك نعبد} *You alone we worship*. {q:2:87|ففريقا كذبتم وفريقا تقتلون} *a party you denied, and a party you kill*. The sentence is still verbal, although it begins with an ism.
 
 ### Verbs with two objects
 
@@ -58,7 +58,7 @@ Many verbs take their object through a ḥarf of jarr: آمَنَ بِـ *believ
 
 ## The passive sentence
 
-When the verb is passive, the doer is omitted and the object becomes the **stand-in doer** (نَائِبُ الْفَاعِلِ), marfūʿ. With verbs of two objects, the first becomes the stand-in doer and the second stays manṣūb.
+When the verb is passive, the doer is omitted and the object becomes the **stand-in doer** (نَائِبُ الْفَاعِلِ), marfūʿ. With verbs of two objects, the first becomes the stand-in doer and the second stays manṣūb. If the verb has no object, a jārr-majrūr can stand in, as in {q:18:99|ونفخ في الصور} (Kahf 99).
 
 EX: {q:18:29|يغاثوا بماء كالمهل} | yughāthū | they will be relieved with water like molten metal (Kahf 29)
 EX: {q:18:31|يحلون فيها من أساور} | yuḥallawna | they will be adorned in it with bracelets (Kahf 31)
@@ -168,12 +168,12 @@ The word after إِلَّا (and its sisters غَيْرُ، سِوَى، خَل�
 | Type of sentence | Status of the word after إِلَّا | Example |
 |---|---|---|
 | Positive, with the general term mentioned (تَامٌّ مُوجَبٌ) | **naṣb** | قَامَ الْقَوْمُ إِلَّا زَيْدًا *the people stood except Zayd* |
-| Negative, with the general term mentioned (تَامٌّ مَنْفِيٌّ) | naṣb, or copies the general term (preferred) | مَا قَامَ أَحَدٌ إِلَّا زَيْدٌ / زَيْدًا |
+| Negative, with the general term mentioned (تَامٌّ مَنْفِيٌّ) | naṣb, or copies the general term (preferred, if the excepted thing belongs to the group) | مَا قَامَ أَحَدٌ إِلَّا زَيْدٌ / زَيْدًا |
 | Negative, general term **not** mentioned (مُفَرَّغٌ) | whatever its role requires; إِلَّا has no effect | {q:18:5|إن يقولون إلا كذبا} *they say nothing but a lie*: كَذِبًا is the object |
 
 In the third type, إِلَّا combined with a negative gives **restriction**: *only*. This is one of the Qurʾān's strongest ways of saying *nothing but*: {q:18:22|ما يعلمهم إلا قليل} *none knows them except a few* (Kahf 22): قَلِيلٌ is the doer, marfūʿ.
 
-With غَيْرُ and سِوَى, the excepted noun is their muḍāf ilayhi (majrūr), and غَيْرُ itself takes the status the excepted word would have had: {q:1:7|غير المغضوب عليهم} *not (the path) of those who earned anger*.
+With غَيْرُ and سِوَى, the excepted noun is their muḍāf ilayhi (majrūr), and غَيْرُ itself takes the status the excepted word would have had: قَامَ الْقَوْمُ غَيْرَ زَيْدٍ *the people stood except Zayd*. But غَيْرُ can also simply describe a noun, as in {q:1:7|غير المغضوب عليهم} *who are not those who earned anger*, where it is majrūr.
 
 :::summary Chapter summary
 | Detail | Answers | Form |

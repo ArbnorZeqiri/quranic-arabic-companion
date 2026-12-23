@@ -49,6 +49,8 @@
 
 ## D. The five sound-change rules
 
+These are the main cases. Exceptions are explained where they occur.
+
 1. A vowelled و / ي after fatḥah → **alif** (قَوَلَ → قَالَ).
 2. Two sukūns meet → the long vowel **drops** (يَقُولْ → يَقُلْ).
 3. و after kasrah → **ي**; ي after ḍammah → **و** (مِوْزَانٌ → مِيزَانٌ؛ مُيْقِنٌ → مُوقِنٌ).

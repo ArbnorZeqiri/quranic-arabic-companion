@@ -56,7 +56,7 @@ EX: {q:18:82|وكان أبوهما صالحا} | abūhumā ṣāliḥan | their 
 |---|---|---|
 | Past | كَانَ، كَانُوا، كَانَتْ، كُنْتَ، كُنْتُمْ، كُنْتُ، كُنَّا | the long ā shortens to ḍammah before consonant endings |
 | Present | يَكُونُ، تَكُونُ، يَكُونُونَ | |
-| Jazm | لَمْ يَكُنْ، لَمْ تَكُنْ، لَمْ يَكُونُوا | the wāw drops |
+| Jazm | لَمْ يَكُنْ، لَمْ تَكُنْ، لَمْ يَكُونُوا | the wāw drops when the nūn has sukūn; in يَكُونُوا it stays and the final nūn drops |
 | Command | كُنْ، كُونُوا | {q:36:82|كن فيكون} |
 
 In jazm the final nūn of يَكُنْ / تَكُنْ / أَكُنْ / نَكُنْ may also drop, if the next word does not begin with a sukūn: {q:19:9|ولم تك شيئا} *when you were nothing*.
@@ -66,7 +66,7 @@ EX: {q:18:51|وما كنت متخذ المضلين عضدا} | wa mā kuntu | an
 
 ## Word order with كَانَ
 
-The ism normally follows كَانَ directly. The khabar may come first if it is a semi-sentence, and **must** come first if the ism is indefinite:
+The ism normally follows كَانَ directly. The khabar may also come before the ism, and it **must** when it is a semi-sentence and the ism is a bare indefinite word:
 
 EX: {q:18:34|وكان له ثمر} | lahu thamarun | and he had fruit: khabar لَهُ fronted, indefinite ism ثَمَرٌ (Kahf 34)
 EX: {q:18:79|وكان وراءهم ملك} | warāʾahum malikun | and behind them was a king: khabar a time/place word, ism indefinite (Kahf 79)

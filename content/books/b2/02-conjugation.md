@@ -1,6 +1,6 @@
 # The Full Conjugation of the Verb
 
-<p class="lead">Book 1 introduced the past and present verbs. This chapter sets out their complete conjugation on the scale فَعَلَ, explains the logic of each ending and prefix, and adds the command, the prohibition and the passive. These tables are the backbone of every family in the chapters that follow: once you know them on فَعَلَ, you know them on every regular verb.</p>
+<p class="lead">Book 1 introduced the past and present verbs. This chapter sets out their complete conjugation on the scale فَعَلَ, explains the logic of each ending and prefix, and adds the command and the prohibition. These tables are the backbone of every family in the chapters that follow: once you know them on فَعَلَ, you know them on every regular verb.</p>
 
 ## The past verb (الْمَاضِي)
 
@@ -23,7 +23,7 @@ The past verb is built on the root with fixed vowels (for Family I, the first an
 | 1 plural | نَحْنُ | فَعَلْنَا | ـْنَا | we did |
 
 :::rule The sukūn rule
-Before any ending that **begins with a consonant** (ـتُ، ـتَ، ـتِ، ـتُمْ، ـنَا، ـنَ), the last root letter takes a **sukūn**: فَعَلْتُ، فَعَلْنَا. Before an ending that begins with a vowel (ـَا، ـُوا) or before the feminine ـَتْ, it keeps its vowel.
+Before any ending that **begins with a consonant** (ـتُ، ـتَ، ـتِ، ـتُمْ، ـنَا، ـنَ), the last root letter takes a **sukūn**: فَعَلْتُ، فَعَلْنَا. Before ـَا and the feminine ـَتْ it keeps its fatḥah, and before ـُوا it takes a ḍammah: فَعَلُوا.
 :::
 
 Notice how the endings mirror the detached pronouns: ـتَ / أَنْتَ، ـتُمْ / أَنْتُمْ، ـتُنَّ / أَنْتُنَّ، ـنَا / نَحْنُ. Linking the two tables halves the memorising.

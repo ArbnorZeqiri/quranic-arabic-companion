@@ -46,18 +46,18 @@ The relationship can be ownership (بَيْتُ اللّٰهِ *the House of All
 
 ### Definiteness flows backwards
 
-The muḍāf takes its definiteness from its owner. Since the muḍāf cannot take الْ, it becomes definite only if the muḍāf ilayhi is definite.
+The muḍāf takes its definiteness from its owner. Since the muḍāf cannot take الْ, it becomes definite only if the muḍāf ilayhi is definite. (A few words, such as مِثْلُ and غَيْرُ, stay indefinite even then: Book 4.)
 
 EX: كِتَابُ اللّٰهِ | kitābu Allāhi | *the* Book of Allah (definite owner → definite)
 EX: كِتَابُ رَجُلٍ | kitābu rajulin | *a* man's book (indefinite owner → indefinite)
 
 ### Chains of iḍāfah
 
-The muḍāf ilayhi can itself be a muḍāf to a third word. The middle word is then majrūr (because it is owned) and light (because it owns):
+The muḍāf ilayhi can itself be a muḍāf to a third word. The middle word is then majrūr (because it owns the word before it) and light (because the word after it owns it):
 
 AR: {q:1:4} || Master of the Day of Judgement: مَالِكِ → يَوْمِ → الدِّينِ
 
-In مَالِكِ يَوْمِ الدِّينِ: مَالِكِ owns يَوْمِ; يَوْمِ owns الدِّينِ. The middle word يَوْمِ is both a muḍāf ilayhi (so it is majrūr) and a muḍāf (so it is light).
+In مَالِكِ يَوْمِ الدِّينِ: يَوْمِ is the owner of مَالِكِ, and الدِّينِ is the owner of يَوْمِ. The middle word يَوْمِ is both a muḍāf ilayhi (so it is majrūr) and a muḍāf (so it is light).
 
 ### Iḍāfah with the dual and the sound masculine plural
 
@@ -98,7 +98,7 @@ AR: بِسْمِ اللّٰهِ || with/in the name of Allah: بِـ (ḥarf of 
 When إِنَّ or one of its sisters is followed by an ism, the two form a fragment: إِنَّ اللّٰهَ *indeed Allah*, لَعَلَّكَ *perhaps you*. The ism is manṣūb. This fragment waits for its information (the khabar) to complete it: إِنَّ اللّٰهَ غَفُورٌ *indeed Allah is forgiving*.
 
 EX: {q:18:7|إنا جعلنا} | innā | indeed We: إِنَّ + نَا (the ism of إِنَّ)
-EX: {q:18:6|فلعلك} | la-ʿallaka | perhaps you: لَعَلَّ + كَ
+EX: {q:18:6|فلعلك} | fa-laʿallaka | perhaps you: لَعَلَّ + كَ
 EX: {q:18:9|أن أصحاب الكهف} | anna aṣḥāba | that the companions: أَنَّ + أَصْحَابَ
 
 ## Fragment 4: The described and its description (مَوْصُوفٌ وَصِفَةٌ)
@@ -117,6 +117,7 @@ EX: بَأْسًا شَدِيدًا | baʾsan shadīdan | a severe punishment (K
 EX: صَعِيدًا جُرُزًا | ṣaʿīdan juruzan | barren ground (Kahf 8)
 EX: {q:1:6|الصراط المستقيم} | aṣ-ṣirāṭa al-mustaqīma | the straight path: naṣb, definite
 EX: اللّٰهِ الَّذِي | Allāhi alladhī | Allah, who…: a relative word describing a definite noun (Kahf 1)
+EX: {q:18:44|لله الحق} | lillāhi al-ḥaqqi | to Allah, the True: jarr, definite (Kahf 44)
 
 Unlike English, the adjective comes **after** the noun: *a reward good*.
 
@@ -143,8 +144,6 @@ EX: رَسُولٌ كَرِيمٌ | — | description: both have tanwīn, both r
 ### A noun with both
 
 A single noun can be a muḍāf and have a description at the same time. The description comes **after** the whole iḍāfah, and it agrees with the muḍāf:
-
-AR: {q:18:44|لله الحق} || to Allah, the True: الْحَقِّ describes اللّٰهِ
 
 AR: كِتَابُ اللّٰهِ الْعَظِيمُ || the great Book of Allah: الْعَظِيمُ (rafʿ) describes كِتَابُ, not اللّٰهِ
 

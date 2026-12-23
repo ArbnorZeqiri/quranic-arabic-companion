@@ -66,7 +66,8 @@
 | Naṣb on a present verb | أَنْ، لَنْ، كَيْ، لِـ (purpose)، حَتَّى (until) |
 | Jazm on a present verb | لَمْ، لَمَّا، لِـ (command)، لَا (prohibition)، إِنْ (condition) |
 | Copy the status (joining) | وَ، فَـ، ثُمَّ، أَوْ، أَمْ، بَلْ، لَا، لٰكِنْ |
-| No effect | قَدْ، سَـ، سَوْفَ، هَلْ، أَ، يَا، إِلَّا (usually)، إِنَّمَا، أَلَا |
+| No effect | قَدْ، سَـ، سَوْفَ، هَلْ، أَ، إِنَّمَا، أَلَا |
+| Depends on the sentence | إِلَّا (Book 3)، يَا (Book 4) |
 
 ## G. The present verb: status signs
 

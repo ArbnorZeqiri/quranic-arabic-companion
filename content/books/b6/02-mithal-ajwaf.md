@@ -60,7 +60,7 @@ Yāʾ-initial verbs are rare and mostly regular: يَسَرَ يَيْسِرُ،
 
 The past is قَالَ (from قَوَلَ, by Rule 1). Before consonant endings the long ā is dropped (Rule 2) and the first letter takes a vowel that recalls the root:
 
-- **ḍammah** for wāwī verbs with present *u*: قُلْتُ، كُنْتُ، قُمْتُ.
+- **ḍammah** for wāwī verbs with present *u*: قُلْتُ، كُنْتُ، قُمْتُ. (مَاتَ *die* has both: مُتُّ and مِتُّ.)
 - **kasrah** for yāʾī verbs and for خَافَ-type verbs: بِعْتُ، زِدْتُ، شِئْتُ، خِفْتُ، جِئْتُ.
 
 | Person | قَالَ | بَاعَ | خَافَ |
@@ -90,7 +90,7 @@ EX: {q:18:77|لو شئت} | shiʾta | had you willed (yāʾī: ش ي أ) (Kahf 7
 | Command | قُلْ، قُولُوا، قُولِي | بِعْ، بِيعُوا | خَفْ، خَافُوا |
 
 :::rule The long vowel survives only with a vowel after it
-In jazm and command, the singular forms end in sukūn, so the long vowel is dropped (قُلْ، لَمْ يَقُلْ). The plural and dual forms end in a long vowel (ـُوا، ـَا، ـِي), so the middle long vowel stays (قُولُوا).
+In jazm and command, the forms without an ending have a sukūn on the last letter, and so does the feminine plural, so the long vowel is dropped (قُلْ، لَمْ يَقُلْ، قُلْنَ). The forms that end in a long vowel (ـُوا، ـَا، and ـِي for أَنْتِ) keep the middle long vowel (قُولُوا، قُولَا، قُولِي).
 :::
 
 EX: {q:18:72|ألم أقل إنك لن تستطيع} | a-lam aqul | did I not say? (Kahf 72)
@@ -112,7 +112,7 @@ The doer uses a **hamzah** in place of the weak letter (Rule 4): قَاوِلٌ 
 
 **Families II and III** keep the weak letter as a consonant, because the shaddah or the long ā protects it: قَوَّمَ *straighten*, حَاوَرَ *converse* (Kahf 34), سَاوَى.
 
-**Families IV, VII, VIII and X** behave like Family I: the weak letter becomes a long vowel that shortens before sukūn.
+**Families IV, VII, VIII and X** behave like Family I: the weak letter usually becomes a long vowel that shortens before sukūn.
 
 | Family | Past | Present | Jazm | Verbal noun | Doer |
 |---|---|---|---|---|---|
@@ -123,7 +123,7 @@ The doer uses a **hamzah** in place of the weak letter (Rule 4): قَاوِلٌ 
 | X | اِسْتَقَامَ | يَسْتَقِيمُ | لَمْ يَسْتَقِمْ | اِسْتِقَامَةٌ | مُسْتَقِيمٌ |
 | X | اِسْتَطَاعَ | يَسْتَطِيعُ | لَمْ يَسْتَطِعْ | اِسْتِطَاعَةٌ | مُسْتَطِيعٌ |
 
-The verbal nouns of IV and X lose the weak letter and add **ة** in compensation: إِقْوَامٌ → إِقَامَةٌ; اِسْتِقْوَامٌ → اِسْتِقَامَةٌ.
+The verbal nouns of IV and X lose the weak letter and usually add **ة** in compensation: إِقْوَامٌ → إِقَامَةٌ; اِسْتِقْوَامٌ → اِسْتِقَامَةٌ.
 
 EX: {q:18:105|فلا نقيم لهم يوم القيامة وزنا} | nuqīmu | We will not assign them any weight: Family IV (Kahf 105)
 EX: {q:18:91|وقد أحطنا بما لديه خبرا} | aḥaṭnā | We have encompassed in knowledge all that he had: أَحَاطَ, ā dropped before ـنَا (Kahf 91)
@@ -136,7 +136,7 @@ Kahf 97 says of Gog and Magog: {q:18:97|فما اسطاعوا أن يظهروه 
 
 ## Hollow nouns
 
-The same rules shape nouns: قَوْمٌ keeps its wāw (it has a sukūn, so no change); قِيَامٌ (from قِوَامٌ, Rule 3); مَقَامٌ (from مَقْوَمٌ, Rules 5 and 1); الْقِيَامَةُ *the Resurrection* (from قِوَامَةٌ). Plurals may restore the weak letter: بَابٌ → أَبْوَابٌ; عَيْنٌ → أَعْيُنٌ (Kahf 101).
+The same rules shape nouns: قَوْمٌ keeps its wāw (it has a sukūn, so no change); قِيَامٌ (from قِوَامٌ, Rule 3); مَقَامٌ (from مَقْوَمٌ, Rules 5 and 1); الْقِيَامَةُ *the Resurrection* (from قِوَامَةٌ). Plurals may restore the weak letter: بَابٌ → أَبْوَابٌ; نَابٌ → أَنْيَابٌ. In عَيْنٌ → أَعْيُنٌ (Kahf 101) the yāʾ was there all along.
 
 :::summary Chapter summary
 - **Assimilated**: wāw drops in the present of يَفْعِلُ-type verbs (يَعِدُ، يَجِدُ، يَضَعُ), in the command (عِدْ), and often in the maṣdar with ة (عِدَةٌ). Wāw → yāʾ after kasrah (إِيجَادٌ، مِيزَانٌ); merges in Family VIII (اِتَّقَى).

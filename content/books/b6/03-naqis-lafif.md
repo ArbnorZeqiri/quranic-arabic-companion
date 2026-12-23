@@ -10,7 +10,7 @@
 | رَمَى *throw* | ر م ي | رَمَى | يَرْمِي | yāʾī, present i |
 | نَسِيَ *forget* | ن س ي | نَسِيَ | يَنْسَى | past i, present a |
 
-Note the spelling: a past ending in a wāwī alif is written with ا (دَعَا، تَلَا), a yāʾī alif with ى (رَمَى، هَدَى).
+Note the standard spelling: a past ending in a wāwī alif is written with ا (دَعَا، تَلَا), a yāʾī alif with ى (رَمَى، هَدَى). The muṣḥaf sometimes writes a wāwī alif with ى too.
 
 ## The past tense
 
@@ -76,7 +76,7 @@ EX: {q:18:110|فمن كان يرجو لقاء ربه} | yarjū | whoever hopes f
 | Done-to | مَدْعُوٌّ | مَرْمِيٌّ |
 | Verbal noun | دُعَاءٌ | رَمْيٌ |
 
-The doer is a **short-yāʾ noun** (Book 4): دَاعٍ in rafʿ and jarr, دَاعِيًا in naṣb. The verbal noun on فُعَالٌ / فِعَالٌ turns the weak letter into hamzah after the alif (Rule 4): دُعَاءٌ، لِقَاءٌ (Kahf 105, 110)، جَزَاءٌ (Kahf 88, 106).
+The doer is a **short-yāʾ noun** (Book 4): دَاعٍ in rafʿ and jarr, دَاعِيًا in naṣb. The verbal noun on فُعَالٌ / فِعَالٌ / فَعَالٌ turns the weak letter into hamzah after the alif (Rule 4): دُعَاءٌ، لِقَاءٌ (Kahf 105, 110)، جَزَاءٌ (Kahf 88, 106).
 
 ## Defective verbs in the other families
 
@@ -173,11 +173,11 @@ A handful of very common nouns show only **two** root letters in the singular. T
 | Noun | Hidden letter | Where it shows |
 |---|---|---|
 | اِسْمٌ *name* | و (س م و) | أَسْمَاءٌ، سَمَّى |
-| اِبْنٌ *son* | و (ب ن و) | بَنُونَ، أَبْنَاءٌ |
-| يَدٌ *hand* | ي (ي د ي) | أَيْدٍ، يَدَيْهِ |
+| اِبْنٌ *son* | و (ب ن و) | بُنُوَّةٌ *sonship*; as a hamzah in أَبْنَاءٌ (Rule 4) |
+| يَدٌ *hand* | ي (ي د ي) | الْأَيْدِي |
 | دَمٌ *blood* | و / ي | دِمَاءٌ |
 | أَبٌ، أَخٌ *father, brother* | و | أَبَوَانِ، أَبُوهُ، إِخْوَةٌ |
-| سَنَةٌ *year* | و / ه | سَنَوَاتٌ، سِنِينَ (Kahf 11, 25) |
+| سَنَةٌ *year* | و / ه | سَنَوَاتٌ (in سِنِينَ, Kahf 11 and 25, the yāʾ is the plural ending) |
 | شَفَةٌ *lip* | ه | شِفَاهٌ |
 
 ## The detective's method for missing letters
@@ -193,7 +193,7 @@ When a word seems to have only two root letters, ask these questions:
 | A past ending in ـَا / ـَى (دَعَا، أَتَى، سَوَّى) | defective | look at ـتُ form: دَعَوْتُ، أَتَيْتُ | آتَى → أ ت ي |
 | A shaddah on the last root letter (مَدَّ، يَضِلُّ) | doubled | split it: م د د، ض ل ل | يُرَدُّ → ر د د |
 | A single letter (قِ، فِ، رَ) | doubly weak or رَأَى | rebuild from the present | قِنَا → و ق ي |
-| A doubled tāʾ in Family VIII (اِتَّخَذَ، اِتَّقَى) | first letter و / ء merged | try و or ء | اتَّخَذَ → أ خ ذ |
+| A doubled tāʾ in Family VIII (اِتَّخَذَ، اِتَّقَى) | first letter و / ء merged, or a root that begins with ت (اِتَّبَعَ) | try و, ء or ت | اتَّخَذَ → أ خ ذ |
 | An unexpected hamzah (قَائِلٌ، دُعَاءٌ) | a weak letter in disguise | look at the verb | قَائِلٌ → ق و ل |
 
 :::tip The most frequent weak verbs of the Qurʾān

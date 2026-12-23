@@ -39,8 +39,8 @@ To decide whether مَا is relative, try replacing it with الَّذِي or *t
 | Use | Clue | Example |
 |---|---|---|
 | Condition: *if* | puts two verbs in jazm | {q:18:20|إن يظهروا عليكم يرجموكم} |
-| Negation: *not* | usually followed by إِلَّا | {q:18:5|إن يقولون إلا كذبا} |
-| Lightened إِنَّ: *indeed* | followed by لَـ in the khabar | إِنْ كُلُّ نَفْسٍ لَمَّا عَلَيْهَا حَافِظٌ |
+| Negation: *not* | usually followed by إِلَّا, or by لَمَّا with the same meaning (86:4) | {q:18:5|إن يقولون إلا كذبا} |
+| Lightened إِنَّ: *indeed* | followed by لَـ in the khabar | {q:2:143|وإن كانت لكبيرة} |
 | Extra after مَا | rare | |
 
 ## The faces of أَنْ
@@ -88,10 +88,10 @@ Book 5 studies these with the other conditional words.
 
 | Kind | Vowel | Effect | Example |
 |---|---|---|---|
-| Ḥarf of jarr: *for, belonging to* | kasrah (fatḥah before pronouns) | jarr | {q:18:32|جعلنا لأحدهما جنتين} |
+| Ḥarf of jarr: *for, belonging to* | kasrah (fatḥah before pronouns, except in لِي) | jarr | {q:18:32|جعلنا لأحدهما جنتين} |
 | Purpose: *in order to* | kasrah | naṣb on the verb | {q:18:7|لنبلوهم} |
 | Denial (after كَانَ negated): *would not* | kasrah | naṣb | مَا كَانَ اللّٰهُ لِيُعَذِّبَهُمْ |
-| Command: *let…* | kasrah; sukūn after وَ / فَـ | jazm | {q:18:29|فليؤمن} |
+| Command: *let…* | kasrah; sukūn after وَ / فَـ and often after ثُمَّ | jazm | {q:18:29|فليؤمن} |
 | Emphasis (in the khabar of إِنَّ; at the start) | fatḥah | none | {q:18:8|لجاعلون} |
 | Answer of an oath | fatḥah | none | {q:18:36|لأجدن} |
 | Answer of لَوْ / لَوْلَا | fatḥah | none | {q:18:18|لوليت} |

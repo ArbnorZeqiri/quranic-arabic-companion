@@ -77,7 +77,7 @@ That last word shows something important: **not every word shows its status with
 
 ## When the sign cannot be seen
 
-Some isms end in a letter that cannot carry a vowel comfortably, such as an alif: هُدًى *guidance*, مُوسَى *Mūsā*. The status is still there, but it is **implied** (مُقَدَّرٌ) rather than visible. In {q:2:2|هدى للمتقين}, the word هُدًى is marfūʿ, but you cannot see a ḍammah on it. You know its status from its job. Book 4 treats these words in detail.
+Some isms end in a letter that cannot carry a vowel comfortably, such as an alif: هُدًى *guidance*, مُوسَى *Mūsā*. The status is still there, but it is **implied** (مُقَدَّرٌ) rather than visible. In {q:18:55|إذ جاءهم الهدى} *when guidance came to them*, the word الْهُدَى is marfūʿ, but you cannot see a ḍammah on it. You know its status from its job: it is the doer. Book 4 treats these words in detail.
 
 Similarly, the **non-flexible** isms (Chapter 5), such as هُوَ، هٰذَا، الَّذِي, never change their endings. They still *occupy* a position of rafʿ, naṣb or jarr, and grammarians say they are "in the place of" that status (فِي مَحَلِّ رَفْعٍ, *in the place of rafʿ*).
 

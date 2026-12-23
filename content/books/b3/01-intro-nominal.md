@@ -6,7 +6,7 @@
 
 Grammarians define a sentence (جُمْلَةٌ, also كَلَامٌ) as words that give a **complete, beneficial meaning** (مُفِيدٌ): the listener can rest (يَحْسُنُ السُّكُوتُ عَلَيْهِ) after hearing it. *The Book of Allah* is not a sentence; *the Book of Allah is true* is.
 
-Every sentence has a **backbone** of two parts, called the *supported* and the *support* (الْمُسْنَدُ إِلَيْهِ وَالْمُسْنَدُ): something is spoken about, and something is said about it. In a nominal sentence they are the **mubtadaʾ** and **khabar**; in a verbal sentence, the **doer** and the **verb**. Everything else in a sentence is an addition to this backbone.
+Every sentence has a **backbone** of two parts, called the *support* and the *supported* (الْمُسْنَدُ إِلَيْهِ وَالْمُسْنَدُ): something is spoken about, and something is said about it. In a nominal sentence they are the **mubtadaʾ** and **khabar**; in a verbal sentence, the **doer** and the **verb**. Everything else in a sentence is an addition to this backbone.
 
 | Sentence | Spoken about | Said about it |
 |---|---|---|
@@ -51,7 +51,7 @@ The khabar is what is said about the mubtadaʾ. It completes the meaning and is 
 
 ### 1. A single word (خَبَرٌ مُفْرَدٌ)
 
-"Single" here means *not a sentence*: it may be a dual or plural word, or a fragment such as an iḍāfah. It agrees with the mubtadaʾ in **number and gender** (if it is a describing word).
+"Single" here means *not a sentence*: it may be a dual or plural word, or a fragment such as an iḍāfah. It agrees with the mubtadaʾ in **number and gender** (if it is a describing word). A comparative such as أَعْلَمُ stays masculine singular.
 
 EX: اللّٰهُ غَفُورٌ رَحِيمٌ | ghafūrun raḥīmun | Allah is forgiving, merciful: two khabars
 EX: {q:49:10|إنما المؤمنون إخوة} | ikhwatun | the believers are but brothers
@@ -59,7 +59,7 @@ EX: {q:18:21|ربهم أعلم بهم} | aʿlamu | their Lord knows best about t
 
 ### 2. A sentence (خَبَرٌ جُمْلَةٌ)
 
-The khabar can itself be a full sentence, nominal or verbal. It must then contain a **link** (رَابِطٌ), usually a pronoun, pointing back to the mubtadaʾ.
+The khabar can itself be a full sentence, nominal or verbal. It must then contain a **link** (رَابِطٌ), usually a pronoun, pointing back to the mubtadaʾ. (No link is needed when the sentence says what the mubtadaʾ itself is, as after the pronoun of the matter: Book 4.)
 
 EX: اللّٰهُ يَعْلَمُ | Allāhu yaʿlamu | Allah knows: the khabar is the verbal sentence يَعْلَمُ, whose hidden doer هُوَ links back
 EX: {q:2:255|الله لا إله إلا هو} | lā ilāha illā huwa | Allah: there is no god but He (the pronoun هُوَ links back)
@@ -83,7 +83,7 @@ Grammarians explain that a semi-sentence khabar is attached to an understood wor
 
 The normal order is mubtadaʾ first. The khabar **must** come first when:
 
-1. The mubtadaʾ is **indefinite** and the khabar is a semi-sentence: لَهُمْ أَجْرٌ, فِي الدَّارِ رَجُلٌ.
+1. The mubtadaʾ is **indefinite**, with nothing else to justify it (see the list above), and the khabar is a semi-sentence: لَهُمْ أَجْرٌ, فِي الدَّارِ رَجُلٌ.
 2. The khabar is a **question word**: أَيْنَ الْكِتَابُ؟ *where is the book?*; كَيْفَ حَالُكَ؟
 3. The mubtadaʾ contains a pronoun referring to something in the khabar: فِي الدَّارِ صَاحِبُهَا *in the house is its owner*.
 
@@ -107,19 +107,19 @@ Without هُمْ, أُولٰئِكَ الْمُفْلِحُونَ could be read 
 
 ## The negating لَا of the whole kind (لَا النَّافِيَةُ لِلْجِنْسِ)
 
-A special لَا denies an entire category. The ism after it is **manṣūb without tanwīn** (fixed on fatḥah), and the khabar is marfūʿ or a semi-sentence.
+A special لَا denies an entire category. When the ism after it is a single word, it is **fixed on fatḥah**, in the place of naṣb, and the khabar is marfūʿ or a semi-sentence.
 
 EX: {q:2:2|لا ريب فيه} | lā rayba fīhi | there is no doubt whatsoever in it
 EX: {q:2:255|لا إله إلا هو} | lā ilāha | there is no god at all except Him
 EX: {q:18:21|لا ريب فيها} | lā rayba fīhā | there is no doubt about it (the Hour; Kahf 21)
 EX: {q:18:27|لا مبدل لكلماته} | lā mubaddila | no one can change His words (Kahf 27)
 
-Compare لَا رَيْبٌ فِيهِ (with tanwīn), which would merely deny *a* doubt; لَا رَيْبَ denies *all* doubt of any kind.
+Compare لَا رَيْبٌ فِيهِ (with tanwīn), which could also mean only that *one* doubt is denied; لَا رَيْبَ always denies *all* doubt of any kind.
 
 :::summary Chapter summary
 - **Mubtadaʾ**: marfūʿ, normally definite; indefinite only when informative (fronted semi-sentence khabar, after negation or question, described, muḍāf, prayer).
 - **Khabar**: marfūʿ; a single word, a **sentence** (with a link back) or a **semi-sentence**.
-- The khabar **must** come first after an indefinite mubtadaʾ with a semi-sentence khabar, and when it is a question word.
+- The khabar **must** come first when it is a semi-sentence and the mubtadaʾ is a bare indefinite word, and when it is a question word.
 - **Separating pronoun** between two definites: *it is X who…*
 - **لَا** of the whole kind: ism fixed on fatḥah, denying an entire category.
 :::

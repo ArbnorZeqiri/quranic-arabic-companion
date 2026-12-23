@@ -45,7 +45,7 @@ A verbal sentence begins with a verb. Its essential parts are the **verb** (فِ
 | Doer | rafʿ | اللّٰهُ *Allah* |
 | Object | naṣb | الْإِنْسَانَ *mankind* |
 
-The normal order is **verb – doer – object**, but because status shows each word's role, the order can change for emphasis: إِيَّاكَ نَعْبُدُ puts the object first.
+The normal order is **verb – doer – object**, but because status shows each word's role, the order can change for emphasis: إِيَّاكَ نَعْبُدُ puts the object first. The sentence is still verbal: a fronted object does not change its type.
 
 ### The doer can be inside the verb
 

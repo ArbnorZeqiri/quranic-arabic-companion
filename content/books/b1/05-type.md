@@ -26,7 +26,7 @@ A partly flexible ism has two restrictions:
 | Jarr | إِبْرَاهِيمَ | مُحَمَّدٍ |
 
 EX: {q:2:127|وإذ يرفع إبراهيم القواعد} | wa idh yarfaʿu Ibrāhīmu | and when Ibrāhīm was raising the foundations: rafʿ, ـُ
-EX: صُحُفِ إِبْرَاهِيمَ وَمُوسَى | ṣuḥufi Ibrāhīma | the scriptures of Ibrāhīm: jarr, yet with fatḥah
+EX: صُحُفِ إِبْرَاهِيمَ وَمُوسَى | ṣuḥufi Ibrāhīma wa-Mūsā | the scriptures of Ibrāhīm and Mūsā: إِبْرَاهِيمَ is in jarr, yet with fatḥah
 
 :::rule The great exception
 A partly flexible word **returns to kasrah** in jarr when it has **الْ** or when it is the **first word of an iḍāfah**. Compare فِي مَسَاجِدَ *in mosques* with فِي الْمَسَاجِدِ *in the mosques* and فِي مَسَاجِدِ اللّٰهِ *in the mosques of Allah*.
@@ -47,7 +47,7 @@ They fall into two broad groups: **names** with a certain feature, and **descrip
 | Compound names | بَعْلَبَكُّ |
 | On the pattern فُعَلُ | عُمَرُ |
 
-Short non-Arab names of three letters with a sukūn in the middle are flexible: نُوحٌ، لُوطٌ، هُودٌ.
+Short non-Arab names of three letters with a sukūn in the middle are flexible: نُوحٌ، لُوطٌ.
 
 **B. Descriptions and plurals:**
 
@@ -80,7 +80,7 @@ The main groups of non-flexible isms:
 | Relative words (Book 5) | الَّذِي، الَّتِي، الَّذِينَ، مَنْ، مَا |
 | Many question words | مَنْ، مَا، كَيْفَ، أَيْنَ، مَتَى |
 | Some time and place words | إِذْ، إِذَا، حَيْثُ، الْآنَ، لَدُنْ، أَمْسِ |
-| Some numbers | أَحَدَ عَشَرَ (eleven) to تِسْعَةَ عَشَرَ |
+| Some numbers | أَحَدَ عَشَرَ (eleven) to تِسْعَةَ عَشَرَ, except the first part of twelve |
 
 EX: {q:112:1|قل هو الله أحد} | qul huwa Allāhu aḥad | Say: He is Allah, One. هُوَ is in the place of rafʿ (a subject)
 EX: {q:18:4|وينذر الذين قالوا} | wa yundhira alladhīna qālū | and to warn those who said: الَّذِينَ is in the place of naṣb (the object)

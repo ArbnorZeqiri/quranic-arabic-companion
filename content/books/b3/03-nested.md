@@ -44,7 +44,7 @@ The sentence after قَالَ is never translated with *that* in Arabic; it is q
 
 ### 5. As a muḍāf ilayhi (jarr)
 
-After certain time words that are always owned by a sentence: **إِذْ** *when (past)*, **إِذَا** *when (future)*, **حِينَ** *at the time when*, **يَوْمَ** *on the day when*, **حَيْثُ** *where*.
+After certain time and place words. **إِذْ** *when (past)*, **إِذَا** *when (future)* and **حَيْثُ** *where* are always owned by a sentence. **حِينَ** *at the time when* and **يَوْمَ** *on the day when* can be owned by a sentence or by a noun.
 
 EX: {q:18:10|إذ أوى الفتية إلى الكهف} | the sentence أَوَى الْفِتْيَةُ… is owned by إِذْ (Kahf 10)
 EX: {q:18:14|إذ قاموا} | *when they stood* (Kahf 14)
@@ -57,7 +57,7 @@ EX: {q:65:3|ومن يتوكل على الله فهو حسبه} | the sentence ف
 
 ### 7. As a follower of a word with a position
 
-A sentence joined by وَ to a sentence that has a position takes the same position: in {q:18:28|يدعون ربهم بالغداة والعشي يريدون وجهه} both verbal sentences relate to الَّذِينَ.
+A sentence joined by وَ to a sentence that has a position takes the same position: in {q:18:31|يحلون فيها من أساور من ذهب ويلبسون ثيابا خضرا} the sentence وَيَلْبَسُونَ… shares the position of يُحَلَّوْنَ….
 
 ## Sentences that have no position
 
@@ -80,7 +80,7 @@ Knowing whether a sentence has a position tells you **what it is attached to**, 
 
 ## Where does a semi-sentence attach? (التَّعَلُّقُ)
 
-Every jārr-majrūr and every time/place word must attach (يَتَعَلَّقُ) to a word that carries a verbal meaning: a verb, a doer or done-to noun, a maṣdar, or (when none is present) an understood word such as كَائِنٌ *existing*.
+Every jārr-majrūr (unless its particle is extra) and every time/place word must attach (يَتَعَلَّقُ) to a word that carries a verbal meaning: a verb, a doer or done-to noun, a maṣdar, or (when none is present) an understood word such as كَائِنٌ *existing*.
 
 | Phrase | Attaches to | Meaning |
 |---|---|---|

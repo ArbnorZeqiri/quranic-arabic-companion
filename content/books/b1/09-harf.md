@@ -45,7 +45,7 @@ Six particles come before a nominal sentence. The ism after them becomes **man�
 **Before**: اللّٰهُ غَفُورٌ *Allah is forgiving*. **After**: إِنَّ اللّٰهَ غَفُورٌ *indeed Allah is forgiving*. Only the first word changes, from rafʿ to naṣb. The second stays rafʿ.
 :::
 
-These particles are the subject of a full chapter in Book 3. For now, recognise them and remember: **the word after them is manṣūb**.
+These particles are the subject of a full chapter in Book 3. For now, recognise them and remember: **their ism is manṣūb**, even when another part of the sentence comes between, as in {q:18:2|أن لهم أجرا حسنا}.
 
 ## Particles that affect verbs
 
@@ -54,7 +54,7 @@ Some particles act only on the present-tense verb (Chapter 10):
 | Particle | Effect on the present verb | Meaning |
 |---|---|---|
 | أَنْ | naṣb | that, to |
-| لَنْ | naṣb | will never |
+| لَنْ | naṣb | will not, will never |
 | كَيْ / لِكَيْ | naṣb | so that |
 | لِـ (of purpose) | naṣb | in order to, so that |
 | لَمْ | jazm | did not |
@@ -69,7 +69,7 @@ EX: {q:18:14|لن ندعو من دونه إلها} | lan nadʿuwa | we will neve
 
 ## Particles that change meaning only
 
-These particles change the meaning of a sentence but cause no change in endings.
+These particles change the meaning of a sentence and most of them cause no change in endings. (لَمْ and لَنْ do, as you saw above, and so does لَيْسَ, which Book 5 explains.)
 
 ### Joining particles (حُرُوفُ الْعَطْفِ)
 
@@ -91,7 +91,7 @@ EX: {q:18:2|ويبشر المؤمنين} | wa yubashshira | and to give good new
 
 ### Negation particles
 
-مَا *not* (often with past or nominal sentences), لَا *no, not*, إِنْ *not* (when followed by إِلَّا), لَمْ *did not*, لَنْ *will never*, لَيْسَ *is not* (actually a verb; Book 5).
+مَا *not* (often with past or nominal sentences), لَا *no, not*, إِنْ *not* (usually followed by إِلَّا), لَمْ *did not*, لَنْ *will never*, لَيْسَ *is not* (actually a verb; Book 5).
 
 ### Question particles
 
@@ -101,7 +101,7 @@ EX: {q:18:2|ويبشر المؤمنين} | wa yubashshira | and to give good new
 
 | Particle | Use |
 |---|---|
-| قَدْ | before a past verb: certainty, *has/had indeed*; before a present verb: *sometimes, may* |
+| قَدْ | before a past verb: certainty, *has/had indeed*; before a present verb: *sometimes, may*, but certainty when it speaks of what Allah knows |
 | سَـ / سَوْفَ | *will* (future), before a present verb |
 | يَا | calling: *O…* |
 | إِلَّا | except; after negation: *only* |
@@ -113,7 +113,7 @@ EX: {q:18:2|ويبشر المؤمنين} | wa yubashshira | and to give good new
 
 :::summary Chapter summary
 - **Jarr particles** (بِـ، لِـ، كَـ، فِي، مِنْ، إِلَى، عَلَى، عَنْ، حَتَّى…) put the next ism in **jarr**.
-- **إِنَّ and its sisters** (إِنَّ، أَنَّ، كَأَنَّ، لٰكِنَّ، لَيْتَ، لَعَلَّ) put the next ism in **naṣb**.
+- **إِنَّ and its sisters** (إِنَّ، أَنَّ، كَأَنَّ، لٰكِنَّ، لَيْتَ، لَعَلَّ) put their ism in **naṣb**.
 - **Verb particles**: أَنْ، لَنْ، كَيْ، لِـ (purpose) → naṣb; لَمْ، لَمَّا، لِـ (command)، لَا (prohibition)، إِنْ → jazm.
 - **Joining particles** make the joined word copy the status of the first.
 :::
