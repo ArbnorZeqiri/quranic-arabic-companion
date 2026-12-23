@@ -2,9 +2,10 @@
 
 ## Quran text
 
-- File: `content/quran/18-al-kahf.json`, a verbatim copy of `dist/chapters/18.json` from the npm package `quran-json@3.1.2` (King Fahd Complex Uthmani text, riwāyah of Ḥafṣ, via QuranEnc).
+- Files: `content/quran/<number>-<name>.json`, verbatim copies of `dist/chapters/<number>.json` from the npm package `quran-json@3.1.2` (King Fahd Complex Uthmani text, riwāyah of Ḥafṣ, via QuranEnc).
+- Stored today: Sūrat al-Kahf and the 50 other sūrahs that the books quote. The app loads only al-Kahf so far.
 - Protected by `content/quran/SHA256SUMS` and `scripts/verify-quran.mjs`.
-- More sūrahs are added the same way: copy the file unchanged, record its checksum, never edit it.
+- More sūrahs are added the same way: copy the file unchanged, record its checksum, never edit it. `npm run verify:quran` fails if a file has no checksum, or if its number, name or āyah numbering is wrong.
 - **Encoding note.** The source uses U+0657, U+065E and U+0656 for open fatḥatān, ḍammatān and kasratān. Amiri Quran draws U+08F0, U+08F1 and U+08F2 instead, so `forDisplay()` maps them at render time.
 
 ## Book sources (`content/books/b1` … `b6`)
