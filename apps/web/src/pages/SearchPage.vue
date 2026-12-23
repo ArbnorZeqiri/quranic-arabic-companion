@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, useTemplateRef, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 import QuranText from '@/components/QuranText.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
 import SearchGroup from '@/components/search/SearchGroup.vue'
@@ -99,6 +99,9 @@ function save() {
 watch([summary, () => route.query.q], () => {
   if (query.value === saved) announced.value = summary.value
 })
+// A new address cancels a click on a link that is still loading. So stop when someone leaves, not
+// only when the page is gone.
+onBeforeRouteLeave(() => window.clearTimeout(timer))
 onBeforeUnmount(() => window.clearTimeout(timer))
 
 const summaryLine = useTemplateRef<HTMLElement>('summaryLine')
@@ -229,8 +232,8 @@ const EXAMPLES = {
           <dt>In Arabic</dt>
           <dd>
             With or without vowel marks. The forms of alif count as one letter, and so do
-            <span class="ar-inline" lang="ar">ى</span> and <span class="ar-inline" lang="ar">ي</span>, and
-            <span class="ar-inline" lang="ar">ة</span> and <span class="ar-inline" lang="ar">ه</span>. Āyāt of other
+            <span class="ar-inline" lang="ar" dir="rtl">ى</span> and <span class="ar-inline" lang="ar" dir="rtl">ي</span>, and
+            <span class="ar-inline" lang="ar" dir="rtl">ة</span> and <span class="ar-inline" lang="ar" dir="rtl">ه</span>. Āyāt of other
             sūrahs are found only if a book quotes them.
           </dd>
           <dd class="examples">

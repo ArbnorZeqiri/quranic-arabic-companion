@@ -70,5 +70,10 @@ async function openPage(request) {
   const saved = await caches.match(nameOf('index.html'))
   if (!saved) return network
   const patience = new Promise((resolve) => setTimeout(resolve, PATIENCE, saved))
-  return Promise.race([network.catch(() => saved), patience])
+  // From 500 on, the server itself has a problem. A page that doesn't exist is a 404.
+  const answer = network.then(
+    (response) => (response.status >= 500 ? saved : response),
+    () => saved,
+  )
+  return Promise.race([answer, patience])
 }
