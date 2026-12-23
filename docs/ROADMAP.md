@@ -17,9 +17,9 @@ Goal: a learner can study all six books on a phone, offline, and open any āyah 
 
 Every merge publishes, so each release is useful by itself. All of them work at 390px without sideways scrolling and by keyboard, and show Arabic right to left.
 
-1. [x] **Read Book 1.** Content schema (`apps/web/src/content/schema.ts`), converter from `content/books/**.md` to typed JSON with the same custom syntax as the PDFs, router (`/`, `/books/:book`, `/books/:book/:chapter`), and a reader with contents, sections, rule boxes, example tables, āyah blocks, and previous and next links. Books 2–6 stay available as PDFs.
+1. [x] **Read Book 1.** Content schema (`apps/web/src/content/schema.ts`), converter from `content/books/**.md` to typed JSON with the same custom syntax as the PDFs, router (`/`, `/books/:book`, `/books/:book/:chapter`), and a reader with contents, sections, rule boxes, example tables, āyah blocks, and previous and next links.
 2. [ ] **Explore al-Kahf 1–10.** A page for each āyah (`/kahf/:ayah`) with a card for every word, converted from Book 1, and a link to the chapter that explains it. Roots and verb families are added where Book 2 gives them. Extend `verify-quran.mjs` to the new data.
-3. [ ] **Read Books 2–6** in the same reader, with links between chapters.
+3. [x] **Read Books 2–6** in the same reader, with links between chapters: “see Chapter 6” opens that chapter, and the end of a book leads to the next one.
 4. [ ] **Keep my place.** Continue where you stopped and mark chapters as read, stored on the device.
 5. [ ] **Text size and dark mode.** Arabic and English sizes change separately.
 6. [ ] **Offline.** Installable, with every chapter readable without a connection.
