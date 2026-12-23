@@ -51,6 +51,35 @@ function splitText(text: string, chapters?: ChapterNumbers): Inline[] {
     .filter((part) => part !== '')
 }
 
+const isComma = (node: Inline) => typeof node === 'object' && node.type === 'arabic' && /^[،؛]$/.test(node.text)
+
+/** Arabic, or bold or italic text with nothing but Arabic in it. */
+function isArabic(node: Inline): boolean {
+  if (typeof node === 'string' || isComma(node)) return false
+  return 'content' in node ? node.type !== 'chapter-link' && node.content.every(isArabic) : true
+}
+
+/**
+ * Bold words cut an Arabic phrase in pieces. This puts the pieces in one node, with the spaces
+ * and commas between them, so that the page can show the whole phrase from right to left.
+ */
+function joinPhrases(nodes: Inline[]): Inline[] {
+  const result: Inline[] = []
+  for (let first = 0; first < nodes.length; ) {
+    let last = first
+    if (isArabic(nodes[first]!)) {
+      for (let i = first + 1; i < nodes.length; i++) {
+        const node = nodes[i]!
+        if (isArabic(node)) last = i
+        else if (!isComma(node) && !(typeof node === 'string' && /^\s+$/.test(node))) break
+      }
+    }
+    result.push(last > first ? { type: 'phrase', content: nodes.slice(first, last + 1) } : nodes[first]!)
+    first = last + 1
+  }
+  return result
+}
+
 /** Splits on `separator`, but not inside {braces}: a quote contains `|` too. */
 export function splitOutsideBraces(text: string, separator: string): string[] {
   const parts: string[] = []
@@ -97,7 +126,7 @@ export function parseInline(source: string, quran: QuranText, chapters?: Chapter
         if (end === mark || (end === '*' && (next === '*' || next === undefined || /\s/.test(next)))) {
           flush()
           position += end.length
-          return nodes
+          return joinPhrases(nodes)
         }
         if (next === undefined || /\s/.test(next)) {
           // A star after a word, as in "masc.*", refers to a footnote. It opens nothing.
@@ -127,7 +156,7 @@ export function parseInline(source: string, quran: QuranText, chapters?: Chapter
     }
     if (end) throw new Error(`"${end}" is never closed`)
     flush()
-    return nodes
+    return joinPhrases(nodes)
   }
 
   return parseUntil('')
