@@ -1,6 +1,7 @@
 import { createRouter, type RouteLocationNormalized, type Router, type RouterHistory } from 'vue-router'
-import { bookTitle, chapterTitle } from '@/content/pages'
+import { ayahTitle, bookTitle, chapterTitle, KAHF_PATH } from '@/content/pages'
 import type { Book, Chapter } from '@/content/schema'
+import type { AyahPageData, KahfPart } from '@/lib/kahf'
 import HomePage from '@/pages/HomePage.vue'
 
 // `meta` is the router's place for extra data about a page. This adds our fields to its type.
@@ -9,12 +10,16 @@ declare module 'vue-router' {
     title?: string
     book?: Book
     chapter?: Chapter
+    kahfParts?: KahfPart[]
+    ayah?: AyahPageData
   }
 }
 
 // `import()` inside a function puts the page in its own file, fetched on the first visit.
 const BookPage = () => import('@/pages/BookPage.vue')
 const ChapterPage = () => import('@/pages/ChapterPage.vue')
+const KahfPage = () => import('@/pages/KahfPage.vue')
+const AyahPage = () => import('@/pages/AyahPage.vue')
 
 /**
  * Both parameters are here so that the tests can run without a browser. `follow` adds its own
@@ -39,6 +44,19 @@ export function createAppRouter(history: RouterHistory, follow?: (router: Router
         props: (to) => ({ book: to.meta.book, chapter: to.meta.chapter }),
       },
       {
+        path: KAHF_PATH,
+        name: 'kahf',
+        component: KahfPage,
+        props: (to) => ({ parts: to.meta.kahfParts }),
+        meta: { title: 'Sūrat al-Kahf, āyah by āyah' },
+      },
+      {
+        path: `${KAHF_PATH}/:ayah([1-9]\\d*)`,
+        name: 'ayah',
+        component: AyahPage,
+        props: (to) => ({ data: to.meta.ayah }),
+      },
+      {
         path: '/:path(.*)*',
         name: 'not-found',
         component: () => import('@/pages/NotFoundPage.vue'),
@@ -59,6 +77,20 @@ export function createAppRouter(history: RouterHistory, follow?: (router: Router
   // Load the text before the page opens, so a page is complete as soon as it shows and a
   // link to a section finds it. The page's code loads at the same time, not afterwards.
   router.beforeEach(async (to) => {
+    if (to.name === 'kahf') {
+      const { kahfParts } = await import('@/lib/kahf')
+      to.meta.kahfParts = kahfParts()
+      return
+    }
+    if (to.name === 'ayah') {
+      const number = Number(to.params.ayah)
+      const { loadAyah } = await import('@/lib/kahf')
+      const [ayah] = await Promise.all([loadAyah(number), AyahPage()])
+      if (!ayah) return notFound(to)
+      to.meta.ayah = ayah
+      to.meta.title = ayahTitle(number)
+      return
+    }
     if (to.name !== 'book' && to.name !== 'chapter') return
 
     const { findBook, loadChapter } = await import('@/lib/books')

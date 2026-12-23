@@ -3,7 +3,7 @@
 ## Quran text
 
 - Files: `content/quran/<number>-<name>.json`, verbatim copies of `dist/chapters/<number>.json` from the npm package `quran-json@3.1.2` (King Fahd Complex Uthmani text, riwāyah of Ḥafṣ, via QuranEnc).
-- Stored today: Sūrat al-Kahf and the 50 other sūrahs that the books quote. The app loads al-Kahf at once, and any other sūrah when a page quotes it.
+- Stored today: Sūrat al-Kahf and the 50 other sūrahs that the books quote. Al-Kahf loads with the app, the others when a page quotes them.
 - Protected by `content/quran/SHA256SUMS` and `scripts/verify-quran.mjs`.
 - More sūrahs are added the same way: copy the file unchanged, record its checksum, never edit it. `npm run verify:quran` fails if a file has no checksum, if its number or āyah numbering is wrong, or if the books quote a sūrah that is not stored.
 - **Encoding note.** The source uses U+0657, U+065E and U+0656 for open fatḥatān, ḍammatān and kasratān. Amiri Quran draws U+08F0, U+08F1 and U+08F2 instead, so `forDisplay()` maps them at render time.
@@ -56,7 +56,9 @@ interface WordPart {
 }
 ```
 
-Converting the Kahf chapters of the six books is a Stage 1 task. They cover all 110 āyāt, but not every word:
+This file is only used on the landing page. The pages of the āyāt (`/kahf/:ayah`) take their cards from the word tables in the Kahf chapters, so there is no second copy to keep in step. `apps/web/src/data/kahf-roots.ts` adds the roots that Book 2 states for words in āyāt 1–10, with the place where it states them.
+
+The Kahf chapters of the six books cover all 110 āyāt, but not every word:
 
 | Āyāt | Book | What it gives |
 |---|---|---|
@@ -69,7 +71,7 @@ Converting the Kahf chapters of the six books is a Stage 1 task. They cover all 
 
 A few neighbouring āyāt share one analysis (for example 89 and 90). The app shows only what the books say. A fact that they don't give, such as a root, is left out, and a word that they don't analyse is labelled as such.
 
-Every new data file must be added to `verify-quran.mjs` so its token indices are checked.
+Every new data file with token indices must be added to `verify-quran.mjs` so that they are checked. `generated/kahf.json` is not one of them: the converter makes its indices from the word tables, and stops if a row fits no word of its āyah or stands in the wrong order.
 
 ## Review states (Stage 3)
 
