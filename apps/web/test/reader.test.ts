@@ -28,6 +28,7 @@ before(async () => {
   vite = await createServer({
     root: web,
     configFile: `${web}vite.config.ts`,
+    base: '/', // the deploy workflow sets another one, and the addresses below don't have it
     logLevel: 'error',
     appType: 'custom',
     server: { middlewareMode: true, ws: false, watch: null },
