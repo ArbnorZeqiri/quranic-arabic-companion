@@ -15,7 +15,7 @@ These rules apply to Claude Code, GitHub Copilot (chat, agent mode and coding ag
 - Every Arabic word in lesson content carries **full vowel marks** (fatḥah, kasrah, ḍammah, sukūn, shaddah, tanwīn).
 - Grammatical analyses come from the books in `content/books/`. Do not invent new analyses or tafsīr. If something is missing, say so and open an issue.
 - Where the books say scholars differ, keep both views.
-- Mark any AI-generated learning content as such, and keep it out of the published app until a human has reviewed it.
+- Learning content written by AI may be published, but wherever the app shows it, it must say clearly that AI wrote it and that no teacher has checked it. The second part goes only when a person who knows Arabic grammar has checked the content and `docs/CONTENT.md` records it.
 
 ## 3. Code
 
