@@ -13,19 +13,21 @@ Each stage ships something usable and practises a different part of the stack.
 
 Goal: a learner can study all six books on a phone, offline, and open any āyah of al-Kahf to see what the books say about it.
 
+**Before publishing:** as of 23 December 2026, no person who knows Arabic grammar has checked the books. New pages that show a book's text or analyses are built and reviewed, but stay off the public site until someone has checked that book.
+
 Every merge publishes, so each release is useful by itself. All of them work at 390px without sideways scrolling and by keyboard, and show Arabic right to left.
 
-1. [ ] **Read Book 1.** Content schema (`apps/web/src/content/schema.ts`), converter from `content/books/**.md` to typed JSON, router (`/`, `/books/:book/:chapter`, `/kahf/:ayah`), and a reader with contents, sections, and previous and next links. Books 2–6 stay available as PDFs.
-2. [ ] **Explore al-Kahf 1–10.** A card for every word, converted from Book 1, with a link to the chapter that explains it. Extend `verify-quran.mjs` to the new data.
+1. [ ] **Read Book 1.** Content schema (`apps/web/src/content/schema.ts`), converter from `content/books/**.md` to typed JSON with the same custom syntax as the PDFs, router (`/`, `/books/:book/:chapter`), and a reader with contents, sections, rule boxes, example tables, āyah blocks, and previous and next links. Books 2–6 stay available as PDFs.
+2. [ ] **Explore al-Kahf 1–10.** A page for each āyah (`/kahf/:ayah`) with a card for every word, converted from Book 1, and a link to the chapter that explains it. Roots and verb families are added where Book 2 gives them. Extend `verify-quran.mjs` to the new data.
 3. [ ] **Read Books 2–6** in the same reader, with links between chapters.
 4. [ ] **Keep my place.** Continue where you stopped and mark chapters as read, stored on the device.
 5. [ ] **Text size and dark mode.** Arabic and English sizes change separately.
 6. [ ] **Offline.** Installable, with every chapter readable without a connection.
-7. [ ] **Explore al-Kahf 11–110.** Word cards, sentence tables and notes, exactly as far as the books go (see `docs/CONTENT.md`). A word that the books don't analyse says so.
+7. [ ] **Explore al-Kahf 11–110.** Word cards, sentence tables and notes, exactly as far as the books go (see `docs/CONTENT.md`). Each card links to its chapter, and a word that the books don't analyse says so. Extend `verify-quran.mjs` to the new data.
 8. [ ] **Search.** Arabic without vowel marks, by root, and in English.
 9. [ ] **Reference pages.** Pronouns, pointing words, the ten verb families, noun patterns and a glossary, from the appendices.
 
-If Stage 1 gets too big, cut from the end: reference pages first, then dark mode, then search by root.
+If Stage 1 gets too big, cut the reference pages first, then dark mode (but keep text size), then search by root.
 
 ## Stage 2: Practise (still frontend)
 

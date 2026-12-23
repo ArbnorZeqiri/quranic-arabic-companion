@@ -1,6 +1,7 @@
 /**
  * Word-by-word analysis of Sūrat al-Kahf, āyah 1, taken from Book 1,
- * chapter "Sūrat al-Kahf, Āyāt 1–10" (content/books/b1/13-kahf.md).
+ * chapter "Sūrat al-Kahf, Āyāt 1–10" (content/books/b1/13-kahf.md). The roots and
+ * the verb family come from Book 2.
  *
  * `token` is the index of the word in the muṣḥaf text split on spaces.
  * The Arabic of each word is NOT stored here: it is read from the verified

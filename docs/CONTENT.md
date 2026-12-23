@@ -47,13 +47,13 @@ Converting the Kahf chapters of the six books is a Stage 1 task. They cover all 
 | Āyāt | Book | What it gives |
 |---|---|---|
 | 1–10 | 1 | a table of every word |
-| 11–20 | 2 | a table of the verbs and derived nouns |
-| 21–31 | 3 | a table of the sentences in most āyāt, with notes |
+| 11–20 | 2 | a table of the verbs and nouns, without particles and pronouns |
+| 21–31 | 3 | a table of the sentences in every āyah, some with notes |
 | 32–59 | 4 | notes on phrases |
 | 60–82 | 5 | notes on phrases |
 | 83–110 | 6 | a table of the important words |
 
-A few neighbouring āyāt share one analysis (for example 89 and 90). The app shows what the books say and leaves out the rest: a missing root or status is never filled in.
+A few neighbouring āyāt share one analysis (for example 89 and 90). The app shows only what the books say. A fact that they don't give, such as a root, is left out, and a word that they don't analyse is labelled as such.
 
 Every new data file must be added to `verify-quran.mjs` so its token indices are checked.
 
