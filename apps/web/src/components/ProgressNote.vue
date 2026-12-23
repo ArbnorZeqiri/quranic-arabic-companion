@@ -7,10 +7,16 @@ const hasProgress = computed(() => progress.places.length > 0 || progress.read.l
 const wasReset = ref(false)
 const hasNews = computed(() => !saving.works || hasProgress.value || wasReset.value)
 
+/** What the dialog returns: the value of the button that closed it. */
+const RESET = 'reset'
 const dialog = useTemplateRef<HTMLDialogElement>('dialog')
 const note = useTemplateRef<HTMLElement>('note')
 
-async function reset() {
+// The `close` event comes after the dialog has closed and has given the keyboard focus back.
+// Before that, nothing outside the dialog can get the focus.
+async function onClose() {
+  if (dialog.value?.returnValue !== RESET) return
+  dialog.value.returnValue = '' // Escape doesn't change it, so the next time starts empty
   resetProgress()
   wasReset.value = true
   // The button that had the keyboard focus is gone now. The note says what happened.
@@ -33,7 +39,7 @@ async function reset() {
 
     <!-- `showModal()` keeps the keyboard focus inside, and Escape closes the dialog. A button in a
          form with `method="dialog"` closes it too. The first button gets the focus. -->
-    <dialog ref="dialog" aria-labelledby="reset-title">
+    <dialog ref="dialog" aria-labelledby="reset-title" @close="onClose">
       <form method="dialog">
         <h2 id="reset-title">Reset your progress?</h2>
         <p>
@@ -42,7 +48,7 @@ async function reset() {
         </p>
         <div class="actions">
           <button>Cancel</button>
-          <button @click="reset">Reset progress</button>
+          <button :value="RESET">Reset progress</button>
         </div>
       </form>
     </dialog>
