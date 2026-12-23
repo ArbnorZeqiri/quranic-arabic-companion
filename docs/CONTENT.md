@@ -71,7 +71,7 @@ Every new data file must be added to `verify-quran.mjs` so its token indices are
 
 ## Review states (Stage 3)
 
-`draft` → `reviewed` (a teacher has checked it) → `published`. AI-generated content always starts as `draft`.
+`draft` → `reviewed` (a teacher has checked it) → `published`. AI-generated content always starts as `draft`. Until this workflow exists, the rule in `AGENTS.md` applies: AI-written content may be published with the notice below.
 
 ## Written by AI, not checked by a teacher
 
