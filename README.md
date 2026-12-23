@@ -25,10 +25,11 @@ Learn the grammar of the Qurʾān one word at a time. The project has two parts:
 ## Getting started
 
 ```bash
-nvm use            # Node 22+
+nvm use            # Node 22.18+
 npm install
 npm run dev        # http://localhost:5173
-npm run build      # verifies the Quran text, type-checks and builds
+npm test           # tests the book converter
+npm run build      # verifies the Quran text, tests, type-checks and builds
 ```
 
 ## Repository layout
@@ -41,7 +42,7 @@ content/
   quran/            Verified Quran text. Read-only. See content/quran/README.md
   books/            Markdown sources of the six books
 docs/               Architecture, roadmap, content rules, agent workflow
-scripts/            verify-quran.mjs and other checks
+scripts/            the Quran check and the book converter
 .claude/            Claude Code commands and sub-agents
 .github/            CI, Pages deploy, Copilot instructions, templates
 ```
