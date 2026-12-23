@@ -2,7 +2,7 @@
 // It knows only the syntax listed in docs/CONTENT.md and stops on anything else, so a
 // mistake in a source file breaks the build instead of showing up on the page.
 import type { Block, Book, BoxKind, Chapter, ExampleRow, Inline, Section } from '../../apps/web/src/content/schema.ts'
-import { parseInline, plainText, splitOutsideBraces } from './inline.ts'
+import { parseInline, plainText, splitOutsideBraces, type ChapterNumbers } from './inline.ts'
 import { findQuote, type QuranText } from './quran.ts'
 
 export interface SourceFile {
@@ -50,16 +50,23 @@ const hasArabic = (nodes: Inline[]): boolean =>
     return 'content' in node ? hasArabic(node.content) : true
   })
 
+/** How many numbered chapters a book has. A "*" marks the ones without a number. */
+export function countChapters(files: SourceFile[]): number {
+  return files.flatMap((file) => file.text.match(/^# [^*]/gm) ?? []).length
+}
+
 class ChapterParser {
   readonly chapter: Chapter
   private readonly quran: QuranText
+  private readonly numbers: ChapterNumbers
   private readonly ids = new Set<string>()
   /** Index of the line being read, for error messages. */
   current = 0
 
-  constructor(book: number, id: string, title: Inline[], quran: QuranText) {
-    this.chapter = { book, id, title, opening: [], sections: [] }
+  constructor(id: string, title: Inline[], quran: QuranText, numbers: ChapterNumbers) {
+    this.chapter = { book: numbers.book, id, title, opening: [], sections: [] }
     this.quran = quran
+    this.numbers = numbers
   }
 
   /** The list that the next block belongs to. */
@@ -67,7 +74,7 @@ class ChapterParser {
     return this.chapter.sections.at(-1)?.blocks ?? this.chapter.opening
   }
 
-  private inline = (text: string) => parseInline(text, this.quran)
+  private inline = (text: string) => parseInline(text, this.quran, this.numbers)
 
   private uniqueId(title: Inline[]): string {
     const base = slug(plainText(title)) || 'section'
@@ -125,7 +132,7 @@ class ChapterParser {
     if (heading) {
       if (inBox) throw new Error('a heading inside a box')
       const [, marks = '', text = ''] = heading
-      const title = this.inline(text)
+      const title = parseInline(text, this.quran)
       const id = this.uniqueId(title)
       if (marks.length === 2) this.chapter.sections.push({ id, title, blocks: [] })
       else into.push({ type: 'heading', level: marks.length === 3 ? 3 : 4, id, content: title })
@@ -206,7 +213,13 @@ class ChapterParser {
   }
 }
 
-export function convertBook(meta: BookMeta, files: SourceFile[], quran: QuranText): { book: Book; chapters: Chapter[] } {
+/** `chapterCounts` holds the result of `countChapters` for every book, by book number. */
+export function convertBook(
+  meta: BookMeta,
+  files: SourceFile[],
+  quran: QuranText,
+  chapterCounts: Map<number, number>,
+): { book: Book; chapters: Chapter[] } {
   const chapters: Chapter[] = []
   let number = 0
 
@@ -222,7 +235,7 @@ export function convertBook(meta: BookMeta, files: SourceFile[], quran: QuranTex
           const title = parseInline(text, quran)
           const id = star ? unnumberedId(plainText(title)) : String(++number)
           if (chapters.some((chapter) => chapter.id === id)) throw new Error(`the book has two chapters "${id}"`)
-          parser = new ChapterParser(meta.num, id, title, quran)
+          parser = new ChapterParser(id, title, quran, { book: meta.num, counts: chapterCounts })
           chapters.push(parser.chapter)
           i++
         } else if (line === '') i++

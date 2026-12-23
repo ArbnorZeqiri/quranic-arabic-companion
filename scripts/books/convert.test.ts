@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import type { Block, Chapter, Inline, QuranRef } from '../../apps/web/src/content/schema.ts'
-import { convertBook, slug, type BookMeta } from './convert.ts'
+import { convertBook, countChapters, slug, type BookMeta, type SourceFile } from './convert.ts'
 import { parseInline, splitOutsideBraces } from './inline.ts'
 import { findQuote, type QuranText } from './quran.ts'
 
@@ -25,7 +25,11 @@ const wordsOf = ({ surah, ayah, words }: QuranRef) => {
 const asInBooks = (text: string) => text.replace(/\u0671/g, 'ا').replace(/[^\u0621-\u064A ]/g, '')
 
 const meta: BookMeta = { num: 1, title: '', short: '', subtitle: '', ar_title: '', accent: '', file: '', blurb: '' }
-const convert = (text: string) => convertBook(meta, [{ name: 'test.md', text }], quran).chapters
+/** Converts Book 1 from this text. For links there is also a Book 2, with 9 chapters. */
+function convert(text: string) {
+  const files: SourceFile[] = [{ name: 'test.md', text }]
+  return convertBook(meta, files, quran, new Map([[1, countChapters(files)], [2, 9]])).chapters
+}
 /** The blocks of a chapter that has this text and no sections. */
 const blocks = (text: string) => convert(`# Title\n\n${text}`)[0]?.opening
 const inline = (text: string) => parseInline(text, quran)
@@ -77,6 +81,52 @@ test('Arabic inside English becomes its own piece', () => {
 test('an Arabic phrase with "…" in it stays in one piece, but "→" and "/" divide it', () => {
   assert.deepEqual(inline('the pair إِنْ… إِلَّا here'), ['the pair ', { type: 'arabic', text: 'إِنْ… إِلَّا' }, ' here'])
   assert.deepEqual(inline('كَتَبَ → كِتَابٌ'), [{ type: 'arabic', text: 'كَتَبَ' }, ' → ', { type: 'arabic', text: 'كِتَابٌ' }])
+})
+
+test('a comma at the edge of an Arabic phrase belongs to the English line', () => {
+  assert.deepEqual(inline('كِتَابٌ (a book)، قَلَمٌ، بَيْتٌ، and'), [
+    { type: 'arabic', text: 'كِتَابٌ' },
+    ' (a book)',
+    { type: 'arabic', text: '،' },
+    ' ',
+    { type: 'arabic', text: 'قَلَمٌ، بَيْتٌ' },
+    { type: 'arabic', text: '،' },
+    ' and',
+  ])
+})
+
+const link = (book: number, chapter: number, text: string): Inline => ({
+  type: 'chapter-link',
+  book,
+  chapter: String(chapter),
+  content: [text],
+})
+
+test('chapter numbers in the text become links', () => {
+  const linked = (text: string) => parseInline(text, quran, { book: 1, counts: new Map([[1, 12], [2, 9]]) })
+  assert.deepEqual(linked('see Chapter 4.'), ['see ', link(1, 4, 'Chapter 4'), '.'])
+  assert.deepEqual(linked('(Chapters 11–12)'), ['(', link(1, 11, 'Chapters 11'), '–', link(1, 12, '12'), ')'])
+  assert.deepEqual(linked('Chapters 1, 2 and 4'), [
+    link(1, 1, 'Chapters 1'), ', ', link(1, 2, '2'), ' and ', link(1, 4, '4'),
+  ])
+  assert.deepEqual(linked('see Book 2, Chapter 4'), ['see ', link(2, 4, 'Book 2, Chapter 4')])
+  assert.deepEqual(linked('**Chapter 3** كِتَابٌ'), [
+    { type: 'strong', content: [link(1, 3, 'Chapter 3')] }, ' ', { type: 'arabic', text: 'كِتَابٌ' },
+  ])
+  assert.deepEqual(linked('Chapter 3, 7 words'), [link(1, 3, 'Chapter 3'), ', 7 words'])
+  for (const text of ['Book 2 explains it', 'the next chapter', 'Chapter summary']) assert.deepEqual(linked(text), [text])
+  assert.throws(() => linked('Book 2 explains it in Chapter 4'), /which book is the chapter in/)
+  assert.throws(() => linked('see Chapter 4 of Book 2'), /which book is the chapter in/)
+  assert.equal(linked('Book 2 explains it. See Chapter 4.').length, 3)
+})
+
+test('titles hold no links, because they are links themselves', () => {
+  const [chapter] = convert('# Before Chapter 1\n\n## After Chapter 1\n\n### On Chapter 1')
+  assert.deepEqual(chapter?.title, ['Before Chapter 1'])
+  assert.deepEqual(chapter?.sections[0]?.title, ['After Chapter 1'])
+  assert.deepEqual(chapter?.sections[0]?.blocks, [
+    { type: 'heading', level: 3, id: 'on-chapter-1', content: ['On Chapter 1'] },
+  ])
 })
 
 test('bold and italic can be nested, and a star after a word is only a star', () => {
@@ -146,6 +196,13 @@ test('a mistake in a source file stops the conversion and names the line', () =>
     ['a ~~word~~', /unknown syntax/],
     ['> quote', /unknown syntax/],
     ['[text](address)', /unknown syntax/],
+    // This book has one chapter, and Book 2 has nine.
+    ['see Chapter 2', /test\.md:3: there is no Chapter 2 in Book 1/],
+    ['| A |\n|---|\n| 1 |\n| Chapters 1–3 |', /test\.md:6: there is no Chapter 3 in Book 1/],
+    ['Chapter 0', /there is no Chapter 0/],
+    ['Book 2, Chapter 10', /there is no Chapter 10 in Book 2/],
+    ['Book 7, Chapter 1', /there is no Chapter 1 in Book 7/],
+    ['- a\n- Book 2 says so in Chapter 1', /test\.md:4: which book is the chapter in/],
     // A line that was wrapped by accident must not become its own block.
     ...['one', '- a', '| A |\n|---|\n| 1 |', 'EX: كِتَابٌ | a book', 'AR: كِتَابٌ || a book', 'AYAH: 18:1\nMEAN: x', '<p class="lead">x</p>'].map(
       (block): [string, RegExp] => [`${block}\ntwo`, /an empty line is missing before: two/],
@@ -156,7 +213,7 @@ test('a mistake in a source file stops the conversion and names the line', () =>
 
 test('the entry of a book in the list is filled from its meta.json', () => {
   const values = { ...meta, title: 'Title', short: 'Short', subtitle: 'Sub', ar_title: 'كِتَابٌ', accent: '#123456', file: 'a.pdf', blurb: 'One · <span class="ar">كِتَابٌ</span>' }
-  const { chapters, topics, ...book } = convertBook(values, [{ name: 'test.md', text: '# One\n\n## Part' }], quran).book
+  const { chapters, topics, ...book } = convertBook(values, [{ name: 'test.md', text: '# One\n\n## Part' }], quran, new Map()).book
   assert.deepEqual(book, { number: 1, title: 'Title', shortTitle: 'Short', subtitle: 'Sub', arabicTitle: 'كِتَابٌ', accent: '#123456', pdf: 'a.pdf' })
   assert.deepEqual(topics, [['One'], [{ type: 'arabic', text: 'كِتَابٌ' }]])
   assert.deepEqual(chapters, [{ id: '1', title: ['One'], sections: [{ id: 'part', title: ['Part'] }] }])
@@ -167,6 +224,18 @@ test('chapters are numbered as in the printed book, and sections get readable an
   assert.deepEqual(chapters.map(({ id }) => id), ['introduction', '1', '2'])
   assert.deepEqual(chapters[1]?.sections.map(({ id }) => id), ['status-raf', 'status-raf-2'])
   assert.equal(slug('Sūrat al-Kahf, Āyāt 1–10: Word by Word'), 'surat-al-kahf-ayat-1-10-word-by-word')
+})
+
+test('an Arabic phrase with bold words stays one phrase, and the English around it stays out', () => {
+  const arabic = (text: string): Inline => ({ type: 'arabic', text })
+  const bold = (text: string): Inline => ({ type: 'strong', content: [arabic(text)] })
+  assert.deepEqual(inline('see **هُوَ** كِتَابٌ، **هِيَ** (it)'), [
+    'see ', { type: 'phrase', content: [bold('هُوَ'), ' ', arabic('كِتَابٌ'), arabic('،'), ' ', bold('هِيَ')] }, ' (it)',
+  ])
+  assert.deepEqual(inline('**بَيْتٌ** (house)، **كِتَابٌ** (book)'), [
+    bold('بَيْتٌ'), ' (house)', arabic('،'), ' ', bold('كِتَابٌ'), ' (book)',
+  ])
+  assert.deepEqual(inline('is (هُوَ) كِتَابٌ'), ['is ', arabic('(هُوَ) كِتَابٌ')])
 })
 
 // The real books. Each chapter is written back as Markdown and compared with its source,
@@ -181,6 +250,8 @@ const writeInline = (nodes: Inline[]): string =>
         case 'quran': return `{q:${node.ref.surah}:${node.ref.ayah}${node.ref.words ? `:${node.ref.words.join('-')}` : ''}}`
         case 'strong': return `**${writeInline(node.content)}**`
         case 'em': return `*${writeInline(node.content)}*`
+        case 'phrase': return writeInline(node.content)
+        case 'chapter-link': return writeInline(node.content)
       }
     })
     .join('')
@@ -244,6 +315,8 @@ const CHAPTER_IDS: Record<string, string[]> = {
   b6: ['introduction', ...numbered(10), 'appendix', 'afterword'],
 }
 
+const chapterCounts = new Map(Object.values(CHAPTER_IDS).map((ids, i) => [i + 1, ids.filter((id) => /^\d/.test(id)).length]))
+
 for (const book of Object.keys(CHAPTER_IDS)) {
   const folder = `content/books/${book}`
   const files = readdirSync(join(root, folder))
@@ -251,7 +324,8 @@ for (const book of Object.keys(CHAPTER_IDS)) {
     .sort()
     .map((name) => ({ name, text: read(`${folder}/${name}`) }))
   const source = files.map((file) => file.text.replace(/\r/g, '')).join('\n')
-  const convertThis = () => convertBook(JSON.parse(read(`${folder}/meta.json`)) as BookMeta, files, quran).chapters
+  const convertThis = () =>
+    convertBook(JSON.parse(read(`${folder}/meta.json`)) as BookMeta, files, quran, chapterCounts).chapters
 
   test(`${book}: the converted book, written back as Markdown, is its source`, () => {
     const written = convertThis().map(writeChapter).join('\n\n').split('\n')
@@ -272,6 +346,18 @@ for (const book of Object.keys(CHAPTER_IDS)) {
       if (words && ref) assert.equal(consonants(words), consonants(wordsOf(ref).join('')), quote)
     })
     assert.doesNotMatch(JSON.stringify(chapters).replace(/"type":"arabic","text":"[^"]*"/g, ''), /[\u0621-\u064A]/)
+  })
+
+  test(`${book}: every chapter number in the text is a link to that chapter`, () => {
+    assert.equal(countChapters(files), chapterCounts.get(Number(book.slice(1))))
+    const links = findAll(convertThis(), 'chapter-link') as Extract<Inline, { type: 'chapter-link' }>[]
+    // In the books today, every number is a chapter of the same book. This finds each of them.
+    const numbers = [...source.replace(/^#.*$/gm, '').matchAll(/\bchapters? (\d+)(?:–(\d+))?/gi)]
+      .flatMap(([, first, last]) => (last ? [first, last] : [first]))
+    assert.deepEqual(
+      links.map((node) => `${node.book}/${node.chapter} ${writeInline(node.content).replace(/^Chapters? /, '')}`),
+      numbers.map((number) => `${book.slice(1)}/${number} ${number}`),
+    )
   })
 
   test(`${book}: the addresses of its chapters stay the same`, () => {

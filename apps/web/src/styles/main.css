@@ -210,11 +210,21 @@ a {
   font-family: 'Amiri Quran', 'Amiri', serif;
   font-style: normal;
 }
+/* When a title takes two lines, the vowel marks need room under the line above. */
+:is(h1, h2, h3):has(.ar-inline) {
+  line-height: 1.7;
+}
 
 .wrap {
   max-width: var(--page);
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+/* a match in a search result */
+mark {
+  background: color-mix(in srgb, var(--gold) 38%, transparent);
+  color: inherit;
 }
 
 .visually-hidden {

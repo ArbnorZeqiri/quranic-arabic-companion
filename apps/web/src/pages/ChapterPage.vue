@@ -6,6 +6,7 @@ import ProgressNote from '@/components/ProgressNote.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
 import { bookPath, bookTitle, chapterLabel, chapterPath, chapterTitle } from '@/content/pages'
 import type { Book, Chapter } from '@/content/schema'
+import { findBook } from '@/lib/books'
 import { isRead, markAsRead } from '@/lib/progress'
 import { useReadingPlace } from '@/lib/reading-place'
 import { repoUrl } from '@/lib/site'
@@ -23,6 +24,7 @@ const read = computed({
 const index = computed(() => book.chapters.findIndex((c) => c.id === chapter.id))
 const previous = computed(() => book.chapters[index.value - 1])
 const next = computed(() => book.chapters[index.value + 1])
+const nextBook = computed(() => findBook(book.number + 1))
 const reportUrl = computed(
   () => `${repoUrl}/issues/new?title=${encodeURIComponent(`Mistake in ${chapterTitle(book, chapter)}`)}`,
 )
@@ -38,7 +40,7 @@ const reportUrl = computed(
       <h1><InlineText :content="chapter.title" /></h1>
     </header>
 
-    <nav class="sections" aria-labelledby="sections-title">
+    <nav v-if="chapter.sections.length" class="sections" aria-labelledby="sections-title">
       <p id="sections-title">In this chapter</p>
       <ul>
         <li v-for="section in chapter.sections" :key="section.id">
@@ -74,8 +76,12 @@ const reportUrl = computed(
         <span>Next</span>
         <InlineText :content="next.title" />
       </RouterLink>
+      <RouterLink v-else-if="nextBook" class="next" :to="bookPath(nextBook.number)">
+        <span>Next book</span>
+        {{ bookTitle(nextBook) }}
+      </RouterLink>
       <RouterLink v-else class="next" :to="bookPath(book.number)">
-        <span>End of the book</span>
+        <span>End of the last book</span>
         Contents of {{ bookTitle(book) }}
       </RouterLink>
     </nav>
@@ -115,8 +121,6 @@ h1 {
   font-size: clamp(1.9rem, 4.4vw, 2.9rem);
   font-variation-settings: 'opsz' 60;
   letter-spacing: -0.01em;
-  /* room for the vowel marks of an Arabic word in the title */
-  line-height: 1.4;
   margin-block-start: 0.75rem;
 }
 
@@ -221,8 +225,9 @@ h2 {
   border: 1px solid var(--control-line);
   border-radius: 3px;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.6;
   text-decoration: none;
+  text-wrap: balance;
 }
 
 .pager a:hover {

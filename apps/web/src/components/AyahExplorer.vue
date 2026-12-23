@@ -1,34 +1,11 @@
 <script setup lang="ts">
-import { computed, ref, useTemplateRef } from 'vue'
-import { forDisplay, getWords, toArabicDigits } from '@/lib/quran'
+import { computed, ref } from 'vue'
+import WordPicker from '@/components/WordPicker.vue'
+import { KAHF_PATH } from '@/content/pages'
 import { kahf1, kahf1Meaning } from '@/data/kahf-1'
 
-const AYAH = 1
-const words = getWords(18, AYAH)
 const selected = ref(0)
-const buttons = useTemplateRef<HTMLButtonElement[]>('wordButtons')
-
 const analysis = computed(() => kahf1.find((w) => w.token === selected.value))
-
-function select(index: number, focus = false) {
-  selected.value = index
-  if (focus) buttons.value?.[index]?.focus()
-}
-
-// The āyah runs right to left, so ArrowLeft moves to the next word.
-function onKey(event: KeyboardEvent, index: number) {
-  const last = words.length - 1
-  const moves: Record<string, number> = {
-    ArrowLeft: Math.min(index + 1, last),
-    ArrowRight: Math.max(index - 1, 0),
-    Home: 0,
-    End: last,
-  }
-  const next = moves[event.key]
-  if (next === undefined) return
-  event.preventDefault()
-  select(next, true)
-}
 
 const facts = [
   ['status', 'Status'],
@@ -48,27 +25,7 @@ function kindLabel(kind: string, pronoun?: boolean) {
   <section class="explorer" aria-labelledby="explorer-title">
     <h2 id="explorer-title" class="visually-hidden">Āyah explorer: Sūrat al-Kahf, āyah 1</h2>
 
-    <div
-      class="ayah quran"
-      lang="ar"
-      dir="rtl"
-      role="toolbar"
-      aria-label="Words of Sūrat al-Kahf, āyah 1. Use the arrow keys to move between words."
-    >
-      <button
-        v-for="(word, i) in words"
-        :key="i"
-        ref="wordButtons"
-        type="button"
-        class="word"
-        :class="{ 'is-selected': i === selected }"
-        :aria-pressed="i === selected"
-        :tabindex="i === selected ? 0 : -1"
-        @click="select(i)"
-        @keydown="onKey($event, i)"
-      >{{ forDisplay(word) }}</button>
-      <span class="ayah-end" aria-hidden="true">{{ '\u06DD' + toArabicDigits(AYAH) }}</span>
-    </div>
+    <WordPicker v-model="selected" class="ayah" :ayah="1" />
 
     <p class="meaning">{{ kahf1Meaning }}</p>
     <p class="ref">
@@ -98,6 +55,8 @@ function kindLabel(kind: string, pronoun?: boolean) {
         <p class="role">{{ part.role }}</p>
       </article>
     </div>
+
+    <p class="more"><RouterLink :to="KAHF_PATH">Explore all 110 āyāt of Sūrat al-Kahf</RouterLink></p>
   </section>
 </template>
 
@@ -107,42 +66,11 @@ function kindLabel(kind: string, pronoun?: boolean) {
 }
 
 .ayah {
+  --picked: var(--gold-light);
+  --mark: var(--gold);
   /* `vw` doesn't grow with the English size as `rem` does, so it is multiplied here */
   font-size: calc(clamp(1.9rem, 4.6vw * var(--english), 3.3rem) * var(--arabic-scale));
-  line-height: 2.1;
   color: var(--on-lapis);
-  text-align: start;
-  word-spacing: 0.08em;
-}
-
-.word {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: 0;
-  padding: 0 0.12em;
-  margin: 0;
-  cursor: pointer;
-  border-radius: 0.25em;
-  background-image: linear-gradient(var(--gold), var(--gold));
-  background-repeat: no-repeat;
-  background-position: 50% 92%;
-  background-size: 0% 2px;
-  transition: color 160ms ease, background-size 200ms ease;
-}
-
-.word:hover {
-  color: var(--gold-light);
-}
-
-.word.is-selected {
-  color: var(--gold-light);
-  background-size: 80% 2px;
-}
-
-.ayah-end {
-  color: var(--gold);
-  padding-inline-start: 0.2em;
 }
 
 .meaning {
@@ -222,5 +150,10 @@ function kindLabel(kind: string, pronoun?: boolean) {
 .role {
   margin-block-start: 0.9rem;
   color: #dbe3ef;
+}
+
+.more {
+  margin-block-start: 1.5rem;
+  color: var(--paper);
 }
 </style>

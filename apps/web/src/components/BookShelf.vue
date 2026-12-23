@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import { computed, ref, useTemplateRef } from 'vue'
-import { bookPath, READABLE_BOOKS } from '@/content/pages'
+import PdfLink from '@/components/PdfLink.vue'
+import { bookPath } from '@/content/pages'
 import { books } from '@/data/books'
-import { publicUrl } from '@/lib/site'
 
 const active = ref(0)
 const tabs = useTemplateRef<HTMLButtonElement[]>('spines')
 const book = computed(() => books[active.value]!)
-const canRead = computed(() => READABLE_BOOKS.includes(book.value.number))
 
 function choose(i: number, focus = false) {
   active.value = i
@@ -74,12 +73,10 @@ function onKey(event: KeyboardEvent, i: number) {
         </div>
       </dl>
       <div class="actions">
-        <RouterLink v-if="canRead" class="btn btn-main" :to="bookPath(book.number)">
+        <RouterLink class="btn btn-main" :to="bookPath(book.number)">
           Read Book {{ book.number }}
         </RouterLink>
-        <a class="btn" :class="{ 'btn-main': !canRead }" :href="publicUrl(`books/${book.file}`)" download>
-          Download Book {{ book.number }} (PDF)
-        </a>
+        <PdfLink :file="book.file">Download Book {{ book.number }} (PDF)</PdfLink>
       </div>
     </div>
   </div>

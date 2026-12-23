@@ -1,0 +1,109 @@
+import allAyat from '@/content/generated/kahf.json'
+import { plainText } from '@/content/pages'
+import type { Block, Book, Chapter, Inline, KahfAyah } from '@/content/schema'
+import { kahfRoots, type KahfRoot } from '@/data/kahf-roots'
+import { findBook, loadChapter } from '@/lib/books'
+import { getWords } from '@/lib/quran'
+
+const ayat = allAyat as unknown as KahfAyah[]
+
+/** What each book says about its āyāt of al-Kahf. They get harder, so the books explain less. */
+const COVERAGE: Record<number, string> = {
+  1: 'every word',
+  2: 'the verbs and nouns, without particles and pronouns',
+  3: 'the sentences, not each word',
+  4: 'some of the words and phrases',
+  5: 'some of the words and phrases',
+  6: 'the important words',
+}
+
+/** The āyāt that one book explains. */
+export interface KahfPart {
+  book: Book
+  chapter: string
+  coverage: string
+  ayat: number[]
+}
+
+export function kahfParts(): KahfPart[] {
+  const parts = new Map<number, KahfPart>()
+  for (const { ayah, book: number, chapter } of ayat) {
+    let part = parts.get(number)
+    if (!part) parts.set(number, (part = { ...bookOf(number), chapter, ayat: [] }))
+    part.ayat.push(ayah)
+  }
+  return [...parts.values()]
+}
+
+/** What the word table of a book says about one word, or about one part of it. */
+export interface WordCard {
+  label: Inline[]
+  /** The other columns of the table that say something. The last one is a note. */
+  facts: { name: Inline[]; value: Inline[]; isNote: boolean }[]
+  root?: KahfRoot
+}
+
+export interface AyahPageData {
+  ayah: number
+  book: Book
+  coverage: string
+  chapter: Chapter
+  meaning: Inline[]
+  /** The āyāt that the book explains together, this one included. */
+  together: number[]
+  /** For each word its cards, or none. Missing when the book has no word table here. */
+  words?: WordCard[][]
+  /** The rest of the explanation. */
+  blocks: Block[]
+  /** What the abbreviations in the chapter's tables mean. Not every chapter has this box. */
+  guide?: Extract<Block, { type: 'box' }>
+}
+
+export async function loadAyah(ayah: number): Promise<AyahPageData | undefined> {
+  const place = ayat.find((a) => a.ayah === ayah)
+  if (!place) return
+  const chapter = await loadChapter(place.book, place.chapter)
+  if (!chapter) throw new Error(`Book ${place.book} has no chapter ${place.chapter}`)
+
+  const { section, rows } = place
+  const all = section ? chapter.sections.find((s) => s.id === section)!.blocks : chapter.opening
+  const verse = all.find((block) => block.type === 'ayah' && block.ref.surah === 18 && block.ref.ayah === ayah)
+  if (verse?.type !== 'ayah') throw new Error(`18:${ayah} is not in its chapter`)
+
+  const explanation = all.slice(...place.blocks)
+  const table = rows && explanation.filter((block) => block.type === 'table').find(({ header }) => header[0]?.[0] === 'Word')
+  return {
+    ayah,
+    ...bookOf(place.book),
+    chapter,
+    meaning: verse.meaning,
+    together: place.ayat,
+    words: table && wordCards(ayah, table, rows),
+    blocks: explanation.filter((block) => block !== table),
+    guide: chapter.opening.find((block) => block.type === 'box' && plainText(block.title) === 'How to read the tables') as
+      AyahPageData['guide'],
+  }
+}
+
+function bookOf(number: number) {
+  const book = findBook(number)
+  if (!book) throw new Error(`There is no Book ${number}`)
+  return { book, coverage: COVERAGE[number]! }
+}
+
+type Table = Extract<Block, { type: 'table' }>
+
+function wordCards(ayah: number, { header, rows }: Table, wordsOfRow: number[][]): WordCard[][] {
+  const count = getWords(18, ayah).length
+  const cards = rows.map((row): WordCard => {
+    const facts = header.map((name, i) => ({ name, value: row[i]!, isNote: i === header.length - 1 }))
+    const label = row[0]!
+    return {
+      label,
+      // The first column is the word itself, and "—" means that nothing applies.
+      facts: facts.slice(1).filter(({ value }) => !['', '—'].includes(plainText(value))),
+      root: kahfRoots.find((root) => root.ayah === ayah && root.label === plainText(label)),
+    }
+  })
+  return Array.from({ length: count }, (_, word) => cards.filter((_, i) => wordsOfRow[i]!.includes(word)))
+}
