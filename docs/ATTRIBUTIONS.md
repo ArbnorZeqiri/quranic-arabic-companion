@@ -6,7 +6,7 @@ The Uthmani text of the Qurʾān (riwāyah of Ḥafṣ) as published by the King
 
 Before publishing the app widely, re-check the current terms of QuranEnc and of quran-json, and consider whether to switch to the Tanzil Uthmani text (https://tanzil.net), which may be copied verbatim with attribution and a link to tanzil.net.
 
-The stored files also contain an English transliteration of each āyah, which quran-json takes from Tanzil (https://tanzil.net/trans/en.transliteration). Tanzil offers it for non-commercial purposes only. The app doesn't use it, and the build leaves it out.
+The stored files also contain an English transliteration of each āyah, which quran-json 3.1.2 took from Tanzil (https://tanzil.net/trans/en.transliteration). Tanzil offers it for non-commercial purposes only. The app doesn't use it, and the build leaves it out.
 
 ## Fonts
 
