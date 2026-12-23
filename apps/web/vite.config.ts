@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import { readerPages, referencePages, SITE_NAME } from './src/content/pages.ts'
+import { allPages, SITE_NAME } from './src/content/pages.ts'
 import { topics } from './src/content/reference.ts'
 import type { Book } from './src/content/schema.ts'
 
@@ -64,7 +64,7 @@ function htmlPerPage(): Plugin {
       const list = new URL('./src/content/generated/books.json', import.meta.url)
       const books = JSON.parse(readFileSync(list, 'utf8')) as Book[]
 
-      for (const page of [...readerPages(books), ...referencePages(topics)]) {
+      for (const page of allPages(books, topics)) {
         const html = replaceOnce(
           replaceOnce(home, /<title>[^<]*<\/title>/, `<title>${escapeHtml(`${page.title} · ${SITE_NAME}`)}</title>`),
           /(<meta name="description" content=")[^"]*/,

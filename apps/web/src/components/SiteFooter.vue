@@ -18,6 +18,10 @@ loadSurahs([place.surah]).then(
 <template>
   <footer class="site-footer">
     <div class="wrap inner">
+      <nav aria-label="About this site">
+        <RouterLink to="/#roadmap">Roadmap</RouterLink>
+        <RouterLink to="/#sources">Sources</RouterLink>
+      </nav>
       <p class="verse"><QuranText v-if="isLoaded" :place="place" /></p>
       <p>
         Fonts: Amiri, Amiri Quran and Literata, under the SIL Open Font License.
@@ -42,6 +46,11 @@ loadSurahs([place.surah]).then(
   align-items: center;
   justify-content: space-between;
   gap: 1rem 2rem;
+}
+
+nav {
+  display: flex;
+  gap: 1.5rem;
 }
 
 .verse {

@@ -56,7 +56,7 @@ table {
   border-collapse: collapse;
   min-inline-size: 100%;
   font-size: 0.95rem;
-  line-height: 1.7;
+  line-height: 1.9;
 }
 
 th,
