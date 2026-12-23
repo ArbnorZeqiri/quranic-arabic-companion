@@ -4,11 +4,18 @@ import { ref } from 'vue'
 export const isSaved = ref(false)
 /** True when a newer version of the app is saved and waits to be used. */
 export const hasUpdate = ref(false)
+/** False when the device has no connection. Then the PDFs can't be downloaded. */
+export const isOnline = ref(true)
 
 let registration: ServiceWorkerRegistration | undefined
 
 /** Starts the service worker, which saves the app (see apps/web/offline/service-worker.js). */
 export function saveForOffline() {
+  const checkConnection = () => (isOnline.value = navigator.onLine)
+  checkConnection()
+  window.addEventListener('online', checkConnection)
+  window.addEventListener('offline', checkConnection)
+
   // Only the finished build has the file, and only secure pages may use it.
   if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return
   // After the page has loaded, so that saving the other pages doesn't slow it down.

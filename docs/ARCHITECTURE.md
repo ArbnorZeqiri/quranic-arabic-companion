@@ -50,6 +50,15 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 - **GitHub Pages** only serves files that exist. The build therefore writes an `index.html` for every page, with its own title and description, and a `404.html` that opens the app for any other address.
 - **Tests:** `apps/web/test/reader.test.ts` renders every page in Node. It checks that each Quran quote equals the stored text, that no markup is left over and that every internal link leads somewhere.
 
+### Offline
+
+- **What is saved:** on the first visit, a service worker (`apps/web/offline/service-worker.js`) saves the whole app on the device, about 1.3 MB to download. The PDFs are not saved.
+- **The list of files** comes from the build: `offline/plugin.ts` writes `sw.js` with the name and checksum of every file. A new version downloads only the files that changed.
+- **Newest first:** a page comes from the network, and from the device when there is no connection or no answer within three seconds. The other files come from the device, because their name or checksum changes with their content.
+- **New versions** wait until someone chooses "Update now" or until no page of the app is open. So nothing changes while someone reads.
+- **To switch it off,** publish a `sw.js` that deletes its caches and calls `self.registration.unregister()`. Removing the file is not enough: devices that have it keep it.
+- **In the dev server** there is no service worker. Test it with `npm run build` and `npm run preview`.
+
 ## API (Stage 3)
 
 NestJS modules: `auth`, `progress`, `reviews`, `tutor`. PostgreSQL with Prisma. The tutor module calls a language model with retrieved passages from the books only, and returns the chapter references it used. Model keys stay server-side.
