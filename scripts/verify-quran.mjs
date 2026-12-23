@@ -13,13 +13,10 @@ const fail = (msg) => { console.error(`✗ ${msg}`); failed = true }
 const ok = (msg) => console.log(`✓ ${msg}`)
 
 // 1. Checksums: every sūrah file is listed, and every listed file is unchanged
-const sums = new Map(
-  readFileSync(join(root, 'content/quran/SHA256SUMS'), 'utf8')
-    .trim()
-    .split('\n')
-    .map((line) => line.split(/\s+/))
-    .map(([expected, file]) => [file, expected]),
-)
+const lines = readFileSync(join(root, 'content/quran/SHA256SUMS'), 'utf8').trim().split('\n')
+const sums = new Map(lines.map((line) => line.split(/\s+/)).map(([expected, file]) => [file, expected]))
+// Without this, a second line for a changed file would replace its real checksum.
+if (sums.size !== lines.length) fail('SHA256SUMS lists a file more than once')
 const files = readdirSync(join(root, 'content/quran'))
   .filter((name) => !['README.md', 'SHA256SUMS'].includes(name))
   .map((name) => `content/quran/${name}`)
@@ -45,11 +42,22 @@ for (const file of files.filter((name) => sums.has(name))) {
   }
 }
 if (!failed) ok(`${seen.size} sūrahs have the right number and complete āyāt`)
+
+// 3. Every sūrah that the books quote is stored, so none can disappear unnoticed
+const quoted = new Set()
+for (const name of readdirSync(join(root, 'content/books'), { recursive: true })) {
+  if (!name.endsWith('.md')) continue
+  const text = readFileSync(join(root, 'content/books', name), 'utf8')
+  for (const [, surah] of text.matchAll(/(?:\{q:|^AYAH: )(\d+):/gm)) quoted.add(Number(surah))
+}
+const absent = [...quoted].filter((surah) => !seen.has(surah))
+if (absent.length) fail(`the books quote sūrahs that are not stored: ${absent.join(', ')}`)
+else ok(`all ${quoted.size} sūrahs quoted in the books are stored`)
 const kahf = JSON.parse(readFileSync(join(root, 'content/quran/18-al-kahf.json'), 'utf8'))
 if (kahf.id === 18 && kahf.verses.length === 110 && kahf.total_verses === 110) ok('Sūrat al-Kahf has 110 āyāt')
 else fail('Sūrat al-Kahf does not have the expected 110 āyāt')
 
-// 3. Word-analysis data must cover every word of the āyah, by index
+// 4. Word-analysis data must cover every word of the āyah, by index
 const dataFiles = [{ file: 'apps/web/src/data/kahf-1.ts', ayah: 1 }]
 for (const { file, ayah } of dataFiles) {
   const src = readFileSync(join(root, file), 'utf8')
