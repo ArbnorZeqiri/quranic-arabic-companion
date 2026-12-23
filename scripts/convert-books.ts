@@ -4,6 +4,7 @@ import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'nod
 import { join } from 'node:path'
 import { convertBook, type BookMeta } from './books/convert.ts'
 import type { QuranText } from './books/quran.ts'
+import { buildSearchIndex } from './books/search.ts'
 
 const root = join(import.meta.dirname, '..')
 const output = join(root, 'apps/web/src/content/generated')
@@ -27,18 +28,22 @@ const books = readdirSync(join(root, 'content/books'))
   })
   .sort((a, b) => a.book.number - b.book.number)
 
+const list = books.map(({ book }) => book)
+const all = books.flatMap(({ chapters }) => chapters)
+const index = buildSearchIndex(list, all)
+
 // Everything is converted before the old output goes, so a mistake in a source keeps it.
 rmSync(output, { recursive: true, force: true })
-for (const { chapters } of books) {
-  for (const chapter of chapters) {
-    const folder = join(output, String(chapter.book))
-    mkdirSync(folder, { recursive: true })
-    writeFileSync(join(folder, `${chapter.id}.json`), JSON.stringify(chapter))
-  }
+for (const chapter of all) {
+  const folder = join(output, String(chapter.book))
+  mkdirSync(folder, { recursive: true })
+  writeFileSync(join(folder, `${chapter.id}.json`), JSON.stringify(chapter))
 }
-writeFileSync(join(output, 'books.json'), JSON.stringify(books.map(({ book }) => book)))
+writeFileSync(join(output, 'books.json'), JSON.stringify(list))
+writeFileSync(join(output, 'search.json'), JSON.stringify(index))
 
-const all = books.flatMap(({ chapters }) => chapters)
 const count = (type: string) => JSON.stringify(all).split(`"type":"${type}"`).length - 1
 console.log(`✓ ${books.length} books, ${all.length} chapters, ${count('ayah')} āyah blocks`)
 console.log(`✓ ${count('quran')} Quran quotes placed`)
+const texts = index.passages.reduce((sum, passage) => sum + passage.texts.length, 0)
+console.log(`✓ search index: ${texts} texts in ${index.passages.length} passages, ${index.roots.length} roots`)

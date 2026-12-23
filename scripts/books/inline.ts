@@ -1,18 +1,10 @@
 // Parses running text: **bold**, *italic*, {q:…} quotes, and Arabic inside English.
+import { splitArabic } from '../../apps/web/src/content/arabic.ts'
 import type { Inline } from '../../apps/web/src/content/schema.ts'
 import { findQuote, type QuranText } from './quran.ts'
 
-const ARABIC_CHARACTER = '[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]'
-/**
- * Arabic words with only spaces or "…" between them. A phrase must stay in one piece:
- * two pieces next to each other would be shown in left-to-right order.
- */
-const ARABIC_RUN = new RegExp(`(…?${ARABIC_CHARACTER}+(?:(?: *… *| +)${ARABIC_CHARACTER}+)*…?)`)
-
-function splitArabic(text: string): Inline[] {
-  // split() with a capture group keeps the matches: they land at the odd positions.
-  return text
-    .split(ARABIC_RUN)
+function parseArabic(text: string): Inline[] {
+  return splitArabic(text)
     .map((part, i): Inline => (i % 2 ? { type: 'arabic', text: part } : part))
     .filter((part) => part !== '')
 }
@@ -46,7 +38,7 @@ export function parseInline(source: string, quran: QuranText): Inline[] {
     const nodes: Inline[] = []
     let plain = ''
     const flush = () => {
-      nodes.push(...splitArabic(plain))
+      nodes.push(...parseArabic(plain))
       plain = ''
     }
     while (position < text.length) {

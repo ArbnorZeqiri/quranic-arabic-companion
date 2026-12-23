@@ -28,15 +28,18 @@ export function followNavigation(router: Router) {
     navigation.failed = undefined
     document.title = to.meta.title ? `${to.meta.title} · ${SITE_NAME}` : SITE_NAME
     if (from === START_LOCATION) return
+    // While someone types a search, only the address changes. The focus stays in the box.
+    if (to.name === 'search' && from.name === 'search' && to.query.q) return
 
     // Move the keyboard focus to the new page or section. Without this it stays on the link
     // that was clicked, and a screen reader doesn't notice that the page has changed.
+    // An empty search page has a box with `autofocus`, to type in at once.
     await nextTick()
     const target = to.hash
       ? document.getElementById(to.hash.slice(1))
-      : document.querySelector<HTMLElement>('main h1')
+      : (document.querySelector<HTMLElement>('main [autofocus]') ?? document.querySelector<HTMLElement>('main h1'))
     if (!target) return
-    if (!target.hasAttribute('tabindex')) target.tabIndex = -1
+    if (!target.matches('input, [tabindex]')) target.tabIndex = -1
     target.focus({ preventScroll: true })
   })
 

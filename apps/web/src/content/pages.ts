@@ -3,7 +3,7 @@
  * `vite.config.ts` uses them in Node to write one HTML file per page. So this file imports
  * nothing that only works in one of the two.
  */
-import type { Book, ChapterSummary, Inline } from './schema.ts'
+import type { Book, ChapterSummary, Inline, QuranRef } from './schema.ts'
 
 export const SITE_NAME = 'Qur’anic Arabic Companion'
 
@@ -40,6 +40,19 @@ export function chapterPath(book: number, chapter: string): string {
   return `${bookPath(book)}/${chapter}`
 }
 
+export const KAHF_PATH = '/kahf'
+export const KAHF_AYAH_COUNT = 110
+
+/** The page of an āyah of Sūrat al-Kahf. */
+export function ayahPath(ayah: number): string {
+  return `${KAHF_PATH}/${ayah}`
+}
+
+/** The place in a chapter where an āyah is shown in full. */
+export function ayahAnchor({ surah, ayah }: QuranRef): string {
+  return `ayah-${surah}-${ayah}`
+}
+
 export function bookTitle(book: Book): string {
   return `Book ${book.number}: ${book.shortTitle}`
 }
@@ -52,6 +65,13 @@ export interface PageInfo {
   path: string
   title: string
   description: string
+}
+
+export const searchPage: PageInfo = {
+  path: '/search',
+  title: 'Search',
+  description:
+    'Search the six books and Sūrat al-Kahf: in Arabic with or without vowel marks, by root, and in English.',
 }
 
 /** Every page of the reader. The home page is not in this list. */

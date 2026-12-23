@@ -1,5 +1,5 @@
 import { createRouter, type RouteLocationNormalized, type RouterHistory } from 'vue-router'
-import { bookTitle, chapterTitle, isReadable } from '@/content/pages'
+import { bookTitle, chapterTitle, isReadable, searchPage } from '@/content/pages'
 import type { Book, Chapter } from '@/content/schema'
 import HomePage from '@/pages/HomePage.vue'
 
@@ -35,6 +35,12 @@ export function createAppRouter(history: RouterHistory) {
         props: (to) => ({ book: to.meta.book, chapter: to.meta.chapter }),
       },
       {
+        path: searchPage.path,
+        name: 'search',
+        component: () => import('@/pages/SearchPage.vue'),
+        meta: { title: searchPage.title },
+      },
+      {
         path: '/:path(.*)*',
         name: 'not-found',
         component: () => import('@/pages/NotFoundPage.vue'),
@@ -45,6 +51,8 @@ export function createAppRouter(history: RouterHistory) {
       // Without `behavior`, the CSS decides, which also respects "reduce motion".
       if (to.hash && to.path === from.path) return { el: to.hash, top: 16 }
       if (saved) return { ...saved, behavior: 'instant' }
+      // While someone types a search, only the query in the address changes.
+      if (to.name === 'search' && from.name === 'search') return false
       if (to.hash) return { el: to.hash, top: 16, behavior: 'instant' }
       return { top: 0, behavior: 'instant' }
     },

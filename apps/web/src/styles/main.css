@@ -145,6 +145,12 @@ a {
   padding-inline: var(--gutter);
 }
 
+/* a match in a search result */
+mark {
+  background: color-mix(in srgb, var(--gold) 38%, transparent);
+  color: inherit;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

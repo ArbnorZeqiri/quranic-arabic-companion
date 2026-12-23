@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import { readerPages, SITE_NAME } from './src/content/pages.ts'
+import { readerPages, searchPage, SITE_NAME } from './src/content/pages.ts'
 import type { Book } from './src/content/schema.ts'
 
 /** The fields to bundle. Keep in step with `SurahFile` in src/lib/quran.ts. */
@@ -49,7 +49,7 @@ function quranTextOnly(): Plugin {
 
 /**
  * GitHub Pages only serves files that exist, but the app has one HTML file for every address.
- * So the build writes a copy of it for each page of the reader, with that page's own title
+ * So the build writes a copy of it for each page listed in pages.ts, with that page's own title
  * and description for search results and shared links. Any other address gets 404.html,
  * which opens the app too, and the app then says that the page doesn't exist.
  */
@@ -63,7 +63,7 @@ function htmlPerPage(): Plugin {
       const list = new URL('./src/content/generated/books.json', import.meta.url)
       const books = JSON.parse(readFileSync(list, 'utf8')) as Book[]
 
-      for (const page of readerPages(books)) {
+      for (const page of [...readerPages(books), searchPage]) {
         const html = replaceOnce(
           replaceOnce(home, /<title>[^<]*<\/title>/, `<title>${escapeHtml(`${page.title} · ${SITE_NAME}`)}</title>`),
           /(<meta name="description" content=")[^"]*/,

@@ -8,7 +8,7 @@ import { createServer, type ViteDevServer } from 'vite'
 import type { App as VueApp } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { createMemoryHistory, type Router } from 'vue-router'
-import { readerPages } from '../src/content/pages.ts'
+import { readerPages, searchPage } from '../src/content/pages.ts'
 import type { Book, Chapter, QuranRef } from '../src/content/schema.ts'
 
 const web = fileURLToPath(new URL('..', import.meta.url))
@@ -119,7 +119,7 @@ test('no raw markup is left in the text', async () => {
 test('every link inside the site leads to a page, and to a place on it', async () => {
   const pages = new Map<string, string>()
   const links = new Set<string>()
-  for (const path of ['/', ...readerPages(books).map((page) => page.path)]) {
+  for (const path of ['/', searchPage.path, ...readerPages(books).map((page) => page.path)]) {
     const { html } = await open(path)
     pages.set(path, html)
     for (const [, href] of html.matchAll(/<a [^>]*href="(\/[^"]*|#[^"]*)"/g)) {
@@ -132,7 +132,7 @@ test('every link inside the site leads to a page, and to a place on it', async (
       assert.ok(readFileSync(`${web}public${link}`).length > 0, link)
       continue
     }
-    const [path, hash] = link.split('#')
+    const [path, hash] = link.replace(/\?[^#]*/, '').split('#')
     const page = pages.get(path || '/')
     assert.ok(page, `${link} is not a page`)
     if (hash) assert.ok(page.includes(` id="${hash}"`), `${link} has no such place`)

@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import { searchPage } from '@/content/pages'
+</script>
+
 <template>
   <header class="site-header">
     <div class="wrap inner">
@@ -6,6 +10,7 @@
         <RouterLink to="/#books">Books</RouterLink>
         <RouterLink to="/#roadmap">Roadmap</RouterLink>
         <RouterLink to="/#sources">Sources</RouterLink>
+        <RouterLink :to="searchPage.path">Search</RouterLink>
       </nav>
     </div>
   </header>
