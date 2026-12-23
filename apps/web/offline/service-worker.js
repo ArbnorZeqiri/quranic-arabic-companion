@@ -31,7 +31,11 @@ async function saveFiles() {
   )
 }
 
-// A new version waits until no page of the old one is open. Only then can its files go.
+// A new version waits until no page of the old one is open, or until someone chooses to update
+// (see src/lib/offline.ts). Only then can the files of the old one go.
+self.addEventListener('message', (event) => {
+  if (event.data === 'start') self.skipWaiting()
+})
 self.addEventListener('activate', (event) => event.waitUntil(removeOldFiles()))
 
 async function removeOldFiles() {
