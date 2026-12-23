@@ -1,11 +1,53 @@
-// Parses running text: **bold**, *italic*, {q:…} quotes, and Arabic inside English.
+// Parses running text: **bold**, *italic*, {q:…} quotes, chapter numbers, and Arabic inside English.
 import { splitArabic } from '../../apps/web/src/content/arabic.ts'
 import type { Inline } from '../../apps/web/src/content/schema.ts'
 import { findQuote, type QuranText } from './quran.ts'
 
-function parseArabic(text: string): Inline[] {
+/** What is needed to link "Chapter 3" in the text of a book to that chapter. */
+export interface ChapterNumbers {
+  /** The book that the text is in. */
+  book: number
+  /** How many numbered chapters each book has, by book number. */
+  counts: Map<number, number>
+}
+
+/** "Chapter 3" and "Chapters 4–5", also after "Book 2, ". The plural needs a second number. */
+const CHAPTERS = /((?:\bBook \d+, )?\b(?:Chapter \d+|Chapters \d+(?:(?:–|, | and )\d+)+))/
+
+function linkChapters(text: string, { book, counts }: ChapterNumbers): Inline[] {
+  // split() with a capture group keeps the matches: they land at the odd positions.
+  return text.split(CHAPTERS).flatMap((part, i): Inline[] => {
+    if (i % 2 === 0) return [part]
+    const target = Number(/^Book (\d+)/.exec(part)?.[1] ?? book)
+    // Each number becomes a link, the first one with its words: "Chapters 4", "–", "5".
+    return part.split(/((?:^.*?Chapters? )?\d+)/).map((piece, j): Inline => {
+      if (j % 2 === 0) return piece
+      const chapter = /\d+$/.exec(piece)![0]
+      if (Number(chapter) < 1 || Number(chapter) > (counts.get(target) ?? 0)) {
+        throw new Error(`there is no Chapter ${chapter} in Book ${target}`)
+      }
+      return { type: 'chapter-link', book: target, chapter, content: [piece] }
+    })
+  })
+}
+
+/** "Book 2 shows this in Chapter 4" would link to Chapter 4 of the wrong book. */
+function checkBookOfChapters(text: string) {
+  for (const sentence of text.split(/[.!?] /)) {
+    const namesBook = /\bBooks? \d+\b(?!, Chapters? \d)/.test(sentence)
+    const namesChapter = /(?<!\bBook \d+, )\bChapters? \d/.test(sentence)
+    if (namesBook && namesChapter) {
+      throw new Error(`which book is the chapter in? Write "Book 2, Chapter 4": ${sentence.slice(0, 60)}`)
+    }
+  }
+}
+
+function splitText(text: string, chapters?: ChapterNumbers): Inline[] {
   return splitArabic(text)
-    .map((part, i): Inline => (i % 2 ? { type: 'arabic', text: part } : part))
+    .flatMap((part, i): Inline[] => {
+      if (i % 2) return [{ type: 'arabic', text: part }]
+      return chapters ? linkChapters(part, chapters) : [part]
+    })
     .filter((part) => part !== '')
 }
 
@@ -30,15 +72,17 @@ export function splitOutsideBraces(text: string, separator: string): string[] {
 /** The two HTML tags that the books use inside text mean the same as the Markdown marks. */
 const plainMarkup = (text: string) => text.replace(/<\/?strong>/g, '**').replace(/<\/?em>/g, '*')
 
-export function parseInline(source: string, quran: QuranText): Inline[] {
+/** Without `chapters`, chapter numbers stay plain text. Titles need that: they are links themselves. */
+export function parseInline(source: string, quran: QuranText, chapters?: ChapterNumbers): Inline[] {
   const text = plainMarkup(source)
+  if (chapters) checkBookOfChapters(text)
   let position = 0
 
   function parseUntil(end: '' | '*' | '**'): Inline[] {
     const nodes: Inline[] = []
     let plain = ''
     const flush = () => {
-      nodes.push(...parseArabic(plain))
+      nodes.push(...splitText(plain, chapters))
       plain = ''
     }
     while (position < text.length) {

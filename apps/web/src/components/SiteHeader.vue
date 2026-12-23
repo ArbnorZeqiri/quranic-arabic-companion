@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { searchPage } from '@/content/pages'
+import { KAHF_PATH, REFERENCE_PATH, searchPage } from '@/content/pages'
 </script>
 
 <template>
@@ -8,8 +8,8 @@ import { searchPage } from '@/content/pages'
       <RouterLink class="wordmark" to="/">Qur’anic Arabic Companion</RouterLink>
       <nav aria-label="Main">
         <RouterLink to="/#books">Books</RouterLink>
-        <RouterLink to="/#roadmap">Roadmap</RouterLink>
-        <RouterLink to="/#sources">Sources</RouterLink>
+        <RouterLink :to="KAHF_PATH">Al-Kahf</RouterLink>
+        <RouterLink :to="REFERENCE_PATH">Reference</RouterLink>
         <RouterLink :to="searchPage.path">Search</RouterLink>
       </nav>
     </div>

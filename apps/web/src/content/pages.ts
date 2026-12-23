@@ -1,18 +1,12 @@
 /**
- * The addresses and titles of the reader's pages. The router uses them in the browser, and
+ * The addresses and titles of the pages. The router uses them in the browser, and
  * `vite.config.ts` uses them in Node to write one HTML file per page. So this file imports
  * nothing that only works in one of the two.
  */
+import type { Topic } from './reference.ts'
 import type { Book, ChapterSummary, Inline, QuranRef } from './schema.ts'
 
 export const SITE_NAME = 'Qur’anic Arabic Companion'
-
-/** The books that the reader shows. The others can only be downloaded as a PDF. */
-export const READABLE_BOOKS: readonly number[] = [1]
-
-export function isReadable(book: Book): boolean {
-  return READABLE_BOOKS.includes(book.number)
-}
 
 /** Text without its formatting, for places that can't hold HTML, such as the browser tab. */
 export function plainText(content: Inline[]): string {
@@ -53,12 +47,27 @@ export function ayahAnchor({ surah, ayah }: QuranRef): string {
   return `ayah-${surah}-${ayah}`
 }
 
+export function ayahTitle(ayah: number): string {
+  return `Sūrat al-Kahf, āyah ${ayah}`
+}
+
 export function bookTitle(book: Book): string {
   return `Book ${book.number}: ${book.shortTitle}`
 }
 
 export function chapterTitle(book: Book, chapter: Pick<ChapterSummary, 'title'>): string {
   return `${plainText(chapter.title)} · ${bookTitle(book)}`
+}
+
+export const REFERENCE_PATH = '/reference'
+export const REFERENCE_TITLE = 'Reference tables'
+
+export function topicPath(topic: Topic): string {
+  return `${REFERENCE_PATH}/${topic.id}`
+}
+
+export function topicTitle(topic: Topic): string {
+  return `${topic.title} · ${REFERENCE_TITLE}`
 }
 
 export interface PageInfo {
@@ -74,22 +83,55 @@ export const searchPage: PageInfo = {
     'Search the six books and Sūrat al-Kahf: in Arabic with or without vowel marks, by root, and in English.',
 }
 
-/** Every page of the reader. The home page is not in this list. */
-export function readerPages(books: Book[]): PageInfo[] {
-  return books.flatMap((book) => {
-    const page = {
+/** Every page except the home page. */
+export function allPages(books: Book[], topics: Topic[]): PageInfo[] {
+  return [...readerPages(books), ...kahfPages(), ...referencePages(topics), searchPage]
+}
+
+function kahfPages(): PageInfo[] {
+  const ayat = Array.from({ length: KAHF_AYAH_COUNT }, (_, i) => i + 1)
+  return [
+    {
+      path: KAHF_PATH,
+      title: 'Sūrat al-Kahf, āyah by āyah',
+      description: 'What six free books on the grammar of the Qur’an say about each of the 110 āyāt of Sūrat al-Kahf.',
+    },
+    ...ayat.map((ayah) => ({
+      path: ayahPath(ayah),
+      title: ayahTitle(ayah),
+      description: `The words and grammar of Sūrat al-Kahf 18:${ayah}, as far as six free books explain them.`,
+    })),
+  ]
+}
+
+function readerPages(books: Book[]): PageInfo[] {
+  return books.flatMap((book) => [
+    {
       path: bookPath(book.number),
       title: bookTitle(book),
       description: `${book.title}: ${book.subtitle}.`,
-    }
-    if (!isReadable(book)) return [page]
-    return [
-      page,
-      ...book.chapters.map((chapter) => ({
-        path: chapterPath(book.number, chapter.id),
-        title: chapterTitle(book, chapter),
-        description: `${chapterLabel(chapter.id) ?? plainText(chapter.title)} of ${book.title}, a free book on the grammar of the Qur’an.`,
-      })),
-    ]
-  })
+    },
+    ...book.chapters.map((chapter) => ({
+      path: chapterPath(book.number, chapter.id),
+      title: chapterTitle(book, chapter),
+      description: `${chapterLabel(chapter.id) ?? plainText(chapter.title)} of ${book.title}, a free book on the grammar of the Qur’an.`,
+    })),
+  ])
+}
+
+/** The list of reference tables, and one page for each topic. */
+function referencePages(topics: Topic[]): PageInfo[] {
+  const source = 'from six free books on the grammar of the Qur’an'
+  return [
+    {
+      path: REFERENCE_PATH,
+      title: REFERENCE_TITLE,
+      description: `Tables of pronouns, verb families, endings and more, ${source}.`,
+    },
+    ...topics.map((topic) => ({
+      path: topicPath(topic),
+      title: topicTitle(topic),
+      description: `${topic.title}: reference tables ${source}.`,
+    })),
+  ]
 }

@@ -30,7 +30,7 @@ const surahs = readdirSync(join(root, 'content/quran'))
 /** The roots in a small chapter, with the words that got each one. */
 function rootsIn(text: string): Record<string, string[]> {
   const meta: BookMeta = { num: 1, title: '', short: '', subtitle: '', ar_title: '', accent: '', file: '', blurb: '' }
-  const { book, chapters } = convertBook(meta, [{ name: 'test.md', text: `# Title\n\n${text}` }], new Map())
+  const { book, chapters } = convertBook(meta, [{ name: 'test.md', text: `# Title\n\n${text}` }], new Map(), new Map())
   const { roots } = buildSearchIndex([book], chapters)
   return Object.fromEntries(roots.map(({ letters, places }) => [letters, places.flatMap(({ words }) => words)]))
 }

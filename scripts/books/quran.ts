@@ -6,12 +6,19 @@ import { lettersOf, standardSpellings, UNUSUAL } from '../../apps/web/src/conten
 /** The āyāt of each stored sūrah, by sūrah number. Āyah 1 is at index 0. */
 export type QuranText = Map<number, string[]>
 
+// Building a pattern is slow, and the same words are compared many times.
+const patterns = new Map<string, RegExp>()
+
 function bookSpelling(mushafWord: string): RegExp {
+  const known = patterns.get(mushafWord)
+  if (known) return known
   const sounds = standardSpellings(mushafWord).map((spellings) => `(?:${spellings.join('|')})`)
-  return new RegExp(`^${sounds.join('')}$`)
+  const result = new RegExp(`^${sounds.join('')}$`)
+  patterns.set(mushafWord, result)
+  return result
 }
 
-function isSameWord(bookWord: string, mushafWord: string): boolean {
+export function isSameWord(bookWord: string, mushafWord: string): boolean {
   const unusual = UNUSUAL.get(bookWord)
   if (unusual) return lettersOf(mushafWord) === unusual
   return bookSpelling(mushafWord).test(bookWord.replace(/\u0622/g, '\u0621\u0627'))

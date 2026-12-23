@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import QuranText from '@/components/QuranText.vue'
+import { isSaved } from '@/lib/offline'
 import { loadSurahs } from '@/lib/quran'
 import { repoUrl } from '@/lib/site'
 
@@ -18,10 +19,18 @@ loadSurahs([place.surah]).then(
 <template>
   <footer class="site-footer">
     <div class="wrap inner">
+      <nav aria-label="About this site">
+        <RouterLink to="/#roadmap">Roadmap</RouterLink>
+        <RouterLink to="/#sources">Sources</RouterLink>
+      </nav>
       <p class="verse"><QuranText v-if="isLoaded" :place="place" /></p>
       <p>
         Fonts: Amiri, Amiri Quran and Literata, under the SIL Open Font License.
         <a :href="repoUrl">Source code on GitHub</a>
+      </p>
+      <p v-if="isSaved">
+        Every page is now saved on this device, so you can read without a connection. Only the PDFs
+        need one.
       </p>
     </div>
   </footer>
@@ -42,6 +51,11 @@ loadSurahs([place.surah]).then(
   align-items: center;
   justify-content: space-between;
   gap: 1rem 2rem;
+}
+
+nav {
+  display: flex;
+  gap: 1.5rem;
 }
 
 .verse {

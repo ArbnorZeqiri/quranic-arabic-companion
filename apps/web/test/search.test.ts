@@ -57,9 +57,6 @@ before(async () => {
     server: { middlewareMode: true, ws: false, watch: null },
     optimizeDeps: { noDiscovery: true },
   })
-  // The search covers all six books, so its links are checked in all six.
-  const { READABLE_BOOKS } = await vite.ssrLoadModule('/src/content/pages.ts')
-  READABLE_BOOKS.splice(0, READABLE_BOOKS.length, 1, 2, 3, 4, 5, 6)
 
   const module = (await vite.ssrLoadModule('/src/lib/search.ts')) as Search
   await module.loadQuotes()
