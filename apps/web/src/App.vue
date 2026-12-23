@@ -8,7 +8,7 @@ const repoUrl = import.meta.env.VITE_REPO_URL ?? 'https://github.com/'
 const phases = [
   {
     name: 'Read',
-    text: 'All six books in a clean reader that works offline, with an āyah explorer for every word of Sūrat al-Kahf, search that ignores vowel marks, and the reference tables a click away.',
+    text: 'All six books in a clean reader that works offline, with an āyah explorer that shows what the books say about each āyah of Sūrat al-Kahf, search that ignores vowel marks, and the reference tables a click away.',
   },
   {
     name: 'Practise',
