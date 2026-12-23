@@ -30,4 +30,4 @@ The woff2 files in `apps/web/public/fonts/` are subsets of the originals from th
 
 ## The books
 
-The English meanings of āyāt in the six books (`content/books/` and `apps/web/public/books/`) are plain renderings written for the grammar, not a published translation.
+The English meanings of āyāt in the six books (`content/books/` and `apps/web/public/books/`) are plain renderings written by AI for the grammar, not a published translation.

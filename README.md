@@ -2,7 +2,7 @@
 
 Learn the grammar of the Qurʾān one word at a time. The project has two parts:
 
-1. **Six books** of Qurʾānic Arabic grammar, from the three kinds of words to irregular verbs. Each book ends with a stretch of Sūrat al-Kahf analysed using only what that book has taught, so the six books cover all 110 āyāt. The PDFs are in `apps/web/public/books/` and their sources in `content/books/`.
+1. **Six books** of Qurʾānic Arabic grammar, from the three kinds of words to irregular verbs. Each book ends with a stretch of Sūrat al-Kahf analysed using only what that book has taught, so the six books cover all 110 āyāt. The PDFs are in `apps/web/public/books/` and their sources in `content/books/`. AI wrote the books, and [no Arabic teacher has checked them yet](docs/CONTENT.md#written-by-ai-not-checked-by-a-teacher).
 2. **An app** built around the books: a reader, an āyah explorer (what the books say about each āyah of al-Kahf, word by word where they analyse the words), practice drills and, later, accounts and a grounded tutor.
 
 ## Status

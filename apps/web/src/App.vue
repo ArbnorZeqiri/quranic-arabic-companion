@@ -16,7 +16,7 @@ const phases = [
   },
   {
     name: 'Ask',
-    text: 'An account that keeps your progress on every device, and a tutor that answers questions about a word only from the checked content of the books, with a link to the chapter it came from.',
+    text: 'An account that keeps your progress on every device, and a tutor that answers questions about a word only from the books, with a link to the chapter it came from.',
   },
 ]
 </script>
@@ -48,7 +48,8 @@ const phases = [
             <a class="btn btn-line" href="#books">See all six books</a>
           </div>
           <p class="actions-note">
-            The books have <a href="#review-status">not been checked by a teacher yet</a>.
+            AI wrote the books, and
+            <a href="#review-status">no teacher has checked them yet</a>.
           </p>
         </div>
         <AyahExplorer />
@@ -64,10 +65,10 @@ const phases = [
       book has taught, so by the end of Book 6 you have read all 110 āyāt.
     </p>
     <p id="review-status" class="notice">
-      <strong>Not checked by a teacher yet.</strong> No one who teaches Arabic has checked the books
-      or the word analyses. They were reviewed with AI, which can miss mistakes, so compare anything
-      important with a teacher or a trusted grammar book. The PDFs still contain the mistakes that
-      this review found: see <a :href="`${repoUrl}/pull/14`">what was corrected</a>.
+      <strong>Written by AI, not checked by a teacher yet.</strong> AI wrote the books and the word
+      analyses, and no one who teaches Arabic has checked them. They were also reviewed with AI,
+      which can miss mistakes, so compare anything important with a teacher or a trusted grammar
+      book. The PDFs still contain the mistakes that this review found: see <a :href="`${repoUrl}/pull/14`">what was corrected</a>.
       Found another mistake?
       <a :href="`${repoUrl}/issues/new`">Report it on GitHub</a>.
     </p>
@@ -92,10 +93,10 @@ const phases = [
       <div>
         <h3>The Qur’an</h3>
         <p>
-          Every āyah is shown exactly as published by the King Fahd Complex for the Printing of the
-          Holy Qur’an (Madinah muṣḥaf, riwāyah of Ḥafṣ), via
+          Every āyah on this page is shown exactly as published by the King Fahd Complex for the
+          Printing of the Holy Qur’an (Madinah muṣḥaf, riwāyah of Ḥafṣ), via
           <a href="https://quranenc.com/en/home">QuranEnc.com</a>. The text is checked automatically on
-          every build and is never written or edited by AI.
+          every build and is never written or edited by AI. This check doesn’t cover the PDFs.
         </p>
         <p>
           The stored text is an unmodified copy from
@@ -107,8 +108,13 @@ const phases = [
       <div>
         <h3>The books</h3>
         <p>
-          The English meanings of āyāt in the books are plain renderings, written to explain the
-          grammar. They are not a published translation.
+          AI wrote the books. The English meanings of āyāt in them are its own plain renderings, to
+          explain the grammar. They are not a published translation.
+        </p>
+        <p>
+          In the explanations and tables, AI also wrote out many phrases from āyāt, instead of
+          copying them from the checked text. In Book 4’s PDF, a word from 18:50 on page 16 is missing
+          the letter fa.
         </p>
       </div>
     </div>
