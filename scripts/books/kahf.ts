@@ -74,11 +74,14 @@ function matchRows(rows: string[], ayat: string[][], isEveryWord: boolean): numb
   }
   let last = -1
   return rows.map((row) => {
-    const forms = row.split(/ \/ |… | /).map(onlyLetters)
+    const written = row.split(/ \/ |… | /)
+    const forms = written.map(onlyLetters)
     const found = ayat.map((words) =>
       words.flatMap((word, i) => {
+        const fits = forms.some((form, f) => contains(word, form) && !hasOtherEnding(word, written[f]!))
         // Two words in the books can be one in the muṣḥaf, as with the calling يا.
-        return forms.some((form) => contains(word, form)) || isSameWord(forms.join(''), word) ? [i] : []
+        const isBoth = forms.length > 1 && isSameWord(forms.join(''), word)
+        return fits || isBoth ? [i] : []
       }),
     )
     // The books list the words in the order of the āyah, so a step back means a wrong match.
@@ -88,6 +91,15 @@ function matchRows(rows: string[], ayat: string[][], isEveryWord: boolean): numb
     last = position[0]!
     return found
   })
+}
+
+const LAST_VOWEL = /([\u0621-\u064A\u0671])\u0651?([\u064E-\u0650])[^\u0621-\u0652\u0671]*$/
+
+/** The same last letter with another vowel is another status: كَلِمَاتِ is not كَلِمَاتُ. */
+function hasOtherEnding(word: string, form: string): boolean {
+  const [, letter, vowel] = LAST_VOWEL.exec(form) ?? []
+  const [, lastLetter, lastVowel] = LAST_VOWEL.exec(word) ?? []
+  return letter !== undefined && letter === lastLetter && vowel !== lastVowel
 }
 
 function matchParts(rows: string[], words: string[]): number[][] {
