@@ -188,6 +188,20 @@ test('a large Arabic line runs from right to left, unless it has English words i
   assert.ok(found.rtl > 10 && found.ltr > 0, JSON.stringify(found))
 })
 
+test('Arabic words next to each other are in one right-to-left element', async () => {
+  // Two elements next to each other in an English text would be shown from left to right.
+  let phrases = 0
+  for (const { path } of chapters) {
+    const { main } = await open(path)
+    const english = main.replace(/<p class="big-arabic"[^>]*dir="rtl"[\s\S]*?<\/p>/g, '')
+    const pieces = english.replace(/<!--[\s\S]*?-->|<\/?(strong|em)\b[^>]*>/g, '')
+    const found = /<span[^>]*dir="rtl"[^>]*>[^<،؛]+<\/span>\s*<span[^>]*dir="rtl"[^>]*>(?![،؛]<)[^<]+/.exec(pieces)
+    assert.equal(found, null, `${path}: ${found?.[0]}`)
+    phrases += [...main.matchAll(/<span class="ar-inline"[^>]*>(?:(?!<\/span>)[\s\S])*<strong/g)].length
+  }
+  assert.ok(phrases >= 9, `only ${phrases} phrases with bold words`)
+})
+
 /** The text that a reader must see, in order. Written without the app's own components. */
 function expectedText(node: Inline | Block | (Inline | Block)[] | Inline[][]): string {
   if (typeof node === 'string') return latinForDisplay(node)
@@ -199,6 +213,7 @@ function expectedText(node: Inline | Block | (Inline | Block)[] | Inline[][]): s
       return storedWords(node.ref)
     case 'strong':
     case 'em':
+    case 'phrase':
     case 'chapter-link':
     case 'paragraph':
     case 'heading':
