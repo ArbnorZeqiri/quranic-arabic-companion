@@ -83,8 +83,9 @@ const reportUrl = computed(
           </dl>
         </article>
         <p v-if="!cards.length" class="none">
-          Book {{ data.book.number }} doesn’t explain this word in its table. The words in dark letters are
-          explained.
+          The books don’t analyse this word on its own.
+          <template v-if="data.blocks.length">The notes below may still mention it.</template>
+          Words with a line under them have a card.
         </p>
       </div>
     </section>
