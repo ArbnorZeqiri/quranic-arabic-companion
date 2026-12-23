@@ -29,6 +29,7 @@ loadSurahs([place.surah]).then(
 
 <style scoped>
 .site-footer {
+  --focus: var(--gold);
   background: var(--ink);
   color: #b9c4d4;
   padding-block: 2.5rem;

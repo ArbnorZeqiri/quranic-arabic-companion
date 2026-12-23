@@ -24,18 +24,31 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 | Build | Vite 8 | default for Vue |
 | Language | TypeScript, strict | learning goal; content types |
 | Styling | Plain scoped CSS + custom properties | learning goal; full control over Arabic typography |
-| Routing | vue-router (Stage 1) | |
+| Routing | vue-router | the official router; addresses without `#`, so every chapter can be shared |
 | State | `ref` / `reactive` and composables; Pinia only if needed | keep it simple |
 | Fonts | Self-hosted Amiri, Amiri Quran, Literata (woff2) | correct Arabic rendering, offline |
 | Hosting | GitHub Pages | free, deploys from Actions |
 
 ### Reading Quran text
 
-`apps/web/src/lib/quran.ts` is the only module that reads `content/quran/`. It returns verses and words exactly as stored, plus `forDisplay()` for the open-tanween codepoint mapping that Amiri Quran needs. A small plugin in `apps/web/vite.config.ts` bundles only the number and text of each āyah, so the transliteration in the stored files is not published. Word-analysis data refers to words by index.
+`apps/web/src/lib/quran.ts` is the only module that reads `content/quran/`. Al-Kahf is part of the main bundle; every other sūrah is a separate file that is fetched when a page quotes it. The module returns verses and words exactly as stored, plus `forDisplay()` for the open-tanween codepoint mapping that Amiri Quran needs. A small plugin in `apps/web/vite.config.ts` bundles only the number and text of each āyah, so the transliteration in the stored files is not published. Word-analysis data refers to words by index.
 
 ### Converting the books
 
 `scripts/convert-books.ts` is a plain Node script rather than a Vite plugin: its output can be opened and read, and it can be tested without the app. Node runs the TypeScript directly (22.18 or newer), and the parser is our own, because the books use a small, fixed syntax and a general Markdown library would let mistakes through. One JSON file per chapter keeps each page's download small. See `docs/CONTENT.md`.
+
+### The reader
+
+| Address | Page |
+|---|---|
+| `/books/1` | contents of a book, and its PDF |
+| `/books/1/3` | a chapter; also `introduction`, `appendix` and `afterword` |
+
+- **Which books it shows:** `READABLE_BOOKS` in `apps/web/src/content/pages.ts`. The others have a page with their contents and PDF.
+- **Loading:** `apps/web/src/router.ts` loads a chapter and the sūrahs it quotes before the page opens, so a page never shows without its text and a link to a section can scroll to it.
+- **Rendering:** `components/reader/BlockList.vue` has one branch for each kind of block in the schema, and `InlineText.vue` one for each kind of text. `QuranText.vue` is the only component that shows āyāt.
+- **GitHub Pages** only serves files that exist. The build therefore writes an `index.html` for every page, with its own title and description, and a `404.html` that opens the app for any other address.
+- **Tests:** `apps/web/test/reader.test.ts` renders every page in Node. It checks that each Quran quote equals the stored text, that no markup is left over and that every internal link leads somewhere.
 
 ## API (Stage 3)
 

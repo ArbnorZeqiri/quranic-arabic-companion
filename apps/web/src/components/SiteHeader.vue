@@ -13,6 +13,7 @@
 
 <style scoped>
 .site-header {
+  --focus: var(--gold);
   background: var(--lapis);
 }
 

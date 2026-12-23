@@ -113,6 +113,9 @@ const phases = [
 }
 
 .hero-ground {
+  --focus: var(--gold);
+  /* overlaps the header by a pixel, so that no line shows between the two */
+  margin-block-start: -1px;
   background: var(--lapis);
   color: var(--paper);
   padding-block-end: clamp(3rem, 7vw, 5.5rem);

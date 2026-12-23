@@ -36,7 +36,7 @@ jobs:
       - name: Verify the Quran text
         run: npm run verify:quran
 
-      - name: Test the book converter
+      - name: Test the book converter and the reader
         run: npm test
 
       - name: Typecheck

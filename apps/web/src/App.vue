@@ -32,6 +32,7 @@ const main = useTemplateRef<HTMLElement>('main')
   color: var(--ink);
   padding: 0.5rem 0.9rem;
   z-index: 10;
+  --focus: var(--gold);
 }
 
 .skip:focus {
@@ -51,9 +52,8 @@ const main = useTemplateRef<HTMLElement>('main')
   z-index: 5;
 }
 
-/* Fills the window, so the footer doesn't jump up while the first page loads. */
 main {
-  min-block-size: 70vh;
+  flex: 1;
 }
 
 .failed {
