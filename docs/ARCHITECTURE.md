@@ -50,6 +50,15 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 - **GitHub Pages** only serves files that exist. The build therefore writes an `index.html` for every page, with its own title and description, and a `404.html` that opens the app for any other address.
 - **Tests:** `apps/web/test/reader.test.ts` renders every page in Node. It checks that each Quran quote equals the stored text, that no markup is left over and that every internal link leads somewhere.
 
+### What the app keeps on the device
+
+There are no accounts and no server, so everything is in the browser's `localStorage`.
+
+- **`lib/storage.ts`** is the only module that touches it. `stored(name, parse)` gives a reactive object that is saved with every change. If the storage is blocked or full, the app goes on with what it has in memory. Every value that is read goes through `parse`, which replaces anything it doesn't know with the default, so data of an older version can't break a page.
+- **`lib/progress.ts`** holds the last place in each book and the chapters marked as read.
+- **`lib/reading-place.ts`** finds the place on the page. A place is the index of a block of text in the chapter, not a number of pixels, so it survives a change of screen or text size. After an edit to the book it can be a few paragraphs off. The address `/books/1/3#continue-reading` opens a chapter at that place.
+- **Other tabs:** the browser sends them a `storage` event, and `main.ts` then reads the saved values again.
+
 ## API (Stage 3)
 
 NestJS modules: `auth`, `progress`, `reviews`, `tutor`. PostgreSQL with Prisma. The tutor module calls a language model with retrieved passages from the books only, and returns the chapter references it used. Model keys stay server-side.

@@ -5,12 +5,15 @@ import ReviewNotice from '@/components/ReviewNotice.vue'
 import { bookPath, chapterLabel, chapterPath, isReadable, READABLE_BOOKS } from '@/content/pages'
 import type { Book } from '@/content/schema'
 import { latinForDisplay } from '@/lib/latin'
+import { isRead, lastChapter } from '@/lib/progress'
+import { continuePath } from '@/lib/reading-place'
 import { publicUrl, repoUrl } from '@/lib/site'
 
 const { book } = defineProps<{ book: Book }>()
 
 const canRead = computed(() => isReadable(book))
 const first = computed(() => book.chapters[0])
+const last = computed(() => lastChapter(book))
 const pdf = computed(() => publicUrl(`books/${book.pdf}`))
 </script>
 
@@ -26,8 +29,16 @@ const pdf = computed(() => publicUrl(`books/${book.pdf}`))
         <RouterLink :to="bookPath(READABLE_BOOKS[0]!)">start with Book {{ READABLE_BOOKS[0] }}</RouterLink>.
       </p>
       <div class="actions">
-        <RouterLink v-if="canRead && first" class="btn btn-main" :to="chapterPath(book.number, first.id)">
-          Start reading
+        <RouterLink v-if="last" class="btn btn-main" :to="continuePath(book.number, last.id)">
+          Continue reading: <InlineText :content="last.title" />
+        </RouterLink>
+        <RouterLink
+          v-if="canRead && first"
+          class="btn"
+          :class="last ? 'btn-second' : 'btn-main'"
+          :to="chapterPath(book.number, first.id)"
+        >
+          {{ last ? 'Start from the beginning' : 'Start reading' }}
         </RouterLink>
         <a class="btn" :class="canRead ? 'btn-second' : 'btn-main'" :href="pdf" download>
           Download the PDF
@@ -51,6 +62,7 @@ const pdf = computed(() => publicUrl(`books/${book.pdf}`))
             <InlineText :content="chapter.title" />
           </RouterLink>
           <span v-else><InlineText :content="chapter.title" /></span>
+          <span v-if="isRead(book.number, chapter.id)" class="read"><span aria-hidden="true">✓</span> Read</span>
         </li>
       </ol>
     </section>
@@ -132,7 +144,7 @@ ol {
 
 li {
   display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr);
+  grid-template-columns: 7rem minmax(0, 1fr) auto;
   gap: 0.1rem 1rem;
   align-items: baseline;
   padding-block: 0.7rem;
@@ -148,9 +160,19 @@ li a {
   font-weight: 500;
 }
 
+.read {
+  font-size: var(--small);
+  font-weight: 600;
+  color: var(--malachite);
+}
+
 @media (max-width: 40rem) {
   li {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .label {
+    grid-column: 1 / -1;
   }
 
   .label:empty {

@@ -1,6 +1,7 @@
 import { nextTick, reactive } from 'vue'
 import { START_LOCATION, type Router } from 'vue-router'
 import { SITE_NAME } from '@/content/pages'
+import { findTarget } from '@/lib/reading-place'
 
 /** What the page frame shows while a page loads, or when that fails. */
 export const navigation = reactive({
@@ -32,9 +33,7 @@ export function followNavigation(router: Router) {
     // Move the keyboard focus to the new page or section. Without this it stays on the link
     // that was clicked, and a screen reader doesn't notice that the page has changed.
     await nextTick()
-    const target = to.hash
-      ? document.getElementById(to.hash.slice(1))
-      : document.querySelector<HTMLElement>('main h1')
+    const target = findTarget(to) ?? document.querySelector<HTMLElement>('main h1')
     if (!target) return
     if (!target.hasAttribute('tabindex')) target.tabIndex = -1
     target.focus({ preventScroll: true })

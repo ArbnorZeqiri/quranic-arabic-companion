@@ -5,9 +5,19 @@ import InlineText from '@/components/reader/InlineText.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
 import { bookPath, bookTitle, chapterLabel, chapterPath, chapterTitle } from '@/content/pages'
 import type { Book, Chapter } from '@/content/schema'
+import { isRead, markAsRead } from '@/lib/progress'
+import { useReadingPlace } from '@/lib/reading-place'
 import { repoUrl } from '@/lib/site'
 
 const { book, chapter } = defineProps<{ book: Book; chapter: Chapter }>()
+
+useReadingPlace(() => chapter)
+
+// A computed with a setter, so that `v-model` can read and change it like a plain `ref`.
+const read = computed({
+  get: () => isRead(book.number, chapter.id),
+  set: (value) => markAsRead(book.number, chapter.id, value),
+})
 
 const index = computed(() => book.chapters.findIndex((c) => c.id === chapter.id))
 const previous = computed(() => book.chapters[index.value - 1])
@@ -49,6 +59,11 @@ const reportUrl = computed(
       </section>
     </article>
 
+    <div class="done">
+      <label><input v-model="read" type="checkbox" /> I have read this chapter</label>
+      <p>This mark and your place in the book are kept on this device only.</p>
+    </div>
+
     <nav class="pager" aria-label="Previous and next chapter">
       <RouterLink v-if="previous" :to="chapterPath(book.number, previous.id)" rel="prev">
         <span>Previous</span>
@@ -73,6 +88,7 @@ const reportUrl = computed(
   grid-template-areas:
     '. header'
     'sections article'
+    '. done'
     '. pager';
   gap: 2rem clamp(2rem, 5vw, 4.5rem);
   padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 7vw, 5rem);
@@ -161,12 +177,42 @@ h2 {
   font-size: 1.7rem;
 }
 
+.done {
+  grid-area: done;
+  margin-block-start: 2rem;
+}
+
+.done label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  inline-size: fit-content;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.done input {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.done p {
+  margin-block-start: 0.6rem;
+  font-size: var(--small);
+  color: var(--ink-soft);
+}
+
 .pager {
   grid-area: pager;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   gap: 1rem;
-  margin-block-start: 2rem;
 }
 
 .pager a {
@@ -197,7 +243,7 @@ h2 {
 @media (max-width: 60rem) {
   .chapter {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'header' 'sections' 'article' 'pager';
+    grid-template-areas: 'header' 'sections' 'article' 'done' 'pager';
   }
 
   .sections {
