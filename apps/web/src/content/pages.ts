@@ -76,9 +76,16 @@ export interface PageInfo {
   description: string
 }
 
+export const searchPage: PageInfo = {
+  path: '/search',
+  title: 'Search',
+  description:
+    'Search the six books and Sūrat al-Kahf: in Arabic with or without vowel marks, by root, and in English.',
+}
+
 /** Every page except the home page. */
 export function allPages(books: Book[], topics: Topic[]): PageInfo[] {
-  return [...readerPages(books), ...kahfPages(), ...referencePages(topics)]
+  return [...readerPages(books), ...kahfPages(), ...referencePages(topics), searchPage]
 }
 
 function kahfPages(): PageInfo[] {

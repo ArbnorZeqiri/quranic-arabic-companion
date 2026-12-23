@@ -45,6 +45,7 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 | `/books/1/3` | a chapter; also `introduction`, `appendix` and `afterword` |
 | `/kahf` | the 110 āyāt of al-Kahf, by the book that explains them |
 | `/kahf/18` | what the book says about one āyah, with a card for each word that it describes |
+| `/search?q=…` | search; the address holds the query, so it can be shared |
 
 - **Links between chapters:** the converter finds the chapter numbers in the books’ text (see `docs/CONTENT.md`), so the app only renders them. The last chapter of a book links to the next book.
 - **Loading:** `apps/web/src/router.ts` loads a chapter and the sūrahs it quotes before the page opens, so a page never shows without its text and a link to a section can scroll to it.
@@ -69,6 +70,18 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 - **New versions** wait until someone chooses "Update now" or until no page of the app is open. So nothing changes while someone reads.
 - **To switch it off,** publish a `sw.js` that deletes its caches and calls `self.registration.unregister()`. Removing the file is not enough: devices that have it keep it.
 - **In the dev server** there is no service worker. Test it with `npm run build` and `npm run preview`.
+
+### Search
+
+`/search?q=…` searches the six books and every āyah of al-Kahf in the browser, without a search library.
+
+- **Index:** `scripts/books/search.ts` writes `generated/search.json` as part of `npm run content`. A passage is a chapter, a section, a heading or an āyah block, with its texts and its address. An āyah is stored as a place (sūrah, āyah, word indices), never as text. It is a normal file of the build (about 156 KB compressed) that loads with the first search.
+- **Comparing letters:** `lib/normalise.ts` reduces what someone types and every word of the index to the same plain letters: no capitals, vowel marks or signs, one form of alif, ى as ي and ة as ه. The muṣḥaf spells some words differently from standard spelling. `content/spelling.ts` holds those rules, and the converter uses the same ones to locate quotes.
+- **Order:** `lib/search.ts` puts titles before running text, and in each of them phrases before whole words, and whole words before parts of words.
+- **Roots:** a root written letter by letter (ك ت ب or ك-ت-ب) finds only the words to which a book gives that root. Written as one word (كتب), it is searched both ways. See `docs/CONTENT.md`.
+- **Quoted āyāt:** an Arabic search also needs the other sūrahs that the books quote (about 209 KB compressed). They load after the index, and the page shows what it has found until then.
+- **Marks:** only whole words are marked, because a mark inside an Arabic word can break the joining of its letters.
+- **Tests:** `scripts/books/search.test.ts` checks the index, and `apps/web/test/search.test.ts` the searches, the page and that every result leads to an existing place.
 
 ## API (Stage 3)
 

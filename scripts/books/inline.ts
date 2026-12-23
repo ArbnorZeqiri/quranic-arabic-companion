@@ -1,18 +1,7 @@
 // Parses running text: **bold**, *italic*, {q:…} quotes, chapter numbers, and Arabic inside English.
+import { splitArabic } from '../../apps/web/src/content/arabic.ts'
 import type { Inline } from '../../apps/web/src/content/schema.ts'
 import { findQuote, type QuranText } from './quran.ts'
-
-/** Every Arabic character except "،" and "؛". */
-const LETTERS = '[\\u0600-\\u060B\\u060D-\\u061A\\u061C-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]+'
-/** Brackets around the end of a word belong to it, as in a word with a letter that is left out. */
-const ARABIC_WORD = `${LETTERS}(?:\\(${LETTERS}\\))?`
-/**
- * Arabic words with only spaces, commas or "…" between them. A phrase must stay in one piece:
- * two pieces next to each other would be shown in left-to-right order. For the same reason a
- * comma before or after a phrase is a piece of its own: it belongs to the English around it.
- * A phrase can start with a word in brackets, one that the speaker leaves out.
- */
-const ARABIC_RUN = new RegExp(`([،؛]|…?(?:\\(${LETTERS}\\) )?${ARABIC_WORD}(?:[ …،؛]+${ARABIC_WORD})*…?)`)
 
 /** What is needed to link "Chapter 3" in the text of a book to that chapter. */
 export interface ChapterNumbers {
@@ -54,8 +43,7 @@ function checkBookOfChapters(text: string) {
 }
 
 function splitText(text: string, chapters?: ChapterNumbers): Inline[] {
-  return text
-    .split(ARABIC_RUN)
+  return splitArabic(text)
     .flatMap((part, i): Inline[] => {
       if (i % 2) return [{ type: 'arabic', text: part }]
       return chapters ? linkChapters(part, chapters) : [part]

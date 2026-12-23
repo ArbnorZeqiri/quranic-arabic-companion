@@ -24,7 +24,7 @@ Every merge publishes, so each release is useful by itself. All of them work at 
 5. [ ] **Text size and dark mode.** Arabic and English sizes change separately.
 6. [x] **Offline.** Installable, with every chapter readable without a connection. The PDFs still need one.
 7. [x] **Explore al-Kahf 11–110.** Word cards, sentence tables and notes, exactly as far as the books go (see `docs/CONTENT.md`). Each page links to its chapter, and a word that the books don't analyse says so.
-8. [ ] **Search.** Arabic without vowel marks, by root, and in English.
+8. [x] **Search.** Arabic without vowel marks, by root, and in English, in all six books and Sūrat al-Kahf (`/search?q=…`). A root finds only the words to which a book gives that root.
 9. [x] **Reference pages.** Pronouns, pointing words, the ten verb families, noun patterns, a glossary with a filter, and the rest of the tables in the six appendices, sorted by subject (`/reference`).
 
 If Stage 1 gets too big, cut the reference pages first, then dark mode (but keep text size), then search by root.

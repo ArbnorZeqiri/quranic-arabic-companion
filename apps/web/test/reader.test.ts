@@ -285,7 +285,7 @@ test('every link inside the site leads to a page, and to a place on it', async (
       assert.ok(readFileSync(`${web}public${link}`).length > 0, link)
       continue
     }
-    const [path, hash] = link.split('#')
+    const [path, hash] = link.replace(/\?[^#]*/, '').split('#')
     const page = pages.get(path || '/')
     assert.ok(page, `${link} is not a page`)
     if (hash) assert.ok(page.includes(` id="${hash}"`), `${link} has no such place`)

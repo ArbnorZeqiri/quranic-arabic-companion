@@ -1,3 +1,4 @@
+import { shallowReactive } from 'vue'
 import alKahf from '@content/quran/18-al-kahf.json'
 import type { QuranRef } from '@/content/schema'
 
@@ -32,7 +33,12 @@ const files = import.meta.glob<SurahFile>(['@content/quran/*.json', '!@content/q
 const loaders = new Map(
   Object.entries(files).map(([path, load]) => [Number(/(\d+)-[^/]*$/.exec(path)?.[1]), load]),
 )
-const loaded = new Map<number, SurahFile>([[18, alKahf as SurahFile]])
+// Reactive, so a component that asks `isLoaded` renders again when the sūrah arrives.
+const loaded = shallowReactive(new Map<number, SurahFile>([[18, alKahf as SurahFile]]))
+
+export function isLoaded(surah: number): boolean {
+  return loaded.has(surah)
+}
 
 /** Must finish before the functions below can read these sūrahs. */
 export async function loadSurahs(numbers: Iterable<number>): Promise<void> {
