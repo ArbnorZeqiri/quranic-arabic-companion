@@ -70,6 +70,7 @@ defineProps<{ blocks: Block[] }>()
 
 h3 {
   font-size: var(--h3);
+  line-height: 1.3;
   margin-block-start: 1rem;
 }
 
@@ -132,6 +133,10 @@ li::marker {
 
 .arabic-line p {
   margin-inline: auto;
+}
+
+.arabic-line p + p {
+  margin-block-start: 0.4rem;
 }
 
 .big-arabic {

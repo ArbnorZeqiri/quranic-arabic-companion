@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { changeSettings, settings, SIZES, THEMES } from '@/lib/settings'
+import { changeSettings, resetSettings, settings, SIZES, THEMES } from '@/lib/settings'
 
 // `Record` with the type of the list: TypeScript reports a choice that has no name here.
 const sizeNames: Record<(typeof SIZES)[number], string> = {
@@ -19,7 +19,7 @@ const themeNames: Record<(typeof THEMES)[number], string> = {
   <div class="settings">
     <!-- `popover` is built into the browser: the button opens and closes the panel, and so do
          Escape and a click outside it. -->
-    <button type="button" popovertarget="reading-settings">
+    <button type="button" class="open" popovertarget="reading-settings">
       <span class="icon" aria-hidden="true">Aa</span>
       <span class="name">Reading settings</span>
     </button>
@@ -61,15 +61,19 @@ const themeNames: Record<(typeof THEMES)[number], string> = {
           {{ themeNames[theme] }}
         </label>
       </fieldset>
+
+      <button type="button" class="reset" @click="resetSettings">Restore the defaults</button>
+
+      <!-- Last, so that nothing moves away from under the pointer when it grows. -->
+      <p class="preview">
+        <span class="ar-inline" lang="ar" dir="rtl">كِتَابٌ</span> means <em>a book</em>.
+      </p>
     </div>
   </div>
 </template>
 
 <style scoped>
 button {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5em;
   padding: 0.3em 0.7em;
   border: 1px solid var(--on-lapis-line);
   border-radius: 3px;
@@ -80,7 +84,13 @@ button {
 }
 
 button:hover {
-  border-color: var(--on-lapis);
+  border-color: currentColor;
+}
+
+.open {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
 }
 
 .icon {
@@ -134,6 +144,20 @@ input {
   block-size: 1.1em;
   margin: 0;
   accent-color: var(--ink);
+}
+
+.reset {
+  margin-block-start: 1.2em;
+  border-color: var(--control-line);
+  color: inherit;
+}
+
+/* The only thing in the panel that has the size of the text on the page. */
+.preview {
+  margin-block-start: 1em;
+  padding-block-start: 0.8em;
+  border-block-start: 1px solid var(--paper-edge);
+  font-size: var(--text);
 }
 
 @media (max-width: 40rem) {

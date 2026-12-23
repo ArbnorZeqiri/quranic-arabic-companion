@@ -28,3 +28,7 @@ const { state, change, reload } = stored('settings', parseSettings)
 export const settings = state
 export const changeSettings = change
 export const reloadSettings = reload
+
+export function resetSettings() {
+  change(parseSettings(undefined))
+}
