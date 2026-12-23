@@ -42,11 +42,15 @@ A vague issue gives a vague PR. If an issue can't be written precisely, it isn't
 
 ## Reviews on GitHub
 
-`.github/workflows/claude-review.yml` reviews every pull request when it is opened and after each push. The review comes from `claude[bot]`, so the reviewer is not the author. It posts comments and a verdict. It can't approve a pull request in GitHub's sense, and the owner still merges.
+`.github/workflows/claude-review.yml` reviews a pull request when it is opened and after each push. The review comes from `claude[bot]`, so the reviewer is not the author. It posts comments and a verdict. It isn't allowed to approve, push or merge, and the owner still merges.
 
 It needs two things, set up once by the owner:
 
 1. The [Claude GitHub App](https://github.com/apps/claude), installed on this repository only.
-2. A repository secret named `CLAUDE_CODE_OAUTH_TOKEN`, made with `claude setup-token`. Reviews then count towards the owner's Claude subscription.
+2. A repository secret named `CLAUDE_CODE_OAUTH_TOKEN`, made with `claude setup-token`. Reviews then count towards the owner's Claude subscription. The token lasts one year, so reviews stop until it is replaced.
 
-Drafts and pull requests from forks are skipped. Forks don't receive the secret.
+What it doesn't cover:
+
+- **Drafts, forks and bots are skipped.** Forks don't receive the secret, and the action refuses bots. Copilot's pull requests are therefore reviewed in Claude Code, as in step 5.
+- **It doesn't use the `arabic-content-reviewer` sub-agent.** Run that in Claude Code when Arabic is involved.
+- **A pull request that changes this workflow may not be reviewed, even though its check passes.** Look for the verdict comment, not only the green check.
