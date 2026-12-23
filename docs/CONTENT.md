@@ -42,7 +42,20 @@ interface WordPart {
 }
 ```
 
-The Kahf chapters of the six books contain the analyses for all 110 āyāt in table form; converting them is a Stage 1 task. Every new data file must be added to `verify-quran.mjs` so its token indices are checked.
+Converting the Kahf chapters of the six books is a Stage 1 task. They cover all 110 āyāt, but not every word:
+
+| Āyāt | Book | What it gives |
+|---|---|---|
+| 1–10 | 1 | a table of every word |
+| 11–20 | 2 | a table of the verbs and derived nouns |
+| 21–31 | 3 | a table of the sentences in most āyāt, with notes |
+| 32–59 | 4 | notes on phrases |
+| 60–82 | 5 | notes on phrases |
+| 83–110 | 6 | a table of the important words |
+
+A few neighbouring āyāt share one analysis (for example 89 and 90). The app shows what the books say and leaves out the rest: a missing root or status is never filled in.
+
+Every new data file must be added to `verify-quran.mjs` so its token indices are checked.
 
 ## Review states (Stage 3)
 

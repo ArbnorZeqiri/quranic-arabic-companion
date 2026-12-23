@@ -36,7 +36,7 @@ export const kahf1: AnalysedWord[] = [
     token: 0,
     parts: [
       {
-        label: 'الْحَمْدُ', kind: 'ism', gloss: 'the praise', root: 'ح م د',
+        label: 'الْحَمْدُ', kind: 'ism', gloss: 'the praise',
         status: 'raf‘', number: 'singular', gender: 'masculine', type: 'flexible',
         role: 'The subject (mubtada’) of the sentence. Definite because of الْ.',
       },
@@ -133,7 +133,7 @@ export const kahf1: AnalysedWord[] = [
     token: 10,
     parts: [
       {
-        label: 'عِوَجًا', kind: 'ism', gloss: 'crookedness', root: 'ع و ج',
+        label: 'عِوَجًا', kind: 'ism', gloss: 'crookedness',
         status: 'naṣb', number: 'singular', gender: 'masculine', type: 'flexible',
         role: 'The object of يَجْعَلْ. Indefinite after a negation: not any crookedness at all.',
       },

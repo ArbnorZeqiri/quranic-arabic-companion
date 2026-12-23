@@ -11,18 +11,21 @@ Each stage ships something usable and practises a different part of the stack.
 
 ## Stage 1: Read (Vue only, no backend)
 
-Goal: everything in the books is readable and explorable in the browser, offline.
+Goal: a learner can study all six books on a phone, offline, and open any āyah of al-Kahf to see what the books say about it.
 
-- [ ] **Content schema** (`apps/web/src/content/schema.ts`): `Book`, `Chapter`, `Section`, `Block` (paragraph, rule box, example table, āyah block), `AyahWordAnalysis`
-- [ ] **Converter**: a Node script that turns `content/books/**.md` into typed JSON at build time, using the same custom syntax as the PDFs (see `docs/CONTENT.md`)
-- [ ] **Word-analysis data for al-Kahf 1–110**, converted from the Kahf chapters of each book, extending `verify-quran.mjs` for every file
-- [ ] **Router**: `/`, `/books/:book/:chapter`, `/kahf/:ayah`
-- [ ] **Reader**: table of contents, chapters, rule boxes, example tables, āyah blocks, reading progress
-- [ ] **Āyah explorer** for every āyah of al-Kahf, with each word card linking to the chapter that explains it
-- [ ] **Search**: Arabic search that ignores vowel marks, search by root, English search
-- [ ] **Reference pages**: pronouns, pointing words, the ten verb families, noun patterns, glossary
-- [ ] **Settings**: Arabic and English text size, dark mode
-- [ ] **PWA**: installable and readable offline
+Every merge publishes, so each release is useful by itself. All of them work at 390px without sideways scrolling and by keyboard, and show Arabic right to left.
+
+1. [ ] **Read Book 1.** Content schema (`apps/web/src/content/schema.ts`), converter from `content/books/**.md` to typed JSON, router (`/`, `/books/:book/:chapter`, `/kahf/:ayah`), and a reader with contents, sections, and previous and next links. Books 2–6 stay available as PDFs.
+2. [ ] **Explore al-Kahf 1–10.** A card for every word, converted from Book 1, with a link to the chapter that explains it. Extend `verify-quran.mjs` to the new data.
+3. [ ] **Read Books 2–6** in the same reader, with links between chapters.
+4. [ ] **Keep my place.** Continue where you stopped and mark chapters as read, stored on the device.
+5. [ ] **Text size and dark mode.** Arabic and English sizes change separately.
+6. [ ] **Offline.** Installable, with every chapter readable without a connection.
+7. [ ] **Explore al-Kahf 11–110.** Word cards, sentence tables and notes, exactly as far as the books go (see `docs/CONTENT.md`). A word that the books don't analyse says so.
+8. [ ] **Search.** Arabic without vowel marks, by root, and in English.
+9. [ ] **Reference pages.** Pronouns, pointing words, the ten verb families, noun patterns and a glossary, from the appendices.
+
+If Stage 1 gets too big, cut from the end: reference pages first, then dark mode, then search by root.
 
 ## Stage 2: Practise (still frontend)
 
