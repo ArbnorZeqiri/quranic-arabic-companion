@@ -4,7 +4,17 @@
 
 The Uthmani text of the Qurʾān (riwāyah of Ḥafṣ) as published by the King Fahd Complex for the Printing of the Holy Qurʾān, obtained from The Noble Qurʾān Encyclopedia (https://quranenc.com) through the npm package **quran-json** 3.1.2 by Risan Bagja Pradana (https://github.com/risan/quran-json/tree/v3.1.2), which is distributed under the **Creative Commons Attribution-ShareAlike 4.0** licence. The text in `content/quran/` is an unmodified copy.
 
-Before publishing the app widely, re-check the current terms of QuranEnc and of quran-json, and consider whether to switch to the Tanzil Uthmani text (https://tanzil.net), which may be copied verbatim with attribution and a link to tanzil.net.
+Terms as read on 23 December 2026:
+
+- **quran-json 3.1.2:** the licence file and README say CC BY-SA 4.0, and the npm package metadata says CC BY 4.0. We follow the stricter one, CC BY-SA 4.0, which the project's current `main` branch also states in its `package.json`.
+- **QuranEnc** (https://quranenc.com/en/home/about) allows its **translations** to be republished if the content is not changed, the publisher and the source (QuranEnc.com) are named, the version is given, notes are reported to them, the copy is kept up to date, and no inappropriate advertisements are shown with it. No separate terms for the Arabic text were found. We name and link QuranEnc.com and keep the stored text unchanged, but it is not their latest version (see below).
+- **King Fahd Complex:** its page on the digital muṣḥaf (https://qurancomplex.gov.sa/mushaf-printing, in Arabic, in the section on usage rights) allows free use, including on websites and in software. This covers vector drawings of the pages, not a digital text like ours. No terms for the text were found. The page also notes Saudi rules on printing and importing muṣḥafs.
+
+On the same day, all 110 āyāt of Sūrat al-Kahf were compared with the text QuranEnc serves. Every letter and vowel mark is the same. QuranEnc has since removed 14 joining strokes (tatweel, U+0640) and added 5 no-break spaces, in 16 āyāt.
+
+Check these terms again before adding more sūrahs or any use that isn't free. The Tanzil Uthmani text (https://tanzil.net) is an alternative: it may be copied verbatim with attribution and a link to tanzil.net.
+
+The stored files also contain an English transliteration of each āyah, which quran-json 3.1.2 took from Tanzil (https://tanzil.net/trans/en.transliteration). Tanzil offers it for non-commercial purposes only. The app doesn't use it, and the build leaves it out.
 
 ## Fonts
 
@@ -16,4 +26,4 @@ The woff2 files in `apps/web/public/fonts/` are subsets of the originals from th
 
 ## The books
 
-The six books in `content/books/` and `apps/web/public/books/` follow the structure of the *Arabic with Husna* program by Bayyinah Institute but are an independent work, not affiliated with or endorsed by Bayyinah. The English meanings of āyāt in them are plain renderings written for the grammar, not a published translation.
+The English meanings of āyāt in the six books (`content/books/` and `apps/web/public/books/`) are plain renderings written for the grammar, not a published translation.

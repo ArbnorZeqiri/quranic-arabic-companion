@@ -31,7 +31,7 @@ An ism is **marfūʿ** when it does one of these jobs:
 3. **The information about the subject (خَبَرٌ, *khabar*).** In {q:112:1|الله أحد}, the word أَحَدٌ is what is said about Allah.
 4. **The stand-in doer of a passive verb (نَائِبُ الْفَاعِلِ).** In {q:4:28|وخلق الإنسان ضعيفا}, *man was created weak*: الْإِنْسَانُ is marfūʿ because it stands in the doer's place.
 
-Program shorthand: **rafʿ belongs to the doer and to the main pieces of a sentence.**
+In short: **rafʿ belongs to the doer and to the main pieces of a sentence.**
 
 ## The naṣb status: the details
 

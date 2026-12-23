@@ -17,7 +17,7 @@ Claude Code is the lead agent. GitHub Copilot is a helper for well-scoped tasks.
 2. **Approve.** The owner edits or approves the plan.
 3. **Split the work.** Issues that touch Arabic content, the Quran pipeline or architecture are labelled `agent:claude`. Self-contained tasks with a complete spec are labelled `agent:copilot` and assigned to Copilot.
 4. **Build.** Each issue becomes one branch and one PR.
-5. **Review.** Claude reviews every PR, including Copilot's, against `AGENTS.md`, and uses the `arabic-content-reviewer` sub-agent when Arabic is involved. CI must be green.
+5. **Review.** Claude reviews every PR, including Copilot's, against `AGENTS.md`, and uses the `arabic-content-reviewer` sub-agent when Arabic is involved. CI must be green. By default, GitHub holds the workflows on Copilot's PRs until someone with write access presses **Approve and run workflows**. Read the diff first, especially `.github/`, `scripts/` and any `package.json`, then approve the run.
 6. **Merge.** The owner merges.
 
 ## Writing an agent-ready issue

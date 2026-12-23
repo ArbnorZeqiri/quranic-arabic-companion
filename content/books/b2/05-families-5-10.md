@@ -57,7 +57,7 @@ EX: {q:18:17|تزاور عن كهفهم} | tazāwaru | (the sun) inclining away 
 | اِنْقَلَبَ | يَنْقَلِبُ | اِنْقِلَابٌ | مُنْقَلِبٌ | اِنْقَلِبْ |
 | اِنْفَجَرَ | يَنْفَجِرُ | اِنْفِجَارٌ | مُنْفَجِرٌ | — |
 
-**Meaning**: Family VII is the *receiving* side of Family I: the action happens to the subject, usually without naming a doer. قَلَبَ *turn something over* → اِنْقَلَبَ *be turned over, turn back*; فَجَرَ *split open* → اِنْفَجَرَ *burst forth*; طَلَقَ *release* → اِنْطَلَقَ *set off, be released into motion*. Because its meaning is already passive-like, Family VII has **no passive form and no done-to**. The program nicknames it the *shortcut* family for this reason.
+**Meaning**: Family VII is the *receiving* side of Family I: the action happens to the subject, usually without naming a doer. قَلَبَ *turn something over* → اِنْقَلَبَ *be turned over, turn back*; فَجَرَ *split open* → اِنْفَجَرَ *burst forth*; طَلَقَ *release* → اِنْطَلَقَ *set off, be released into motion*. Because its meaning is already passive-like, Family VII has **no passive form and no done-to**. It is sometimes nicknamed the *shortcut* family for this reason.
 
 EX: {q:18:71|فانطلقا} | fanṭalaqā | so the two of them set off (Kahf 71)
 EX: {q:2:60|فانفجرت منه اثنتا عشرة عينا} | fanfajarat | and there gushed forth from it twelve springs

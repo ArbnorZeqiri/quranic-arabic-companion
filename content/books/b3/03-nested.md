@@ -1,6 +1,6 @@
 # Sentences Inside Sentences
 
-<p class="lead">The program describes this as the <em>overlap</em> between the two sentence types: a nominal or verbal sentence can sit inside a larger sentence and do the job of a single word. When it does, it is said to have a <strong>position</strong> in the grammar (مَحَلٌّ مِنَ الْإِعْرَابِ): it stands where a word in rafʿ, naṣb or jarr would stand. Other sentences have <strong>no position</strong>: they stand on their own. Long Qurʾānic āyāt are chains of such sentences, and this chapter teaches you to see the links.</p>
+<p class="lead">This chapter is about the <em>overlap</em> between the two sentence types: a nominal or verbal sentence can sit inside a larger sentence and do the job of a single word. When it does, it is said to have a <strong>position</strong> in the grammar (مَحَلٌّ مِنَ الْإِعْرَابِ): it stands where a word in rafʿ, naṣb or jarr would stand. Other sentences have <strong>no position</strong>: they stand on their own. Long Qurʾānic āyāt are chains of such sentences, and this chapter teaches you to see the links.</p>
 
 ## Sentences that have a position
 

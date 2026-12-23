@@ -31,7 +31,7 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 
 ### Reading Quran text
 
-`apps/web/src/lib/quran.ts` is the only module that reads `content/quran/`. It returns verses and words exactly as stored, plus `forDisplay()` for the open-tanween codepoint mapping that Amiri Quran needs. Word-analysis data refers to words by index.
+`apps/web/src/lib/quran.ts` is the only module that reads `content/quran/`. It returns verses and words exactly as stored, plus `forDisplay()` for the open-tanween codepoint mapping that Amiri Quran needs. A small plugin in `apps/web/vite.config.ts` bundles only the number and text of each āyah, so the transliteration in the stored files is not published. Word-analysis data refers to words by index.
 
 ## API (Stage 3)
 

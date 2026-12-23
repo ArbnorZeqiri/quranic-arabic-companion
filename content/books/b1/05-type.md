@@ -2,7 +2,7 @@
 
 <p class="lead">The fourth property of the ism is its <strong>type</strong>, which describes how far its ending is allowed to change. Most isms are <strong>flexible</strong>: they show all three statuses and take tanwīn. Some are <strong>partly flexible</strong>: they refuse tanwīn and the kasrah. A small group are <strong>non-flexible</strong>: their ending never changes at all.</p>
 
-| Program label | Arabic term | What changes |
+| English label | Arabic term | What changes |
 |---|---|---|
 | Flexible | مُعْرَبٌ مُنْصَرِفٌ | all three statuses; tanwīn allowed |
 | Partly flexible | مَمْنُوعٌ مِنَ الصَّرْفِ | no tanwīn; jarr is shown with fatḥah |
@@ -102,7 +102,7 @@ From now on, describe every ism you meet with four answers:
 | أَحْسَنُ (Kahf 7) | rafʿ | singular | masculine | partly flexible |
 | الَّذِينَ (Kahf 2) | naṣb (in place) | plural | masculine | non-flexible |
 
-This four-part description is the heart of the program's method. Practise it on every āyah you recite.
+This four-part description is the heart of the method in these books. Practise it on every āyah you recite.
 
 :::summary Chapter summary
 - **Flexible**: all endings, tanwīn allowed.

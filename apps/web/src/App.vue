@@ -82,8 +82,9 @@ const phases = [
         <h3>The Qur’an</h3>
         <p>
           Every āyah is shown exactly as published by the King Fahd Complex for the Printing of the
-          Holy Qur’an (Madinah muṣḥaf, riwāyah of Ḥafṣ), via QuranEnc. The text is checked
-          automatically on every build and is never written or edited by AI.
+          Holy Qur’an (Madinah muṣḥaf, riwāyah of Ḥafṣ), via
+          <a href="https://quranenc.com/en/home">QuranEnc.com</a>. The text is checked automatically on
+          every build and is never written or edited by AI.
         </p>
         <p>
           The stored text is an unmodified copy from
@@ -95,9 +96,8 @@ const phases = [
       <div>
         <h3>The books</h3>
         <p>
-          The books follow the learning path of the <em>Arabic with Husna</em> program by Bayyinah
-          Institute. They are an independent study companion, written separately, and are not
-          affiliated with or endorsed by Bayyinah.
+          The English meanings of āyāt in the books are plain renderings, written to explain the
+          grammar. They are not a published translation.
         </p>
       </div>
     </div>
