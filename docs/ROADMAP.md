@@ -29,7 +29,7 @@ Every merge publishes, so each release is useful by itself. All of them work at 
 
 ### Left open in Stage 1
 
-- **The word cards have no link of their own.** The books don't say which grammar chapter explains a word, so each page links to the chapter that explains its āyah.
+- **The word cards don't link to the grammar chapter that explains the word.** The books don't say which grammar chapter explains a word, so each page links to the chapter that explains its āyah.
 - **Wide tables on a phone:** the first column stays in view while the table scrolls sideways, but the column headings move away with the page.
 - **No person has checked that each card is attached to the right word.** The converter stops when a table row fits no word of its āyah, tests list every row that belongs to two words, and AI agents reviewed the result.
 - **Not tested:** Safari, Firefox, a real phone and a screen reader.

@@ -172,8 +172,8 @@ input {
   }
 }
 
-/* A browser that doesn't know popovers (before 2024) would show the panel all the time, over the
-   page. There the settings are left out. */
+/* A browser that doesn't know popovers, such as Firefox before 125, would show the panel all the
+   time, over the page. There the settings are left out. */
 @supports not selector(:popover-open) {
   .settings {
     display: none;
