@@ -87,9 +87,9 @@ const phases = [
         </p>
         <p>
           The stored text is an unmodified copy from
-          <a href="https://github.com/risan/quran-json">quran-json</a> by Risan Bagja Pradana,
+          <a href="https://github.com/risan/quran-json/tree/v3.1.2">quran-json 3.1.2</a> by Risan Bagja Pradana,
           licensed under
-          <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>.
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
         </p>
       </div>
       <div>
