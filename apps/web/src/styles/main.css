@@ -138,6 +138,10 @@ a {
   font-family: 'Amiri Quran', 'Amiri', serif;
   font-style: normal;
 }
+/* When a title takes two lines, the vowel marks need room under the line above. */
+:is(h1, h2, h3):has(.ar-inline) {
+  line-height: 1.6;
+}
 
 .wrap {
   max-width: var(--page);
