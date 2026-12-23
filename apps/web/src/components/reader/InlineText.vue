@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import QuranText from '@/components/QuranText.vue'
-import { chapterPath } from '@/content/pages'
+import { bookPath, chapterPath } from '@/content/pages'
 import type { Inline } from '@/content/schema'
 import { latinForDisplay } from '@/lib/latin'
 
@@ -22,7 +22,7 @@ const isRoot = (text: string) => /^\S \S \S( \S)?$/.test(text)
     <template v-else-if="node.type === 'arabic' && inPhrase">{{ node.text }}</template>
     <span v-else-if="node.type === 'arabic'" class="ar-inline" :class="{ root: isRoot(node.text) }" lang="ar" dir="rtl">{{ node.text }}</span>
     <QuranText v-else-if="node.type === 'quran'" class="quran-inline" :place="node.ref" />
-    <RouterLink v-else-if="node.type === 'chapter-link'" :to="chapterPath(node.book, node.chapter)">
+    <RouterLink v-else-if="node.type === 'chapter-link'" :to="node.chapter ? chapterPath(node.book, node.chapter) : bookPath(node.book)">
       <InlineText :content="node.content" />
     </RouterLink>
     <span v-else-if="node.type === 'phrase'" class="ar-inline" lang="ar" dir="rtl"><InlineText :content="node.content" in-phrase /></span>

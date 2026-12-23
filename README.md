@@ -41,7 +41,7 @@ npm run build      # verifies the Quran text, tests, type-checks and builds
 
 ```
 apps/
-  web/              Vue app (landing page today, the full app later)
+  web/              Vue app: reader, āyah pages, reference tables, search
   api/              NestJS API (planned)
 content/
   quran/            Verified Quran text. Read-only. See content/quran/README.md

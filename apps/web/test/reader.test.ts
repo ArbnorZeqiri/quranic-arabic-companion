@@ -139,7 +139,7 @@ function linkedTexts(node: unknown): Inline[][] {
   return [...(isLinked ? [node as Inline[]] : []), ...Object.values(node).flatMap(linkedTexts)]
 }
 
-test('a link to a chapter goes to that chapter and changes nothing in the text', async () => {
+test('a link to a chapter or a book goes there and changes nothing in the text', async () => {
   const router = createAppRouter(createMemoryHistory())
   const render = async (content: Inline[]) => {
     const html = await renderToString(createSsrApp(InlineText, { content }).use(router))
@@ -157,14 +157,17 @@ test('a link to a chapter goes to that chapter and changes nothing in the text',
       for (const [, href, text] of links) {
         assert.notEqual(href, path, `${path} links to itself`)
         // "Chapter 3" goes to the page whose address ends in 3, and "Chapters 4–5" to 4 and 5.
-        assert.equal(/\d+$/.exec(text!)?.[0], ids.get(href!), `${path}: "${text}" goes to ${href}`)
+        // "Book 5" goes to the contents of that book, which are not among the chapters.
+        const target = ids.get(href!) ?? /^\/books\/([1-6])$/.exec(href!)?.[1]
+        assert.equal(/\d+$/.exec(text!)?.[0], target, `${path}: "${text}" goes to ${href}`)
+        if (text!.includes('Chapter')) assert.ok(ids.has(href!), `${path}: "${text}" goes to ${href}`)
       }
       const withoutLinks = content.flatMap((node) => (isChapterLink(node) ? node.content : [node]))
       assert.equal(textOf(html), textOf(await render(withoutLinks)))
       count += links.length
     }
   }
-  assert.ok(count > 40, `only ${count} links found`)
+  assert.ok(count > 120, `only ${count} links found`)
 })
 
 test('every Quran quote is exactly the stored text, and nothing else uses its font', async () => {

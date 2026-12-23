@@ -114,10 +114,19 @@ test('chapter numbers in the text become links', () => {
     { type: 'strong', content: [link(1, 3, 'Chapter 3')] }, ' ', { type: 'arabic', text: 'كِتَابٌ' },
   ])
   assert.deepEqual(linked('Chapter 3, 7 words'), [link(1, 3, 'Chapter 3'), ', 7 words'])
-  for (const text of ['Book 2 explains it', 'the next chapter', 'Chapter summary']) assert.deepEqual(linked(text), [text])
+  for (const text of ['Book 1 explains it', 'the next chapter', 'Chapter summary']) assert.deepEqual(linked(text), [text])
   assert.throws(() => linked('Book 2 explains it in Chapter 4'), /which book is the chapter in/)
   assert.throws(() => linked('see Chapter 4 of Book 2'), /which book is the chapter in/)
-  assert.equal(linked('Book 2 explains it. See Chapter 4.').length, 3)
+  assert.equal(linked('Book 1 explains it. See Chapter 4.').length, 3)
+})
+
+test('a mention of another book becomes a link to that book', () => {
+  const linked = (text: string) => parseInline(text, quran, { book: 1, counts: new Map([[1, 12], [2, 9], [3, 8]]) })
+  const toBook = (book: number, text: string): Inline => ({ type: 'chapter-link', book, content: [text] })
+  assert.deepEqual(linked('Book 2 explains it'), [toBook(2, 'Book 2'), ' explains it'])
+  assert.deepEqual(linked('see Books 2 and 3.'), ['see ', toBook(2, 'Books 2'), ' and ', toBook(3, '3'), '.'])
+  assert.deepEqual(linked('Books 1–3'), ['Books 1–', toBook(3, '3')])
+  assert.throws(() => linked('Book 7'), /there is no Book 7/)
 })
 
 test('titles hold no links, because they are links themselves', () => {
@@ -348,9 +357,20 @@ for (const book of Object.keys(CHAPTER_IDS)) {
     assert.doesNotMatch(JSON.stringify(chapters).replace(/"type":"arabic","text":"[^"]*"/g, ''), /[\u0621-\u064A]/)
   })
 
+  const findLinks = () => findAll(convertThis(), 'chapter-link') as Extract<Inline, { type: 'chapter-link' }>[]
+
+  test(`${book}: every mention of another book is a link to that book`, () => {
+    const mentions = [...source.replace(/^#.*$/gm, '').matchAll(/\bBooks? (\d)(?:(?:–| and | to )(\d))?(?!, Chapter)/g)]
+    const numbers = mentions.flatMap(([, first, last]) => [first, last]).filter((n) => n && n !== book.slice(1))
+    assert.deepEqual(
+      findLinks().filter((node) => !node.chapter).map((node) => String(node.book)),
+      numbers,
+    )
+  })
+
   test(`${book}: every chapter number in the text is a link to that chapter`, () => {
     assert.equal(countChapters(files), chapterCounts.get(Number(book.slice(1))))
-    const links = findAll(convertThis(), 'chapter-link') as Extract<Inline, { type: 'chapter-link' }>[]
+    const links = findLinks().filter((node) => node.chapter)
     // In the books today, every number is a chapter of the same book. This finds each of them.
     const numbers = [...source.replace(/^#.*$/gm, '').matchAll(/\bchapters? (\d+)(?:–(\d+))?/gi)]
       .flatMap(([, first, last]) => (last ? [first, last] : [first]))
