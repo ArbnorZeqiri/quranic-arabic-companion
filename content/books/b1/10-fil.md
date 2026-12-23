@@ -83,7 +83,7 @@ The feminine plural forms يَكْتُبْنَ and تَكْتُبْنَ are **no
 
 ## The command
 
-The command (أَمْرٌ) is formed from the present verb in the *you* forms: remove the prefix تَـ, put the verb in jazm, and add a joining hamzah at the front if the word would otherwise start with a sukūn. Family IV verbs (Book 2) take a hamzah with fatḥah instead: أَنْزِلْ *send down!*, آتِ *give!*
+The command (أَمْرٌ) is formed from the present verb in the *you* forms: remove the prefix تَـ, give the verb the endings of jazm, and add a joining hamzah at the front if the word would otherwise start with a sukūn. Family IV verbs (Book 2) take a hamzah with fatḥah instead: أَنْزِلْ *send down!*, آتِ *give!*
 
 EX: تَكْتُبُ ← اُكْتُبْ | uktub | write! (to one man)
 EX: تَكْتُبُونَ ← اُكْتُبُوا | uktubū | write! (to a group)

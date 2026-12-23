@@ -57,7 +57,7 @@ EX: {q:65:3|ومن يتوكل على الله فهو حسبه} | the sentence ف
 
 ### 7. As a follower of a word with a position
 
-A sentence joined by وَ to a sentence that has a position takes the same position: in {q:18:31|يحلون فيها من أساور من ذهب ويلبسون ثيابا خضرا} the sentence وَيَلْبَسُونَ… shares the position of يُحَلَّوْنَ….
+A sentence joined by وَ to a sentence that has a position takes the same position: in {q:18:31|يحلون فيها من أساور من ذهب ويلبسون ثيابا خضرا} the sentence وَيَلْبَسُونَ… shares the position of يُحَلَّوْنَ… (naṣb, when that sentence is read as a ḥāl).
 
 ## Sentences that have no position
 

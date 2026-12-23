@@ -66,5 +66,5 @@ EX: {q:18:44|هنالك الولاية لله الحق} | hunālika | there (in 
 - **Near**: هٰذَا، هٰذِهِ، هٰذَانِ / هٰذَيْنِ، هَاتَانِ / هَاتَيْنِ، هٰؤُلَاءِ.
 - **Far**: ذٰلِكَ، تِلْكَ، ذَانِكَ / ذَيْنِكَ، تَانِكَ / تَيْنِكَ، أُولٰئِكَ.
 - Far pointers can express **honour**. Non-human plurals take تِلْكَ / هٰذِهِ.
-- Pointer + **الْ** word = fragment (*this book*); pointer + **no الْ** = sentence (*this is a book*).
+- Pointer + **الْ** word = usually a fragment (*this book*); pointer + **no الْ** = usually a sentence (*this is a book*).
 :::

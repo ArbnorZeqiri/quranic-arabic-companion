@@ -92,7 +92,7 @@ Five very common verbs drop their hamzah in certain forms:
 | أَكَلَ *eat* | يَأْكُلُ | كُلْ | كُلُوا وَاشْرَبُوا |
 | أَمَرَ *command* | يَأْمُرُ | مُرْ (and وَأْمُرْ after وَ) | |
 | سَأَلَ *ask* | يَسْأَلُ | سَلْ or اسْأَلْ | {q:2:211|سل بني إسرائيل} *ask the Children of Israel* |
-| رَأَى *see* | يَرَى (hamzah dropped) | رَ | see Chapter 6 |
+| رَأَى *see* | يَرَى (hamzah dropped) | رَ | see Chapter 8 |
 
 :::warn أَخَذَ in Family VIII
 The hamzah of أَخَذَ merges into the tāʾ of Family VIII: اِئْتَخَذَ → اِتَّخَذَ *to take (for oneself)*. (Others derive it from the root ت خ ذ, from تَخِذَ *take*.) This verb is very common in Sūrat al-Kahf (4, 15, 21, 50, 56, 61, 63, 77, 86, 102, 106).

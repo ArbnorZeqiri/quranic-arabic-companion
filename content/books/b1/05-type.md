@@ -26,7 +26,7 @@ A partly flexible ism has two restrictions:
 | Jarr | إِبْرَاهِيمَ | مُحَمَّدٍ |
 
 EX: {q:2:127|وإذ يرفع إبراهيم القواعد} | wa idh yarfaʿu Ibrāhīmu | and when Ibrāhīm was raising the foundations: rafʿ, ـُ
-EX: صُحُفِ إِبْرَاهِيمَ وَمُوسَى | ṣuḥufi Ibrāhīma wa-Mūsā | the scriptures of Ibrāhīm and Mūsā: إِبْرَاهِيمَ is in jarr, yet with fatḥah
+EX: {q:87:19|صحف إبراهيم وموسى} | ṣuḥufi Ibrāhīma wa Mūsā | the scriptures of Ibrāhīm and Mūsā: إِبْرَاهِيمَ is in jarr, yet with fatḥah
 
 :::rule The great exception
 A partly flexible word **returns to kasrah** in jarr when it has **الْ** or when it is the **first word of an iḍāfah**. Compare فِي مَسَاجِدَ *in mosques* with فِي الْمَسَاجِدِ *in the mosques* and فِي مَسَاجِدِ اللّٰهِ *in the mosques of Allah*.

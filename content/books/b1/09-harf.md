@@ -91,7 +91,7 @@ EX: {q:18:2|ويبشر المؤمنين} | wa yubashshira | and to give good new
 
 ### Negation particles
 
-مَا *not* (often with past or nominal sentences), لَا *no, not*, إِنْ *not* (usually followed by إِلَّا), لَمْ *did not*, لَنْ *will never*, لَيْسَ *is not* (actually a verb; Book 5).
+مَا *not* (often with past or nominal sentences), لَا *no, not*, إِنْ *not* (usually followed by إِلَّا), لَمْ *did not*, لَنْ *will not, will never*, لَيْسَ *is not* (actually a verb; Book 5).
 
 ### Question particles
 

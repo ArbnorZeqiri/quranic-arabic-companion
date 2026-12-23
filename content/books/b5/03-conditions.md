@@ -43,7 +43,7 @@ AR: اسْمِيَّةٌ طَلَبِيَّةٌ وَبِجَامِدٍ ۞ وَب
 | With سَـ / سَوْفَ | {q:9:28|وإن خفتم عيلة فسوف يغنيكم الله من فضله} |
 
 :::rule No فَـ needed
-If the answer is a simple present verb (يَرْجُمُوكُمْ), it needs no فَـ, and it is directly in jazm. A past verb with a future meaning needs no فَـ either, and it is in the place of jazm: إِنْ يَظْهَرُوا عَلَيْكُمْ يَرْجُمُوكُمْ.
+If the answer is a simple present verb, it needs no فَـ, and it is directly in jazm: {q:18:20|إن يظهروا عليكم يرجموكم}. A past verb with a future meaning needs no فَـ either, and it is in the place of jazm: {q:17:7|إن أحسنتم أحسنتم لأنفسكم} *if you do good, you do good for yourselves*.
 :::
 
 ## Jazm in answer to a request
@@ -97,7 +97,7 @@ Distinguish it from لَمَّا + a **present** verb in jazm, *not yet* (Book 3
 
 ### أَمَّا… فَـ *as for… then*
 
-أَمَّا introduces a topic and is followed by فَـ in what is said about it. (The فَـ drops only together with a verb of saying that is left out, as in 3:106.) It has the meaning *whatever the case may be, as for X…*
+أَمَّا introduces a topic and is followed by فَـ in what is said about it. (In the Qurʾān the فَـ drops only together with a verb of saying that is left out, as in 3:106.) It has the meaning *whatever the case may be, as for X…*
 
 EX: {q:18:79|أما السفينة فكانت لمساكين} | ammā as-safīnatu fa-kānat | as for the ship, it belonged to poor people (Kahf 79)
 EX: {q:18:80|وأما الغلام فكان أبواه مؤمنين} | wa ammā al-ghulāmu fa-kāna | and as for the boy, his parents were believers (Kahf 80)

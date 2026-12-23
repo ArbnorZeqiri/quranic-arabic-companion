@@ -66,7 +66,7 @@ EX: {q:18:51|وما كنت متخذ المضلين عضدا} | wa mā kuntu | an
 
 ## Word order with كَانَ
 
-The ism normally follows كَانَ directly. The khabar may also come before the ism, and it **must** when it is a semi-sentence and the ism is a bare indefinite word:
+The ism normally follows كَانَ directly. The khabar may also come before the ism, and it **must** when it is a semi-sentence and the ism is a bare indefinite word, as in the first example:
 
 EX: {q:18:34|وكان له ثمر} | lahu thamarun | and he had fruit: khabar لَهُ fronted, indefinite ism ثَمَرٌ (Kahf 34)
 EX: {q:18:79|وكان وراءهم ملك} | warāʾahum malikun | and behind them was a king: khabar a time/place word, ism indefinite (Kahf 79)

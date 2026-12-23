@@ -157,7 +157,7 @@ EX: {q:18:6|بهذا الحديث} | bi-hādhā al-ḥadīthi | in this speech: 
 EX: {q:2:2|ذلك الكتاب} | dhālika al-kitābu | that Book
 EX: هٰذِهِ الْجَنَّةُ | hādhihi al-jannatu | this garden
 
-Remember the test from Chapter 8: if the noun after the pointer has **no الْ**, it is not a fragment but a sentence: هٰذَا كِتَابٌ *this is a book*.
+Remember the test from Chapter 8: if the noun after the pointer has **no الْ**, it is usually not a fragment but a sentence: هٰذَا كِتَابٌ *this is a book*.
 
 ## Fragments inside fragments
 
@@ -179,5 +179,5 @@ AR: {q:18:1|على عبده}
 - **Jārr-majrūr**: ḥarf of jarr + majrūr ism.
 - **Ḥarf of naṣb + ism**: إِنَّ and sisters + manṣūb ism.
 - **Described + description**: four agreements (status, number, gender, definiteness); non-human plurals take feminine singular.
-- **Pointer + pointed-to**: only when the second word has **الْ**.
+- **Pointer + pointed-to**: normally only when the second word has **الْ**.
 :::

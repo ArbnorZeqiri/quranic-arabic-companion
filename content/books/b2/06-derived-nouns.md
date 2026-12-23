@@ -129,7 +129,7 @@ Adding **ـِيٌّ** (feminine **ـِيَّةٌ**) to a noun makes an adjective
 :::summary Chapter summary
 | Kind | Family I | Families II–X |
 |---|---|---|
-| Verbal noun | varies | fixed per family |
+| Verbal noun | varies | almost always fixed per family |
 | Doer | فَاعِلٌ | مُـ…ـِـ… |
 | Done-to | مَفْعُولٌ | مُـ…ـَـ… |
 | Quality | فَعِيلٌ، فَعِلٌ، فَعَلٌ، فَعْلَانُ، أَفْعَلُ… | — |

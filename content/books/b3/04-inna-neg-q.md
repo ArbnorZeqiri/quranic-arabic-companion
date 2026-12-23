@@ -22,7 +22,7 @@ EX: {q:18:30|إنا لا نضيع أجر من أحسن عملا} | innā lā nu�
 EX: {q:18:2|أن لهم أجرا حسنا} | anna lahum ajran | semi-sentence khabar fronted, indefinite ism after it (Kahf 2)
 
 :::rule Word order after إِنَّ
-The ism comes directly after the particle. The khabar may come **before** the ism only if it is a semi-sentence (jārr-majrūr or time/place word): إِنَّ لَكَ أَجْرًا *indeed for you is a reward*. If the ism is indefinite, this fronting is required.
+The ism comes directly after the particle. The khabar may come **before** the ism only if it is a semi-sentence (jārr-majrūr or time/place word): إِنَّ لَكَ أَجْرًا *indeed for you is a reward*. If the ism is a bare indefinite word, this fronting is required.
 :::
 
 ## The emphatic لَـ (اللَّامُ الْمُزَحْلَقَةُ)

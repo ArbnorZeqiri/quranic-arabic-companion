@@ -163,7 +163,7 @@ MEAN: And say, "The truth is from your Lord: so whoever wills, let him believe; 
 
 **Points of grammar.**
 
-- In 6, نَارًا is indefinite, so the sentence after it is a **description** (*a Fire whose walls…*). Its verb أَحَاطَ is masculine singular, like its doer سُرَادِقٌ *a surrounding wall*.
+- In 6, نَارًا is indefinite, so the sentence after it is a **description** (*a Fire whose walls…*). Its verb أَحَاطَ is masculine singular, like its doer سُرَادِقٌ, which is singular: *a surrounding wall* (the translation says *walls*).
 - In 7, both verbs are in jazm: يَسْتَغِيثُوا (Family X, *seek relief*) as the condition, يُغَاثُوا (Family IV passive, *be given relief*) as its answer. The morphology carries the bitter irony: they *seek* relief, and they *are given* "relief".
 - كَالْمُهْلِ is a semi-sentence describing مَاءٍ (*water like molten metal*), and يَشْوِي الْوُجُوهَ is a second description.
 - مُرْتَفَقًا is a tamyīz: *evil as a resting place*.

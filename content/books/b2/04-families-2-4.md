@@ -1,6 +1,6 @@
 # Families II, III and IV: The Four-Letter Families
 
-<p class="lead">Families II–X are the <em>augmented</em> verbs (الْمَزِيدُ فِيهِ): the three root letters plus one, two or three added letters. Unlike Family I, every augmented family is completely regular. Its past, present, verbal noun, doer and done-to are fixed, so once you know a family's row you can build or recognise any verb in it. Families II, III and IV each add <strong>one</strong> letter, giving a four-letter past. That is why their present tense begins with <strong>yu-</strong>.</p>
+<p class="lead">Families II–X are the <em>augmented</em> verbs (الْمَزِيدُ فِيهِ): the three root letters plus one, two or three added letters. Unlike Family I, every augmented family is almost completely regular. Its past, present, doer and done-to are fixed, and its verbal noun nearly always is, so once you know a family's row you can build or recognise any verb in it. Families II, III and IV each add <strong>one</strong> letter, giving a four-letter past. That is why their present tense begins with <strong>yu-</strong>.</p>
 
 ## Family II: فَعَّلَ (doubling the middle letter)
 

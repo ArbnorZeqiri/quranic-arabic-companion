@@ -90,7 +90,7 @@ EX: {q:18:77|لو شئت} | shiʾta | had you willed (yāʾī: ش ي أ) (Kahf 7
 | Command | قُلْ، قُولُوا، قُولِي | بِعْ، بِيعُوا | خَفْ، خَافُوا |
 
 :::rule The long vowel survives only with a vowel after it
-In jazm and command, the forms without an ending have a sukūn on the last letter, and so does the feminine plural, so the long vowel is dropped (قُلْ، لَمْ يَقُلْ، قُلْنَ). The forms that end in a long vowel (ـُوا، ـَا، and ـِي for أَنْتِ) keep the middle long vowel (قُولُوا، قُولَا، قُولِي).
+In jazm and command, the forms without an ending have a sukūn on the last root letter, and so does the feminine plural, so the long vowel is dropped (قُلْ، لَمْ يَقُلْ، قُلْنَ). The forms that end in a long vowel (ـُوا، ـَا، and ـِي for أَنْتِ) keep the middle long vowel (قُولُوا، قُولَا، قُولِي).
 :::
 
 EX: {q:18:72|ألم أقل إنك لن تستطيع} | a-lam aqul | did I not say? (Kahf 72)

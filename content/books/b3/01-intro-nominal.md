@@ -51,7 +51,7 @@ The khabar is what is said about the mubtadaʾ. It completes the meaning and is 
 
 ### 1. A single word (خَبَرٌ مُفْرَدٌ)
 
-"Single" here means *not a sentence*: it may be a dual or plural word, or a fragment such as an iḍāfah. It agrees with the mubtadaʾ in **number and gender** (if it is a describing word). A comparative such as أَعْلَمُ stays masculine singular.
+"Single" here means *not a sentence*: it may be a dual or plural word, or a fragment such as an iḍāfah. It agrees with the mubtadaʾ in **number and gender** (if it is a describing word). A comparative without الْ, such as أَعْلَمُ, stays masculine singular.
 
 EX: اللّٰهُ غَفُورٌ رَحِيمٌ | ghafūrun raḥīmun | Allah is forgiving, merciful: two khabars
 EX: {q:49:10|إنما المؤمنون إخوة} | ikhwatun | the believers are but brothers
@@ -107,7 +107,7 @@ Without هُمْ, أُولٰئِكَ الْمُفْلِحُونَ could be read 
 
 ## The negating لَا of the whole kind (لَا النَّافِيَةُ لِلْجِنْسِ)
 
-A special لَا denies an entire category. When the ism after it is a single word, it is **fixed on fatḥah**, in the place of naṣb, and the khabar is marfūʿ or a semi-sentence.
+A special لَا denies an entire category. When the ism after it is a single word (not owned by another word), it is **fixed on fatḥah**, in the place of naṣb. The khabar is marfūʿ or a semi-sentence.
 
 EX: {q:2:2|لا ريب فيه} | lā rayba fīhi | there is no doubt whatsoever in it
 EX: {q:2:255|لا إله إلا هو} | lā ilāha | there is no god at all except Him
