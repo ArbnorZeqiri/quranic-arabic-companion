@@ -71,7 +71,7 @@ export async function loadAyah(ayah: number): Promise<AyahPageData | undefined> 
   if (verse?.type !== 'ayah') throw new Error(`18:${ayah} is not in its chapter`)
 
   const explanation = all.slice(...place.blocks)
-  const table = rows && explanation.find((block) => block.type === 'table')
+  const table = rows && explanation.filter((block) => block.type === 'table').find(({ header }) => header[0]?.[0] === 'Word')
   return {
     ayah,
     ...bookOf(place.book),

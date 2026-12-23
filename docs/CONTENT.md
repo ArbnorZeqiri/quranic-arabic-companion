@@ -71,7 +71,7 @@ The Kahf chapters of the six books cover all 110 āyāt, but not every word:
 
 A few neighbouring āyāt share one analysis (for example 89 and 90). The app shows only what the books say. A fact that they don't give, such as a root, is left out, and a word that they don't analyse is labelled as such.
 
-Every new data file with token indices must be added to `verify-quran.mjs` so that they are checked.
+Every new data file with token indices must be added to `verify-quran.mjs` so that they are checked. `generated/kahf.json` is not one of them: the converter makes its indices from the word tables, and stops if a row fits no word of its āyah or stands in the wrong order.
 
 ## Review states (Stage 3)
 

@@ -3,13 +3,16 @@ import type { Inline } from '../../apps/web/src/content/schema.ts'
 import { findQuote, type QuranText } from './quran.ts'
 
 /** Every Arabic character except "،" and "؛". */
-const ARABIC_WORD = '[\\u0600-\\u060B\\u060D-\\u061A\\u061C-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]+'
+const LETTERS = '[\\u0600-\\u060B\\u060D-\\u061A\\u061C-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]+'
+/** Brackets around the end of a word belong to it, as in a word with a letter that is left out. */
+const ARABIC_WORD = `${LETTERS}(?:\\(${LETTERS}\\))?`
 /**
  * Arabic words with only spaces, commas or "…" between them. A phrase must stay in one piece:
  * two pieces next to each other would be shown in left-to-right order. For the same reason a
  * comma before or after a phrase is a piece of its own: it belongs to the English around it.
+ * A phrase can start with a word in brackets, one that the speaker leaves out.
  */
-const ARABIC_RUN = new RegExp(`([،؛]|…?${ARABIC_WORD}(?:[ …،؛]+${ARABIC_WORD})*…?)`)
+const ARABIC_RUN = new RegExp(`([،؛]|…?(?:\\(${LETTERS}\\) )?${ARABIC_WORD}(?:[ …،؛]+${ARABIC_WORD})*…?)`)
 
 /** What is needed to link "Chapter 3" in the text of a book to that chapter. */
 export interface ChapterNumbers {
@@ -60,6 +63,35 @@ function splitText(text: string, chapters?: ChapterNumbers): Inline[] {
     .filter((part) => part !== '')
 }
 
+const isComma = (node: Inline) => typeof node === 'object' && node.type === 'arabic' && /^[،؛]$/.test(node.text)
+
+/** Arabic, or bold or italic text with nothing but Arabic in it. */
+function isArabic(node: Inline): boolean {
+  if (typeof node === 'string' || isComma(node)) return false
+  return 'content' in node ? node.type !== 'chapter-link' && node.content.every(isArabic) : true
+}
+
+/**
+ * Bold words cut an Arabic phrase in pieces. This puts the pieces in one node, with the spaces
+ * and commas between them, so that the page can show the whole phrase from right to left.
+ */
+function joinPhrases(nodes: Inline[]): Inline[] {
+  const result: Inline[] = []
+  for (let first = 0; first < nodes.length; ) {
+    let last = first
+    if (isArabic(nodes[first]!)) {
+      for (let i = first + 1; i < nodes.length; i++) {
+        const node = nodes[i]!
+        if (isArabic(node)) last = i
+        else if (!isComma(node) && !(typeof node === 'string' && /^\s+$/.test(node))) break
+      }
+    }
+    result.push(last > first ? { type: 'phrase', content: nodes.slice(first, last + 1) } : nodes[first]!)
+    first = last + 1
+  }
+  return result
+}
+
 /** Splits on `separator`, but not inside {braces}: a quote contains `|` too. */
 export function splitOutsideBraces(text: string, separator: string): string[] {
   const parts: string[] = []
@@ -106,7 +138,7 @@ export function parseInline(source: string, quran: QuranText, chapters?: Chapter
         if (end === mark || (end === '*' && (next === '*' || next === undefined || /\s/.test(next)))) {
           flush()
           position += end.length
-          return nodes
+          return joinPhrases(nodes)
         }
         if (next === undefined || /\s/.test(next)) {
           // A star after a word, as in "masc.*", refers to a footnote. It opens nothing.
@@ -136,7 +168,7 @@ export function parseInline(source: string, quran: QuranText, chapters?: Chapter
     }
     if (end) throw new Error(`"${end}" is never closed`)
     flush()
-    return nodes
+    return joinPhrases(nodes)
   }
 
   return parseUntil('')
