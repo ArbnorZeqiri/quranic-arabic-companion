@@ -83,6 +83,26 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 - **Marks:** only whole words are marked, because a mark inside an Arabic word can break the joining of its letters.
 - **Tests:** `scripts/books/search.test.ts` checks the index, and `apps/web/test/search.test.ts` the searches, the page and that every result leads to an existing place.
 
+### What the app keeps on the device
+
+There are no accounts and no server, so everything is in the browser's `localStorage`.
+
+- **`lib/storage.ts`** is the only module that touches it. `stored(name, parse)` gives a reactive object that is saved with every change. If the storage is blocked or full, the app goes on with what it has in memory, and `ProgressNote.vue` says that progress isn't saved. Every value that is read goes through `parse`, which replaces anything it doesn't know with the default, so data of an older version can't break a page.
+- **`lib/progress.ts`** holds the last place in each book and the chapters marked as read.
+- **`lib/settings.ts`** holds the text sizes and the choice of light or dark.
+- **`lib/reading-place.ts`** finds the place on the page. A place is the index of a block of text in the chapter, not a number of pixels, so it survives a change of screen or text size. After an edit to the book it can be a few paragraphs off. The address `/books/1/3#continue-reading` opens a chapter at that place.
+- **Other tabs:** the browser sends them a `storage` event, and `main.ts` then reads the saved values again.
+
+### Text sizes and dark mode
+
+`lib/appearance.ts` writes the settings on the `<html>` element (`data-theme`, `data-arabic`, `data-english`), and `styles/main.css` has a rule for each value. A value without a rule changes nothing.
+
+- **Colours** are custom properties with two values, `light-dark(on a light page, on a dark one)`. The browser picks one by `color-scheme`, which follows the device until the reader chooses, and is always light in print. The build rewrites `light-dark()` for browsers that don't know it.
+- **Areas that are dark on every page** (header, top of the landing page, footer) use `--on-lapis` and `--on-gold` for text, never `--paper` or `--ink`, because those two change places in dark mode.
+- **Book colours:** an element with the class `accent` and a `--book` colour gets `--accent`, which is lighter on a dark page. Text on a filled button uses `--on-accent`.
+- **Before the first paint:** a small script in `index.html` reads the saved choice and sets `data-theme`, so a dark page never flashes white. Keep its storage name in step with `lib/storage.ts`; a test compares them.
+- **Sizes:** `rem` grows with the English size. Arabic sizes are multiplied by `--arabic-scale`; see `docs/ARABIC-TYPOGRAPHY.md`.
+
 ## API (Stage 3)
 
 NestJS modules: `auth`, `progress`, `reviews`, `tutor`. PostgreSQL with Prisma. The tutor module calls a language model with retrieved passages from the books only, and returns the chapter references it used. Model keys stay server-side.

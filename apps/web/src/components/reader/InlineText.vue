@@ -37,8 +37,8 @@ const isRoot = (text: string) => /^\S \S \S( \S)?$/.test(text)
 }
 
 .quran-inline {
-  font-size: 1.25em;
-  line-height: 1;
+  font-size: calc(1.25em * var(--arabic-scale));
+  line-height: 2;
   font-weight: 400;
   color: var(--accent);
 }

@@ -28,7 +28,8 @@ defineProps<{ parts: KahfPart[] }>()
       v-for="{ book, chapter, coverage, ayat } in parts"
       :key="book.number"
       :aria-labelledby="`book-${book.number}`"
-      :style="{ '--accent': book.accent }"
+      class="accent"
+      :style="{ '--book': book.accent }"
     >
       <h2 :id="`book-${book.number}`">Āyāt {{ ayat[0] }}–{{ ayat.at(-1) }}</h2>
       <p>

@@ -68,15 +68,16 @@ function kindLabel(kind: string, pronoun?: boolean) {
 .ayah {
   --picked: var(--gold-light);
   --mark: var(--gold);
-  font-size: clamp(1.9rem, 4.6vw, 3.3rem);
-  color: var(--paper);
+  /* `vw` doesn't grow with the English size as `rem` does, so it is multiplied here */
+  font-size: calc(clamp(1.9rem, 4.6vw * var(--english), 3.3rem) * var(--arabic-scale));
+  color: var(--on-lapis);
 }
 
 .meaning {
   margin-block-start: 1rem;
   font-style: italic;
   font-size: 1.15rem;
-  color: var(--paper);
+  color: var(--on-lapis);
   max-width: 44rem;
 }
 
@@ -98,7 +99,7 @@ function kindLabel(kind: string, pronoun?: boolean) {
 .part {
   background: var(--lapis-deep);
   padding: 1.25rem 1.5rem 1.5rem;
-  color: var(--paper);
+  color: var(--on-lapis);
 }
 
 .part-head {
@@ -109,14 +110,14 @@ function kindLabel(kind: string, pronoun?: boolean) {
 }
 
 .part-arabic {
-  font-size: 2.2rem;
+  font-size: calc(2.2rem * var(--arabic-scale));
   line-height: 1.5;
   color: var(--gold-light);
 }
 
 .part-gloss {
   font-style: italic;
-  color: #c3cfe2;
+  color: var(--on-lapis-soft);
 }
 
 .facts {
@@ -142,7 +143,7 @@ function kindLabel(kind: string, pronoun?: boolean) {
 }
 
 .facts dd.ar {
-  font-size: 1.25rem;
+  font-size: calc(1.25rem * var(--arabic-scale));
   line-height: 1.5;
 }
 

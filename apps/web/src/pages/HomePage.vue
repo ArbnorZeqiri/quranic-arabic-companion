@@ -1,21 +1,33 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import AyahExplorer from '@/components/AyahExplorer.vue'
 import BookShelf from '@/components/BookShelf.vue'
+import ContinueLink from '@/components/ContinueLink.vue'
+import ProgressNote from '@/components/ProgressNote.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
 import { bookPath } from '@/content/pages'
+import type { Book } from '@/content/schema'
+import { lastPlace } from '@/lib/progress'
 import { repoUrl } from '@/lib/site'
+
+/** The book that was open last, if there is one. */
+const { lastBook } = defineProps<{ lastBook?: Book }>()
+const last = computed(() => lastBook && lastPlace(lastBook))
 
 const phases = [
   {
     name: 'Read',
+    state: 'ready now',
     text: 'All six books in a clean reader that works offline, with an āyah explorer that shows what the books say about each āyah of Sūrat al-Kahf, search that ignores vowel marks, and the reference tables a click away.',
   },
   {
     name: 'Practise',
+    state: 'planned',
     text: 'Drills built from the books: name a word’s status, find its root, weigh it on the scale فَعَلَ, recite a verb family’s row. Flashcards that come back when you are about to forget them.',
   },
   {
     name: 'Ask',
+    state: 'planned',
     text: 'An account that keeps your progress on every device, and a tutor that answers questions about a word only from the books, with a link to the chapter it came from.',
   },
 ]
@@ -32,9 +44,11 @@ const phases = [
           ending looks the way it does.
         </p>
         <div class="actions">
-          <RouterLink class="btn btn-gold" :to="bookPath(1)">Read Book 1</RouterLink>
+          <ContinueLink v-if="lastBook && last" class="btn btn-gold" :book="lastBook" :place="last" />
+          <RouterLink v-else class="btn btn-gold" :to="bookPath(1)">Read Book 1</RouterLink>
           <RouterLink class="btn btn-line" to="#books">See all six books</RouterLink>
         </div>
+        <ProgressNote class="actions-note" />
         <p class="actions-note">
           AI wrote the books, and
           <RouterLink to="#review-status">no teacher has checked them yet</RouterLink>.
@@ -62,11 +76,11 @@ const phases = [
   </section>
 
   <section id="roadmap" class="section section-rule wrap" aria-labelledby="roadmap-title">
-    <h2 id="roadmap-title">What the app will do</h2>
-    <p class="section-lead">The books come first. The app is being built around them in three stages.</p>
+    <h2 id="roadmap-title">What the app does, and what comes next</h2>
+    <p class="section-lead">The app is being built around the books in three stages. The first one is ready.</p>
     <ol class="phases">
       <li v-for="(phase, i) in phases" :key="phase.name">
-        <span class="phase-step">Stage {{ i + 1 }}</span>
+        <span class="phase-step">Stage {{ i + 1 }}, {{ phase.state }}</span>
         <h3>{{ phase.name }}</h3>
         <p>{{ phase.text }}</p>
       </li>
@@ -117,7 +131,7 @@ const phases = [
   /* overlaps the header by a pixel, so that no line shows between the two */
   margin-block-start: -1px;
   background: var(--lapis);
-  color: var(--paper);
+  color: var(--on-lapis);
   padding-block-end: clamp(3rem, 7vw, 5.5rem);
 }
 
@@ -159,6 +173,7 @@ h1 {
   grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
+  align-items: start;
   gap: 0.75rem;
 }
 
@@ -172,7 +187,7 @@ h1 {
 
 .btn-gold {
   background: var(--gold);
-  color: var(--ink);
+  color: var(--on-gold);
 }
 
 .btn-gold:hover {
@@ -180,12 +195,12 @@ h1 {
 }
 
 .btn-line {
-  border: 1px solid #6f87b0;
-  color: var(--paper);
+  border: 1px solid var(--on-lapis-line);
+  color: var(--on-lapis);
 }
 
 .btn-line:hover {
-  border-color: var(--paper);
+  border-color: var(--on-lapis);
 }
 
 .section {

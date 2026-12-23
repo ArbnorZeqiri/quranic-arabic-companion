@@ -4,7 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Learn the grammar of the Qur’an word by word: six books, an āyah explorer and practice drills, built around Sūrat al-Kahf." />
-    <meta name="theme-color" content="#1d3b6b" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- the colour of the header: `--lapis` in src/styles/main.css -->
+    <meta name="theme-color" content="#1d3b6b" media="(prefers-color-scheme: light)" data-theme="light" />
+    <meta name="theme-color" content="#1a315a" media="(prefers-color-scheme: dark)" data-theme="dark" />
+    <!-- The app starts after the browser has drawn an empty page. So this small script applies a
+         saved choice of light or dark first, and a dark page never flashes white. The app itself
+         does the rest, in src/lib/appearance.ts. -->
+    <script>
+      try {
+        const { theme } = JSON.parse(localStorage.getItem('quranic-arabic-companion:settings'))
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme
+          document.querySelector('meta[name="color-scheme"]').content = theme
+        }
+      } catch {
+        // Nothing saved, or no access to it: the page follows the device.
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />

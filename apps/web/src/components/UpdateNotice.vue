@@ -28,8 +28,8 @@ import { hasUpdate, update } from '@/lib/offline'
   padding: 0.75rem 1.1rem;
   border: 1px solid var(--gold);
   border-radius: 3px;
-  background: #14233a;
-  color: #eef1f4;
+  background: var(--night);
+  color: var(--on-lapis);
 }
 
 button {
@@ -37,7 +37,7 @@ button {
   border: 0;
   border-radius: 3px;
   background: var(--gold);
-  color: #14233a;
+  color: var(--on-gold);
   font: inherit;
   font-weight: 500;
   cursor: pointer;

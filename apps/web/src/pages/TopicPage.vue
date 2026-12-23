@@ -73,7 +73,8 @@ function countRows(blocks: Block[]): number {
       v-for="{ book, chapter, section, taughtIn, blocks } in shown"
       :key="`${book.number}-${section.id}`"
       :aria-labelledby="section.id"
-      :style="{ '--accent': book.accent }"
+      class="accent"
+      :style="{ '--book': book.accent }"
     >
       <div>
         <h2 :id="section.id"><InlineText :content="section.title" /></h2>

@@ -78,6 +78,7 @@ const hasEnglish = (line: Inline[]) => line.some((node) => typeof node === 'stri
 
 h3 {
   font-size: var(--h3);
+  line-height: 1.3;
   margin-block-start: 1rem;
 }
 
@@ -142,6 +143,10 @@ li::marker {
   margin-inline: auto;
 }
 
+.arabic-line p + p {
+  margin-block-start: 0.4rem;
+}
+
 .big-arabic {
   font-size: 1.5rem;
   line-height: 2;
@@ -153,7 +158,8 @@ li::marker {
 
 .ayah-text {
   max-inline-size: none;
-  font-size: clamp(1.6rem, 5vw, 2rem);
+  /* `vw` doesn't grow with the English size as `rem` does, so it is multiplied here */
+  font-size: calc(clamp(1.6rem, 5vw * var(--english), 2rem) * var(--arabic-scale));
   line-height: 2.2;
 }
 
@@ -178,7 +184,7 @@ li::marker {
   max-inline-size: calc(var(--measure) + 2.5rem);
   padding: 1.1rem 1.25rem 1.25rem;
   border-inline-start: 4px solid var(--accent);
-  --surface: color-mix(in srgb, var(--accent) 8%, white);
+  --surface: color-mix(in srgb, var(--accent) 8%, var(--tint-base));
   background: var(--surface);
 }
 
@@ -190,21 +196,21 @@ li::marker {
 .box-note,
 .box-tip {
   border-inline-start-color: var(--malachite);
-  --surface: color-mix(in srgb, var(--malachite) 9%, white);
+  --surface: color-mix(in srgb, var(--malachite) 9%, var(--tint-base));
 }
 
 .box-warn {
-  border-inline-start-color: #a4442f;
-  --surface: color-mix(in srgb, #a4442f 8%, white);
+  border-inline-start-color: var(--brick);
+  --surface: color-mix(in srgb, var(--brick) 8%, var(--tint-base));
 }
 
 .box-warn > .box-title {
-  color: #8c3724;
+  color: var(--brick);
 }
 
 .box-quran {
   border-inline-start-color: var(--gold);
-  --surface: color-mix(in srgb, var(--gold) 14%, white);
+  --surface: color-mix(in srgb, var(--gold) 14%, var(--tint-base));
 }
 
 @media (max-width: 40rem) {

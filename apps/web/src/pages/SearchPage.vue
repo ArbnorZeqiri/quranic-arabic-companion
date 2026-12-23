@@ -328,7 +328,7 @@ h3 {
 .ayah {
   max-inline-size: none;
   margin-block-start: 0.3rem;
-  font-size: clamp(1.4rem, 4.5vw, 1.7rem);
+  font-size: calc(clamp(1.4rem, 4.5vw * var(--english), 1.7rem) * var(--arabic-scale));
   line-height: 2.2;
 }
 
@@ -368,6 +368,6 @@ h3 {
 }
 
 .examples a:lang(ar) {
-  font-size: 1.3rem;
+  font-size: calc(1.3rem * var(--arabic-scale));
 }
 </style>

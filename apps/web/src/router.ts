@@ -2,6 +2,8 @@ import { createRouter, type RouteLocationNormalized, type Router, type RouterHis
 import { ayahTitle, bookTitle, chapterTitle, KAHF_PATH, REFERENCE_PATH, REFERENCE_TITLE, searchPage, topicTitle } from '@/content/pages'
 import type { Book, Chapter } from '@/content/schema'
 import type { AyahPageData, KahfPart } from '@/lib/kahf'
+import { progress } from '@/lib/progress'
+import { findTarget } from '@/lib/reading-place'
 import type { LoadedTopic } from '@/lib/reference'
 import HomePage from '@/pages/HomePage.vue'
 
@@ -33,7 +35,12 @@ export function createAppRouter(history: RouterHistory, follow?: (router: Router
   const router = createRouter({
     history,
     routes: [
-      { path: '/', name: 'home', component: HomePage },
+      {
+        path: '/',
+        name: 'home',
+        component: HomePage,
+        props: (to) => ({ lastBook: to.meta.book }),
+      },
       {
         path: '/books/:book([1-9]\\d*)',
         name: 'book',
@@ -86,11 +93,12 @@ export function createAppRouter(history: RouterHistory, follow?: (router: Router
     ],
     scrollBehavior(to, from, saved) {
       if (saved) return { ...saved, behavior: 'instant' } // back and forward
-      // Without `behavior`, the CSS decides, which also respects "reduce motion".
-      if (to.hash && to.path === from.path) return { el: to.hash, top: 16 }
       // While someone types a search, only the query in the address changes.
       if (to.name === 'search' && from.name === 'search') return false
-      if (to.hash) return { el: to.hash, top: 16, behavior: 'instant' }
+      const target = findTarget(to)
+      // Without `behavior`, the CSS decides, which also respects "reduce motion".
+      if (target && to.path === from.path) return { el: target, top: 16 }
+      if (target) return { el: target, top: 16, behavior: 'instant' }
       return { top: 0, behavior: 'instant' }
     },
   })
@@ -100,6 +108,10 @@ export function createAppRouter(history: RouterHistory, follow?: (router: Router
   // Load the text before the page opens, so a page is complete as soon as it shows and a
   // link to a section finds it. The page's code loads at the same time, not afterwards.
   router.beforeEach(async (to) => {
+    if (to.name === 'home') {
+      to.meta.book = await loadLastBook()
+      return
+    }
     if (to.name === 'kahf') {
       const { kahfParts } = await import('@/lib/kahf')
       to.meta.kahfParts = kahfParts()
@@ -144,6 +156,21 @@ export function createAppRouter(history: RouterHistory, follow?: (router: Router
   })
 
   return router
+}
+
+/**
+ * The landing page links to the chapter that was open last, and needs its title for that. Without
+ * a connection the list of titles may not load. The page then opens without that link.
+ */
+async function loadLastBook(): Promise<Book | undefined> {
+  const place = progress.places[0]
+  if (!place) return
+  try {
+    const { findBook } = await import('@/lib/books')
+    return findBook(place.book)
+  } catch {
+    return
+  }
 }
 
 /** Shows the "not found" page and keeps the address that was asked for. */

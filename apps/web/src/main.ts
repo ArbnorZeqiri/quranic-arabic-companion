@@ -2,11 +2,21 @@ import { createApp } from 'vue'
 import { createWebHistory } from 'vue-router'
 import './styles/main.css'
 import App from './App.vue'
+import { followSettings } from './lib/appearance'
 import { followNavigation } from './lib/navigation'
 import { saveForOffline } from './lib/offline'
+import { reloadProgress } from './lib/progress'
+import { reloadSettings } from './lib/settings'
 import { createAppRouter } from './router'
 
 const router = createAppRouter(createWebHistory(import.meta.env.BASE_URL), followNavigation)
+followSettings()
+
+// Another tab has saved something. The tab that saved it doesn't get this event itself.
+window.addEventListener('storage', () => {
+  reloadProgress()
+  reloadSettings()
+})
 
 createApp(App).use(router).mount('#app')
 saveForOffline()

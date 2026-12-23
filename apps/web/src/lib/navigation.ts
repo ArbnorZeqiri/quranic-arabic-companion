@@ -7,6 +7,7 @@ import {
   type Router,
 } from 'vue-router'
 import { SITE_NAME } from '@/content/pages'
+import { findTarget } from '@/lib/reading-place'
 
 /** What the page frame shows while a page loads, or when that fails. */
 export const navigation = reactive({
@@ -43,7 +44,7 @@ export function followNavigation(router: Router) {
     if (from === START_LOCATION) return
     // While someone types a search, only the address changes. The focus stays in the box.
     if (to.name === 'search' && from.name === 'search' && to.query.q) return
-    await moveFocus(to.hash)
+    await moveFocus(to)
   })
 
   router.onError(async (error, to, from) => {
@@ -65,11 +66,12 @@ export function followNavigation(router: Router) {
  * was clicked, and a screen reader doesn't notice that the page has changed. An empty search
  * page has a box with `autofocus`, to type in at once.
  */
-async function moveFocus(hash = '') {
+async function moveFocus(to?: RouteLocationNormalized) {
   await nextTick()
-  const target = hash
-    ? document.getElementById(hash.slice(1))
-    : (document.querySelector<HTMLElement>('main [autofocus]') ?? document.querySelector<HTMLElement>('main h1'))
+  const target =
+    (to && findTarget(to)) ??
+    document.querySelector<HTMLElement>('main [autofocus]') ??
+    document.querySelector<HTMLElement>('main h1')
   if (!target) return
   if (!target.matches('input, [tabindex]')) target.tabIndex = -1
   target.focus({ preventScroll: true })

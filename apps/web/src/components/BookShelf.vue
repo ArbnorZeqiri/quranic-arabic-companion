@@ -38,9 +38,9 @@ function onKey(event: KeyboardEvent, i: number) {
         ref="spines"
         type="button"
         role="tab"
-        class="spine"
+        class="spine accent"
         :class="{ 'is-active': i === active }"
-        :style="{ '--spine': b.colour }"
+        :style="{ '--book': b.colour }"
         :aria-selected="i === active"
         :aria-controls="`book-panel`"
         :tabindex="i === active ? 0 : -1"
@@ -55,10 +55,10 @@ function onKey(event: KeyboardEvent, i: number) {
 
     <div
       id="book-panel"
-      class="panel"
+      class="panel accent"
       role="tabpanel"
       :aria-labelledby="`spine-${book.number}`"
-      :style="{ '--spine': book.colour }"
+      :style="{ '--book': book.colour }"
     >
       <h3>Book {{ book.number }}: {{ book.title }}</h3>
       <p class="summary">{{ book.summary }}</p>
@@ -83,22 +83,29 @@ function onKey(event: KeyboardEvent, i: number) {
 </template>
 
 <style scoped>
+/* The shelf looks at its own width, not at that of the window. In `@container`, `rem` grows with
+   the English size, so larger titles get the layout for narrow screens sooner. */
+.shelf-wrap {
+  container-type: inline-size;
+}
+
 .shelf {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 0.5rem;
   align-items: end;
   padding-block-end: 0.75rem;
-  border-block-end: 6px solid var(--ink);
+  border-block-end: 6px solid light-dark(var(--ink), var(--paper-edge));
 }
 
 .spine {
   --band: color-mix(in srgb, var(--gold) 85%, white);
   position: relative;
-  height: 15rem;
-  border: 0;
+  min-block-size: 15rem;
+  /* On a dark page this lighter line shows where the spine ends. */
+  border: 1px solid var(--accent);
   border-radius: 3px 3px 0 0;
-  background: var(--spine);
+  background: var(--book);
   color: #fff;
   font: inherit;
   cursor: pointer;
@@ -116,11 +123,11 @@ function onKey(event: KeyboardEvent, i: number) {
   transition: transform 180ms ease;
 }
 
-.spine:nth-child(2) { height: 13.5rem; }
-.spine:nth-child(3) { height: 12.5rem; }
-.spine:nth-child(4) { height: 13.8rem; }
-.spine:nth-child(5) { height: 12rem; }
-.spine:nth-child(6) { height: 13.2rem; }
+.spine:nth-child(2) { min-block-size: 13.5rem; }
+.spine:nth-child(3) { min-block-size: 12.5rem; }
+.spine:nth-child(4) { min-block-size: 13.8rem; }
+.spine:nth-child(5) { min-block-size: 12rem; }
+.spine:nth-child(6) { min-block-size: 13.2rem; }
 
 .spine.is-active {
   transform: translateY(-0.6rem);
@@ -133,7 +140,7 @@ function onKey(event: KeyboardEvent, i: number) {
 }
 
 .spine-arabic {
-  font-size: 1.35rem;
+  font-size: calc(1.35rem * var(--arabic-scale));
   line-height: 1.6;
   color: var(--gold-light);
   text-align: center;
@@ -148,7 +155,7 @@ function onKey(event: KeyboardEvent, i: number) {
 
 .panel {
   margin-block-start: 2rem;
-  border-inline-start: 4px solid var(--spine);
+  border-inline-start: 4px solid var(--accent);
   padding-inline-start: 1.5rem;
 }
 
@@ -185,27 +192,27 @@ function onKey(event: KeyboardEvent, i: number) {
 
 .btn {
   padding: 0.65rem 1.1rem;
-  border: 1px solid var(--spine);
+  border: 1px solid var(--accent);
   border-radius: 3px;
-  color: var(--spine);
+  color: var(--accent);
   font-weight: 500;
   text-decoration: none;
 }
 
 .btn:hover {
-  background: color-mix(in srgb, var(--spine) 8%, white);
+  background: color-mix(in srgb, var(--accent) 8%, var(--tint-base));
 }
 
 .btn-main {
-  background: var(--spine);
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .btn-main:hover {
-  background: color-mix(in srgb, var(--spine) 85%, black);
+  background: color-mix(in srgb, var(--accent) 85%, var(--ink));
 }
 
-@media (max-width: 40rem) {
+@container (max-width: 37rem) {
   .shelf {
     grid-template-columns: 1fr;
     border-block-end: 0;
@@ -213,7 +220,7 @@ function onKey(event: KeyboardEvent, i: number) {
   }
   .spine,
   .spine:nth-child(n) {
-    height: auto;
+    min-block-size: 0;
     flex-direction: row;
     justify-content: flex-start;
     gap: 1rem;
@@ -223,8 +230,7 @@ function onKey(event: KeyboardEvent, i: number) {
   }
   .spine.is-active {
     transform: none;
-    outline: 2px solid var(--gold);
-    outline-offset: 2px;
+    border-inline-start: 8px solid var(--gold);
   }
   .spine-number {
     font-size: 1.3rem;

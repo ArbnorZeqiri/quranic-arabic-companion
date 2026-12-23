@@ -2,30 +2,41 @@
 import { computed } from 'vue'
 import PdfLink from '@/components/PdfLink.vue'
 import InlineText from '@/components/reader/InlineText.vue'
+import ContinueLink from '@/components/ContinueLink.vue'
+import ProgressNote from '@/components/ProgressNote.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
 import { chapterLabel, chapterPath } from '@/content/pages'
 import type { Book } from '@/content/schema'
 import { latinForDisplay } from '@/lib/latin'
+import { isRead, lastPlace } from '@/lib/progress'
 import { repoUrl } from '@/lib/site'
 
 const { book } = defineProps<{ book: Book }>()
 
 const first = computed(() => book.chapters[0])
+const last = computed(() => lastPlace(book))
 </script>
 
 <template>
-  <div class="book wrap" :style="{ '--accent': book.accent }">
+  <div class="book wrap accent" :style="{ '--book': book.accent }">
     <header>
       <p class="number">Book {{ book.number }}</p>
       <h1>{{ latinForDisplay(book.title) }}</h1>
       <p class="arabic-title" lang="ar" dir="rtl">{{ book.arabicTitle }}</p>
       <p>{{ latinForDisplay(book.subtitle) }}</p>
       <div class="actions">
-        <RouterLink v-if="first" class="btn btn-main" :to="chapterPath(book.number, first.id)">
-          Start reading
+        <ContinueLink v-if="last" class="btn btn-main" :book="book" :place="last" />
+        <RouterLink
+          v-if="first"
+          class="btn"
+          :class="last ? 'btn-second' : 'btn-main'"
+          :to="chapterPath(book.number, first.id)"
+        >
+          {{ last ? 'Start from the beginning' : 'Start reading' }}
         </RouterLink>
         <PdfLink class="btn-second" :file="book.pdf">Download the PDF</PdfLink>
       </div>
+      <ProgressNote class="progress" />
     </header>
 
     <ReviewNotice>
@@ -43,6 +54,7 @@ const first = computed(() => book.chapters[0])
           <RouterLink :to="chapterPath(book.number, chapter.id)">
             <InlineText :content="chapter.title" />
           </RouterLink>
+          <span v-if="isRead(book.number, chapter.id)" class="read"><span aria-hidden="true">✓</span> Read</span>
         </li>
       </ol>
     </section>
@@ -71,15 +83,21 @@ h1 {
 .arabic-title {
   inline-size: fit-content;
   margin-block: 0.4rem 0.2rem;
-  font-size: 1.9rem;
+  font-size: calc(1.9rem * var(--arabic-scale));
   color: var(--accent);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: start;
   gap: 0.75rem;
   margin-block-start: 1.5rem;
+}
+
+.progress {
+  margin-block-start: 0.75rem;
+  color: var(--ink-soft);
 }
 
 .btn {
@@ -92,11 +110,11 @@ h1 {
 
 .btn-main {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .btn-main:hover {
-  background: color-mix(in srgb, var(--accent) 85%, black);
+  background: color-mix(in srgb, var(--accent) 85%, var(--ink));
 }
 
 .btn-second {
@@ -104,7 +122,7 @@ h1 {
 }
 
 .btn-second:hover {
-  background: color-mix(in srgb, var(--accent) 8%, white);
+  background: color-mix(in srgb, var(--accent) 8%, var(--tint-base));
 }
 
 h2 {
@@ -120,7 +138,7 @@ ol {
 
 li {
   display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr);
+  grid-template-columns: 7rem minmax(0, 1fr) auto;
   gap: 0.1rem 1rem;
   align-items: baseline;
   padding-block: 0.7rem;
@@ -136,9 +154,19 @@ li a {
   font-weight: 500;
 }
 
+.read {
+  font-size: var(--small);
+  font-weight: 600;
+  color: var(--malachite);
+}
+
 @media (max-width: 40rem) {
   li {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .label {
+    grid-column: 1 / -1;
   }
 
   .label:empty {

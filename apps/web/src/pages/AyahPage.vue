@@ -45,7 +45,7 @@ const reportUrl = computed(
 </script>
 
 <template>
-  <div class="page wrap" :style="{ '--accent': data.book.accent }">
+  <div class="page wrap accent" :style="{ '--book': data.book.accent }">
     <header>
       <p class="crumbs"><RouterLink :to="KAHF_PATH">All āyāt</RouterLink></p>
       <h1>{{ latinForDisplay(ayahTitle(data.ayah)) }}</h1>
@@ -155,7 +155,7 @@ h2 {
   --picked: var(--accent);
   --mark: var(--accent);
   max-inline-size: none;
-  font-size: clamp(1.7rem, 5vw, 2.3rem);
+  font-size: calc(clamp(1.7rem, 5vw * var(--english), 2.3rem) * var(--arabic-scale));
   line-height: 2.2;
 }
 

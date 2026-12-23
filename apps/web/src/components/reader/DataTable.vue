@@ -59,7 +59,7 @@ thead :is(th, td) {
   position: sticky;
   inset-block-start: 0;
   /* The line below is a background too, because the border of a row doesn't move with its cells. */
-  background: linear-gradient(var(--accent) 0 0) bottom / 100% 2px no-repeat var(--surface, var(--paper));
+  background: linear-gradient(var(--accent) 0 0) bottom / 100% 2px no-repeat var(--surface);
 }
 
 table {
@@ -88,7 +88,7 @@ td:last-child {
   position: sticky;
   inset-inline-start: 0;
   z-index: 1;
-  background-color: var(--surface, var(--paper));
+  background-color: var(--surface);
 }
 
 .wide :is(th, td):last-child {
