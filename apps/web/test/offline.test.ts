@@ -13,6 +13,9 @@ type Caches = Map<string, Map<string, string>>
 /** What the server answers for each address. `undefined` means that there is no connection. */
 type Server = (address: string) => string | undefined | Promise<string>
 
+/** Answers that stand for an error. */
+const STATUS: Record<string, number> = { missing: 404, broken: 503 }
+
 function start(files: Record<string, string>, server: Server, stored: Caches = new Map()) {
   const requests: string[] = []
   const listeners: Record<string, (event: object) => void> = {}
@@ -44,7 +47,7 @@ function start(files: Record<string, string>, server: Server, stored: Caches = n
       requests.push(address)
       const text = await server(address)
       if (text === undefined) throw new TypeError('no connection')
-      return new Response(text, { status: text === 'missing' ? 404 : 200 })
+      return new Response(text, { status: STATUS[text] ?? 200 })
     },
   })
   vm.runInContext(serviceWorker(files), context)
@@ -85,6 +88,16 @@ test('with a connection the newest page opens, and a slow one does not keep a re
   assert.equal(await app.get('kahf/12', 'navigate'), 'server: kahf/12')
   server = () => new Promise(() => {})
   assert.equal(await app.get('kahf/12', 'navigate'), 'server: index.html')
+})
+
+test('when the server has a problem the saved page opens, but a missing page stays missing', async () => {
+  let server = online
+  const app = start(files, (address) => server(address))
+  await app.run('install')
+  server = () => 'broken'
+  assert.equal(await app.get('kahf/12', 'navigate'), 'server: index.html')
+  server = () => 'missing'
+  assert.equal(await app.get('kahf/999', 'navigate'), 'missing')
 })
 
 test('PDFs, other sites, other methods and unknown files are not answered from the device', async () => {
