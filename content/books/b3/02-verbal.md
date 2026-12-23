@@ -21,6 +21,7 @@ When the doer is an explicit ism after the verb, the verb stays **singular**, wh
 
 :::rule Gender
 The verb is **feminine** (with ـَتْ in the past, تَـ in the present):
+
 - **Must** be feminine when the doer is a real feminine (a woman, a female animal) placed directly after the verb, or a pronoun referring to any feminine: قَالَتِ امْرَأَةُ الْعَزِيزِ; الشَّمْسُ طَلَعَتْ.
 - **May** be masculine or feminine when the doer is figuratively feminine (الشَّمْسُ، الْجَنَّةُ), separated from the verb by other words, or a broken plural: طَلَعَتِ الشَّمْسُ / طَلَعَ الشَّمْسُ; قَالَتِ الْأَعْرَابُ (49:14).
 :::

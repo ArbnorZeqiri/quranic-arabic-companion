@@ -5,7 +5,7 @@
 ```
 content/ (source of truth)          apps/web (Vue 3 + Vite)              apps/api (NestJS, planned)
 ├─ quran/   verified, read-only ──► lib/quran.ts ──► components          ──► progress, tutor, reviews
-└─ books/   markdown sources   ──► (converter) ──► typed JSON ──► views
+└─ books/   markdown sources   ──► convert-books.ts ──► typed JSON ──► views
 ```
 
 - **One source of truth.** Content lives in `content/`. The app never stores its own copy of Qurʾānic text or rewrites the books; it reads and renders them.
@@ -32,6 +32,10 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 ### Reading Quran text
 
 `apps/web/src/lib/quran.ts` is the only module that reads `content/quran/`. It returns verses and words exactly as stored, plus `forDisplay()` for the open-tanween codepoint mapping that Amiri Quran needs. A small plugin in `apps/web/vite.config.ts` bundles only the number and text of each āyah, so the transliteration in the stored files is not published. Word-analysis data refers to words by index.
+
+### Converting the books
+
+`scripts/convert-books.ts` is a plain Node script rather than a Vite plugin: its output can be opened and read, and it can be tested without the app. Node runs the TypeScript directly (22.18 or newer), and the parser is our own, because the books use a small, fixed syntax and a general Markdown library would let mistakes through. One JSON file per chapter keeps each page's download small. See `docs/CONTENT.md`.
 
 ## API (Stage 3)
 
