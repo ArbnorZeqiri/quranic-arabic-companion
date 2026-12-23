@@ -43,16 +43,27 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 |---|---|
 | `/books/1` | contents of a book, and its PDF |
 | `/books/1/3` | a chapter; also `introduction`, `appendix` and `afterword` |
+| `/kahf` | the 110 āyāt of al-Kahf, by the book that explains them |
+| `/kahf/18` | what the book says about one āyah, with a card for each word that it describes |
 
-- **Which books it shows:** `READABLE_BOOKS` in `apps/web/src/content/pages.ts`. The others have a page with their contents and PDF.
+- **Links between chapters:** the converter finds the chapter numbers in the books’ text (see `docs/CONTENT.md`), so the app only renders them. The last chapter of a book links to the next book.
 - **Loading:** `apps/web/src/router.ts` loads a chapter and the sūrahs it quotes before the page opens, so a page never shows without its text and a link to a section can scroll to it.
 - **Rendering:** `components/reader/BlockList.vue` has one branch for each kind of block in the schema, and `InlineText.vue` one for each kind of text. `QuranText.vue` is the only component that shows āyāt.
+- **Al-Kahf:** the last chapter of each book goes through a part of the sūrah. `scripts/books/kahf.ts` finds the explanation of each āyah there, and which words each row of a word table describes. It writes only places and word indices to `kahf.json`, and the build stops when a row doesn't fit its āyah. `lib/kahf.ts` then takes the text from the chapter, so nothing is written twice.
 - **GitHub Pages** only serves files that exist. The build therefore writes an `index.html` for every page, with its own title and description, and a `404.html` that opens the app for any other address.
-- **Tests:** `apps/web/test/reader.test.ts` renders every page in Node. It checks that each Quran quote equals the stored text, that no markup is left over and that every internal link leads somewhere.
+- **Tests:** `apps/web/test/reader.test.ts` renders every page in Node. It checks that each Quran quote equals the stored text, that no markup is left over, that every internal link leads somewhere and that the links to chapters don’t change the text.
+
+### Reference pages
+
+`/reference` lists the tables of the appendices by subject, and `/reference/<topic>` shows one subject.
+
+- **No copies:** a topic in `apps/web/src/content/reference.ts` is only a title, an address and a list of places: book, chapter and section, and the chapters that explain the table. `lib/reference.ts` loads those sections from the books' JSON, and `pages/TopicPage.vue` shows them with the reader's `BlockList.vue`.
+- **Adding a table to an appendix:** put its section in a topic too. `apps/web/test/reference.test.ts` fails if an appendix section belongs to no topic or to two, or if a place doesn't exist. Section ids come from the headings in the books, so a changed heading needs a change here.
+- **The glossary's filter** (`lib/filter.ts`) ignores capitals, vowel marks and the signs on letters. The glossary has no Latin spelling of its terms, so the filter works one out from the vowels to compare with. That spelling is never shown.
 
 ### Offline
 
-- **What is saved:** on the first visit, a service worker (`apps/web/offline/service-worker.js`) saves the whole app on the device, about 1.3 MB to download. The PDFs are not saved.
+- **What is saved:** on the first visit, a service worker (`apps/web/offline/service-worker.js`) saves the whole app on the device, about 1.5 MB to download. The PDFs are not saved.
 - **The list of files** comes from the build: `offline/plugin.ts` writes `sw.js` with the name and checksum of every file. A new version downloads only the files that changed.
 - **Newest first:** a page comes from the network, and from the device when there is no connection or no answer within three seconds. The other files come from the device, because their name or checksum changes with their content.
 - **New versions** wait until someone chooses "Update now" or until no page of the app is open. So nothing changes while someone reads.

@@ -48,7 +48,12 @@ const UNUSUAL = new Map([
   ['تفتأ', 'تفتؤا'],
 ])
 
+// Building a pattern is slow, and the same words are compared many times.
+const patterns = new Map<string, RegExp>()
+
 function bookSpelling(mushafWord: string): RegExp {
+  const known = patterns.get(mushafWord)
+  if (known) return known
   let pattern = ''
   for (let i = 0; i < mushafWord.length; ) {
     let length = 1
@@ -62,10 +67,12 @@ function bookSpelling(mushafWord: string): RegExp {
     }
     i += length
   }
-  return new RegExp(`^${pattern}$`)
+  const result = new RegExp(`^${pattern}$`)
+  patterns.set(mushafWord, result)
+  return result
 }
 
-function isSameWord(bookWord: string, mushafWord: string): boolean {
+export function isSameWord(bookWord: string, mushafWord: string): boolean {
   const unusual = UNUSUAL.get(bookWord)
   if (unusual) return mushafWord.replace(new RegExp(`[^${LETTER}]`, 'g'), '') === unusual
   return bookSpelling(mushafWord).test(bookWord.replace(/\u0622/g, '\u0621\u0627'))

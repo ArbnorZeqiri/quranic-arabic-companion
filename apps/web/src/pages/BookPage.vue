@@ -1,17 +1,16 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import PdfLink from '@/components/PdfLink.vue'
 import InlineText from '@/components/reader/InlineText.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
-import { bookPath, chapterLabel, chapterPath, isReadable, READABLE_BOOKS } from '@/content/pages'
+import { chapterLabel, chapterPath } from '@/content/pages'
 import type { Book } from '@/content/schema'
 import { latinForDisplay } from '@/lib/latin'
-import { publicUrl, repoUrl } from '@/lib/site'
+import { repoUrl } from '@/lib/site'
 
 const { book } = defineProps<{ book: Book }>()
 
-const canRead = computed(() => isReadable(book))
 const first = computed(() => book.chapters[0])
-const pdf = computed(() => publicUrl(`books/${book.pdf}`))
 </script>
 
 <template>
@@ -21,24 +20,18 @@ const pdf = computed(() => publicUrl(`books/${book.pdf}`))
       <h1>{{ latinForDisplay(book.title) }}</h1>
       <p class="arabic-title" lang="ar" dir="rtl">{{ book.arabicTitle }}</p>
       <p>{{ latinForDisplay(book.subtitle) }}</p>
-      <p v-if="!canRead" class="pdf-only">
-        This book isn’t in the reader yet. You can download it as a PDF, or
-        <RouterLink :to="bookPath(READABLE_BOOKS[0]!)">start with Book {{ READABLE_BOOKS[0] }}</RouterLink>.
-      </p>
       <div class="actions">
-        <RouterLink v-if="canRead && first" class="btn btn-main" :to="chapterPath(book.number, first.id)">
+        <RouterLink v-if="first" class="btn btn-main" :to="chapterPath(book.number, first.id)">
           Start reading
         </RouterLink>
-        <a class="btn" :class="canRead ? 'btn-second' : 'btn-main'" :href="pdf" download>
-          Download the PDF
-        </a>
+        <PdfLink class="btn-second" :file="book.pdf">Download the PDF</PdfLink>
       </div>
     </header>
 
     <ReviewNotice>
       AI wrote this book, and no one who teaches Arabic has checked it. Compare anything important with
-      a teacher or a trusted grammar book. The PDF still contains mistakes that are corrected
-      {{ canRead ? 'in the reader' : 'in the book’s source' }}: see
+      a teacher or a trusted grammar book. The PDF still contains mistakes that are corrected in the
+      reader: see
       <a :href="`${repoUrl}/pull/14`">what was corrected</a>.
     </ReviewNotice>
 
@@ -47,10 +40,9 @@ const pdf = computed(() => publicUrl(`books/${book.pdf}`))
       <ol>
         <li v-for="chapter in book.chapters" :key="chapter.id">
           <span class="label">{{ chapterLabel(chapter.id) }}</span>
-          <RouterLink v-if="canRead" :to="chapterPath(book.number, chapter.id)">
+          <RouterLink :to="chapterPath(book.number, chapter.id)">
             <InlineText :content="chapter.title" />
           </RouterLink>
-          <span v-else><InlineText :content="chapter.title" /></span>
         </li>
       </ol>
     </section>
@@ -81,10 +73,6 @@ h1 {
   margin-block: 0.4rem 0.2rem;
   font-size: 1.9rem;
   color: var(--accent);
-}
-
-.pdf-only {
-  margin-block-start: 1rem;
 }
 
 .actions {

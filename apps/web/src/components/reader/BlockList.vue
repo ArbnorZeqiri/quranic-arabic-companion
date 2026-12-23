@@ -1,14 +1,19 @@
 <script setup lang="ts">
+import { RouterLink } from 'vue-router'
 import DataTable from './DataTable.vue'
 import InlineText from './InlineText.vue'
 import QuranText from '@/components/QuranText.vue'
-import type { Block } from '@/content/schema'
+import { ayahAnchor, ayahPath } from '@/content/pages'
+import type { Block, Inline } from '@/content/schema'
 import { getSurahName, toArabicDigits } from '@/lib/quran'
 
 // Every kind of block in the schema has a branch below. In each branch TypeScript knows
 // which kind it is, so `block.rows` is an error where there are no rows. A box holds more
 // blocks, so this component also uses itself.
 defineProps<{ blocks: Block[] }>()
+
+/** One Arabic line is a formula with English words in it, which reads from left to right. */
+const hasEnglish = (line: Inline[]) => line.some((node) => typeof node === 'string' && /[a-z]/i.test(node))
 </script>
 
 <template>
@@ -40,18 +45,21 @@ defineProps<{ blocks: Block[] }>()
     </ul>
 
     <div v-else-if="block.type === 'arabic-line'" class="arabic-line">
-      <p class="big-arabic" lang="ar" dir="rtl"><InlineText :content="block.arabic" /></p>
+      <p class="big-arabic" v-bind="hasEnglish(block.arabic) ? {} : { lang: 'ar', dir: 'rtl' }"><InlineText :content="block.arabic" /></p>
       <p v-if="block.english"><InlineText :content="block.english" /></p>
     </div>
 
-    <figure v-else-if="block.type === 'ayah'" class="ayah">
+    <figure v-else-if="block.type === 'ayah'" :id="ayahAnchor(block.ref)" class="ayah">
       <p class="ayah-text" lang="ar" dir="rtl">
         <QuranText :place="block.ref" />
         <span v-if="!block.ref.words" class="quran ayah-end" aria-hidden="true">{{ '\u06DD' + toArabicDigits(block.ref.ayah) }}</span>
       </p>
       <figcaption>
         <p class="meaning"><InlineText :content="block.meaning" /></p>
-        <p class="place">{{ getSurahName(block.ref.surah) }} {{ block.ref.surah }}:{{ block.ref.ayah }}</p>
+        <p class="place">
+          <component :is="block.ref.surah === 18 ? RouterLink : 'span'" :to="ayahPath(block.ref.ayah)">
+            {{ getSurahName(block.ref.surah) }} {{ block.ref.surah }}:{{ block.ref.ayah }}</component>
+        </p>
       </figcaption>
     </figure>
 
@@ -170,7 +178,8 @@ li::marker {
   max-inline-size: calc(var(--measure) + 2.5rem);
   padding: 1.1rem 1.25rem 1.25rem;
   border-inline-start: 4px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 8%, white);
+  --surface: color-mix(in srgb, var(--accent) 8%, white);
+  background: var(--surface);
 }
 
 .box-title {
@@ -181,12 +190,12 @@ li::marker {
 .box-note,
 .box-tip {
   border-inline-start-color: var(--malachite);
-  background: color-mix(in srgb, var(--malachite) 9%, white);
+  --surface: color-mix(in srgb, var(--malachite) 9%, white);
 }
 
 .box-warn {
   border-inline-start-color: #a4442f;
-  background: color-mix(in srgb, #a4442f 8%, white);
+  --surface: color-mix(in srgb, #a4442f 8%, white);
 }
 
 .box-warn > .box-title {
@@ -195,7 +204,7 @@ li::marker {
 
 .box-quran {
   border-inline-start-color: var(--gold);
-  background: color-mix(in srgb, var(--gold) 14%, white);
+  --surface: color-mix(in srgb, var(--gold) 14%, white);
 }
 
 @media (max-width: 40rem) {
