@@ -1,0 +1,212 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import BlockList from '@/components/reader/BlockList.vue'
+import InlineText from '@/components/reader/InlineText.vue'
+import ReviewNotice from '@/components/ReviewNotice.vue'
+import { bookPath, bookTitle, chapterLabel, chapterPath, chapterTitle } from '@/content/pages'
+import type { Book, Chapter } from '@/content/schema'
+import { repoUrl } from '@/lib/site'
+
+const { book, chapter } = defineProps<{ book: Book; chapter: Chapter }>()
+
+const index = computed(() => book.chapters.findIndex((c) => c.id === chapter.id))
+const previous = computed(() => book.chapters[index.value - 1])
+const next = computed(() => book.chapters[index.value + 1])
+const reportUrl = computed(
+  () => `${repoUrl}/issues/new?title=${encodeURIComponent(`Mistake in ${chapterTitle(book, chapter)}`)}`,
+)
+</script>
+
+<template>
+  <div class="chapter wrap" :style="{ '--accent': book.accent }">
+    <header>
+      <p class="crumbs">
+        <RouterLink :to="bookPath(book.number)">{{ bookTitle(book) }}</RouterLink>
+        <span v-if="chapterLabel(chapter.id)">{{ chapterLabel(chapter.id) }}</span>
+      </p>
+      <h1><InlineText :content="chapter.title" /></h1>
+    </header>
+
+    <nav class="sections" aria-labelledby="sections-title">
+      <p id="sections-title">In this chapter</p>
+      <ul>
+        <li v-for="section in chapter.sections" :key="section.id">
+          <RouterLink :to="`#${section.id}`"><InlineText :content="section.title" /></RouterLink>
+        </li>
+      </ul>
+    </nav>
+
+    <article>
+      <ReviewNotice>
+        AI wrote this book, and no one who teaches Arabic has checked it. Compare anything important
+        with a teacher or a trusted grammar book. Found a mistake?
+        <a :href="reportUrl">Report it on GitHub</a>.
+      </ReviewNotice>
+      <BlockList :blocks="chapter.opening" />
+      <section v-for="section in chapter.sections" :key="section.id" :aria-labelledby="section.id">
+        <h2 :id="section.id"><InlineText :content="section.title" /></h2>
+        <BlockList :blocks="section.blocks" />
+      </section>
+    </article>
+
+    <nav class="pager" aria-label="Previous and next chapter">
+      <RouterLink v-if="previous" :to="chapterPath(book.number, previous.id)" rel="prev">
+        <span>Previous</span>
+        <InlineText :content="previous.title" />
+      </RouterLink>
+      <RouterLink v-if="next" class="next" :to="chapterPath(book.number, next.id)" rel="next">
+        <span>Next</span>
+        <InlineText :content="next.title" />
+      </RouterLink>
+      <RouterLink v-else class="next" :to="bookPath(book.number)">
+        <span>End of the book</span>
+        Contents of {{ bookTitle(book) }}
+      </RouterLink>
+    </nav>
+  </div>
+</template>
+
+<style scoped>
+.chapter {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 46rem);
+  grid-template-areas:
+    '. header'
+    'sections article'
+    '. pager';
+  gap: 2rem clamp(2rem, 5vw, 4.5rem);
+  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 7vw, 5rem);
+}
+
+header {
+  grid-area: header;
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  font-size: var(--small);
+  color: var(--ink-soft);
+}
+
+.crumbs a {
+  color: var(--accent);
+}
+
+h1 {
+  font-size: clamp(1.9rem, 4.4vw, 2.9rem);
+  font-variation-settings: 'opsz' 60;
+  letter-spacing: -0.01em;
+  /* room for the vowel marks of an Arabic word in the title */
+  line-height: 1.25;
+  margin-block-start: 0.9rem;
+}
+
+.sections {
+  grid-area: sections;
+  align-self: start;
+  position: sticky;
+  inset-block-start: 1.5rem;
+  max-block-size: calc(100vh - 3rem);
+  overflow-y: auto;
+  font-size: var(--small);
+  line-height: 1.45;
+}
+
+.sections p {
+  font-weight: 600;
+}
+
+.sections ul {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+
+.sections a {
+  display: block;
+  padding-block: 0.35rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.sections a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+article {
+  grid-area: article;
+}
+
+/* `gap` sets the space between blocks in one place, so no block needs a margin. */
+article,
+article section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+/* more than on other pages, so the vowel marks of wrapped Arabic lines don't touch */
+article {
+  line-height: 1.8;
+}
+
+article section {
+  margin-block-start: 1.75rem;
+}
+
+h2 {
+  font-size: 1.7rem;
+}
+
+.pager {
+  grid-area: pager;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin-block-start: 2rem;
+}
+
+.pager a {
+  padding: 0.9rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--paper));
+  border-radius: 3px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.pager a:hover {
+  border-color: var(--accent);
+  text-decoration: underline;
+}
+
+.pager span:first-child {
+  display: block;
+  font-size: var(--small);
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.next {
+  text-align: end;
+}
+
+@media (max-width: 60rem) {
+  .chapter {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'header' 'sections' 'article' 'pager';
+  }
+
+  .sections {
+    position: static;
+    max-block-size: none;
+    inline-size: 100%;
+    max-inline-size: var(--measure);
+    padding-block: 0.9rem;
+    border-block: 1px solid var(--paper-edge);
+  }
+}
+</style>

@@ -11,7 +11,8 @@ Learn the grammar of the Qurʾān one word at a time. The project has two parts:
 |---|---|
 | Books 1–6 (PDF) | Done |
 | Landing page with a working āyah explorer for al-Kahf 18:1 | Done |
-| Reader, full āyah explorer, search | Next ([roadmap](docs/ROADMAP.md)) |
+| Reader for Book 1 | Done |
+| Full āyah explorer, reader for Books 2–6, search | Next ([roadmap](docs/ROADMAP.md)) |
 | Drills and flashcards | Planned |
 | Accounts, sync, tutor (NestJS API) | Planned |
 

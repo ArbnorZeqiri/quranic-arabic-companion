@@ -1,0 +1,54 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import QuranText from '@/components/QuranText.vue'
+import { loadSurahs } from '@/lib/quran'
+import { repoUrl } from '@/lib/site'
+
+/** "And say: My Lord, increase me in knowledge." */
+const place = { surah: 20, ayah: 114, words: [13, 16] as [number, number] }
+
+// The page doesn't wait for this line. If it can't be loaded, the footer stays without it.
+const isLoaded = ref(false)
+loadSurahs([place.surah]).then(
+  () => (isLoaded.value = true),
+  () => {},
+)
+</script>
+
+<template>
+  <footer class="site-footer">
+    <div class="wrap inner">
+      <p class="verse"><QuranText v-if="isLoaded" :place="place" /></p>
+      <p>
+        Fonts: Amiri, Amiri Quran and Literata, under the SIL Open Font License.
+        <a :href="repoUrl">Source code on GitHub</a>
+      </p>
+    </div>
+  </footer>
+</template>
+
+<style scoped>
+.site-footer {
+  --focus: var(--gold);
+  background: var(--ink);
+  color: #b9c4d4;
+  padding-block: 2.5rem;
+  font-size: var(--small);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.verse {
+  /* keeps its height while the text loads, so nothing jumps */
+  min-block-size: 2em;
+  font-size: 1.6rem;
+  line-height: 2;
+  color: var(--gold-light);
+}
+</style>

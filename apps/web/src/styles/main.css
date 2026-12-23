@@ -44,6 +44,9 @@
   --gold-light: #e6cd8c;
   --malachite: #2f6f5e;
 
+  /* the ring around the element with the keyboard focus; dark areas set it to gold */
+  --focus: var(--lapis);
+
   --measure: 36rem;
   --page: 72rem;
   --gutter: clamp(1.25rem, 4vw, 3rem);
@@ -61,6 +64,13 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+/* The page fills the window, so the footer is at the bottom of short pages too. */
+#app {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100vh;
 }
 
 html {
@@ -101,9 +111,14 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+/* Headings get the focus only from code, after a link was followed. They can't be used. */
+[tabindex='-1']:focus-visible {
+  outline: none;
 }
 
 /* Arabic */

@@ -1,5 +1,10 @@
 import { createApp } from 'vue'
+import { createWebHistory } from 'vue-router'
 import './styles/main.css'
 import App from './App.vue'
+import { followNavigation } from './lib/navigation'
+import { createAppRouter } from './router'
 
-createApp(App).mount('#app')
+const router = createAppRouter(createWebHistory(import.meta.env.BASE_URL), followNavigation)
+
+createApp(App).use(router).mount('#app')

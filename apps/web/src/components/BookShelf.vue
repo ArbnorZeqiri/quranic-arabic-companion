@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed, ref, useTemplateRef } from 'vue'
+import { bookPath, READABLE_BOOKS } from '@/content/pages'
 import { books } from '@/data/books'
+import { publicUrl } from '@/lib/site'
 
 const active = ref(0)
 const tabs = useTemplateRef<HTMLButtonElement[]>('spines')
 const book = computed(() => books[active.value]!)
-const base = import.meta.env.BASE_URL
+const canRead = computed(() => READABLE_BOOKS.includes(book.value.number))
 
 function choose(i: number, focus = false) {
   active.value = i
@@ -71,7 +73,14 @@ function onKey(event: KeyboardEvent, i: number) {
           <dd>{{ book.pages }} pages</dd>
         </div>
       </dl>
-      <a class="download" :href="`${base}books/${book.file}`" download>Download Book {{ book.number }} (PDF)</a>
+      <div class="actions">
+        <RouterLink v-if="canRead" class="btn btn-main" :to="bookPath(book.number)">
+          Read Book {{ book.number }}
+        </RouterLink>
+        <a class="btn" :class="{ 'btn-main': !canRead }" :href="publicUrl(`books/${book.file}`)" download>
+          Download Book {{ book.number }} (PDF)
+        </a>
+      </div>
     </div>
   </div>
 </template>
@@ -171,17 +180,31 @@ function onKey(event: KeyboardEvent, i: number) {
   font-weight: 500;
 }
 
-.download {
-  display: inline-block;
-  background: var(--spine);
-  color: #fff;
-  text-decoration: none;
-  padding: 0.65rem 1.1rem;
-  border-radius: 3px;
-  font-weight: 500;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
-.download:hover {
+.btn {
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--spine);
+  border-radius: 3px;
+  color: var(--spine);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: color-mix(in srgb, var(--spine) 8%, white);
+}
+
+.btn-main {
+  background: var(--spine);
+  color: #fff;
+}
+
+.btn-main:hover {
   background: color-mix(in srgb, var(--spine) 85%, black);
 }
 
