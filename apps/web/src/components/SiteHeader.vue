@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import ReadingSettings from '@/components/ReadingSettings.vue'
+</script>
+
 <template>
   <header class="site-header">
     <div class="wrap inner">
@@ -7,6 +11,7 @@
         <RouterLink to="/#roadmap">Roadmap</RouterLink>
         <RouterLink to="/#sources">Sources</RouterLink>
       </nav>
+      <ReadingSettings />
     </div>
   </header>
 </template>
@@ -15,36 +20,52 @@
 .site-header {
   --focus: var(--gold);
   background: var(--lapis);
+  /* The header keeps its size when the English text grows, and everything in it is in `em`. So the
+     settings stay where they are while the reader tries them. */
+  font-size: calc(var(--text) / var(--english));
 }
 
 .inner {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.75rem 2rem;
-  padding-block: 1.5rem;
+  gap: 0.7em 1.9em;
+  padding-block: 1.2em;
 }
 
 .wordmark {
   font-weight: 600;
-  font-size: 1.1rem;
+  font-size: 1.04em;
+  margin-inline-end: auto;
   text-decoration: none;
-  color: var(--paper);
+  color: var(--on-lapis);
 }
 
 nav {
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.3em 1.4em;
 }
 
 nav a {
   text-decoration: none;
-  color: #c3cfe2;
+  color: var(--on-lapis-soft);
 }
 
 nav a:hover {
-  color: var(--paper);
+  color: var(--on-lapis);
   text-decoration: underline;
+}
+
+/* On a phone the name has the first row to itself, and the links share the second one with the
+   settings. A width of 0 that can grow lets the links wrap before the settings do. */
+@media (max-width: 40rem) {
+  .wordmark {
+    flex-basis: 100%;
+  }
+
+  nav {
+    flex: 1 1 0;
+  }
 }
 </style>

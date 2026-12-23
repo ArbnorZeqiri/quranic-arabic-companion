@@ -28,7 +28,7 @@ const reportUrl = computed(
 </script>
 
 <template>
-  <div class="chapter wrap" :style="{ '--accent': book.accent }">
+  <div class="chapter wrap accent" :style="{ '--book': book.accent }">
     <header>
       <p class="crumbs">
         <RouterLink :to="bookPath(book.number)">{{ bookTitle(book) }}</RouterLink>
@@ -115,8 +115,8 @@ h1 {
   font-variation-settings: 'opsz' 60;
   letter-spacing: -0.01em;
   /* room for the vowel marks of an Arabic word in the title */
-  line-height: 1.25;
-  margin-block-start: 0.9rem;
+  line-height: 1.4;
+  margin-block-start: 0.75rem;
 }
 
 .sections {
@@ -217,7 +217,7 @@ h2 {
 
 .pager a {
   padding: 0.9rem 1.1rem;
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--paper));
+  border: 1px solid var(--control-line);
   border-radius: 3px;
   font-weight: 500;
   line-height: 1.4;

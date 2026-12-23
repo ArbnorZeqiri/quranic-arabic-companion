@@ -32,32 +32,106 @@
 }
 
 :root {
-  /* palette: drawn from muṣḥaf illumination */
-  --lapis: #1d3b6b;
-  --lapis-deep: #152d54;
-  --lapis-line: #34558c;
-  --ink: #14233a;
-  --ink-soft: #46546a;
-  --paper: #eef1f4;
-  --paper-edge: #d5dce5;
+  /* Follows the device. Readers who chose light or dark get a fixed value further down. */
+  color-scheme: light dark;
+
+  /* Palette: drawn from muṣḥaf illumination. `light-dark(a, b)` is `a` on a light page and `b` on
+     a dark one, depending on `color-scheme`. */
+  --paper: light-dark(#eef1f4, #111927);
+  --paper-edge: light-dark(#d5dce5, #2b3850);
+  --ink: light-dark(#14233a, #e3e8ef);
+  --ink-soft: light-dark(#46546a, #aab6c8);
+  --malachite: light-dark(#2f6f5e, #7fc4b0);
+  --brick: light-dark(#8c3724, #eda38f);
   --gold: #c9a24a;
   --gold-light: #e6cd8c;
-  --malachite: #2f6f5e;
 
-  /* the ring around the element with the keyboard focus; dark areas set it to gold */
-  --focus: var(--lapis);
+  /* A tinted area mixes a little of its colour into `--tint-base`. */
+  --tint-base: light-dark(white, #1a2436);
+  /* What a table lies on. A box sets it to its own colour. */
+  --surface: var(--paper);
+  /* the edge of a control that has no colour of its own */
+  --control-line: light-dark(#6d7b91, #75849c);
+  /* text on a button filled with `--accent` */
+  --on-accent: light-dark(white, #111927);
+
+  /* The header, the top of the landing page and the footer are dark on every page. */
+  --lapis: light-dark(#1d3b6b, #1a315a); /* also in index.html, as `theme-color` */
+  --lapis-deep: light-dark(#152d54, #132546);
+  --lapis-line: #34558c;
+  --night: light-dark(#14233a, #0b111c);
+  --on-lapis: #eef1f4;
+  --on-lapis-soft: #c3cfe2;
+  --on-lapis-line: #7d94ba;
+  --on-gold: #14233a;
+
+  /* the ring around the element with the keyboard focus; the dark areas set it to gold */
+  --focus: light-dark(#1d3b6b, #c9a24a);
+
+  /* Text sizes, as chosen by the reader. 1 is normal. `rem` grows with the English size, so
+     everything in `rem` or `em` does too. Arabic is multiplied by `--arabic-scale`, which takes
+     the English size out again and puts the Arabic one in. */
+  --english: 1;
+  --arabic: 1;
+  --arabic-scale: calc(var(--arabic) / var(--english));
+  --arabic-line: 1; /* line height of Arabic inside an English sentence */
 
   --measure: 36rem;
-  --page: 72rem;
-  --gutter: clamp(1.25rem, 4vw, 3rem);
+  /* The page and its margins don't grow with the text, or larger text would have less room. */
+  --page: calc(72rem / var(--english));
+  --gutter: clamp(1.25rem / var(--english), 4vw, 3rem / var(--english));
 
   --text: 1.0625rem;
   --small: 0.875rem;
   --h3: 1.3rem;
   --h2: clamp(1.75rem, 3.4vw, 2.4rem);
   --h1: clamp(2.3rem, 5.4vw, 3.9rem);
+}
 
+/* The choices under "Reading settings" (src/lib/appearance.ts sets the attributes). */
+:root[data-theme='light'] {
   color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+:root[data-english='large'] {
+  --english: 1.15;
+}
+:root[data-english='larger'] {
+  --english: 1.3;
+}
+:root[data-english='largest'] {
+  --english: 1.5;
+}
+
+/* Larger Arabic also needs taller lines, or its vowel marks touch the line above. */
+:root[data-arabic='large'] {
+  --arabic: 1.15;
+  --arabic-line: 1.5;
+}
+:root[data-arabic='larger'] {
+  --arabic: 1.3;
+  --arabic-line: 1.5;
+}
+:root[data-arabic='largest'] {
+  --arabic: 1.5;
+  --arabic-line: 1.5;
+}
+
+/* Paper is white, whatever the screen shows. */
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+  }
+}
+
+/* The colours of the six books are dark. An element with this class and a `--book` colour gets
+   `--accent`, for text and lines: the same colour, or a lighter one on a dark page. */
+.accent {
+  --accent: light-dark(var(--book), color-mix(in oklab, var(--book) 42%, white));
 }
 
 *,
@@ -74,6 +148,8 @@
 }
 
 html {
+  /* 100% is the size that the reader has set in the browser. */
+  font-size: calc(100% * var(--english));
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
 }
@@ -130,8 +206,8 @@ a {
 }
 .ar-inline {
   font-family: 'Amiri', serif;
-  font-size: 1.3em;
-  line-height: 1;
+  font-size: calc(1.3em * var(--arabic-scale));
+  line-height: var(--arabic-line);
   unicode-bidi: isolate;
 }
 .quran {

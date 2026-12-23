@@ -129,7 +129,7 @@ const phases = [
   /* overlaps the header by a pixel, so that no line shows between the two */
   margin-block-start: -1px;
   background: var(--lapis);
-  color: var(--paper);
+  color: var(--on-lapis);
   padding-block-end: clamp(3rem, 7vw, 5.5rem);
 }
 
@@ -184,7 +184,7 @@ h1 {
 
 .btn-gold {
   background: var(--gold);
-  color: var(--ink);
+  color: var(--on-gold);
 }
 
 .btn-gold:hover {
@@ -192,12 +192,12 @@ h1 {
 }
 
 .btn-line {
-  border: 1px solid #6f87b0;
-  color: var(--paper);
+  border: 1px solid var(--on-lapis-line);
+  color: var(--on-lapis);
 }
 
 .btn-line:hover {
-  border-color: var(--paper);
+  border-color: var(--on-lapis);
 }
 
 .section {

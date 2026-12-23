@@ -18,7 +18,7 @@ const pdf = computed(() => publicUrl(`books/${book.pdf}`))
 </script>
 
 <template>
-  <div class="book wrap" :style="{ '--accent': book.accent }">
+  <div class="book wrap accent" :style="{ '--book': book.accent }">
     <header>
       <p class="number">Book {{ book.number }}</p>
       <h1>{{ latinForDisplay(book.title) }}</h1>
@@ -91,7 +91,7 @@ h1 {
 .arabic-title {
   inline-size: fit-content;
   margin-block: 0.4rem 0.2rem;
-  font-size: 1.9rem;
+  font-size: calc(1.9rem * var(--arabic-scale));
   color: var(--accent);
 }
 
@@ -116,11 +116,11 @@ h1 {
 
 .btn-main {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .btn-main:hover {
-  background: color-mix(in srgb, var(--accent) 85%, black);
+  background: color-mix(in srgb, var(--accent) 85%, var(--ink));
 }
 
 .btn-second {
@@ -128,7 +128,7 @@ h1 {
 }
 
 .btn-second:hover {
-  background: color-mix(in srgb, var(--accent) 8%, white);
+  background: color-mix(in srgb, var(--accent) 8%, var(--tint-base));
 }
 
 h2 {

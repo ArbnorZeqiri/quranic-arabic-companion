@@ -20,8 +20,8 @@ defineProps<{ content: Inline[] }>()
 
 <style scoped>
 .quran-inline {
-  font-size: 1.25em;
-  line-height: 1;
+  font-size: calc(1.25em * var(--arabic-scale));
+  line-height: var(--arabic-line);
   font-weight: 400;
   color: var(--accent);
 }

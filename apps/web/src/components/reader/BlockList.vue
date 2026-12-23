@@ -145,7 +145,8 @@ li::marker {
 
 .ayah-text {
   max-inline-size: none;
-  font-size: clamp(1.6rem, 5vw, 2rem);
+  /* `vw` doesn't grow with the English size as `rem` does, so it is multiplied here */
+  font-size: calc(clamp(1.6rem, 5vw * var(--english), 2rem) * var(--arabic-scale));
   line-height: 2.2;
 }
 
@@ -170,7 +171,8 @@ li::marker {
   max-inline-size: calc(var(--measure) + 2.5rem);
   padding: 1.1rem 1.25rem 1.25rem;
   border-inline-start: 4px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 8%, white);
+  --surface: color-mix(in srgb, var(--accent) 8%, var(--tint-base));
+  background: var(--surface);
 }
 
 .box-title {
@@ -181,21 +183,21 @@ li::marker {
 .box-note,
 .box-tip {
   border-inline-start-color: var(--malachite);
-  background: color-mix(in srgb, var(--malachite) 9%, white);
+  --surface: color-mix(in srgb, var(--malachite) 9%, var(--tint-base));
 }
 
 .box-warn {
-  border-inline-start-color: #a4442f;
-  background: color-mix(in srgb, #a4442f 8%, white);
+  border-inline-start-color: var(--brick);
+  --surface: color-mix(in srgb, var(--brick) 8%, var(--tint-base));
 }
 
 .box-warn > .box-title {
-  color: #8c3724;
+  color: var(--brick);
 }
 
 .box-quran {
   border-inline-start-color: var(--gold);
-  background: color-mix(in srgb, var(--gold) 14%, white);
+  --surface: color-mix(in srgb, var(--gold) 14%, var(--tint-base));
 }
 
 @media (max-width: 40rem) {

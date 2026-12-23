@@ -153,7 +153,7 @@ test('the contents show in words which chapters are read, until the mark is remo
   progress.markAsRead(2, '4', true)
   assert.equal(await marks(), 2)
   assert.match(await open('/books/1/3'), /<input[^>]*checked[^>]*> I have read this chapter/)
-  assert.doesNotMatch(await open('/books/1/4'), /<input[^>]*checked/)
+  assert.match(await open('/books/1/4'), /<input(?![^>]*checked)[^>]*> I have read this chapter/)
   progress.markAsRead(1, '3', false)
   assert.equal(await marks(), 1)
 })

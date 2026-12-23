@@ -29,7 +29,7 @@ const main = useTemplateRef<HTMLElement>('main')
   inset-inline-start: 1rem;
   inset-block-start: -3rem;
   background: var(--gold);
-  color: var(--ink);
+  color: var(--on-gold);
   padding: 0.5rem 0.9rem;
   z-index: 10;
   --focus: var(--gold);
@@ -48,7 +48,7 @@ const main = useTemplateRef<HTMLElement>('main')
   padding: 0.4rem 1rem;
   border-radius: 3px;
   background: var(--gold);
-  color: var(--ink);
+  color: var(--on-gold);
   z-index: 5;
 }
 

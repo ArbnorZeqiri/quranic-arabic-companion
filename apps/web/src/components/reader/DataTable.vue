@@ -77,7 +77,7 @@ td:last-child {
 .wide :is(th, td):first-child {
   position: sticky;
   inset-inline-start: 0;
-  background: var(--paper);
+  background: var(--surface);
 }
 
 .wide :is(th, td):last-child {

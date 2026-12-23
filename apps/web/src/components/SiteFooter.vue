@@ -30,7 +30,7 @@ loadSurahs([place.surah]).then(
 <style scoped>
 .site-footer {
   --focus: var(--gold);
-  background: var(--ink);
+  background: var(--night);
   color: #b9c4d4;
   padding-block: 2.5rem;
   font-size: var(--small);
@@ -47,7 +47,7 @@ loadSurahs([place.surah]).then(
 .verse {
   /* keeps its height while the text loads, so nothing jumps */
   min-block-size: 2em;
-  font-size: 1.6rem;
+  font-size: calc(1.6rem * var(--arabic-scale));
   line-height: 2;
   color: var(--gold-light);
 }
