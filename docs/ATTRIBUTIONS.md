@@ -10,9 +10,13 @@ Terms as read on 23 December 2026:
 - **QuranEnc** (https://quranenc.com/en/home/about) allows its **translations** to be republished if the content is not changed, the publisher and the source (QuranEnc.com) are named, the version is given, notes are reported to them, the copy is kept up to date, and no inappropriate advertisements are shown with it. No separate terms for the Arabic text were found. We name and link QuranEnc.com and keep the stored text unchanged, but it is not their latest version (see below).
 - **King Fahd Complex:** its page on the digital muṣḥaf (https://qurancomplex.gov.sa/mushaf-printing, in Arabic, in the section on usage rights) allows free use, including on websites and in software. This covers vector drawings of the pages, not a digital text like ours. No terms for the text were found. The page also notes Saudi rules on printing and importing muṣḥafs.
 
-On the same day, all 110 āyāt of Sūrat al-Kahf were compared with the text QuranEnc serves. Every letter and vowel mark is the same. QuranEnc has since removed 14 joining strokes (tatweel, U+0640) and added 5 no-break spaces, in 16 āyāt.
+On the same day, all 3,468 āyāt of the 51 stored sūrahs were compared with the text QuranEnc serves:
 
-Check these terms again before adding more sūrahs or any use that isn't free. The Tanzil Uthmani text (https://tanzil.net) is an alternative: it may be copied verbatim with attribution and a link to tanzil.net.
+- 2,735 are identical.
+- 731 differ only in spacing. QuranEnc has since removed joining strokes (tatweel, U+0640) and added no-break spaces.
+- 2 differ in a sign: how the hamza is written in 2:72, where our copy also has a thin space inside the word (issue 10), and the sign for the tilted vowel (imālah) in 11:41. The books don't quote either āyah. Our copies stay as published in quran-json.
+
+The 50 sūrahs that the books quote were added on that day, under these terms. Check them again before adding more sūrahs or any use that isn't free. The Tanzil Uthmani text (https://tanzil.net) is an alternative: it may be copied verbatim with attribution and a link to tanzil.net.
 
 The stored files also contain an English transliteration of each āyah, which quran-json 3.1.2 took from Tanzil (https://tanzil.net/trans/en.transliteration). Tanzil offers it for non-commercial purposes only. The app doesn't use it, and the build leaves it out.
 
