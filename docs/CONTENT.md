@@ -35,6 +35,16 @@ AI wrote the Arabic outside these tokens, in standard spelling with full vowels.
 - A `{q:…}` quote becomes the sūrah, the āyah and the indices of its words, so the app reads the text from `content/quran/`. The letters in the token only locate the quote and never enter the JSON. Write them in standard spelling without vowels. Word by word they must match exactly one place in the āyah; `scripts/books/quran.ts` lists the spellings that may differ from the muṣḥaf.
 - `npm test` checks the syntax rules, turns each converted book back into Markdown to compare it with its source, and checks that chapter addresses stay the same.
 
+### Roots for the search
+
+The search index (`generated/search.json`) takes roots only from what the books write, never from the letters of a word. A word gets a root in three cases:
+
+- it stands in a table that has a "Root" column. With several words and several roots in one row, they are paired in order, and a cell that can't be paired stops the build
+- the root follows it directly: `word (root)` or `word → root`
+- it is an example under a paragraph that names one root and ends in "builds:"
+
+Two roots with a slash between them are two views, and both are kept. Any other place that writes out a root only mentions it, and the search lists it separately. Today the books write out 191 roots, and 175 of them have words: 293 different words in all. Most words therefore have no stated root, and the search page says so.
+
 ## Word-analysis data
 
 Modelled on `apps/web/src/data/kahf-1.ts`:
