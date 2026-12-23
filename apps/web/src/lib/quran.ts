@@ -1,4 +1,5 @@
 import alKahf from '@content/quran/18-al-kahf.json'
+import type { QuranRef } from '@/content/schema'
 
 /**
  * The Quran text is loaded from /content/quran, a verbatim copy of the
@@ -20,7 +21,62 @@ interface SurahFile {
   verses: Verse[]
 }
 
-const surah = alKahf as SurahFile
+/**
+ * Al-Kahf is part of the main bundle, because most pages need it. Every other sūrah is a
+ * file of its own that the browser fetches only when a page quotes it: `import.meta.glob`
+ * gives one function per file, and calling it starts the download.
+ */
+const files = import.meta.glob<SurahFile>(['@content/quran/*.json', '!@content/quran/18-*.json'], {
+  import: 'default',
+})
+const loaders = new Map(
+  Object.entries(files).map(([path, load]) => [Number(/(\d+)-[^/]*$/.exec(path)?.[1]), load]),
+)
+const loaded = new Map<number, SurahFile>([[18, alKahf as SurahFile]])
+
+/** Must finish before the functions below can read these sūrahs. */
+export async function loadSurahs(numbers: Iterable<number>): Promise<void> {
+  const missing = [...new Set(numbers)].filter((n) => !loaded.has(n))
+  await Promise.all(
+    missing.map(async (n) => {
+      const load = loaders.get(n)
+      if (!load) throw new Error(`Sūrah ${n} is not in content/quran/`)
+      loaded.set(n, await load())
+    }),
+  )
+}
+
+function getSurah(number: number): SurahFile {
+  const surah = loaded.get(number)
+  if (!surah) throw new Error(`Sūrah ${number} is not loaded yet`)
+  return surah
+}
+
+export function getSurahName(number: number): string {
+  return getSurah(number).transliteration
+}
+
+export function getVerse(surah: number, ayah: number): Verse {
+  const verse = getSurah(surah).verses.find((v) => v.id === ayah)
+  if (!verse) throw new Error(`Sūrah ${surah} has no āyah ${ayah}`)
+  return verse
+}
+
+/** Words of an āyah as they appear in the muṣḥaf, split on spaces. */
+export function getWords(surah: number, ayah: number): string[] {
+  return getVerse(surah, ayah).text.split(' ')
+}
+
+/** The words that a reference points to: a whole āyah, or a part of one. */
+export function getQuote({ surah, ayah, words }: QuranRef): string[] {
+  const all = getWords(surah, ayah)
+  if (!words) return all
+  const [first, last] = words
+  if (first < 0 || last < first || last >= all.length) {
+    throw new Error(`${surah}:${ayah} has no words ${first} to ${last}`)
+  }
+  return all.slice(first, last + 1)
+}
 
 /**
  * The source uses older codepoints for the three "open" tanween marks.
@@ -35,17 +91,6 @@ const OPEN_TANWEEN: Record<string, string> = {
 
 export function forDisplay(text: string): string {
   return text.replace(/[\u0656\u0657\u065E]/g, (c) => OPEN_TANWEEN[c] ?? c)
-}
-
-export function getVerse(ayah: number): Verse {
-  const verse = surah.verses.find((v) => v.id === ayah)
-  if (!verse) throw new Error(`Al-Kahf has no āyah ${ayah}`)
-  return verse
-}
-
-/** Words of an āyah as they appear in the muṣḥaf, split on spaces. */
-export function getWords(ayah: number): string[] {
-  return getVerse(ayah).text.split(' ')
 }
 
 const ARABIC_DIGITS = '٠١٢٣٤٥٦٧٨٩'

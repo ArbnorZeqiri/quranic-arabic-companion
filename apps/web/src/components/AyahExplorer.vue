@@ -4,7 +4,7 @@ import { forDisplay, getWords, toArabicDigits } from '@/lib/quran'
 import { kahf1, kahf1Meaning } from '@/data/kahf-1'
 
 const AYAH = 1
-const words = getWords(AYAH)
+const words = getWords(18, AYAH)
 const selected = ref(0)
 const buttons = useTemplateRef<HTMLButtonElement[]>('wordButtons')
 
@@ -74,7 +74,7 @@ function kindLabel(kind: string, pronoun?: boolean) {
     <p class="ref">
       Sūrat al-Kahf 18:1. Select a word to see how it works. AI wrote the
       meaning and the analysis, and
-      <a href="#review-status">no teacher has checked them yet</a>.
+      <RouterLink to="#review-status">no teacher has checked them yet</RouterLink>.
     </p>
 
     <div v-if="analysis" class="card" aria-live="polite">

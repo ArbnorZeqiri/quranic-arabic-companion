@@ -1,6 +1,10 @@
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import { readerPages, SITE_NAME } from './src/content/pages.ts'
+import type { Book } from './src/content/schema.ts'
 
 /** The fields to bundle. Keep in step with `SurahFile` in src/lib/quran.ts. */
 interface BundledSurah {
@@ -43,10 +47,49 @@ function quranTextOnly(): Plugin {
   }
 }
 
+/**
+ * GitHub Pages only serves files that exist, but the app has one HTML file for every address.
+ * So the build writes a copy of it for each page of the reader, with that page's own title
+ * and description for search results and shared links. Any other address gets 404.html,
+ * which opens the app too, and the app then says that the page doesn't exist.
+ */
+function htmlPerPage(): Plugin {
+  return {
+    name: 'html-per-page',
+    apply: 'build',
+    writeBundle({ dir }) {
+      if (!dir) return
+      const home = readFileSync(join(dir, 'index.html'), 'utf8')
+      const list = new URL('./src/content/generated/books.json', import.meta.url)
+      const books = JSON.parse(readFileSync(list, 'utf8')) as Book[]
+
+      for (const page of readerPages(books)) {
+        const html = replaceOnce(
+          replaceOnce(home, /<title>[^<]*<\/title>/, `<title>${escapeHtml(`${page.title} · ${SITE_NAME}`)}</title>`),
+          /(<meta name="description" content=")[^"]*/,
+          `$1${escapeHtml(page.description)}`,
+        )
+        mkdirSync(join(dir, page.path), { recursive: true })
+        writeFileSync(join(dir, page.path, 'index.html'), html)
+      }
+      writeFileSync(join(dir, '404.html'), home)
+    },
+  }
+}
+
+function replaceOnce(text: string, pattern: RegExp, replacement: string): string {
+  if (!pattern.test(text)) throw new Error(`index.html has no match for ${pattern}`)
+  return text.replace(pattern, replacement)
+}
+
+function escapeHtml(text: string): string {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
+}
+
 // BASE_PATH is set by the GitHub Pages workflow (e.g. "/quranic-arabic-companion/").
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
-  plugins: [quranTextOnly(), vue()],
+  plugins: [quranTextOnly(), vue(), htmlPerPage()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
