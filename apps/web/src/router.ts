@@ -1,5 +1,5 @@
-import { createRouter, type RouteLocationNormalized, type RouterHistory } from 'vue-router'
-import { ayahTitle, bookTitle, chapterTitle, isReadable, KAHF_PATH } from '@/content/pages'
+import { createRouter, type RouteLocationNormalized, type Router, type RouterHistory } from 'vue-router'
+import { ayahTitle, bookTitle, chapterTitle, KAHF_PATH } from '@/content/pages'
 import type { Book, Chapter } from '@/content/schema'
 import type { AyahPageData, KahfPart } from '@/lib/kahf'
 import HomePage from '@/pages/HomePage.vue'
@@ -21,8 +21,12 @@ const ChapterPage = () => import('@/pages/ChapterPage.vue')
 const KahfPage = () => import('@/pages/KahfPage.vue')
 const AyahPage = () => import('@/pages/AyahPage.vue')
 
-/** The history is a parameter so that the tests can run without a browser. */
-export function createAppRouter(history: RouterHistory) {
+/**
+ * Both parameters are here so that the tests can run without a browser. `follow` adds its own
+ * steps to every change of page. They must come before the loading below, because the router
+ * runs them in the order in which they are added.
+ */
+export function createAppRouter(history: RouterHistory, follow?: (router: Router) => void) {
   const router = createRouter({
     history,
     routes: [
@@ -60,13 +64,15 @@ export function createAppRouter(history: RouterHistory) {
       },
     ],
     scrollBehavior(to, from, saved) {
+      if (saved) return { ...saved, behavior: 'instant' } // back and forward
       // Without `behavior`, the CSS decides, which also respects "reduce motion".
       if (to.hash && to.path === from.path) return { el: to.hash, top: 16 }
-      if (saved) return { ...saved, behavior: 'instant' }
       if (to.hash) return { el: to.hash, top: 16, behavior: 'instant' }
       return { top: 0, behavior: 'instant' }
     },
   })
+
+  follow?.(router)
 
   // Load the text before the page opens, so a page is complete as soon as it shows and a
   // link to a section finds it. The page's code loads at the same time, not afterwards.
@@ -94,7 +100,6 @@ export function createAppRouter(history: RouterHistory) {
     to.meta.title = bookTitle(book)
     if (to.name === 'book') return
 
-    if (!isReadable(book)) return { name: 'book', params: { book: book.number }, replace: true }
     const [chapter] = await Promise.all([
       loadChapter(book.number, String(to.params.chapter)),
       ChapterPage(),
@@ -109,6 +114,15 @@ export function createAppRouter(history: RouterHistory) {
 
 /** Shows the "not found" page and keeps the address that was asked for. */
 function notFound(to: RouteLocationNormalized) {
-  const path = to.path.split('/').filter(Boolean)
+  const path = to.path.split('/').filter(Boolean).map(decode)
   return { name: 'not-found', params: { path }, query: to.query, hash: to.hash, replace: true }
+}
+
+/** The router encodes the parts of an address again, so they must be plain text here. */
+function decode(part: string): string {
+  try {
+    return decodeURIComponent(part)
+  } catch {
+    return part // not valid, such as a "%" by itself
+  }
 }

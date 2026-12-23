@@ -11,9 +11,9 @@ Learn the grammar of the Qurʾān one word at a time. The project has two parts:
 |---|---|
 | Books 1–6 (PDF) | Done |
 | Landing page with a working āyah explorer for al-Kahf 18:1 | Done |
-| Reader for Book 1 | Done |
+| Reader for all six books | Done |
 | A page for every āyah of al-Kahf | Done |
-| Reader for Books 2–6, search | Next ([roadmap](docs/ROADMAP.md)) |
+| Search | Next ([roadmap](docs/ROADMAP.md)) |
 | Drills and flashcards | Planned |
 | Accounts, sync, tutor (NestJS API) | Planned |
 
@@ -30,7 +30,7 @@ Learn the grammar of the Qurʾān one word at a time. The project has two parts:
 nvm use            # Node 22.18+
 npm install
 npm run dev        # http://localhost:5173
-npm test           # tests the book converter
+npm test           # tests the book converter and the reader
 npm run build      # verifies the Quran text, tests, type-checks and builds
 ```
 

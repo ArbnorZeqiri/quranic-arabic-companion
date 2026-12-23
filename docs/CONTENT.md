@@ -20,6 +20,7 @@ Each book folder has a `meta.json` (title, colour, file name) and chapter files 
 | `AR: arabic \|\| english` | a large centred Arabic line; the translation may be left out |
 | `<p class="lead">…</p>` | the opening paragraph of a chapter |
 | `**bold**`, `*italic*`, `\*` | as in Markdown; `<strong>` and `<em>` mean the same |
+| `Chapter 4`, `Chapters 4–5`, `Book 2, Chapter 4` | becomes a link to that chapter (see below) |
 | `AYAH: 18:5` then `MEAN: …` | an āyah block: text from the Quran file, meaning in plain English |
 | `{q:2:255}` | inline quote of a whole āyah |
 | `{q:2:255\|لا إله إلا هو}` | inline quote of part of an āyah, located by its letters (written without vowels) and printed exactly as in the source |
@@ -33,6 +34,7 @@ AI wrote the Arabic outside these tokens, in standard spelling with full vowels.
 - The converter knows only the syntax above. Anything else stops the build with the file and line. Paragraphs, list items and table rows each take one line, and an empty line follows every block except a heading.
 - A chapter's address is its printed number, or `introduction`, `appendix` or `afterword`.
 - A `{q:…}` quote becomes the sūrah, the āyah and the indices of its words, so the app reads the text from `content/quran/`. The letters in the token only locate the quote and never enter the JSON. Write them in standard spelling without vowels. Word by word they must match exactly one place in the āyah; `scripts/books/quran.ts` lists the spellings that may differ from the muṣḥaf.
+- A chapter number in the text becomes a link, and the words stay as they are. Without a book it means a chapter of the same book. The build stops if the chapter doesn't exist, or if a sentence names a book and a chapter in any other way than `Book 2, Chapter 4`, because the link could then go to the wrong book. Titles hold no links. A book without a chapter number, as in “(Book 3)”, and words such as “the next chapter” stay plain text.
 - `npm test` checks the syntax rules, turns each converted book back into Markdown to compare it with its source, and checks that chapter addresses stay the same.
 
 ## Word-analysis data

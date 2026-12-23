@@ -4,13 +4,16 @@ import DataTable from './DataTable.vue'
 import InlineText from './InlineText.vue'
 import QuranText from '@/components/QuranText.vue'
 import { ayahAnchor, ayahPath } from '@/content/pages'
-import type { Block } from '@/content/schema'
+import type { Block, Inline } from '@/content/schema'
 import { getSurahName, toArabicDigits } from '@/lib/quran'
 
 // Every kind of block in the schema has a branch below. In each branch TypeScript knows
 // which kind it is, so `block.rows` is an error where there are no rows. A box holds more
 // blocks, so this component also uses itself.
 defineProps<{ blocks: Block[] }>()
+
+/** One Arabic line is a formula with English words in it, which reads from left to right. */
+const hasEnglish = (line: Inline[]) => line.some((node) => typeof node === 'string' && /[a-z]/i.test(node))
 </script>
 
 <template>
@@ -42,7 +45,7 @@ defineProps<{ blocks: Block[] }>()
     </ul>
 
     <div v-else-if="block.type === 'arabic-line'" class="arabic-line">
-      <p class="big-arabic" lang="ar" dir="rtl"><InlineText :content="block.arabic" /></p>
+      <p class="big-arabic" v-bind="hasEnglish(block.arabic) ? {} : { lang: 'ar', dir: 'rtl' }"><InlineText :content="block.arabic" /></p>
       <p v-if="block.english"><InlineText :content="block.english" /></p>
     </div>
 
