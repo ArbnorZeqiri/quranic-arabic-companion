@@ -47,6 +47,9 @@ const phases = [
             <a class="btn btn-gold" :href="`${base}books/Book-1-Foundations.pdf`" download>Download Book 1</a>
             <a class="btn btn-line" href="#books">See all six books</a>
           </div>
+          <p class="actions-note">
+            The books have <a href="#review-status">not been checked by a teacher yet</a>.
+          </p>
         </div>
         <AyahExplorer />
       </section>
@@ -64,7 +67,7 @@ const phases = [
       <strong>Not checked by a teacher yet.</strong> No one who teaches Arabic has checked the books
       or the word analyses. They were reviewed with AI, which can miss mistakes, so compare anything
       important with a teacher or a trusted grammar book. The PDFs still contain the mistakes that
-      this review found: see the <a :href="`${repoUrl}/pull/14/files`">list of corrections</a>.
+      this review found: see <a :href="`${repoUrl}/pull/14`">what was corrected</a>.
       Found another mistake?
       <a :href="`${repoUrl}/issues/new`">Report it on GitHub</a>.
     </p>
@@ -203,6 +206,17 @@ h1 {
 .lead {
   font-size: 1.12rem;
   color: #d6dfec;
+}
+
+.actions-note {
+  grid-column: 1 / -1;
+  margin-block: 0;
+  font-size: var(--small);
+  color: #a9b9d3;
+}
+
+.actions-note a {
+  color: inherit;
 }
 
 .actions {

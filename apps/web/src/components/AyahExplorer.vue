@@ -72,8 +72,8 @@ function kindLabel(kind: string, pronoun?: boolean) {
 
     <p class="meaning">{{ kahf1Meaning }}</p>
     <p class="ref">
-      Sūrat al-Kahf 18:1. Select a word to see how it works. The analysis is
-      <a href="#review-status">not checked by a teacher yet</a>.
+      Sūrat al-Kahf 18:1. Select a word to see how it works. The analysis has
+      <a href="#review-status">not been checked by a teacher yet</a>.
     </p>
 
     <div v-if="analysis" class="card" aria-live="polite">
