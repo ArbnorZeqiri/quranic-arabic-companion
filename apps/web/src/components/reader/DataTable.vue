@@ -26,6 +26,7 @@ onBeforeUnmount(() => observer?.disconnect())
   <div
     ref="frame"
     class="frame"
+    :class="{ 'is-wide': isWide }"
     :role="isWide ? 'region' : undefined"
     :aria-label="isWide ? 'Table, scrolls sideways' : undefined"
     :tabindex="isWide ? 0 : undefined"
@@ -48,8 +49,17 @@ onBeforeUnmount(() => observer?.disconnect())
 </template>
 
 <style scoped>
-.frame {
+.frame.is-wide {
   overflow-x: auto;
+}
+
+/* The column headings stay in view while a long table scrolls past. "Sticky" works inside the
+   nearest frame that scrolls. A wide table has its own, so there they move with the page. */
+thead :is(th, td) {
+  position: sticky;
+  inset-block-start: 0;
+  /* The line below is a background too, because the border of a row doesn't move with its cells. */
+  background: linear-gradient(var(--accent) 0 0) bottom / 100% 2px no-repeat var(--surface, var(--paper));
 }
 
 table {
@@ -77,15 +87,12 @@ td:last-child {
 .wide :is(th, td):first-child {
   position: sticky;
   inset-inline-start: 0;
-  background: var(--paper);
+  z-index: 1;
+  background-color: var(--surface, var(--paper));
 }
 
 .wide :is(th, td):last-child {
   min-inline-size: 12rem;
-}
-
-thead tr {
-  border-block-end: 2px solid var(--accent);
 }
 
 tbody tr {

@@ -178,7 +178,8 @@ li::marker {
   max-inline-size: calc(var(--measure) + 2.5rem);
   padding: 1.1rem 1.25rem 1.25rem;
   border-inline-start: 4px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 8%, white);
+  --surface: color-mix(in srgb, var(--accent) 8%, white);
+  background: var(--surface);
 }
 
 .box-title {
@@ -189,12 +190,12 @@ li::marker {
 .box-note,
 .box-tip {
   border-inline-start-color: var(--malachite);
-  background: color-mix(in srgb, var(--malachite) 9%, white);
+  --surface: color-mix(in srgb, var(--malachite) 9%, white);
 }
 
 .box-warn {
   border-inline-start-color: #a4442f;
-  background: color-mix(in srgb, #a4442f 8%, white);
+  --surface: color-mix(in srgb, #a4442f 8%, white);
 }
 
 .box-warn > .box-title {
@@ -203,7 +204,7 @@ li::marker {
 
 .box-quran {
   border-inline-start-color: var(--gold);
-  background: color-mix(in srgb, var(--gold) 14%, white);
+  --surface: color-mix(in srgb, var(--gold) 14%, white);
 }
 
 @media (max-width: 40rem) {
