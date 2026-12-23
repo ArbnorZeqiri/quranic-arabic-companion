@@ -9,7 +9,7 @@ import { renderToString } from 'vue/server-renderer'
 import { createMemoryHistory, type Router } from 'vue-router'
 import type { Book } from '../src/content/schema.ts'
 import { parseProgress } from '../src/lib/progress.ts'
-import { load, PREFIX, save, stored } from '../src/lib/storage.ts'
+import { load, PREFIX, save, saving, stored } from '../src/lib/storage.ts'
 
 /** Stands in for the browser's storage, which Node doesn't have. */
 class FakeStorage {
@@ -25,6 +25,9 @@ class FakeStorage {
 let storage: FakeStorage
 function useStorage(get: () => unknown) {
   Object.defineProperty(globalThis, 'localStorage', { configurable: true, get })
+}
+const blocked = () => {
+  throw new Error('SecurityError')
 }
 beforeEach(() => {
   storage = new FakeStorage()
@@ -45,9 +48,6 @@ test('a change is saved, and the next visit and other tabs get it', () => {
 })
 
 test('without storage the app works with the defaults, and changes last until it is closed', () => {
-  const blocked = () => {
-    throw new Error('SecurityError')
-  }
   const full = new FakeStorage()
   full.setItem = () => {
     throw new Error('QuotaExceededError')
@@ -58,9 +58,12 @@ test('without storage the app works with the defaults, and changes last until it
     assert.equal(state.n, 0)
     change({ n: 5 })
     assert.equal(state.n, 5)
-    save('test', { n: 6 })
     assert.equal(load('test'), null)
+    assert.equal(saving.works, false)
   }
+  useStorage(() => storage)
+  save('test', { n: 6 })
+  assert.equal(saving.works, true)
 })
 
 test('saved rubbish and data of an older version give the defaults', () => {
@@ -69,9 +72,9 @@ test('saved rubbish and data of an older version give the defaults', () => {
     storage.setItem(`${PREFIX}progress`, text)
     assert.deepEqual(parseProgress(load('progress')), empty, text)
   }
-  const place = { book: 2, chapter: '3', block: 7 }
+  const place = { book: 2, chapter: '3', section: 'x', block: 7 }
   const mixed = {
-    places: [null, 'x', { book: '1', chapter: '1', block: 0 }, { book: 1, chapter: '2' }, place],
+    places: [null, 'x', { book: '1', chapter: '1', block: 0 }, { book: 1, chapter: '2' }, { ...place, section: 5 }, place],
     read: [1, null, '1/3', {}],
     other: true,
   }
@@ -86,6 +89,7 @@ let vite: ViteDevServer
 let App: Parameters<typeof createSSRApp>[0]
 let createAppRouter: (history: ReturnType<typeof createMemoryHistory>) => Router
 let progress: typeof import('../src/lib/progress.ts')
+let appStorage: typeof import('../src/lib/storage.ts')
 
 before(async () => {
   vite = await createServer({
@@ -100,6 +104,7 @@ before(async () => {
   createAppRouter = (await vite.ssrLoadModule('/src/router.ts')).createAppRouter
   // The app's own copy of the module. The one imported above has a state of its own.
   progress = (await vite.ssrLoadModule('/src/lib/progress.ts')) as typeof progress
+  appStorage = (await vite.ssrLoadModule('/src/lib/storage.ts')) as typeof appStorage
 })
 after(() => vite.close())
 
@@ -110,13 +115,26 @@ async function open(path: string) {
   return html.replace(/<!--[\s\S]*?-->/g, '')
 }
 
+/** The visible text of a page, with single spaces. */
+const textOf = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+
+test('a first visit offers Book 1 and shows no progress', async () => {
+  progress.resetProgress()
+  const home = await open('/')
+  assert.match(home, /href="\/books\/1"[^>]*>Read Book 1</)
+  for (const page of [home, await open('/books/1')]) {
+    assert.doesNotMatch(page, /Continue reading|Your progress (stays|isn)/)
+  }
+})
+
 test('the landing page offers the last chapter, whichever book it is in', async () => {
-  assert.doesNotMatch(await open('/'), /Continue reading/)
   for (const { number, chapters } of books) {
     for (const { id } of [chapters[0]!, chapters.at(-1)!]) {
       progress.rememberPlace({ book: number, chapter: id, block: 4 })
       const home = await open('/')
-      assert.match(home, new RegExp(`href="/books/${number}/${id}#continue-reading"[^>]*>\\s*Continue reading: `))
+      assert.ok(home.includes(`href="/books/${number}/${id}#continue-reading"`), `${number}/${id}`)
+      assert.match(textOf(home), new RegExp(`Continue reading: Book ${number}\\b`))
+      assert.match(textOf(home), /Your progress stays on this device\. Reset progress/)
     }
   }
   assert.equal(progress.progress.places.length, books.length, 'one place for each book')
@@ -131,6 +149,41 @@ test('a book offers its own last chapter, also after reading in another book', a
   const page = await open('/books/1')
   assert.match(page, /href="\/books\/1\/3#continue-reading"/)
   assert.match(page, /Start from the beginning/)
+})
+
+test('the link to continue names the book, the chapter and the section', async () => {
+  const chapter = books[0]!.chapters.find(({ id }) => id === '1')!
+  const section = chapter.sections[1]!
+  progress.rememberPlace({ book: 1, chapter: '1', section: section.id, block: 12 })
+  const title = `Continue reading: Book 1, Chapter 1 ${chapter.title.join('')} Section: `
+  for (const path of ['/', '/books/1']) assert.ok(textOf(await open(path)).includes(title), path)
+
+  // A section that an edit has removed is left out, and the chapter still opens.
+  progress.rememberPlace({ book: 1, chapter: '1', section: 'gone', block: 13 })
+  assert.doesNotMatch(await open('/'), /Section:/)
+})
+
+test('a browser that saves nothing still shows the pages, and they say so', async () => {
+  useStorage(blocked)
+  progress.rememberPlace({ book: 1, chapter: '2', block: 3 })
+  assert.equal(appStorage.saving.works, false)
+  for (const path of ['/', '/books/1', '/books/1/2']) {
+    const text = textOf(await open(path))
+    assert.match(text, /Your progress isn’t saved, because this browser doesn’t let the app store it\./, path)
+    assert.doesNotMatch(text, /stays on this device/, path)
+  }
+  useStorage(() => storage)
+  progress.rememberPlace({ book: 1, chapter: '2', block: 4 })
+  assert.match(await open('/'), /stays on this device/)
+})
+
+test('a reset removes the places and the marks, here and in the storage', async () => {
+  progress.rememberPlace({ book: 3, chapter: '2', block: 1 })
+  progress.markAsRead(3, '2', true)
+  progress.resetProgress()
+  assert.deepEqual(parseProgress(load('progress')), { places: [], read: [] })
+  assert.doesNotMatch(await open('/'), /Continue reading/)
+  assert.doesNotMatch(await open('/books/3'), /✓/)
 })
 
 test('opening a chapter again keeps the place in it until the reader moves on', () => {

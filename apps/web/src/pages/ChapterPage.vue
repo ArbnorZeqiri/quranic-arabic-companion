@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import BlockList from '@/components/reader/BlockList.vue'
 import InlineText from '@/components/reader/InlineText.vue'
+import ProgressNote from '@/components/ProgressNote.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
 import { bookPath, bookTitle, chapterLabel, chapterPath, chapterTitle } from '@/content/pages'
 import type { Book, Chapter } from '@/content/schema'
@@ -61,7 +62,7 @@ const reportUrl = computed(
 
     <div class="done">
       <label><input v-model="read" type="checkbox" /> I have read this chapter</label>
-      <p>This mark and your place in the book are kept on this device only.</p>
+      <ProgressNote class="note" />
     </div>
 
     <nav class="pager" aria-label="Previous and next chapter">
@@ -175,6 +176,7 @@ article section {
 
 h2 {
   font-size: 1.7rem;
+  line-height: 1.3;
 }
 
 .done {
@@ -202,9 +204,8 @@ h2 {
   accent-color: var(--accent);
 }
 
-.done p {
+.note {
   margin-block-start: 0.6rem;
-  font-size: var(--small);
   color: var(--ink-soft);
 }
 

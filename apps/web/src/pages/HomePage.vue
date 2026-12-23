@@ -2,17 +2,17 @@
 import { computed } from 'vue'
 import AyahExplorer from '@/components/AyahExplorer.vue'
 import BookShelf from '@/components/BookShelf.vue'
-import InlineText from '@/components/reader/InlineText.vue'
+import ContinueLink from '@/components/ContinueLink.vue'
+import ProgressNote from '@/components/ProgressNote.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
 import { bookPath } from '@/content/pages'
 import type { Book } from '@/content/schema'
-import { lastChapter } from '@/lib/progress'
-import { continuePath } from '@/lib/reading-place'
+import { lastPlace } from '@/lib/progress'
 import { repoUrl } from '@/lib/site'
 
 /** The book that was open last, if there is one. */
 const { lastBook } = defineProps<{ lastBook?: Book }>()
-const last = computed(() => lastBook && lastChapter(lastBook))
+const last = computed(() => lastBook && lastPlace(lastBook))
 
 const phases = [
   {
@@ -41,12 +41,11 @@ const phases = [
           ending looks the way it does.
         </p>
         <div class="actions">
-          <RouterLink v-if="lastBook && last" class="btn btn-gold" :to="continuePath(lastBook.number, last.id)">
-            Continue reading: <InlineText :content="last.title" />
-          </RouterLink>
+          <ContinueLink v-if="lastBook && last" class="btn btn-gold" :book="lastBook" :place="last" />
           <RouterLink v-else class="btn btn-gold" :to="bookPath(1)">Read Book 1</RouterLink>
           <RouterLink class="btn btn-line" to="#books">See all six books</RouterLink>
         </div>
+        <ProgressNote class="actions-note" />
         <p class="actions-note">
           AI wrote the books, and
           <RouterLink to="#review-status">no teacher has checked them yet</RouterLink>.
@@ -171,6 +170,7 @@ h1 {
   grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
+  align-items: start;
   gap: 0.75rem;
 }
 

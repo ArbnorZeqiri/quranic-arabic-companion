@@ -1,9 +1,11 @@
-import type { Book, ChapterSummary } from '../content/schema.ts'
+import type { Book, ChapterSummary, Section } from '../content/schema.ts'
 import { fieldsOf, stored } from './storage.ts'
 
 export interface Place {
   book: number
   chapter: string
+  /** The section that the place is in. There is none before the first section. */
+  section?: string
   /** Index of the block of text at the top of the screen. 0 is the start of the chapter. */
   block: number
 }
@@ -24,8 +26,13 @@ export function parseProgress(saved: unknown): Progress {
 }
 
 function isPlace(saved: unknown): saved is Place {
-  const { book, chapter, block } = fieldsOf(saved)
-  return Number.isInteger(book) && typeof chapter === 'string' && Number.isInteger(block)
+  const { book, chapter, section, block } = fieldsOf(saved)
+  return (
+    Number.isInteger(book) &&
+    typeof chapter === 'string' &&
+    (section === undefined || typeof section === 'string') &&
+    Number.isInteger(block)
+  )
 }
 
 const { state, change, reload } = stored('progress', parseProgress)
@@ -33,25 +40,35 @@ const { state, change, reload } = stored('progress', parseProgress)
 export const progress = state
 export const reloadProgress = reload
 
+export function resetProgress() {
+  change({ places: [], read: [] })
+}
+
 export function findPlace(book: number): Place | undefined {
   return progress.places.find((place) => place.book === book)
 }
 
-export function rememberPlace({ book, chapter, block }: Place) {
-  const known = findPlace(book)
+export function rememberPlace(place: Place) {
+  const known = findPlace(place.book)
   // Someone who opens the same chapter again, but doesn't read on, keeps the place further down.
-  if (block === 0 && known?.chapter === chapter) block = known.block
+  if (place.block === 0 && known?.chapter === place.chapter) place = known
 
   const last = progress.places[0]
-  if (last?.book === book && last.chapter === chapter && last.block === block) return
-  const others = progress.places.filter((place) => place.book !== book)
-  change({ places: [{ book, chapter, block }, ...others] })
+  if (last?.book === place.book && last.chapter === place.chapter && last.block === place.block) return
+  const others = progress.places.filter((other) => other.book !== place.book)
+  change({ places: [{ ...place }, ...others] })
 }
 
-/** The chapter of this book that was open last. A chapter that no longer exists doesn't count. */
-export function lastChapter(book: Book): ChapterSummary | undefined {
+export interface LastPlace {
+  chapter: ChapterSummary
+  section?: Pick<Section, 'id' | 'title'>
+}
+
+/** Where the reader stopped in this book, with titles. A chapter that no longer exists doesn't count. */
+export function lastPlace(book: Book): LastPlace | undefined {
   const place = findPlace(book.number)
-  return book.chapters.find((chapter) => chapter.id === place?.chapter)
+  const chapter = book.chapters.find(({ id }) => id === place?.chapter)
+  return chapter && { chapter, section: chapter.sections.find(({ id }) => id === place?.section) }
 }
 
 export function isRead(book: number, chapter: string): boolean {

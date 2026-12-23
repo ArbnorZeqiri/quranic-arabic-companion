@@ -1,19 +1,20 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import InlineText from '@/components/reader/InlineText.vue'
+import ContinueLink from '@/components/ContinueLink.vue'
+import ProgressNote from '@/components/ProgressNote.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
 import { bookPath, chapterLabel, chapterPath, isReadable, READABLE_BOOKS } from '@/content/pages'
 import type { Book } from '@/content/schema'
 import { latinForDisplay } from '@/lib/latin'
-import { isRead, lastChapter } from '@/lib/progress'
-import { continuePath } from '@/lib/reading-place'
+import { isRead, lastPlace } from '@/lib/progress'
 import { publicUrl, repoUrl } from '@/lib/site'
 
 const { book } = defineProps<{ book: Book }>()
 
 const canRead = computed(() => isReadable(book))
 const first = computed(() => book.chapters[0])
-const last = computed(() => lastChapter(book))
+const last = computed(() => lastPlace(book))
 const pdf = computed(() => publicUrl(`books/${book.pdf}`))
 </script>
 
@@ -29,9 +30,7 @@ const pdf = computed(() => publicUrl(`books/${book.pdf}`))
         <RouterLink :to="bookPath(READABLE_BOOKS[0]!)">start with Book {{ READABLE_BOOKS[0] }}</RouterLink>.
       </p>
       <div class="actions">
-        <RouterLink v-if="last" class="btn btn-main" :to="continuePath(book.number, last.id)">
-          Continue reading: <InlineText :content="last.title" />
-        </RouterLink>
+        <ContinueLink v-if="last" class="btn btn-main" :book="book" :place="last" />
         <RouterLink
           v-if="canRead && first"
           class="btn"
@@ -44,6 +43,7 @@ const pdf = computed(() => publicUrl(`books/${book.pdf}`))
           Download the PDF
         </a>
       </div>
+      <ProgressNote class="progress" />
     </header>
 
     <ReviewNotice>
@@ -102,8 +102,14 @@ h1 {
 .actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: start;
   gap: 0.75rem;
   margin-block-start: 1.5rem;
+}
+
+.progress {
+  margin-block-start: 0.75rem;
+  color: var(--ink-soft);
 }
 
 .btn {
