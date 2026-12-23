@@ -47,6 +47,7 @@ The **maṣdar** is the noun of the action itself: *helping, knowing, writing*. 
 - Verbs of refusal or fleeing often take **فِعَالٌ**: فِرَارٌ، إِبَاءٌ.
 - Crafts and roles often take **فِعَالَةٌ**: كِتَابَةٌ، تِجَارَةٌ، خِلَافَةٌ.
 - Qualities (pattern 5) often take **فُعْلٌ** or **فَعَالَةٌ**: حُسْنٌ، كَرَامَةٌ.
+
 These are tendencies, not laws.
 :::
 

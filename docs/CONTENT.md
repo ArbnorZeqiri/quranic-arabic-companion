@@ -28,13 +28,12 @@ Arabic outside these tokens is written by hand in standard spelling with full vo
 
 ### From Markdown to JSON
 
-`npm run content` runs `scripts/convert-books.ts`, which writes the books as JSON to `apps/web/src/content/generated/` (not in git). It also runs before the dev server and the build; after changing a book source while the dev server runs, run it again by hand. The types are in `apps/web/src/content/schema.ts`.
+`npm run content` runs `scripts/convert-books.ts`, which writes the books as JSON to `apps/web/src/content/generated/` (not in git). It also runs before the dev server, the typecheck and the build; after changing a book source while the dev server runs, run it again by hand. The types are in `apps/web/src/content/schema.ts`.
 
-- The converter knows only the syntax above. Anything else stops the build with the file and line. Paragraphs, list items and table rows each take one line.
+- The converter knows only the syntax above. Anything else stops the build with the file and line. Paragraphs, list items and table rows each take one line, and an empty line follows every paragraph, list, table, group of `EX` lines, `AR` line and `AYAH` block.
 - A chapter's address is its printed number, or `introduction`, `appendix` or `afterword`.
-- A `{q:…}` quote becomes the sūrah, the āyah and the indices of its words, so the app reads the text from `content/quran/`. The letters in the token only locate the quote. They must match exactly one run of whole words.
-- A quote from a sūrah that isn't stored becomes `quran-missing`, with the sūrah and āyah only. Its letters are left out of the JSON, because they are not the text of the āyah.
-- `npm test` checks the syntax rules, and that every character of the six books arrives in the same order.
+- A `{q:…}` quote becomes the sūrah, the āyah and the indices of its words, so the app reads the text from `content/quran/`. The letters in the token only locate the quote and never enter the JSON. Write them in standard spelling without vowels. Word by word they must match exactly one place in the āyah; `scripts/books/quran.ts` lists the spellings that may differ from the muṣḥaf.
+- `npm test` checks the syntax rules, turns each converted book back into Markdown to compare it with its source, and checks that chapter addresses stay the same.
 
 ## Word-analysis data
 

@@ -3,7 +3,7 @@
 // mistake in a source file breaks the build instead of showing up on the page.
 import type { Block, Book, BoxKind, Chapter, ExampleRow, Inline, Section } from '../../apps/web/src/content/schema.ts'
 import { parseInline, plainText, splitOutsideBraces } from './inline.ts'
-import type { QuranText } from './quran.ts'
+import { findQuote, type QuranText } from './quran.ts'
 
 export interface SourceFile {
   /** Used in error messages. */
@@ -44,10 +44,18 @@ function unnumberedId(title: string): string {
   throw new Error(`no address is defined for the unnumbered chapter "${title}"`)
 }
 
+const hasArabic = (nodes: Inline[]): boolean =>
+  nodes.some((node) => {
+    if (typeof node === 'string') return false
+    return 'content' in node ? hasArabic(node.content) : true
+  })
+
 class ChapterParser {
   readonly chapter: Chapter
   private readonly quran: QuranText
   private readonly ids = new Set<string>()
+  /** Index of the line being read, for error messages. */
+  current = 0
 
   constructor(book: number, id: string, title: Inline[], quran: QuranText) {
     this.chapter = { book, id, title, opening: [], sections: [] }
@@ -69,28 +77,46 @@ class ChapterParser {
     return id
   }
 
-  /** Reads one block that starts at `lines[start]` and returns the index of the line after it. */
-  read(lines: string[], start: number, into: Block[] = this.blocks): number {
+  /**
+   * Reads one block that starts at `lines[start]` and returns the index of the line after it.
+   * Every block but a heading must be followed by an empty line, the end of its box or the
+   * end of the file. Otherwise a line that was wrapped by accident would become its own block.
+   */
+  read(lines: string[], start: number, into?: Block[]): number {
+    this.current = start
+    const next = this.readBlock(lines, start, into ?? this.blocks, into !== undefined)
+    const isHeading = lines[start]?.startsWith('#')
+    const after = lines[next] ?? ''
+    if (!isHeading && after !== '' && !(into && after === ':::')) {
+      this.current = next
+      throw new Error(`an empty line is missing before: ${after.slice(0, 60)}`)
+    }
+    return next
+  }
+
+  private readBlock(lines: string[], start: number, into: Block[], inBox: boolean): number {
     const line = lines[start] ?? ''
-    const inBox = into !== this.blocks
-    /** Takes the consecutive lines that match, starting here. */
-    const take = (matches: (line: string) => boolean) => {
-      let end = start
-      while (end < lines.length && matches(lines[end] ?? '')) end++
-      return lines.slice(start, end)
+    /** Reads the consecutive lines that match, starting here. */
+    const readLines = <T>(matches: (line: string) => boolean, read: (line: string) => T): T[] => {
+      const results: T[] = []
+      for (let i = start; i < lines.length && matches(lines[i] ?? ''); i++) {
+        this.current = i
+        results.push(read(lines[i] ?? ''))
+      }
+      return results
     }
 
     if (line.startsWith(':::')) {
       const [, kind = '', title = ''] = /^:::(\w+) (.+)$/.exec(line) ?? []
       if (!BOX_KINDS.includes(kind)) throw new Error(`unknown box: ${line}`)
       if (inBox) throw new Error('a box inside a box')
-      const blocks: Block[] = []
+      const box: Block = { type: 'box', kind: kind as BoxKind, title: this.inline(title), blocks: [] }
       let next = start + 1
       while (lines[next] !== ':::') {
         if (next >= lines.length) throw new Error('the box is never closed')
-        next = lines[next] === '' ? next + 1 : this.read(lines, next, blocks)
+        next = lines[next] === '' ? next + 1 : this.read(lines, next, box.blocks)
       }
-      into.push({ type: 'box', kind: kind as BoxKind, title: this.inline(title), blocks })
+      into.push(box)
       return next + 1
     }
 
@@ -106,27 +132,28 @@ class ChapterParser {
     }
 
     if (line.startsWith('|')) {
-      const rows = take((l) => l.startsWith('|'))
-      if (!TABLE_RULE.test(rows[1] ?? '')) throw new Error('the second line of a table must be |---|')
-      const [header = [], ...body] = rows
-        .filter((_, i) => i !== 1)
-        .map((row) => {
-          if (!row.endsWith('|')) throw new Error(`the table row has no closing "|": ${row}`)
-          return splitOutsideBraces(row.slice(1, -1), '|').map(this.inline)
-        })
-      const uneven = body.find((row) => row.length !== header.length)
-      if (uneven) throw new Error(`a table row has ${uneven.length} cells, but the header has ${header.length}`)
+      if (!TABLE_RULE.test(lines[start + 1] ?? '')) throw new Error('the second line of a table must be |---|')
+      let width = 0
+      const rows = readLines((l) => l.startsWith('|'), (row) => {
+        if (!row.endsWith('|')) throw new Error(`the table row has no closing "|": ${row}`)
+        const cells = splitOutsideBraces(row.slice(1, -1), '|')
+        width ||= cells.length
+        if (cells.length !== width) throw new Error(`the table row has ${cells.length} cells, but the header has ${width}`)
+        return cells.map(this.inline)
+      })
+      const [header = [], , ...body] = rows // the second row is |---|
       into.push({ type: 'table', header, rows: body })
       return start + rows.length
     }
 
     if (line.startsWith('EX: ')) {
-      const rows = take((l) => l.startsWith('EX: ')).map((row): ExampleRow => {
-        const cells = splitOutsideBraces(row.slice(4), '|').map(this.inline)
-        const [arabic, english] = [cells.at(0), cells.at(-1)]
-        if (!arabic || !english || cells.length < 2 || cells.length > 3) throw new Error(`an EX line needs 2 or 3 parts: ${row}`)
-        const transliteration = cells.length === 3 ? cells[1] : undefined
-        return { arabic, ...(transliteration && { transliteration }), english }
+      const rows = readLines((l) => l.startsWith('EX: '), (row): ExampleRow => {
+        const cells = splitOutsideBraces(row.slice(4), '|')
+        if (cells.length < 2 || cells.length > 3 || cells.includes('')) throw new Error(`an EX line needs 2 or 3 parts: ${row}`)
+        const [arabic = [], ...rest] = cells.map(this.inline)
+        if (!hasArabic(arabic)) throw new Error(`an EX line starts with the Arabic: ${row}`)
+        const english = rest.at(-1) ?? []
+        return rest.length === 2 ? { arabic, transliteration: rest[0], english } : { arabic, english }
       })
       into.push({ type: 'examples', rows })
       return start + rows.length
@@ -135,7 +162,9 @@ class ChapterParser {
     if (line.startsWith('AR: ')) {
       const [arabic = '', english, ...rest] = splitOutsideBraces(line.slice(4), '||')
       if (rest.length) throw new Error(`an AR line has at most 2 parts: ${line}`)
-      into.push({ type: 'arabic-line', arabic: this.inline(arabic), ...(english && { english: this.inline(english) }) })
+      const content = this.inline(arabic)
+      if (!hasArabic(content)) throw new Error(`an AR line starts with the Arabic: ${line}`)
+      into.push({ type: 'arabic-line', arabic: content, ...(english && { english: this.inline(english) }) })
       return start + 1
     }
 
@@ -143,18 +172,20 @@ class ChapterParser {
       const [, surah, ayah] = /^AYAH: (\d+):(\d+)$/.exec(line) ?? []
       const [, meaning] = /^MEAN: (.+)$/.exec(lines[start + 1] ?? '') ?? []
       if (!surah || !ayah || !meaning) throw new Error(`an AYAH line needs a reference and a MEAN line after it: ${line}`)
-      const ref = { surah: Number(surah), ayah: Number(ayah) }
-      if (!this.quran.get(ref.surah)?.[ref.ayah - 1]) throw new Error(`${surah}:${ayah} is not in content/quran/`)
+      const ref = findQuote(this.quran, Number(surah), Number(ayah))
+      this.current = start + 1
       into.push({ type: 'ayah', ref, meaning: this.inline(meaning) })
       return start + 2
     }
 
     const marker = [/^- /, /^\d+\. /].find((pattern) => pattern.test(line))
     if (marker) {
-      const items = take((l) => marker.test(l))
       const first = parseInt(line) // NaN for a list with dashes
-      if (first && items.some((item, i) => parseInt(item) !== first + i)) throw new Error('the list numbers do not count up by one')
-      into.push({ type: 'list', ...(first && { start: first }), items: items.map((item) => this.inline(item.replace(marker, ''))) })
+      const items = readLines((l) => marker.test(l), (item) => {
+        if (first && parseInt(item) !== first + this.current - start) throw new Error('the list numbers do not count up by one')
+        return this.inline(item.replace(marker, ''))
+      })
+      into.push({ type: 'list', ...(first && { start: first }), items })
       return start + items.length
     }
 
@@ -165,9 +196,8 @@ class ChapterParser {
     }
 
     // Anything else is a paragraph of one line. A line that looks like other syntax isn't.
-    if (/^(\s|[-+>#:<|]|\*\s|\d+[.)]|[A-Z]{2,}:|MEAN)/.test(line)) throw new Error(`unknown syntax: ${line.slice(0, 60)}`)
-    if (/^[^|:#\-<]/.test(lines[start + 1] ?? '') && !/^([A-Z]{2,}: |\d+\. )/.test(lines[start + 1] ?? '')) {
-      throw new Error('a paragraph must be on one line')
+    if (/^(\s|[-+>#:<|]|\*\s|\d+[.)]|[A-Z]{2,}:|(EX|AR|AYAH|MEAN)\b)/.test(line)) {
+      throw new Error(`unknown syntax: ${line.slice(0, 60)}`)
     }
     into.push({ type: 'paragraph', content: this.inline(line) })
     return start + 1
@@ -197,7 +227,8 @@ export function convertBook(meta: BookMeta, files: SourceFile[], quran: QuranTex
         else if (parser) i = parser.read(lines, i)
         else throw new Error('text before the first chapter title')
       } catch (error) {
-        throw new Error(`${file.name}:${i + 1}: ${error instanceof Error ? error.message : error}`)
+        const at = line.startsWith('# ') || !parser ? i : parser.current
+        throw new Error(`${file.name}:${at + 1}: ${error instanceof Error ? error.message : error}`)
       }
     }
   }

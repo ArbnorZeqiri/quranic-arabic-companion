@@ -3,8 +3,11 @@ import type { Inline } from '../../apps/web/src/content/schema.ts'
 import { findQuote, type QuranText } from './quran.ts'
 
 const ARABIC_CHARACTER = '[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]'
-/** Arabic words with nothing but spaces between them, so a phrase stays in one piece. */
-const ARABIC_RUN = new RegExp(`(${ARABIC_CHARACTER}+(?: +${ARABIC_CHARACTER}+)*)`)
+/**
+ * Arabic words with only spaces or "…" between them. A phrase must stay in one piece:
+ * two pieces next to each other would be shown in left-to-right order.
+ */
+const ARABIC_RUN = new RegExp(`(…?${ARABIC_CHARACTER}+(?:(?: *… *| +)${ARABIC_CHARACTER}+)*…?)`)
 
 function splitArabic(text: string): Inline[] {
   // split() with a capture group keeps the matches: they land at the odd positions.
@@ -62,7 +65,7 @@ export function parseInline(source: string, quran: QuranText): Inline[] {
         }
         if (next === undefined || /\s/.test(next)) {
           // A star after a word, as in "masc.*", refers to a footnote. It opens nothing.
-          if (mark === '*' && !end) {
+          if (mark === '*' && !end && /[^\s*]/.test(text[position - 1] ?? ' ')) {
             plain += '*'
             position += 1
             continue
@@ -77,10 +80,9 @@ export function parseInline(source: string, quran: QuranText): Inline[] {
         if (!quote) throw new Error(`unknown syntax: ${text.slice(position, position + 30)}`)
         flush()
         const [whole, surah, ayah, words] = quote
-        const ref = findQuote(quran, Number(surah), Number(ayah), words)
-        nodes.push(ref ? { type: 'quran', ref } : { type: 'quran-missing', surah: Number(surah), ayah: Number(ayah) })
+        nodes.push({ type: 'quran', ref: findQuote(quran, Number(surah), Number(ayah), words) })
         position += whole.length
-      } else if (/^([<`}]|\]\()/.test(text.slice(position, position + 2))) {
+      } else if (/^([<`}|\\]|\]\(|&\w+;)/.test(text.slice(position))) {
         throw new Error(`unknown syntax: ${text.slice(position, position + 30)}`)
       } else {
         plain += text[position]

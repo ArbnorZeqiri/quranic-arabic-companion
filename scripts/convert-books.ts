@@ -1,5 +1,5 @@
 // Converts content/books/ into JSON for the app. Run: npm run content
-// It also runs before the dev server, the typecheck and the build. The output is not in git.
+// `npm run dev`, `npm run typecheck` and `npm run build` run it first. The output is not in git.
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { convertBook, type BookMeta } from './books/convert.ts'
@@ -41,4 +41,4 @@ writeFileSync(join(output, 'books.json'), JSON.stringify(books.map(({ book }) =>
 const all = books.flatMap(({ chapters }) => chapters)
 const count = (type: string) => JSON.stringify(all).split(`"type":"${type}"`).length - 1
 console.log(`✓ ${books.length} books, ${all.length} chapters, ${count('ayah')} āyah blocks`)
-console.log(`✓ ${count('quran')} Quran quotes placed; ${count('quran-missing')} are from sūrahs that are not in content/quran/`)
+console.log(`✓ ${count('quran')} Quran quotes placed`)

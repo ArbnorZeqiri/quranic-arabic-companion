@@ -2,7 +2,7 @@
  * The shape of the book content that the app reads.
  *
  * `scripts/convert-books.ts` turns `content/books/**.md` into JSON of these types.
- * Quranic text is never part of that JSON: it holds a `QuranRef`, and the app reads
+ * A `{q:…}` quote is never copied into that JSON: it holds a `QuranRef`, and the app reads
  * the words from `content/quran/` through `src/lib/quran.ts`.
  */
 
@@ -23,8 +23,6 @@ export type Inline =
   | { type: 'arabic'; text: string }
   | { type: 'strong' | 'em'; content: Inline[] }
   | { type: 'quran'; ref: QuranRef }
-  /** A quote from a sūrah that is not in `content/quran/`, so its words can't be shown. */
-  | { type: 'quran-missing'; surah: number; ayah: number }
 
 export type BoxKind = 'rule' | 'note' | 'tip' | 'warn' | 'quran' | 'summary'
 
