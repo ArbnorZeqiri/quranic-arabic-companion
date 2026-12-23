@@ -226,6 +226,18 @@ test('chapters are numbered as in the printed book, and sections get readable an
   assert.equal(slug('Sūrat al-Kahf, Āyāt 1–10: Word by Word'), 'surat-al-kahf-ayat-1-10-word-by-word')
 })
 
+test('an Arabic phrase with bold words stays one phrase, and the English around it stays out', () => {
+  const arabic = (text: string): Inline => ({ type: 'arabic', text })
+  const bold = (text: string): Inline => ({ type: 'strong', content: [arabic(text)] })
+  assert.deepEqual(inline('see **هُوَ** كِتَابٌ، **هِيَ** (it)'), [
+    'see ', { type: 'phrase', content: [bold('هُوَ'), ' ', arabic('كِتَابٌ'), arabic('،'), ' ', bold('هِيَ')] }, ' (it)',
+  ])
+  assert.deepEqual(inline('**بَيْتٌ** (house)، **كِتَابٌ** (book)'), [
+    bold('بَيْتٌ'), ' (house)', arabic('،'), ' ', bold('كِتَابٌ'), ' (book)',
+  ])
+  assert.deepEqual(inline('is (هُوَ) كِتَابٌ'), ['is ', arabic('(هُوَ) كِتَابٌ')])
+})
+
 // The real books. Each chapter is written back as Markdown and compared with its source,
 // so a box, a cell, a heading level or a word that goes missing or changes place is seen.
 
@@ -238,6 +250,7 @@ const writeInline = (nodes: Inline[]): string =>
         case 'quran': return `{q:${node.ref.surah}:${node.ref.ayah}${node.ref.words ? `:${node.ref.words.join('-')}` : ''}}`
         case 'strong': return `**${writeInline(node.content)}**`
         case 'em': return `*${writeInline(node.content)}*`
+        case 'phrase': return writeInline(node.content)
         case 'chapter-link': return writeInline(node.content)
       }
     })

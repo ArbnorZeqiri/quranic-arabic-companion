@@ -59,6 +59,22 @@ test('Book 1 describes every word, and every row of a word table belongs to a wo
   assert.deepEqual([...new Set(withTable)], [1, 2, 6])
 })
 
+test('a row describes a second word only where the book means both', () => {
+  // Checked by eye: in these places the row is true for each of the words.
+  const repeated = map.flatMap(({ ayah, book, rows = [], ...place }) =>
+    rows.flatMap((words, row) => {
+      const table = blocksOf({ ayah, book, ...place }).slice(...place.blocks).filter((block) => block.type === 'table')
+      const label = table.find(({ header }) => header[0]?.[0] === 'Word')!.rows[row]![0]!
+      const parts = label.map((node) => (typeof node === 'object' && 'text' in node ? node.text : '/')).join('')
+      return book !== 1 && words.length > parts.split(/[ …/]+/).length ? [[ayah, ...words]] : []
+    }),
+  )
+  assert.deepEqual(repeated, [[19, 8, 19], [96, 0, 15], [98, 7, 12]])
+  // The same letters with another ending are another word: only the first of the two is majrūr.
+  const place = map[109 - 1]!
+  assert.ok(place.rows!.some((words) => words.includes(5)) && !place.rows!.flat().includes(12))
+})
+
 /** A copy of the chapters in which the first word table of a book is changed. */
 function withChange(book: number, change: (table: Extract<Block, { type: 'table' }>) => void): Chapter[] {
   const copy = structuredClone(chapters)
