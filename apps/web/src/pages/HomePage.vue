@@ -17,14 +17,17 @@ const last = computed(() => lastBook && lastPlace(lastBook))
 const phases = [
   {
     name: 'Read',
+    state: 'ready now',
     text: 'All six books in a clean reader that works offline, with an āyah explorer that shows what the books say about each āyah of Sūrat al-Kahf, search that ignores vowel marks, and the reference tables a click away.',
   },
   {
     name: 'Practise',
+    state: 'planned',
     text: 'Drills built from the books: name a word’s status, find its root, weigh it on the scale فَعَلَ, recite a verb family’s row. Flashcards that come back when you are about to forget them.',
   },
   {
     name: 'Ask',
+    state: 'planned',
     text: 'An account that keeps your progress on every device, and a tutor that answers questions about a word only from the books, with a link to the chapter it came from.',
   },
 ]
@@ -73,11 +76,11 @@ const phases = [
   </section>
 
   <section id="roadmap" class="section section-rule wrap" aria-labelledby="roadmap-title">
-    <h2 id="roadmap-title">What the app will do</h2>
-    <p class="section-lead">The books come first. The app is being built around them in three stages.</p>
+    <h2 id="roadmap-title">What the app does, and what comes next</h2>
+    <p class="section-lead">The app is being built around the books in three stages. The first one is ready.</p>
     <ol class="phases">
       <li v-for="(phase, i) in phases" :key="phase.name">
-        <span class="phase-step">Stage {{ i + 1 }}</span>
+        <span class="phase-step">Stage {{ i + 1 }}, {{ phase.state }}</span>
         <h3>{{ phase.name }}</h3>
         <p>{{ phase.text }}</p>
       </li>

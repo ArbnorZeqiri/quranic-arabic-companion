@@ -161,10 +161,6 @@ input {
 }
 
 @media (max-width: 40rem) {
-  .panel {
-    inset-block-start: 6.6em;
-  }
-
   /* Only the icon shows. The name is still there for screen readers. */
   .name {
     position: absolute;

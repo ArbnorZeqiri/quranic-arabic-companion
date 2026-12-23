@@ -59,15 +59,16 @@ nav a:hover {
   text-decoration: underline;
 }
 
-/* On a phone the name has the first row to itself, and the links share the second one with the
-   settings. A width of 0 that can grow lets the links wrap before the settings do. */
+/* On a phone the settings stand next to the name, and the links have the second row. A width of
+   0 that can grow lets the name wrap before the settings do. */
 @media (max-width: 40rem) {
   .wordmark {
-    flex-basis: 100%;
+    flex: 1 1 0;
   }
 
   nav {
-    flex: 1 1 0;
+    order: 1;
+    flex-basis: 100%;
   }
 }
 </style>
