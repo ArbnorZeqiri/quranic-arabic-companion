@@ -8,13 +8,15 @@
     "apps/*"
   ],
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
   },
   "scripts": {
-    "dev": "npm run dev -w @qac/web",
-    "build": "npm run verify:quran && npm run build -w @qac/web",
+    "dev": "npm run content && npm run dev -w @qac/web",
+    "build": "npm run verify:quran && npm test && npm run content && npm run build -w @qac/web",
     "preview": "npm run preview -w @qac/web",
     "typecheck": "npm run typecheck -w @qac/web",
+    "content": "node scripts/convert-books.ts",
+    "test": "node --test --test-reporter=spec \"scripts/**/*.test.ts\"",
     "verify:quran": "node scripts/verify-quran.mjs"
   }
 }

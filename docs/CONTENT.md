@@ -15,13 +15,25 @@ Each book folder has a `meta.json` (title, colour, file name) and chapter files 
 |---|---|
 | `# Title` | chapter (numbered); `# *Title` = unnumbered (introductions, appendices) |
 | `:::rule Title` … `:::` | a box; kinds: `rule`, `note`, `tip`, `warn`, `quran`, `summary` |
-| `EX: arabic \| transliteration \| english` | a row in an example table; consecutive lines form one table |
-| `AR: arabic \|\| english` | a large centred Arabic line with a translation |
+| `EX: arabic \| transliteration \| english` | a row in an example table; consecutive lines form one table. The transliteration may be left out |
+| `AR: arabic \|\| english` | a large centred Arabic line; the translation may be left out |
+| `<p class="lead">…</p>` | the opening paragraph of a chapter |
+| `**bold**`, `*italic*`, `\*` | as in Markdown; `<strong>` and `<em>` mean the same |
 | `AYAH: 18:5` then `MEAN: …` | an āyah block: text from the Quran file, meaning in plain English |
 | `{q:2:255}` | inline quote of a whole āyah |
 | `{q:2:255\|لا إله إلا هو}` | inline quote of part of an āyah, located by its letters (vowels ignored) and printed exactly as in the source |
 
 Arabic outside these tokens is written by hand in standard spelling with full vowels. Quranic text is never typed by hand: it is always a token.
+
+### From Markdown to JSON
+
+`npm run content` runs `scripts/convert-books.ts`, which writes the books as JSON to `apps/web/src/content/generated/` (not in git). It also runs before the dev server and the build; after changing a book source while the dev server runs, run it again by hand. The types are in `apps/web/src/content/schema.ts`.
+
+- The converter knows only the syntax above. Anything else stops the build with the file and line. Paragraphs, list items and table rows each take one line.
+- A chapter's address is its printed number, or `introduction`, `appendix` or `afterword`.
+- A `{q:…}` quote becomes the sūrah, the āyah and the indices of its words, so the app reads the text from `content/quran/`. The letters in the token only locate the quote. They must match exactly one run of whole words.
+- A quote from a sūrah that isn't stored becomes `quran-missing`, with the sūrah and āyah only. Its letters are left out of the JSON, because they are not the text of the āyah.
+- `npm test` checks the syntax rules, and that every character of the six books arrives in the same order.
 
 ## Word-analysis data
 

@@ -12,3 +12,6 @@ Thumbs.db
 .idea/
 coverage/
 .claude/settings.local.json
+
+# made by scripts/convert-books.ts
+apps/web/src/content/generated/
