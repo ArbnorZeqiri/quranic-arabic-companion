@@ -71,7 +71,10 @@ function kindLabel(kind: string, pronoun?: boolean) {
     </div>
 
     <p class="meaning">{{ kahf1Meaning }}</p>
-    <p class="ref">Sūrat al-Kahf 18:1. Select a word to see how it works.</p>
+    <p class="ref">
+      Sūrat al-Kahf 18:1. Select a word to see how it works. The analysis is
+      <a href="#review-status">not checked by a teacher yet</a>.
+    </p>
 
     <div v-if="analysis" class="card" aria-live="polite">
       <article v-for="(part, p) in analysis.parts" :key="p" class="part">

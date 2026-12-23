@@ -23,6 +23,10 @@ Each book folder has a `meta.json` (title, colour, file name) and chapter files 
 
 Arabic outside these tokens is written by hand in standard spelling with full vowels. Quranic text is never typed by hand: it is always a token.
 
+### Not checked by a teacher
+
+As of 23 December 2026, no person who teaches Arabic has checked the books. The owner decided to publish them anyway, because no reviewer is available, after a review with AI. The site must say so wherever it shows a book's text, its PDF or an analysis taken from it. Remove the notice for a book only when a person who knows Arabic grammar has checked it, and record here who and when.
+
 ## Word-analysis data
 
 Modelled on `apps/web/src/data/kahf-1.ts`:

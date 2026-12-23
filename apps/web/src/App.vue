@@ -60,6 +60,12 @@ const phases = [
       forms of each. Every book closes with a stretch of Sūrat al-Kahf read with only what that
       book has taught, so by the end of Book 6 you have read all 110 āyāt.
     </p>
+    <p id="review-status" class="notice">
+      <strong>Not checked by a teacher yet.</strong> No one who teaches Arabic has checked the books
+      or the word analyses. They were reviewed with AI, which can miss mistakes, so compare anything
+      important with a teacher or a trusted grammar book. Found a mistake?
+      <a :href="`${repoUrl}/issues/new`">Report it on GitHub</a>.
+    </p>
     <BookShelf />
   </section>
 
@@ -115,6 +121,15 @@ const phases = [
 </template>
 
 <style scoped>
+.notice {
+  max-inline-size: var(--measure);
+  margin-block: 0 2.5rem;
+  scroll-margin-block-start: 1rem;
+  padding: 0.9rem 1.1rem;
+  border-inline-start: 3px solid var(--gold);
+  background: var(--paper-edge);
+}
+
 .skip {
   position: absolute;
   inset-inline-start: 1rem;
