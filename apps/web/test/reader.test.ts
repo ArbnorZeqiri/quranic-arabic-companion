@@ -1,4 +1,4 @@
-// Renders the pages of the reader to HTML in Node, without a browser, and checks the result.
+// Renders the pages to HTML in Node, without a browser, and checks the result.
 // Vite loads the components, so they run through the same setup as in the app.
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
@@ -9,7 +9,8 @@ import type { App as VueApp } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { createMemoryHistory, type Router } from 'vue-router'
 import { kahfRoots } from '../src/data/kahf-roots.ts'
-import { allPages, chapterPath, plainText } from '../src/content/pages.ts'
+import { allPages, chapterPath, plainText, topicPath } from '../src/content/pages.ts'
+import { glossary, topicGroups, topics } from '../src/content/reference.ts'
 import type { Block, Book, Chapter, Inline, KahfAyah, QuranRef } from '../src/content/schema.ts'
 
 const web = fileURLToPath(new URL('..', import.meta.url))
@@ -18,6 +19,7 @@ const quran = fileURLToPath(new URL('../../../content/quran/', import.meta.url))
 
 const readJson = <T>(path: string) => JSON.parse(readFileSync(path, 'utf8')) as T
 const books = readJson<Book[]>(`${generated}books.json`)
+const allPaths = ['/', ...allPages(books, topics).map((page) => page.path)]
 /** Every chapter of every book, with its text. */
 const chapters = books.flatMap((book) =>
   book.chapters.map((summary) => ({
@@ -237,11 +239,12 @@ function expectedText(node: Inline | Block | (Inline | Block)[] | Inline[][]): s
   }
 }
 
+/** Spaces don't count: the tags between two pieces of text decide how far apart they are. */
+const compact = (text: string) => text.replace(/\s+/g, '')
+/** "&amp;" comes last, or "&amp;lt;" would be decoded twice. */
+const decoded = (text: string) => text.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&')
+
 test('a chapter shows all of its text, in order', async () => {
-  // Spaces don't count: the tags between two pieces of text decide how far apart they are.
-  const compact = (text: string) => text.replace(/\s+/g, '')
-  // "&amp;" comes last, or "&amp;lt;" would be decoded twice.
-  const decoded = (text: string) => text.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&')
   for (const { path, chapter } of chapters) {
     const { main } = await open(path)
     const article = /<article[^>]*><p class="notice"[\s\S]*?<\/p>([\s\S]*)<\/article>/.exec(main)![1]!
@@ -256,7 +259,7 @@ test('a chapter shows all of its text, in order', async () => {
 })
 
 test('no raw markup is left in the text', async () => {
-  for (const { path } of allPages(books)) {
+  for (const path of allPaths) {
     const { main } = await open(path)
     const text = visibleText(main)
     const found = /\{q:|\*\*|:::|\bEX:|\bAYAH:|\bMEAN:|\|\||undefined|\[object|&lt;|NaN/.exec(text)
@@ -267,7 +270,7 @@ test('no raw markup is left in the text', async () => {
 test('every link inside the site leads to a page, and to a place on it', async () => {
   const pages = new Map<string, string>()
   const links = new Set<string>()
-  for (const path of ['/', ...allPages(books).map((page) => page.path)]) {
+  for (const path of allPaths) {
     const { html } = await open(path)
     pages.set(path, html)
     const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((match) => match[1])
@@ -286,6 +289,28 @@ test('every link inside the site leads to a page, and to a place on it', async (
     const page = pages.get(path || '/')
     assert.ok(page, `${link} is not a page`)
     if (hash) assert.ok(page.includes(` id="${hash}"`), `${link} has no such place`)
+  }
+})
+
+test('every reference page shows its tables, where they come from and the chapters', async () => {
+  for (const topic of topics) {
+    const { main, route } = await open(topicPath(topic))
+    assert.equal(route.name, 'topic', topic.id)
+    assert.match(main, /Written by AI, not checked by a teacher yet\./)
+    assert.equal(main.includes('type="search"'), topic.id === glossary.id, topic.id)
+    assert.equal(main.match(/<h2/g)!.length, topic.tables.length, topic.id)
+
+    const shown = compact(asStored(decoded(visibleText(main))))
+    for (const { book, chapter, section, taughtIn } of topic.tables) {
+      assert.ok(main.includes(`<h2 id="${section}"`), `${topic.id}: ${section}`)
+      assert.ok(main.includes(`href="${chapterPath(book, chapter)}#${section}"`), `${topic.id}: ${section}`)
+      for (const place of taughtIn) {
+        assert.ok(main.includes(`href="${chapterPath(place.book, place.chapter)}"`), topic.id)
+      }
+      const { sections } = readJson<Chapter>(`${generated}${book}/${chapter}.json`)
+      const text = compact(expectedText(sections.find(({ id }) => id === section)!.blocks))
+      assert.ok(text.length > 0 && shown.includes(text), `${topic.id}: ${section} is not shown in full`)
+    }
   }
 })
 
@@ -334,6 +359,14 @@ test('each root comes from the place in Book 2 that the data names', () => {
   }
 })
 
+test('the list of reference tables links to every topic, and the header to the list', async () => {
+  const { html, main } = await open('/reference')
+  assert.match(html, /<nav[^>]*>[\s\S]*href="\/reference"[\s\S]*<\/nav>/)
+  assert.match(main, /Written by AI, not checked by a teacher yet\./)
+  for (const topic of topics) assert.ok(main.includes(`href="${topicPath(topic)}"`), topic.id)
+  assert.equal(main.match(/<h2/g)!.length, topicGroups.length)
+})
+
 test('the address of a file contains the folder that the site is published in', async () => {
   const server = await createServer({ ...options, base: '/folder/' })
   try {
@@ -345,7 +378,7 @@ test('the address of a file contains the folder that the site is published in', 
 })
 
 test('unknown addresses say so', async () => {
-  for (const path of ['/books/1/99', '/books/2/11', '/books/7', '/books/01', '/books/x', '/books/1/3/4', '/kahf/0', '/kahf/111', '/kahf/x', '/nothing']) {
+  for (const path of ['/books/1/99', '/books/2/11', '/books/7', '/books/01', '/books/x', '/books/1/3/4', '/kahf/0', '/kahf/111', '/kahf/x', '/reference/x', '/nothing']) {
     const { main, route } = await open(path)
     assert.equal(route.name, 'not-found', path)
     assert.equal(route.path, path)

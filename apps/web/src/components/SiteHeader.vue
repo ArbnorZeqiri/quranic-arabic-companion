@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { KAHF_PATH } from '@/content/pages'
+import { KAHF_PATH, REFERENCE_PATH } from '@/content/pages'
 </script>
 
 <template>
@@ -9,8 +9,7 @@ import { KAHF_PATH } from '@/content/pages'
       <nav aria-label="Main">
         <RouterLink to="/#books">Books</RouterLink>
         <RouterLink :to="KAHF_PATH">Al-Kahf</RouterLink>
-        <RouterLink to="/#roadmap">Roadmap</RouterLink>
-        <RouterLink to="/#sources">Sources</RouterLink>
+        <RouterLink :to="REFERENCE_PATH">Reference</RouterLink>
       </nav>
     </div>
   </header>

@@ -1,8 +1,9 @@
 /**
- * The addresses and titles of the reader's pages. The router uses them in the browser, and
+ * The addresses and titles of the pages. The router uses them in the browser, and
  * `vite.config.ts` uses them in Node to write one HTML file per page. So this file imports
  * nothing that only works in one of the two.
  */
+import type { Topic } from './reference.ts'
 import type { Book, ChapterSummary, Inline, QuranRef } from './schema.ts'
 
 export const SITE_NAME = 'Qur’anic Arabic Companion'
@@ -58,6 +59,17 @@ export function chapterTitle(book: Book, chapter: Pick<ChapterSummary, 'title'>)
   return `${plainText(chapter.title)} · ${bookTitle(book)}`
 }
 
+export const REFERENCE_PATH = '/reference'
+export const REFERENCE_TITLE = 'Reference tables'
+
+export function topicPath(topic: Topic): string {
+  return `${REFERENCE_PATH}/${topic.id}`
+}
+
+export function topicTitle(topic: Topic): string {
+  return `${topic.title} · ${REFERENCE_TITLE}`
+}
+
 export interface PageInfo {
   path: string
   title: string
@@ -65,8 +77,8 @@ export interface PageInfo {
 }
 
 /** Every page except the home page. */
-export function allPages(books: Book[]): PageInfo[] {
-  return [...readerPages(books), ...kahfPages()]
+export function allPages(books: Book[], topics: Topic[]): PageInfo[] {
+  return [...readerPages(books), ...kahfPages(), ...referencePages(topics)]
 }
 
 function kahfPages(): PageInfo[] {
@@ -98,4 +110,21 @@ function readerPages(books: Book[]): PageInfo[] {
       description: `${chapterLabel(chapter.id) ?? plainText(chapter.title)} of ${book.title}, a free book on the grammar of the Qur’an.`,
     })),
   ])
+}
+
+/** The list of reference tables, and one page for each topic. */
+function referencePages(topics: Topic[]): PageInfo[] {
+  const source = 'from six free books on the grammar of the Qur’an'
+  return [
+    {
+      path: REFERENCE_PATH,
+      title: REFERENCE_TITLE,
+      description: `Tables of pronouns, verb families, endings and more, ${source}.`,
+    },
+    ...topics.map((topic) => ({
+      path: topicPath(topic),
+      title: topicTitle(topic),
+      description: `${topic.title}: reference tables ${source}.`,
+    })),
+  ]
 }

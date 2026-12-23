@@ -53,6 +53,14 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 - **GitHub Pages** only serves files that exist. The build therefore writes an `index.html` for every page, with its own title and description, and a `404.html` that opens the app for any other address.
 - **Tests:** `apps/web/test/reader.test.ts` renders every page in Node. It checks that each Quran quote equals the stored text, that no markup is left over, that every internal link leads somewhere and that the links to chapters don’t change the text.
 
+### Reference pages
+
+`/reference` lists the tables of the appendices by subject, and `/reference/<topic>` shows one subject.
+
+- **No copies:** a topic in `apps/web/src/content/reference.ts` is only a title, an address and a list of places: book, chapter and section, and the chapters that explain the table. `lib/reference.ts` loads those sections from the books' JSON, and `pages/TopicPage.vue` shows them with the reader's `BlockList.vue`.
+- **Adding a table to an appendix:** put its section in a topic too. `apps/web/test/reference.test.ts` fails if an appendix section belongs to no topic or to two, or if a place doesn't exist. Section ids come from the headings in the books, so a changed heading needs a change here.
+- **The glossary's filter** (`lib/filter.ts`) ignores capitals, vowel marks and the signs on letters. The glossary has no Latin spelling of its terms, so the filter works one out from the vowels to compare with. That spelling is never shown.
+
 ## API (Stage 3)
 
 NestJS modules: `auth`, `progress`, `reviews`, `tutor`. PostgreSQL with Prisma. The tutor module calls a language model with retrieved passages from the books only, and returns the chapter references it used. Model keys stay server-side.
