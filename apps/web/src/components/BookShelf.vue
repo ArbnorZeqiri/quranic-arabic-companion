@@ -1,0 +1,219 @@
+<script setup lang="ts">
+import { computed, ref, useTemplateRef } from 'vue'
+import { books } from '@/data/books'
+
+const active = ref(0)
+const tabs = useTemplateRef<HTMLButtonElement[]>('spines')
+const book = computed(() => books[active.value]!)
+const base = import.meta.env.BASE_URL
+
+function choose(i: number, focus = false) {
+  active.value = i
+  if (focus) tabs.value?.[i]?.focus()
+}
+
+function onKey(event: KeyboardEvent, i: number) {
+  const last = books.length - 1
+  const moves: Record<string, number> = {
+    ArrowRight: i === last ? 0 : i + 1,
+    ArrowLeft: i === 0 ? last : i - 1,
+    Home: 0,
+    End: last,
+  }
+  const next = moves[event.key]
+  if (next === undefined) return
+  event.preventDefault()
+  choose(next, true)
+}
+</script>
+
+<template>
+  <div class="shelf-wrap">
+    <div class="shelf" role="tablist" aria-label="The six books">
+      <button
+        v-for="(b, i) in books"
+        :id="`spine-${b.number}`"
+        :key="b.number"
+        ref="spines"
+        type="button"
+        role="tab"
+        class="spine"
+        :class="{ 'is-active': i === active }"
+        :style="{ '--spine': b.colour }"
+        :aria-selected="i === active"
+        :aria-controls="`book-panel`"
+        :tabindex="i === active ? 0 : -1"
+        @click="choose(i)"
+        @keydown="onKey($event, i)"
+      >
+        <span class="spine-number">{{ b.number }}</span>
+        <span class="spine-arabic ar" lang="ar">{{ b.arabic }}</span>
+        <span class="spine-title">{{ b.title }}</span>
+      </button>
+    </div>
+
+    <div
+      id="book-panel"
+      class="panel"
+      role="tabpanel"
+      :aria-labelledby="`spine-${book.number}`"
+      :style="{ '--spine': book.colour }"
+    >
+      <h3>Book {{ book.number }}: {{ book.title }}</h3>
+      <p class="summary">{{ book.summary }}</p>
+      <dl class="meta">
+        <div>
+          <dt>Sūrat al-Kahf</dt>
+          <dd>{{ book.kahf }}</dd>
+        </div>
+        <div>
+          <dt>Length</dt>
+          <dd>{{ book.pages }} pages</dd>
+        </div>
+      </dl>
+      <a class="download" :href="`${base}books/${book.file}`" download>Download Book {{ book.number }} (PDF)</a>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+  align-items: end;
+  padding-block-end: 0.75rem;
+  border-block-end: 6px solid var(--ink);
+}
+
+.spine {
+  --band: color-mix(in srgb, var(--gold) 85%, white);
+  position: relative;
+  height: 15rem;
+  border: 0;
+  border-radius: 3px 3px 0 0;
+  background: var(--spine);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.6rem 0.5rem 1.4rem;
+  background-image:
+    linear-gradient(var(--band), var(--band)),
+    linear-gradient(var(--band), var(--band));
+  background-size: 100% 2px, 100% 2px;
+  background-position: 0 0.7rem, 0 calc(100% - 0.7rem);
+  background-repeat: no-repeat;
+  transition: transform 180ms ease;
+}
+
+.spine:nth-child(2) { height: 13.5rem; }
+.spine:nth-child(3) { height: 12.5rem; }
+.spine:nth-child(4) { height: 13.8rem; }
+.spine:nth-child(5) { height: 12rem; }
+.spine:nth-child(6) { height: 13.2rem; }
+
+.spine.is-active {
+  transform: translateY(-0.6rem);
+}
+
+.spine-number {
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.spine-arabic {
+  font-size: 1.35rem;
+  line-height: 1.6;
+  color: var(--gold-light);
+  text-align: center;
+}
+
+.spine-title {
+  font-size: 0.85rem;
+  line-height: 1.3;
+  text-align: center;
+  opacity: 0.92;
+}
+
+.panel {
+  margin-block-start: 2rem;
+  border-inline-start: 4px solid var(--spine);
+  padding-inline-start: 1.5rem;
+}
+
+.panel h3 {
+  font-size: var(--h3);
+}
+
+.summary {
+  margin-block-start: 0.6rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.meta dt {
+  font-size: var(--small);
+  color: var(--ink-soft);
+}
+
+.meta dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.download {
+  display: inline-block;
+  background: var(--spine);
+  color: #fff;
+  text-decoration: none;
+  padding: 0.65rem 1.1rem;
+  border-radius: 3px;
+  font-weight: 500;
+}
+
+.download:hover {
+  background: color-mix(in srgb, var(--spine) 85%, black);
+}
+
+@media (max-width: 40rem) {
+  .shelf {
+    grid-template-columns: 1fr;
+    border-block-end: 0;
+    gap: 0.35rem;
+  }
+  .spine,
+  .spine:nth-child(n) {
+    height: auto;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: 3px;
+    background-image: none;
+  }
+  .spine.is-active {
+    transform: none;
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  .spine-number {
+    font-size: 1.3rem;
+    padding-inline-start: 0.6rem;
+  }
+  .spine-arabic {
+    order: 3;
+    margin-inline-start: auto;
+    padding-inline-end: 0.6rem;
+  }
+}
+</style>

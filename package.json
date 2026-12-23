@@ -1,0 +1,20 @@
+{
+  "name": "quranic-arabic-companion",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A study companion for Qurʾānic Arabic grammar: six books, an āyah explorer and practice drills, built around Sūrat al-Kahf.",
+  "type": "module",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @qac/web",
+    "build": "npm run verify:quran && npm run build -w @qac/web",
+    "preview": "npm run preview -w @qac/web",
+    "typecheck": "npm run typecheck -w @qac/web",
+    "verify:quran": "node scripts/verify-quran.mjs"
+  }
+}
