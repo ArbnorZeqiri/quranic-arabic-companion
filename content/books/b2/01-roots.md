@@ -21,7 +21,7 @@ EX: عَلَامَةٌ | ʿalāmatun | a sign, a marker
 None of these needs to be memorised as a separate word once you know the root and the patterns. This book teaches the patterns.
 
 :::note The approach of this book
-This book teaches morphology by *families*: groups of verb patterns, each with a fixed row of related words (past, present, verbal noun, doer, object, command…). If you can recite the row of a family, you can recognise any word built on it. It also explains why each pattern means what it means.
+This book teaches morphology by *families*: groups of verb patterns, each with a fixed row of related words (past, present, verbal noun, doer, object, command…). If you can recite the row of a family, you can recognise any word built on it. The book also explains why each pattern means what it means.
 :::
 
 # Roots and the Scale

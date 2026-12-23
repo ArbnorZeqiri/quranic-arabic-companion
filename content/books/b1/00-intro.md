@@ -18,7 +18,7 @@ The six books move in a deliberate order:
 Each book ends with a study of a stretch of Sūrat al-Kahf, using only what has been taught so far. By the end of Book 6 the whole sūrah has been read through the lens of the grammar.
 
 :::note About this text
-These books sometimes use an everyday English label (for example *heavy* and *light* words, or *flexible* and *partly flexible*). The classical Arabic term is always given beside it, so that you can read any other grammar book.
+These books sometimes use an everyday English label (for example *flexible*, *partly flexible* or *fragment*). The classical Arabic term is usually given beside it, so that you can read any other grammar book.
 :::
 
 ## How to study with this book
