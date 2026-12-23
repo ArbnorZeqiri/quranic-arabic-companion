@@ -21,7 +21,7 @@ Every merge publishes, so each release is useful by itself. All of them work at 
 2. [ ] **Explore al-Kahf 1–10.** A page for each āyah (`/kahf/:ayah`) with a card for every word, converted from Book 1, and a link to the chapter that explains it. Roots and verb families are added where Book 2 gives them. Extend `verify-quran.mjs` to the new data.
 3. [ ] **Read Books 2–6** in the same reader, with links between chapters.
 4. [x] **Keep my place.** Continue where you stopped and mark chapters as read, stored on the device.
-5. [ ] **Text size and dark mode.** Arabic and English sizes change separately.
+5. [x] **Text size and dark mode.** Arabic and English sizes change separately.
 6. [ ] **Offline.** Installable, with every chapter readable without a connection.
 7. [ ] **Explore al-Kahf 11–110.** Word cards, sentence tables and notes, exactly as far as the books go (see `docs/CONTENT.md`). Each card links to its chapter, and a word that the books don't analyse says so. Extend `verify-quran.mjs` to the new data.
 8. [ ] **Search.** Arabic without vowel marks, by root, and in English.

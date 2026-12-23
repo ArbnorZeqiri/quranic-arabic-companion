@@ -28,6 +28,7 @@ before(async () => {
   vite = await createServer({
     root: web,
     configFile: `${web}vite.config.ts`,
+    base: '/', // also when BASE_PATH is set, as it is for GitHub Pages
     logLevel: 'error',
     appType: 'custom',
     server: { middlewareMode: true, ws: false, watch: null },
