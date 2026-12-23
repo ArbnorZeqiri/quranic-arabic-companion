@@ -85,6 +85,12 @@ const phases = [
           Holy Qur’an (Madinah muṣḥaf, riwāyah of Ḥafṣ), via QuranEnc. The text is checked
           automatically on every build and is never written or edited by AI.
         </p>
+        <p>
+          The stored text is an unmodified copy from
+          <a href="https://github.com/risan/quran-json">quran-json</a> by Risan Bagja Pradana,
+          licensed under
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>.
+        </p>
       </div>
       <div>
         <h3>The books</h3>
@@ -268,6 +274,10 @@ h1 {
 .sources h3 {
   font-size: var(--h3);
   margin-block-end: 0.5rem;
+}
+
+.sources p + p {
+  margin-block-start: 0.75rem;
 }
 
 .site-footer {
