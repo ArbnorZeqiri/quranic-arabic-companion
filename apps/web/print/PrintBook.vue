@@ -349,8 +349,8 @@ h4,
   break-after: avoid;
 }
 
-/* A line such as "Examples:" stays with the list or table that it introduces. */
-.accent p:has(+ :is(ul, ol, .frame, .arabic-line)) {
+/* A line such as "Examples:" stays with the list, table or box that it introduces. */
+.accent p:has(+ :is(ul, ol, .frame, .arabic-line, .box)) {
   break-after: avoid;
 }
 
