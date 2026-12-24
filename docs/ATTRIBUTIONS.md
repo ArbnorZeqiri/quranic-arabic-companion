@@ -44,7 +44,7 @@ Terms as read on 24 December 2026, dated 20 November 2026 (https://api-docs.qura
 
 This app doesn't use the Foundation's API, only the addresses of the recordings. The terms count these recordings as the Foundation's content all the same, and don't make clear whether two more duties apply to an app that only plays them:
 
-- a public privacy policy and terms of use (section 3.2)
+- public terms of use, and a public privacy policy that covers all of the Foundation's own requirements for one (section 3.2)
 - for a website “built from” the Foundation's content: the content must be obtained and refreshed through its Content Sync API at least every seven days (section 2.2)
 
 ## Fonts
