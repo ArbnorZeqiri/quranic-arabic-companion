@@ -30,7 +30,7 @@ Notice that some proper names carry tanwīn (مُحَمَّدٌ، نُوحٌ). T
 The article الْ attaches to the front of an ism and makes it definite: كِتَابٌ → الْكِتَابُ. When الْ comes in, tanwīn leaves: **a word never has both**.
 
 :::rule Tanwīn and الْ cannot meet
-كِتَابٌ (a book) or الْكِتَابُ (the book), never ✗ الْكِتَابٌ. Each one cancels the other.
+كِتَابٌ (a book) or الْكِتَابُ (the book), never الْكِتَابٌ. Each one cancels the other.
 :::
 
 ### Sun letters and moon letters

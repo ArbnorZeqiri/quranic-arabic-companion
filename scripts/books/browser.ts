@@ -36,9 +36,10 @@ export async function withPage(work: (page: Page) => Promise<void>) {
     ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', 'about:blank'],
     { stdio: 'ignore' },
   )
-  const ended = new Promise((resolve) => child.once('exit', resolve))
+  const ended = new Promise((resolve) => child.once('exit', resolve).once('error', resolve))
+  const failed = new Promise<never>((_, reject) => child.once('error', reject))
   try {
-    const send = await connect(join(profile, 'DevToolsActivePort'))
+    const send = await Promise.race([connect(join(profile, 'DevToolsActivePort')), failed])
     await work({
       open: async (url) => void (await send('Page.navigate', { url })),
       run: async <T>(expression: string) => {
@@ -93,6 +94,8 @@ async function connect(portFile: string) {
     if (error) call?.reject(new Error(error.message))
     else call?.resolve(result)
   }
+  // Without this, a call would wait forever when the browser crashes.
+  socket.onclose = () => waiting.forEach(({ reject }) => reject(new Error('The browser closed.')))
   let count = 0
   return (method: string, params: object) =>
     new Promise<Answer>((resolve, reject) => {

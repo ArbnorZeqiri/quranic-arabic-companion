@@ -16,7 +16,7 @@ export const books: Book[] = [
     arabic: 'الْأُسُسُ',
     summary: 'The three kinds of words, the four properties of every noun, pronouns and pointing words, the particles, a first look at the verb, word combinations and the first sentences.',
     kahf: 'Āyāt 1–10, every word described',
-    pages: 89,
+    pages: 91,
     colour: '#0f4c5c',
     file: 'Book-1-Foundations.pdf',
   },

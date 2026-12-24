@@ -44,7 +44,7 @@ async function print(page: Page, book: Book): Promise<Buffer> {
   await waitFor(page, book)
 
   // Browsers can't write page numbers into the contents. So print once to find them, and again
-  // with the numbers. The third time only makes sure that nothing has moved.
+  // with the numbers. A third time is only needed if the numbers themselves moved something.
   let pages: Record<string, number> = {}
   for (let attempt = 0; attempt < 3; attempt++) {
     const pdf = await page.pdf()

@@ -50,7 +50,8 @@ const footer = `@page { @bottom-left { content: '${bookTitle(book)}'; } }`
         <strong>The Qur’an.</strong> The āyāt are the Uthmani text of the King Fahd Complex, taken from
         The Noble Qur’an Encyclopedia (<a href="https://quranenc.com">quranenc.com</a>) through
         quran-json 3.1.2 by Risan Bagja Pradana (CC BY-SA 4.0). Their English meanings are plain renderings
-        written by AI for the grammar, not a published translation.
+        written by AI for the grammar, not a published translation. In the explanations and tables, AI
+        also wrote out many phrases from āyāt itself, in standard spelling. Read those in a muṣḥaf.
       </p>
       <p><strong>Fonts.</strong> Amiri and Amiri Quran by Khaled Hosny, and Literata by TypeTogether (SIL Open Font License 1.1).</p>
     </div>
@@ -117,6 +118,14 @@ const footer = `@page { @bottom-left { content: '${bookTitle(book)}'; } }`
   font-weight: 500 900;
 }
 
+/* The italic files have no arrows, so these come from the upright one. */
+@font-face {
+  font-family: 'Literata Print';
+  src: url('./fonts/Literata-Regular.woff2') format('woff2');
+  font-style: italic;
+  unicode-range: U+2190-2193;
+}
+
 @page {
   size: A4;
   margin: 16mm 22mm 24mm;
@@ -169,6 +178,17 @@ html {
 
 body {
   font-family: 'Literata Print', serif;
+}
+
+/* Amiri has no "…" and no arrows. Without a second font here, the browser takes any that it finds. */
+:lang(ar),
+.ar,
+.ar-inline {
+  font-family: 'Amiri', 'Literata Print', serif;
+}
+
+.quran {
+  font-family: 'Amiri Quran', 'Amiri', 'Literata Print', serif;
 }
 
 #app {
@@ -326,6 +346,11 @@ h2,
 h3,
 h4,
 .box-title {
+  break-after: avoid;
+}
+
+/* A line such as "Examples:" stays with the list or table that it introduces. */
+.accent p:has(+ :is(ul, ol, .frame, .arabic-line)) {
   break-after: avoid;
 }
 
