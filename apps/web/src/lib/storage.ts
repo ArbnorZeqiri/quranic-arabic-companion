@@ -29,7 +29,8 @@ export function load(name: string): unknown {
   }
 }
 
-export function save(name: string, value: unknown): void {
+/** Returns whether it worked. */
+export function save(name: string, value: unknown): boolean {
   try {
     localStorage.setItem(PREFIX + name, JSON.stringify(value))
     saving.works = true
@@ -37,20 +38,23 @@ export function save(name: string, value: unknown): void {
     // The change itself still counts until the page is closed.
     saving.works = false
   }
+  return saving.works
 }
 
 /** A reactive object that is still there on the next visit. */
 export function stored<T extends object>(name: string, parse: (saved: unknown) => T) {
   const state = reactive(parse(load(name)))
+  // Not the same as `saving.works`: in a full storage, a small value may fit and a big one not.
+  let isSaved = true
   return {
     state,
     change(part: Partial<T>) {
       Object.assign(state, part)
-      save(name, state)
+      isSaved = save(name, state)
     },
-    /** Takes over what another tab has saved. */
+    /** Takes over what another tab has saved. What couldn't be saved here is only in the memory. */
     reload() {
-      Object.assign(state, parse(load(name)))
+      if (isSaved) Object.assign(state, parse(load(name)))
     },
   }
 }

@@ -8,7 +8,7 @@ import { findChapter, type BookChapter } from '@/lib/reference'
 export type Facts = { name: Inline[]; value: Inline[] }[]
 
 export interface Flashcard {
-  /** The deck and the front, so a card stays the same when the book gets more rows. */
+  /** The deck, the heading if the table has one, and the front. More rows in the book don't change it. */
   id: string
   ask: string
   front: Inline[]

@@ -7,11 +7,6 @@ const TICK_SECONDS = 10
 /** Someone who reads doesn't touch the page all the time. After this, they are probably away. */
 const AWAY_AFTER = 3 * 60 * 1000
 
-/** Another window beside this one may have added the same seconds. One second is for late timers. */
-function isCountedAlready(now: number): boolean {
-  return Math.abs(now - study.last) < (TICK_SECONDS - 1) * 1000
-}
-
 /** Adds up the time that someone studies: with the page in view, and not long after a sign of life. */
 export function followStudyTime(router: Router) {
   let lastSign = Date.now()
@@ -27,7 +22,10 @@ export function followStudyTime(router: Router) {
       STUDY_PAGES.has(String(router.currentRoute.value.name)) &&
       document.visibilityState === 'visible' &&
       now - lastSign < AWAY_AFTER
-    // Always the same number, not the time since the last tick: the computer may have been asleep.
-    if (isStudying && !isCountedAlready(now)) addStudyTime(TICK_SECONDS, now)
+    if (!isStudying) return
+    // Only what no other window has added yet, and never more than one tick: the computer may have
+    // been asleep.
+    const seconds = Math.round(Math.abs(now - study.last) / 1000)
+    addStudyTime(Math.min(seconds, TICK_SECONDS), now)
   }, TICK_SECONDS * 1000)
 }
