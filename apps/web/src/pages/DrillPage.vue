@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, reactive, ref, useTemplateRef, watch } from 'vue'
 import ChoiceFields from '@/components/practice/ChoiceFields.vue'
 import InlineText from '@/components/reader/InlineText.vue'
 import QuranText from '@/components/QuranText.vue'
@@ -9,7 +9,7 @@ import { ayahPath, chapterPath, PRACTICE_PATH, PRACTICE_TITLE } from '@/content/
 import type { Drill } from '@/content/practice'
 import { latinForDisplay } from '@/lib/latin'
 import { pickRound, type Question } from '@/lib/practice'
-import { lastResult, saveResult } from '@/lib/practice-results'
+import { lastResult, openRounds, saveResult, type Round } from '@/lib/practice-results'
 import { toArabicDigits } from '@/lib/quran'
 import type { BookChapter } from '@/lib/reference'
 import { repoUrl } from '@/lib/site'
@@ -20,29 +20,29 @@ const { drill, taughtIn, questions } = defineProps<{
   questions: Question[]
 }>()
 
-const round = shallowRef<Question[]>([])
-/** How each answer of this round went. The next question is the one after the last answer. */
-const outcomes = ref<boolean[]>([])
-const position = ref(0)
-const chosen = ref<(number | undefined)[]>([])
+const round = ref(newRound())
+const question = computed(() => round.value.questions[round.value.position])
+const isChecked = computed(() => round.value.outcomes.length > round.value.position)
+const isRight = computed(() => round.value.outcomes[round.value.position])
+const missed = computed(() => round.value.questions.filter((_, i) => !round.value.outcomes[i]))
 
-const question = computed(() => round.value[position.value])
-const isChecked = computed(() => outcomes.value.length > position.value)
-const isRight = computed(() => outcomes.value[position.value])
-const missed = computed(() => round.value.filter((_, i) => !outcomes.value[i]))
-
-function show(index: number) {
-  position.value = index
-  chosen.value = question.value?.choices.map(() => undefined) ?? []
+function newRound(): Round<Question> {
+  const picked = pickRound(questions, (id) => lastResult(drill.id, id))
+  return reactive({ questions: picked, position: 0, outcomes: [], chosen: [] })
 }
 
 function start() {
-  round.value = pickRound(questions, (id) => lastResult(drill.id, id))
-  outcomes.value = []
-  show(0)
+  round.value = newRound()
+  openRounds.set(drill.id, round.value)
 }
-// Vue keeps this component when only the drill in the address changes, so start again then.
-watch(() => questions, start, { immediate: true })
+
+function goToOpenRound() {
+  const open = openRounds.get(drill.id) as Round<Question> | undefined
+  if (open && open.position < open.questions.length) round.value = open
+  else start()
+}
+// Vue keeps this component when only the drill in the address changes, so look again then.
+watch(() => questions, goToOpenRound, { immediate: true })
 
 const form = useTemplateRef<HTMLFormElement>('form')
 const next = useTemplateRef<HTMLButtonElement>('next')
@@ -50,16 +50,19 @@ const result = useTemplateRef<HTMLElement>('result')
 
 async function check() {
   if (!question.value || isChecked.value) return
-  const right = question.value.choices.every(({ answer }, i) => chosen.value[i] === answer)
-  outcomes.value.push(right)
+  const right = question.value.choices.every(({ answer }, i) => round.value.chosen[i] === answer)
+  round.value.outcomes.push(right)
   saveResult(drill.id, question.value.id, right)
   // "Next word" takes the place of "Check", so it also takes the keyboard focus.
   await nextTick()
   next.value?.focus()
 }
 
-function goOn() {
-  show(position.value + 1)
+function goOn(event: MouseEvent) {
+  // The second click of a double click on "Check" lands here, before anyone has seen the answer.
+  if (event.detail > 1) return
+  round.value.position++
+  round.value.chosen = []
   return moveFocus()
 }
 
@@ -91,22 +94,23 @@ async function moveFocus() {
 
     <!-- A new `key` makes a new form for each word, so nothing of the last one stays behind. -->
     <form v-if="question" :key="question.id" ref="form" @submit.prevent="check">
-      <p class="count">Word {{ position + 1 }} of {{ round.length }}</p>
+      <p class="count">Word {{ round.position + 1 }} of {{ round.questions.length }}</p>
       <p class="text" lang="ar" dir="rtl">
         <QuranText :place="{ surah: 18, ayah: question.ayah }" :marked="question.words" />
         <span class="quran ayah-end" aria-hidden="true">{{ '\u06DD' + toArabicDigits(question.ayah) }}</span>
       </p>
-      <h2>{{ drill.ask }} <InlineText :content="question.word" />{{ drill.ask.startsWith('What') ? '?' : '' }}</h2>
+      <h2 id="question">{{ drill.ask }} <InlineText :content="question.word" />{{ drill.ask.startsWith('What') ? '?' : '' }}</h2>
       <ChoiceFields
         :choices="question.choices"
-        :chosen="chosen"
+        :chosen="round.chosen"
         :checked="isChecked"
-        @choose="(choice, option) => (chosen[choice] = option)"
+        question-id="question"
+        @choose="(choice, option) => (round.chosen[choice] = option)"
       />
 
       <div class="bar">
         <button v-if="isChecked" ref="next" type="button" class="btn" @click="goOn">
-          {{ position + 1 < round.length ? 'Next word' : 'See your result' }}
+          {{ round.position + 1 < round.questions.length ? 'Next word' : 'See your result' }}
         </button>
         <button v-else class="btn">Check</button>
         <!-- A screen reader reads out what appears in an element with this role. -->
@@ -116,13 +120,14 @@ async function moveFocus() {
       </div>
       <template v-if="isChecked">
         <WordFacts :card="question.card" />
+        <p v-if="question.card.footnote"><InlineText :content="question.card.footnote" /></p>
         <p><RouterLink :to="ayahPath(question.ayah)">What the book says about āyah {{ question.ayah }}</RouterLink></p>
       </template>
     </form>
 
     <section v-else class="result" aria-labelledby="result-title">
       <h2 id="result-title" ref="result" tabindex="-1">
-        {{ round.length - missed.length }} of {{ round.length }} right
+        {{ round.questions.length - missed.length }} of {{ round.questions.length }} right
       </h2>
       <template v-if="missed.length">
         <p>These words come back in the next rounds:</p>

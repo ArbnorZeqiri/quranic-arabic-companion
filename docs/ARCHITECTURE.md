@@ -68,8 +68,8 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 `/practice` lists the drills, and `/practice/<drill>` is one drill, in rounds of ten words.
 
 - **Questions come from the books.** `content/practice.ts` holds only the title of each drill and the chapters that teach it. `lib/practice.ts` makes a question from each row of the word tables, through the same cards as the āyah pages, so the answers are written only once. `apps/web/test/practice.test.ts` compares every answer with the table.
-- **No question where the book is not clear:** a value that isn't one of the choices, such as an empty column, gives no question. What a table adds in brackets, such as “plural (broken)”, is shown with the answer.
-- **A round** has up to five words that went wrong the last time, then new ones in the order of the sūrah.
+- **No question where the book is not clear:** a value that isn't one of the choices, such as an empty column, gives no question. What a table adds in brackets, such as “naṣb (in place)”, is shown with the answer. There is no question about the gender of the name of Allah, or of a broken plural, which can be treated as feminine in a sentence.
+- **A round** has up to five words that went wrong the last time, then new ones in the order of the sūrah. An unfinished round goes on after a look at another page, until the app is closed.
 - **`lib/practice-results.ts`** saves whether the last answer to each question was right.
 
 ### Offline

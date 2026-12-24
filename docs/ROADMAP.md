@@ -38,24 +38,24 @@ Every merge publishes, so each release is useful by itself. All of them work at 
 
 Goal: a learner can practise what the books teach, on the words of al-Kahf, in short rounds on a phone and offline.
 
-Every question and every answer comes from a table in the books. Nothing is made up for the drills, and where a table gives two views or leaves a column empty, there is no question about it. Every page says that AI wrote the answers and that no teacher has checked them.
+Every question and every answer comes from a table in the books. Nothing is made up for the drills, and where a table leaves a column empty, there is no question about it. Every page says that AI wrote the answers and that no teacher has checked them.
 
 1. [x] **Word drills.** A page with all drills (`/practice`) and rounds of ten words (`/practice/:drill`): ism, fiʿl or ḥarf, and the status, number, gender and type of an ism, for every word of al-Kahf 1–10. Wrong words come back, and the results stay on the device.
 2. [ ] **Root, pattern and verb drills.** Find the three root letters; choose the pattern of a word (weigh it on فَعَلَ); put the forms of a verb in their places (ṣarf ṣaghīr).
 3. [ ] **Flashcards** with spaced repetition (FSRS), stored on the device: grammar terms, particles, pronouns and verb families.
 4. [ ] **Daily goal and streak** (20–30 minutes).
-5. [ ] **Recitation audio per āyah**, from a source whose licence permits it. No such source is known: see “Recitation audio” below.
+5. [ ] **Recitation audio per āyah**, from a source whose licence permits it. This waits for the owner's decision: see “Recitation audio” below.
 
 ### Recitation audio
 
-Checked on 24 December 2026. None of these gives a clear written permission to publish recordings on a public website:
+Checked on 24 December 2026:
 
-- **alquran.cloud** allows personal and educational use, and says that it gives no permission for a specific use. The reciters keep their rights.
+- **Quran Foundation** (Quran.com) is the only source found with written terms that cover this. Its [developer terms](https://api-docs.quran.foundation/legal/developer-terms/) (20 November 2026) let a website play recordings from its servers if the site credits the Foundation and the reciter. Copies on our own server may be kept for a week at most. A reader may download recordings to listen offline, under more conditions. Each time someone plays an āyah, their browser contacts the Foundation's server.
+- **alquran.cloud** allows streaming and downloads for personal and educational use, but says that it can't give permission for a specific use. The reciters keep their rights.
 - **EveryAyah** has one file per āyah but states no licence.
-- **Quran Foundation** (Quran.com) allows apps to play its recordings from its own servers, through a developer account and its terms. Copies may be kept for a week at most. This would send each listener's address to that server, and it would not work offline.
 - **King Fahd Complex:** its new website, still in a trial version, has no audio page.
 
-So the owner has to ask a source for permission, or accept the terms of the Quran Foundation.
+Using the Foundation's recordings means accepting its terms, so the owner decides.
 
 ## Stage 3: Ask (NestJS API)
 

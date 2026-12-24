@@ -2,12 +2,14 @@
 import { latinForDisplay } from '@/lib/latin'
 import type { Choice } from '@/lib/practice'
 
-const { choices, chosen, checked } = defineProps<{
+const { choices, chosen, checked, questionId } = defineProps<{
   choices: Choice[]
   /** For each choice the index of the chosen option. */
   chosen: (number | undefined)[]
   /** Shows what was right, and nothing can be changed any more. */
   checked: boolean
+  /** The `id` of the question on the page. */
+  questionId: string
 }>()
 const emit = defineEmits<{ choose: [choice: number, option: number] }>()
 
@@ -20,9 +22,14 @@ function verdict(choice: number, option: number): 'right' | 'wrong' | undefined 
 
 <template>
   <div class="fields">
-    <!-- `disabled` on a fieldset is enough for every control in it. -->
-    <fieldset v-for="(choice, i) in choices" :key="choice.name" :disabled="checked">
-      <legend :class="{ 'visually-hidden': choices.length === 1 }">{{ choice.name }}</legend>
+    <!-- `disabled` on a fieldset is enough for every control in it. A screen reader starts in the first one, so its name has the question too. -->
+    <fieldset
+      v-for="(choice, i) in choices"
+      :key="choice.name"
+      :disabled="checked"
+      :aria-labelledby="i ? undefined : `${questionId} choice-name-${i}`"
+    >
+      <legend :id="`choice-name-${i}`" :class="{ 'visually-hidden': choices.length === 1 }">{{ choice.name }}</legend>
       <!-- `required` lets the browser say what is missing when someone checks too early. -->
       <label v-for="(option, j) in choice.options" :key="option" :class="verdict(i, j)">
         <input type="radio" :name="`choice-${i}`" required :checked="chosen[i] === j" @change="emit('choose', i, j)" />

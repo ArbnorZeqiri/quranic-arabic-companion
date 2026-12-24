@@ -6,11 +6,11 @@ import { drills, type Drill } from '@/content/practice'
 import { latinForDisplay } from '@/lib/latin'
 import { countRight } from '@/lib/practice-results'
 
-/** "Book 1, Chapter 1" or "Book 1, Chapters 2–5" */
+/** "Book 1, Chapter 1" or "Book 1, Chapters 2, 3 and 4" */
 function source({ taughtIn }: Drill): string {
   const chapters = taughtIn.map(({ chapter }) => chapter)
-  const range = chapters.length > 1 ? `Chapters ${chapters[0]}–${chapters.at(-1)}` : `Chapter ${chapters[0]}`
-  return `Book ${taughtIn[0]!.book}, ${range}`
+  const list = new Intl.ListFormat('en-GB').format(chapters)
+  return `Book ${taughtIn[0]!.book}, Chapter${chapters.length > 1 ? 's' : ''} ${list}`
 }
 </script>
 

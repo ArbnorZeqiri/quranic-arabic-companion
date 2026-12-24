@@ -40,7 +40,8 @@ export async function loadDrill(id: string): Promise<LoadedDrill | undefined> {
   const questions = (await loadWords(1)).flatMap((word): Question[] => {
     // Verbs have a status too, but not the other three.
     if (drill.id === 'describe' && !factOf(word.card, 'Kind').startsWith('ism')) return []
-    const choices = columns.flatMap((column) => choiceFrom(column, factOf(word.card, column)) ?? [])
+    const asked = hasGender(word.card) ? columns : columns.filter((column) => column !== 'Gender')
+    const choices = asked.flatMap((column) => choiceFrom(column, factOf(word.card, column)) ?? [])
     return choices.length ? [{ ...word, word: word.card.label, choices }] : []
   })
   return { drill, taughtIn: drill.taughtIn.map(findChapter), questions }
@@ -90,6 +91,16 @@ function choiceFrom(column: string, value: string): Choice | undefined {
   const short = value.replace(/ \(.*\)$/, '')
   const answer = options.indexOf(IN_FULL[short] ?? short)
   return answer < 0 ? undefined : { name: column, options, answer }
+}
+
+/**
+ * Whether to ask for the gender of a word. Not for the name of Allah, which is masculine in
+ * grammar only. And not for a broken plural: the tables give the gender of its singular, but the
+ * plural of a thing is treated as feminine in a sentence (Book 1, Chapter 4), so both can be right.
+ */
+function hasGender(card: WordCard): boolean {
+  const letters = plainText(card.label).replace(/[^\u0621-\u064A]/g, '')
+  return letters !== 'الله' && !factOf(card, 'Number').includes('broken')
 }
 
 const ROUND = 10
