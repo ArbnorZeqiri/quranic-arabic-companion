@@ -41,9 +41,9 @@ const last = computed(() => lastPlace(book))
 
     <ReviewNotice>
       AI wrote this book, and no one who teaches Arabic has checked it. Compare anything important with
-      a teacher or a trusted grammar book. The PDF still contains mistakes that are corrected in the
-      reader: see
-      <a :href="`${repoUrl}/pull/14`">what was corrected</a>.
+      a teacher or a trusted grammar book. Did you download the PDF before? If its cover shows no
+      edition date, it contains
+      <a :href="`${repoUrl}/pull/14`">mistakes that are corrected now</a>.
     </ReviewNotice>
 
     <section aria-labelledby="contents">

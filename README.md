@@ -34,6 +34,7 @@ nvm use            # Node 22.18+
 npm install
 npm run dev        # http://localhost:5173
 npm test           # tests the book converter and the reader
+npm run print      # makes the PDFs again (needs Chrome or Edge)
 npm run build      # verifies the Quran text, tests, type-checks and builds
 ```
 

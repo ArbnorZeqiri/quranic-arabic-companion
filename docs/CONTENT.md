@@ -10,7 +10,7 @@
 
 ## Book sources (`content/books/b1` … `b6`)
 
-Each book folder has a `meta.json` (title, colour, file name) and chapter files `NN-name.md` read in order. They are Markdown with a few extensions, originally used to typeset the PDFs:
+Each book folder has a `meta.json` (title, colour, file name) and chapter files `NN-name.md` read in order. They are Markdown with a few extensions:
 
 | Syntax | Meaning |
 |---|---|
@@ -36,6 +36,15 @@ AI wrote the Arabic outside these tokens, in standard spelling with full vowels.
 - A `{q:…}` quote becomes the sūrah, the āyah and the indices of its words, so the app reads the text from `content/quran/`. The letters in the token only locate the quote and never enter the JSON. Write them in standard spelling without vowels. Word by word they must match exactly one place in the āyah; `scripts/books/quran.ts` lists the spellings that may differ from the muṣḥaf.
 - A chapter number in the text becomes a link, and the words stay as they are. Without a book it means a chapter of the same book. The build stops if the chapter doesn't exist, or if a sentence names a book and a chapter in any other way than `Book 2, Chapter 4`, because the link could then go to the wrong book. Titles hold no links. A book without a chapter number, as in “(Book 3)”, and words such as “the next chapter” stay plain text.
 - `npm test` checks the syntax rules, turns each converted book back into Markdown to compare it with its source, and checks that chapter addresses stay the same.
+
+### From JSON to PDF
+
+`npm run print` makes the six PDFs again, and `npm run print 1 4` only those two. It needs an installed Chrome or Edge.
+
+- The page `apps/web/print/` shows a whole book with the components of the reader, so the PDFs say the same as the app, and their āyāt come from `content/quran/`. The page exists only in the dev server.
+- The script prints each book twice, because the page numbers of the contents are known only after the first time. Then it adds the bookmarks (`scripts/books/pdf.ts`).
+- `content/books/pdfs.json` records the edition date and the text that each PDF was made from. `npm test` fails if a book changes without a new PDF. So after a correction, run `npm run print` and commit the PDFs with it.
+- Look at the new PDFs before you commit them. No test sees whether a page looks right.
 
 ### Roots for the search
 
@@ -89,4 +98,4 @@ Every new data file with token indices must be added to `verify-quran.mjs` so th
 
 ## Written by AI, not checked by a teacher
 
-AI wrote all six books and the word analyses taken from them. As of 23 December 2026, no person who teaches Arabic has checked them. The owner decided to publish them anyway, because no reviewer is available, after a review with AI. The site must say both things, that AI wrote them and that no teacher has checked them, wherever it shows a book's text, its PDF or an analysis taken from it. The mistakes found in that review are corrected in `content/books/`, but not in the PDFs, and the notice must say so until the PDFs are made again. The PDFs themselves say neither yet, so put the notice inside each one then. When a person who knows Arabic grammar has checked a book, record here which book and when, and change the notice to name only the books that are left unchecked. That AI wrote the books stays on the site after a check. Ask that person before writing down their name: this repository is public.
+AI wrote all six books and the word analyses taken from them. As of 23 December 2026, no person who teaches Arabic has checked them. The owner decided to publish them anyway, because no reviewer is available, after a review with AI. The site must say both things, that AI wrote them and that no teacher has checked them, wherever it shows a book's text, its PDF or an analysis taken from it. The PDFs say both on the cover, on page 2 and at the foot of every page. The mistakes found in that review are corrected in `content/books/`, and in the PDFs that have an edition date on the cover. Older PDFs still contain them, and the site says so. When a person who knows Arabic grammar has checked a book, record here which book and when, and change the notice to name only the books that are left unchecked. That AI wrote the books stays on the site after a check. Ask that person before writing down their name: this repository is public.

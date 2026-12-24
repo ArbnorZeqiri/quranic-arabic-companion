@@ -24,9 +24,8 @@ The stored files also contain an English transliteration of each āyah, which qu
 
 - **Amiri** and **Amiri Quran** by Khaled Hosny, SIL Open Font License 1.1.
 - **Literata** by TypeTogether for Google, SIL Open Font License 1.1.
-- The PDFs also use **Inter** by Rasmus Andersson, SIL Open Font License 1.1.
 
-The woff2 files in `apps/web/public/fonts/` are subsets of the originals from the Google Fonts repository.
+The woff2 files in `apps/web/public/fonts/` are subsets of the originals from the Google Fonts repository. The four in `apps/web/print/fonts/`, for the PDFs, are made from them with fontTools and have a fixed weight and size.
 
 ## The books
 
