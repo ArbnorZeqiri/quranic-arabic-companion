@@ -31,6 +31,12 @@ export async function loadTopic(id: string): Promise<LoadedTopic | undefined> {
   return { topic, tables: await Promise.all(tables) }
 }
 
+/** The chapters of each book together, for texts like "Book 1: …, …". */
+export function byBook(places: BookChapter[]): { book: Book; chapters: ChapterSummary[] }[] {
+  const books = [...new Set(places.map(({ book }) => book))]
+  return books.map((book) => ({ book, chapters: places.filter((place) => place.book === book).map(({ chapter }) => chapter) }))
+}
+
 export function findChapter(place: ChapterPlace): BookChapter {
   const book = findBook(place.book)
   const chapter = book?.chapters.find((chapter) => chapter.id === place.chapter)

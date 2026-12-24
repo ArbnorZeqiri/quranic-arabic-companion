@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { latinForDisplay } from '@/lib/latin'
+import InlineText from '@/components/reader/InlineText.vue'
 import type { Choice } from '@/lib/practice'
 
 const { choices, chosen, checked } = defineProps<{
@@ -24,9 +24,9 @@ function verdict(choice: number, option: number): 'right' | 'wrong' | undefined 
     <fieldset v-for="(choice, i) in choices" :key="choice.name" :disabled="checked">
       <legend :class="{ 'visually-hidden': choices.length === 1 }">{{ choice.name }}</legend>
       <!-- `required` lets the browser say what is missing when someone checks too early. -->
-      <label v-for="(option, j) in choice.options" :key="option" :class="verdict(i, j)">
+      <label v-for="(option, j) in choice.options" :key="j" :class="verdict(i, j)">
         <input type="radio" :name="`choice-${i}`" required :checked="chosen[i] === j" @change="emit('choose', i, j)" />
-        {{ latinForDisplay(option) }}
+        <InlineText :content="[option]" />
         <span v-if="verdict(i, j)" class="verdict">
           <span aria-hidden="true">{{ verdict(i, j) === 'right' ? '✓' : '✗' }}</span>
           <span class="visually-hidden">{{ verdict(i, j) === 'right' ? '(right answer)' : '(your answer, wrong)' }}</span>

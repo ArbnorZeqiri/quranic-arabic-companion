@@ -1,17 +1,18 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, shallowRef, useTemplateRef, watch } from 'vue'
 import ChoiceFields from '@/components/practice/ChoiceFields.vue'
+import PlaceFields from '@/components/practice/PlaceFields.vue'
 import InlineText from '@/components/reader/InlineText.vue'
 import QuranText from '@/components/QuranText.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
 import WordFacts from '@/components/WordFacts.vue'
-import { ayahPath, chapterPath, PRACTICE_PATH, PRACTICE_TITLE } from '@/content/pages'
+import { chapterPath, PRACTICE_PATH, PRACTICE_TITLE } from '@/content/pages'
 import type { Drill } from '@/content/practice'
 import { latinForDisplay } from '@/lib/latin'
-import { pickRound, type Question } from '@/lib/practice'
+import { checkPlaces, pickRound, type Question } from '@/lib/practice'
 import { lastResult, saveResult } from '@/lib/practice-results'
 import { toArabicDigits } from '@/lib/quran'
-import type { BookChapter } from '@/lib/reference'
+import { byBook, type BookChapter } from '@/lib/reference'
 import { repoUrl } from '@/lib/site'
 
 const { drill, taughtIn, questions } = defineProps<{
@@ -24,7 +25,10 @@ const round = shallowRef<Question[]>([])
 /** How each answer of this round went. The next question is the one after the last answer. */
 const outcomes = ref<boolean[]>([])
 const position = ref(0)
+/** The chosen option of each choice, and the tile in each place. */
 const chosen = ref<(number | undefined)[]>([])
+const tiles = ref<(number | undefined)[]>([])
+const isIncomplete = ref(false)
 
 const question = computed(() => round.value[position.value])
 const isChecked = computed(() => outcomes.value.length > position.value)
@@ -34,6 +38,8 @@ const missed = computed(() => round.value.filter((_, i) => !outcomes.value[i]))
 function show(index: number) {
   position.value = index
   chosen.value = question.value?.choices.map(() => undefined) ?? []
+  tiles.value = question.value?.places?.labels.map(() => undefined) ?? []
+  isIncomplete.value = false
 }
 
 function start() {
@@ -50,10 +56,16 @@ const result = useTemplateRef<HTMLElement>('result')
 
 async function check() {
   if (!question.value || isChecked.value) return
-  const right = question.value.choices.every(({ answer }, i) => chosen.value[i] === answer)
+  const { choices, places } = question.value
+  // The browser itself asks for a missing choice, but it doesn't know the places.
+  isIncomplete.value = tiles.value.includes(undefined)
+  if (isIncomplete.value) return
+  const right =
+    choices.every(({ answer }, i) => chosen.value[i] === answer) &&
+    (!places || checkPlaces(places, tiles.value).right.every(Boolean))
   outcomes.value.push(right)
   saveResult(drill.id, question.value.id, right)
-  // "Next word" takes the place of "Check", so it also takes the keyboard focus.
+  // "Next question" takes the place of "Check", so it also takes the keyboard focus.
   await nextTick()
   next.value?.focus()
 }
@@ -68,10 +80,15 @@ function again() {
   return moveFocus()
 }
 
-/** Shows the top of the new word or of the result, and puts the keyboard focus there. */
+function place(index: number, tile: number | undefined) {
+  tiles.value[index] = tile
+  isIncomplete.value = false
+}
+
+/** Shows the top of the new question or of the result, and puts the keyboard focus there. */
 async function moveFocus() {
   await nextTick()
-  const target = form.value?.querySelector('input') ?? result.value
+  const target = form.value?.querySelector<HTMLElement>('input, button') ?? result.value
   target?.focus({ preventScroll: true })
   ;(form.value ?? result.value)?.scrollIntoView()
 }
@@ -83,40 +100,46 @@ async function moveFocus() {
       <p class="crumbs"><RouterLink :to="PRACTICE_PATH">{{ PRACTICE_TITLE }}</RouterLink></p>
       <h1>{{ latinForDisplay(drill.title) }}</h1>
       <p class="taught">
-        Explained in Book {{ taughtIn[0]?.book.number }}:
-        <template v-for="({ book, chapter }, i) in taughtIn" :key="chapter.id">
-          <template v-if="i">, </template><RouterLink :to="chapterPath(book.number, chapter.id)"><InlineText :content="chapter.title" /></RouterLink></template>
+        Explained in
+        <template v-for="({ book, chapters }, i) in byBook(taughtIn)" :key="book.number">
+          <template v-if="i">; </template>Book {{ book.number }}:
+          <template v-for="(chapter, j) in chapters" :key="chapter.id">
+            <template v-if="j">, </template><RouterLink :to="chapterPath(book.number, chapter.id)"><InlineText :content="chapter.title" /></RouterLink></template></template>
       </p>
     </header>
 
-    <!-- A new `key` makes a new form for each word, so nothing of the last one stays behind. -->
+    <!-- A new `key` makes a new form for each question, so nothing of the last one stays behind. -->
     <form v-if="question" :key="question.id" ref="form" @submit.prevent="check">
-      <p class="count">Word {{ position + 1 }} of {{ round.length }}</p>
-      <p class="text" lang="ar" dir="rtl">
-        <QuranText :place="{ surah: 18, ayah: question.ayah }" :marked="question.words" />
-        <span class="quran ayah-end" aria-hidden="true">{{ '\u06DD' + toArabicDigits(question.ayah) }}</span>
+      <p class="count">Question {{ position + 1 }} of {{ round.length }}</p>
+      <p v-if="question.verse" class="text" lang="ar" dir="rtl">
+        <QuranText :place="{ surah: 18, ayah: question.verse.ayah }" :marked="question.verse.words" />
+        <span class="quran ayah-end" aria-hidden="true">{{ '\u06DD' + toArabicDigits(question.verse.ayah) }}</span>
       </p>
-      <h2>{{ drill.ask }} <InlineText :content="question.word" />{{ drill.ask.startsWith('What') ? '?' : '' }}</h2>
+      <h2>{{ drill.ask[0] }}<InlineText :content="question.word" />{{ drill.ask[1] }}</h2>
+      <p v-if="question.hint"><InlineText :content="question.hint" /></p>
       <ChoiceFields
+        v-if="question.choices.length"
         :choices="question.choices"
         :chosen="chosen"
         :checked="isChecked"
         @choose="(choice, option) => (chosen[choice] = option)"
       />
+      <PlaceFields v-if="question.places" :places="question.places" :chosen="tiles" :checked="isChecked" @choose="place" />
 
       <div class="bar">
         <button v-if="isChecked" ref="next" type="button" class="btn" @click="goOn">
-          {{ position + 1 < round.length ? 'Next word' : 'See your result' }}
+          {{ position + 1 < round.length ? 'Next question' : 'See your result' }}
         </button>
         <button v-else class="btn">Check</button>
         <!-- A screen reader reads out what appears in an element with this role. -->
         <p class="outcome" role="status" :class="{ right: isRight }">
           <template v-if="isChecked">{{ isRight ? 'Right.' : 'Not quite.' }}</template>
+          <template v-else-if="isIncomplete">Fill every place first.</template>
         </p>
       </div>
       <template v-if="isChecked">
-        <WordFacts :card="question.card" />
-        <p><RouterLink :to="ayahPath(question.ayah)">What the book says about āyah {{ question.ayah }}</RouterLink></p>
+        <WordFacts v-if="question.card" :card="question.card" />
+        <p><RouterLink :to="question.source.path"><InlineText :content="question.source.title" /></RouterLink></p>
       </template>
     </form>
 
@@ -125,11 +148,11 @@ async function moveFocus() {
         {{ round.length - missed.length }} of {{ round.length }} right
       </h2>
       <template v-if="missed.length">
-        <p>These words come back in the next rounds:</p>
+        <p>These come back in the next rounds:</p>
         <ul>
-          <li v-for="word in missed" :key="word.id">
-            <InlineText :content="word.word" />
-            <RouterLink :to="ayahPath(word.ayah)">āyah {{ word.ayah }}</RouterLink>
+          <li v-for="{ id, word, source } in missed" :key="id">
+            <InlineText :content="word" />
+            <RouterLink :to="source.path">{{ source.short }}</RouterLink>
           </li>
         </ul>
       </template>
@@ -140,7 +163,7 @@ async function moveFocus() {
     </section>
 
     <ReviewNotice>
-      AI wrote the book that the answers come from, and no one who teaches Arabic has checked it.
+      AI wrote the books that the answers come from, and no one who teaches Arabic has checked them.
       Found a mistake? <a :href="`${repoUrl}/issues/new`">Report it on GitHub</a>.
     </ReviewNotice>
   </div>
