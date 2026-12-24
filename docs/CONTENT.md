@@ -13,7 +13,7 @@
 - **Files:** `content/translations/<id>.csv`, each a complete, unchanged download from QuranEnc.com with its own ID and version in the first lines. `content/translations/README.md` names the publisher and says how to store a newer version, and `docs/ATTRIBUTIONS.md` has the terms.
 - **Stored today:** `english_saheeh`, the English translation of the Noor International Center. It was chosen because it puts the words it adds in square brackets, which helps a learner to compare it with the Arabic.
 - **Why the CSV file:** QuranEnc's API also returns the Arabic text, and storing that would make a second copy of the Quran.
-- **In the app:** `npm run content` writes only al-Kahf to `generated/kahf-translation.json` (the type is `Translation` in `schema.ts`). `scripts/books/translation.ts` reads the file and takes the marks of the footnotes, such as `[779]`, out of the text.
+- **In the app:** `npm run content` writes only al-Kahf to `generated/en/kahf-translation.json` (the type is `Translation` in `schema.ts`). `scripts/books/translation.ts` reads the file and takes the marks of the footnotes, such as `[779]`, out of the text.
 - **On the page:** `/kahf/:ayah` shows it directly under the āyah with `TranslationText.vue`: every letter, bracket and footnote as in the source, with the publisher, the version and a link. The landing page credits it too. The book's own rendering stands further down, under "What Book N says", and says that AI wrote it.
 - **Checks:** `npm run verify:quran` compares the checksum and fails if an āyah, a footnote or its mark is missing. `npm test` puts every āyah together again and compares it with the file.
 - **New versions:** QuranEnc's terms ask us to keep the copy up to date. `npm run check:translations` compares its version with QuranEnc's list. GitHub runs it on the 3rd of every month (`.github/workflows/translations.yml`), without Claude or any other agent. If the version is different, or if the check can't be made, the run fails, and GitHub emails the person who last changed the schedule in that file. A person then replaces the file as `content/translations/README.md` describes. GitHub switches the schedule off after 60 days without activity in the repository, and it can be switched on again under Actions.
@@ -40,12 +40,13 @@ AI wrote the Arabic outside these tokens, in standard spelling with full vowels.
 
 ### From Markdown to JSON
 
-`npm run content` runs `scripts/convert-books.ts`, which writes the books as JSON to `apps/web/src/content/generated/` (not in git). It also runs before the dev server, the typecheck and the build; after changing a book source while the dev server runs, run it again by hand. The types are in `apps/web/src/content/schema.ts`.
+`npm run content` runs `scripts/convert-books.ts`, which writes the books as JSON to `apps/web/src/content/generated/en/` (not in git; a translation gets a folder of its own, such as `sq/`). It also runs before the dev server, the typecheck and the build; after changing a book source while the dev server runs, run it again by hand. The types are in `apps/web/src/content/schema.ts`.
 
 - The converter knows only the syntax above. Anything else stops the build with the file and line. Paragraphs, list items and table rows each take one line, and an empty line follows every block except a heading.
 - A chapter's address is its printed number, or `introduction`, `appendix` or `afterword`.
 - A `{q:…}` quote becomes the sūrah, the āyah and the indices of its words, so the app reads the text from `content/quran/`. The letters in the token only locate the quote and never enter the JSON. Write them in standard spelling without vowels. Word by word they must match exactly one place in the āyah; `scripts/books/quran.ts` lists the spellings that may differ from the muṣḥaf.
 - A chapter number in the text becomes a link, and the words stay as they are. Without a book it means a chapter of the same book. The build stops if the chapter doesn't exist, or if a sentence names a book and a chapter in any other way than `Book 2, Chapter 4`, because the link could then go to the wrong book. Titles hold no links. A book without a chapter number, as in “(Book 3)”, and words such as “the next chapter” stay plain text.
+- **Translated books** are in `content/books/bN/sq/`, with the same file names. Every line must say the same as the English line with that number: `scripts/books/compare.ts` compares the Arabic, quotes, numbers, links and grammar terms, and `npm run check:books` lists every difference. It also lists lines in which the terms, the Arabic or the numbers have another order than in English. The build accepts those, because a sentence can need another order, but “rafʿ” and “naṣb” in the wrong places would look the same, so read them again. The converter then gives the translated chapter the ids of the English one, and its tables the English text (`source`), by which the app finds columns and answers. A language is left out of the output until all six books are there. The rules for translators are in `docs/ALBANIAN.md`.
 - `npm test` checks the syntax rules, turns each converted book back into Markdown to compare it with its source, and checks that chapter addresses stay the same.
 
 ### From JSON to PDF
@@ -59,7 +60,7 @@ AI wrote the Arabic outside these tokens, in standard spelling with full vowels.
 
 ### Roots for the search
 
-The search index (`generated/search.json`) takes roots only from what the books write, never from the letters of a word. A word gets a root in three cases:
+The search index (`generated/en/search.json`) takes roots only from what the books write, never from the letters of a word. A word gets a root in three cases:
 
 - it stands in a table that has a "Root" column. With several words and several roots in one row, they are paired in order, and a cell that can't be paired stops the build
 - the root follows it directly: `word (root)` or `word → root`

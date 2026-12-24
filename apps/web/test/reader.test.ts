@@ -16,7 +16,7 @@ import { glossary, topicGroups, topics } from '../src/content/reference.ts'
 import type { Block, Book, Chapter, Inline, KahfAyah, QuranRef, TranslatedAyah, Translation } from '../src/content/schema.ts'
 
 const web = fileURLToPath(new URL('..', import.meta.url))
-const generated = `${web}src/content/generated/`
+const generated = `${web}src/content/generated/en/`
 const quran = fileURLToPath(new URL('../../../content/quran/', import.meta.url))
 
 const readJson = <T>(path: string) => JSON.parse(readFileSync(path, 'utf8')) as T
@@ -320,7 +320,7 @@ test('every reference page shows its tables, where they come from and the chapte
 })
 
 test('the page of an āyah shows its stored words, and the cards that the book gives them', async () => {
-  const kahf = readJson<KahfAyah[]>(`${generated}kahf.json`)
+  const kahf = readJson<KahfAyah[]>(`${generated}../kahf.json`)
   for (const { ayah, book, chapter: id, section, blocks, rows } of kahf) {
     const { main } = await open(`/kahf/${ayah}`)
     const words = storedWords({ surah: 18, ayah }).split(' ')
@@ -393,7 +393,7 @@ test('the page of an āyah and the landing page name the reciter and the source 
 })
 
 test('each root comes from the place in Book 2 that the data names', () => {
-  const kahf = readJson<KahfAyah[]>(`${generated}kahf.json`)
+  const kahf = readJson<KahfAyah[]>(`${generated}../kahf.json`)
   const cells = (blocks: Block[]) => blocks.flatMap((block) => (block.type === 'table' ? block.rows : []))
   for (const { ayah, label, root, family, chapter: id, section } of kahfRoots) {
     const { chapter, section: part, blocks } = kahf.find((place) => place.ayah === ayah)!

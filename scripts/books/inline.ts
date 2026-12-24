@@ -1,6 +1,7 @@
 // Parses running text: **bold**, *italic*, {q:…} quotes, chapter numbers, and Arabic inside English.
 import { splitArabic } from '../../apps/web/src/content/arabic.ts'
 import type { Inline } from '../../apps/web/src/content/schema.ts'
+import { english, type BookLanguage } from './languages.ts'
 import { findQuote, type QuranText } from './quran.ts'
 
 /** What is needed to link "Chapter 3" or "Book 5" in the text of a book to its page. */
@@ -9,23 +10,57 @@ export interface ChapterNumbers {
   book: number
   /** How many numbered chapters each book has, by book number. */
   counts: Map<number, number>
+  /** English if it is left out. */
+  language?: BookLanguage
 }
 
-/**
- * "Chapter 3" and "Chapters 4–5", also after "Book 2, ", and otherwise "Book 5" and "Books 1 and 2".
- * The plural needs a second number.
- */
-const MENTIONS =
-  /((?:\bBook \d+, )?\b(?:Chapter \d+|Chapters \d+(?:(?:–|, | and )\d+)+)|\bBook \d+|\bBooks \d+(?:(?:–|, | and | to )\d+)+)/
+interface Patterns {
+  mentions: RegExp
+  /** The first number of a mention with the words before it, or any later number. */
+  chapterNumber: RegExp
+  bookNumber: RegExp
+  chapter: RegExp
+  bookOfChapter: RegExp
+  /** A book that no chapter follows, and a chapter that follows no book. */
+  bookAlone: RegExp
+  chapterAlone: RegExp
+}
 
-function linkMentions(text: string, { book, counts }: ChapterNumbers): Inline[] {
+function patternsFor({ book, books, chapter, chapters, and, to }: BookLanguage): Patterns {
+  // `String.raw` keeps the backslashes, so this reads like a normal pattern.
+  const r = String.raw
+  return {
+    // "Chapter 3" and "Chapters 4–5", also after "Book 2, ", and otherwise "Book 5" and
+    // "Books 1 and 2". The plural needs a second number.
+    mentions: new RegExp(
+      r`((?:\b${book} \d+, )?\b(?:${chapter} \d+|${chapters} \d+(?:(?:–|, |${and})\d+)+)` +
+        r`|\b${book} \d+|\b${books} \d+(?:(?:–|, |${and}|${to})\d+)+)`,
+    ),
+    chapterNumber: new RegExp(r`((?:^.*?(?:${chapter}|${chapters}) )?\d+)`),
+    bookNumber: new RegExp(r`((?:^(?:${book}|${books}) )?\d+)`),
+    chapter: new RegExp(r`(?:${chapter}|${chapters}) \d`),
+    bookOfChapter: new RegExp(r`^${book} (\d+)`),
+    bookAlone: new RegExp(r`\b(?:${book}|${books}) \d+\b(?!, (?:${chapter}|${chapters}) \d)`),
+    chapterAlone: new RegExp(r`(?<!\b${book} \d+, )\b(?:${chapter}|${chapters}) \d`),
+  }
+}
+
+const patterns = new Map<BookLanguage, Patterns>()
+function patternsOf(language: BookLanguage = english): Patterns {
+  const known = patterns.get(language) ?? patternsFor(language)
+  patterns.set(language, known)
+  return known
+}
+
+function linkMentions(text: string, { book, counts, language }: ChapterNumbers): Inline[] {
+  const { mentions, chapter: isChapter, bookOfChapter, chapterNumber } = patternsOf(language)
   // split() with a capture group keeps the matches: they land at the odd positions.
-  return text.split(MENTIONS).flatMap((part, i): Inline[] => {
+  return text.split(mentions).flatMap((part, i): Inline[] => {
     if (i % 2 === 0) return [part]
-    if (!part.includes('Chapter')) return linkBooks(part, book, counts)
-    const target = Number(/^Book (\d+)/.exec(part)?.[1] ?? book)
+    if (!isChapter.test(part)) return linkBooks(part, book, counts, language)
+    const target = Number(bookOfChapter.exec(part)?.[1] ?? book)
     // Each number becomes a link, the first one with its words: "Chapters 4", "–", "5".
-    return part.split(/((?:^.*?Chapters? )?\d+)/).map((piece, j): Inline => {
+    return part.split(chapterNumber).map((piece, j): Inline => {
       if (j % 2 === 0) return piece
       const chapter = /\d+$/.exec(piece)![0]
       if (Number(chapter) < 1 || Number(chapter) > (counts.get(target) ?? 0)) {
@@ -37,8 +72,8 @@ function linkMentions(text: string, { book, counts }: ChapterNumbers): Inline[] 
 }
 
 /** The same for "Books 1 and 2". A book has no links to itself. */
-function linkBooks(mention: string, book: number, counts: Map<number, number>): Inline[] {
-  return mention.split(/((?:^Books? )?\d+)/).map((piece, i): Inline => {
+function linkBooks(mention: string, book: number, counts: Map<number, number>, language?: BookLanguage): Inline[] {
+  return mention.split(patternsOf(language).bookNumber).map((piece, i): Inline => {
     if (i % 2 === 0) return piece
     const target = Number(/\d+$/.exec(piece)![0])
     if (!counts.has(target)) throw new Error(`there is no Book ${target}`)
@@ -47,11 +82,10 @@ function linkBooks(mention: string, book: number, counts: Map<number, number>): 
 }
 
 /** "Book 2 shows this in Chapter 4" would link to Chapter 4 of the wrong book. */
-function checkBookOfChapters(text: string) {
+function checkBookOfChapters(text: string, language?: BookLanguage) {
+  const { bookAlone, chapterAlone } = patternsOf(language)
   for (const sentence of text.split(/[.!?] /)) {
-    const namesBook = /\bBooks? \d+\b(?!, Chapters? \d)/.test(sentence)
-    const namesChapter = /(?<!\bBook \d+, )\bChapters? \d/.test(sentence)
-    if (namesBook && namesChapter) {
+    if (bookAlone.test(sentence) && chapterAlone.test(sentence)) {
       throw new Error(`which book is the chapter in? Write "Book 2, Chapter 4": ${sentence.slice(0, 60)}`)
     }
   }
@@ -179,7 +213,7 @@ const plainMarkup = (text: string) => text.replace(/<\/?strong>/g, '**').replace
 /** Without `chapters`, chapter numbers stay plain text. Titles need that: they are links themselves. */
 export function parseInline(source: string, quran: QuranText, chapters?: ChapterNumbers): Inline[] {
   const text = plainMarkup(source)
-  if (chapters) checkBookOfChapters(text)
+  if (chapters) checkBookOfChapters(text, chapters.language)
   let position = 0
 
   function parseUntil(end: '' | '*' | '**'): Inline[] {

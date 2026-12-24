@@ -6,6 +6,9 @@
  * the words from `content/quran/` through `src/lib/quran.ts`.
  */
 
+/** The languages of the app. The books are written in English and translated from it. */
+export type Language = 'en' | 'sq'
+
 /** A place in the Quran. Without `words` it means the whole āyah. */
 export interface QuranRef {
   surah: number
@@ -30,6 +33,15 @@ export type Inline =
 
 export type BoxKind = 'rule' | 'note' | 'tip' | 'warn' | 'quran' | 'summary'
 
+/**
+ * The text of a table in the English book. The drills and flashcards find their columns, answers
+ * and ids by it, so they work with a translated table too. See `tableText` in `pages.ts`.
+ */
+export interface TableText {
+  header: string[]
+  rows: string[][]
+}
+
 export interface ExampleRow {
   arabic: Inline[]
   transliteration?: Inline[]
@@ -43,7 +55,7 @@ export type Block =
   | { type: 'heading'; level: 3 | 4; id: string; content: Inline[] }
   /** `start` is the first number of an ordered list. A list can go on after other text. */
   | { type: 'list'; start?: number; items: Inline[][] }
-  | { type: 'table'; header: Inline[][]; rows: Inline[][][] }
+  | { type: 'table'; header: Inline[][]; rows: Inline[][][]; /** Only in a translated book. */ source?: TableText }
   | { type: 'examples'; rows: ExampleRow[] }
   | { type: 'arabic-line'; arabic: Inline[]; english?: Inline[] }
   | { type: 'ayah'; ref: QuranRef; meaning: Inline[] }

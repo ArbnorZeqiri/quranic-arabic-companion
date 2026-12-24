@@ -51,7 +51,7 @@ after(() => vite.close())
 
 /** The tables of a chapter that have some columns, as plain text, read without the code of the app. */
 function tables(book: number, chapter: string, first: string, ...others: string[]): { header: string[]; rows: string[][] }[] {
-  const file = `${web}src/content/generated/${book}/${chapter}.json`
+  const file = `${web}src/content/generated/en/${book}/${chapter}.json`
   const { opening, sections } = JSON.parse(readFileSync(file, 'utf8')) as Chapter
   return [opening, ...sections.map(({ blocks }) => blocks)]
     .flat()
@@ -135,7 +135,7 @@ test('the root drill asks for the roots of the tables, and offers the letters fo
 
 test('the root drill accepts a second root that a book mentions, and names the chapter', async () => {
   for (const { root, second, book, chapter } of secondRoots) {
-    const text = readFileSync(`${web}src/content/generated/${book}/${chapter}.json`, 'utf8')
+    const text = readFileSync(`${web}src/content/generated/en/${book}/${chapter}.json`, 'utf8')
     assert.ok(text.includes(JSON.stringify(second)), `Book ${book}, Chapter ${chapter} doesn't name ${second}`)
     const { questions } = (await practice.loadDrill('root'))!
     const both = questions.filter(({ places }) => places!.solutions.some((letters) => letters.join(' ') === second))

@@ -14,15 +14,18 @@ The app and the six books in Albanian (shqip), next to the English. This page ha
 
 English is the source. A correction goes into the English book first and then into the Albanian one.
 
+`content/books/b1/sq/02-status.md` is the model chapter: it shows how the rules below look in a text.
+
 ## What must stay the same
 
-`npm run content` compares every Albanian chapter with the English one, block by block, and stops at the first difference. So links, drills, flashcards and the saved reading place work in both languages.
+`npm run content` compares every Albanian chapter with the English one, line by line, and stops at the first difference. So links, drills, flashcards and the saved reading place work in both languages. `npm run check:books` lists all differences, and `npm run check:books content/books/b1/sq/02-status.md` those of one chapter.
 
 - The same blocks in the same order: headings, paragraphs, list items, boxes, table rows and columns. One line stays one line.
 - Every Arabic word, letter for letter, with all its vowel marks. Copy it; never type it again.
 - Every token: `AYAH: 18:5`, `{q:2:255}` and `{q:2:255|…}`.
 - The transliteration in an `EX:` line.
 - Every number written in digits, and every mention of a chapter or a book.
+- The Arabic terms in each line. *Rafʿ* instead of *naṣb* would be a wrong rule. If the English says *particle of jarr*, the Albanian says *jarr* too.
 
 The order of words **inside** a sentence, a cell or a list item is free. Bold and italic go on the words that mean the same.
 
@@ -41,7 +44,8 @@ Albanian endings follow after a hyphen, so that the term can still be recognised
 
 - masculine: *ism-i, ism-it, ism-in, një ism, dy ism-e, ism-et, ism-eve*; the same for *rafʿ-i, khabar-i, mubtadaʾ-i, muḍāf-i, maṣdar-i, tanwīn-i*
 - feminine, for terms in *-ah*: *iḍāfah-ja, iḍāfah-s, iḍāfah-n*; the same for *ṣilah-ja, hamzah-ja, kasrah-ja*
-- the plural forms of the books get their Albanian name instead: *ḥurūf* is *ḥarf-et*
+- a plural in *-e* takes feminine words, as *male* does in *malet e larta*: *ism-et e pandryshueshme*, *dy ism-e majrūr*
+- the English book writes some Arabic plurals. They get the Albanian plural: *ḥurūf* is *ḥarf-et*
 - *marfūʿ*, *manṣūb* and *majrūr* are used like adjectives without an ending: *fjala është marfūʿ*
 
 ### Where the English book explains Arabic by means of English
@@ -52,7 +56,7 @@ About a dozen places compare Arabic with English, and many more rely on English 
 |---|---|
 | Word order shows the job of a word: *the man saw the dog* | Albanian shows it with endings too: *burri pa qenin*, *burrin e pa qeni*. Arabic does the same with the last vowel. |
 | *nominative, accusative, genitive* | *emërore, kallëzore, gjinore*. Albanian has five cases, Arabic three. After a preposition Albanian uses several cases, and Arabic always jarr. |
-| the word after *of*; the “of” fragment | the word in the genitive, after *i/e/të/së*: *libri **i nxënësit*** |
+| the word after *of*; the “of” fragment | *fjala në gjinore*, after *i/e/të/së*: *Libri **i Allahut***; *togfjalëshi me gjinore* |
 | *the* | the definite ending: *libër*, *libri* |
 | English needs *is*, Arabic does not | Albanian needs *është* |
 | Unlike English, the adjective comes after the noun | As in Albanian, the adjective comes after the noun: *shpërblim i mirë* |

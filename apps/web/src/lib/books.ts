@@ -1,4 +1,4 @@
-import allBooks from '@/content/generated/books.json'
+import allBooks from '@/content/generated/en/books.json'
 import type { Block, Book, Chapter, Inline } from '@/content/schema'
 import { loadSurahs } from '@/lib/quran'
 
@@ -10,11 +10,11 @@ export function findBook(number: number): Book | undefined {
   return books.find((book) => book.number === number)
 }
 
-const files = import.meta.glob<Chapter>('../content/generated/[0-9]/*.json', { import: 'default' })
+const files = import.meta.glob<Chapter>('../content/generated/en/[0-9]/*.json', { import: 'default' })
 
 /** Loads a chapter together with every sūrah it quotes. Unknown chapters give `undefined`. */
 export async function loadChapter(book: number, id: string): Promise<Chapter | undefined> {
-  const load = files[`../content/generated/${book}/${id}.json`]
+  const load = files[`../content/generated/en/${book}/${id}.json`]
   if (!load) return
   const chapter = await load()
   await loadSurahs(quotedSurahs(chapter))

@@ -45,7 +45,7 @@ test('every āyah of the Quran keeps its text and its footnotes', () => {
 })
 
 test('the app gets the published text of al-Kahf', () => {
-  const path = 'apps/web/src/content/generated/kahf-translation.json'
+  const path = 'apps/web/src/content/generated/en/kahf-translation.json'
   const { ayat, ...source } = JSON.parse(readFileSync(join(root, path), 'utf8')) as Translation
   assert.deepEqual(source, {
     id: 'english_saheeh',

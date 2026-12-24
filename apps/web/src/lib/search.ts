@@ -59,7 +59,7 @@ interface PreparedPassage {
 }
 
 // `import.meta.glob` instead of `import()`, so that TypeScript doesn't read this large file.
-const files = import.meta.glob<SearchIndex>('../content/generated/search.json', { import: 'default' })
+const files = import.meta.glob<SearchIndex>('../content/generated/en/search.json', { import: 'default' })
 
 /** What has been loaded so far. Reactive, so the results update when more arrives. */
 const loaded = shallowReactive({
