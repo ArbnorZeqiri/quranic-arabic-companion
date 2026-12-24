@@ -7,6 +7,7 @@ import { createServer, type ViteDevServer } from 'vite'
 import { plainText } from '../src/content/pages.ts'
 import { drills } from '../src/content/practice.ts'
 import type { Block, Chapter, Inline } from '../src/content/schema.ts'
+import { secondRoots } from '../src/data/second-roots.ts'
 import { rootReadings, weigh } from '../src/lib/roots.ts'
 
 const web = fileURLToPath(new URL('..', import.meta.url))
@@ -18,6 +19,7 @@ interface Question {
   verse?: { ayah: number; words: number[] }
   choices: { name: string; options: Inline[]; answer: number }[]
   places?: Places
+  note?: Inline[]
 }
 interface Places {
   labels: string[]
@@ -117,7 +119,9 @@ test('the root drill asks for the roots of the tables, and offers the letters fo
   const known = new Set([...wordTables(2, '9'), ...wordTables(6, '10')].map(([word, root]) => `${word}: ${root}`))
   const later = questions.filter(({ verse }) => verse!.ayah > 10)
   for (const { word, places } of later) {
-    const root = places!.solutions.map((letters) => letters.join(' ')).join(' / ')
+    // The second root of اِتَّخَذَ stands in the text of a chapter, not in the tables.
+    const solutions = places!.solutions.filter((letters) => letters.join(' ') !== secondRoots[0]!.second)
+    const root = solutions.map((letters) => letters.join(' ')).join(' / ')
     assert.ok(known.has(`${plainText(word)}: ${root}`), `${plainText(word)}: ${root}`)
   }
   for (const { word, places } of questions) {
@@ -127,6 +131,20 @@ test('the root drill asks for the roots of the tables, and offers the letters fo
     assert.ok(tiles.length <= 12, `${plainText(word)} has ${tiles.length} tiles`)
   }
   assert.equal(questions.length, 239)
+})
+
+test('the root drill accepts a second root that a book mentions, and names the chapter', async () => {
+  for (const { root, second, book, chapter } of secondRoots) {
+    const text = readFileSync(`${web}src/content/generated/${book}/${chapter}.json`, 'utf8')
+    assert.ok(text.includes(JSON.stringify(second)), `Book ${book}, Chapter ${chapter} doesn't name ${second}`)
+    const { questions } = (await practice.loadDrill('root'))!
+    const both = questions.filter(({ places }) => places!.solutions.some((letters) => letters.join(' ') === second))
+    assert.deepEqual(both.map(({ verse }) => verse!.ayah), [4, 15, 86, 102, 106])
+    for (const { places, note } of both) {
+      assert.deepEqual(places!.solutions.map((letters) => letters.join(' ')), [root, second])
+      assert.ok(plainText(note!).includes(second))
+    }
+  }
 })
 
 test('a word is on the pattern that the books give it, and on none of the others', async () => {
@@ -158,7 +176,7 @@ test('the verb drill has every row of the verb tables, with the forms in the rig
     .flatMap(([book, chapter]) => tables(book, chapter, 'Past', 'Doer'))
     .flatMap(({ header, rows }) => rows.map((row) => ({ header, row })))
   assert.equal(rows.length, 45)
-  assert.deepEqual(questions.map(({ word }) => plainText(word)), rows.map(({ row }) => row[0]))
+  assert.deepEqual(questions.map(({ word }) => plainText(word)), rows.map(({ row }) => row[0]!.split(' ')[0]))
   questions.forEach(({ places }, i) => {
     const { header, row } = rows[i]!
     const { labels, solutions, tiles } = places!

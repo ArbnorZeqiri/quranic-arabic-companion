@@ -39,6 +39,7 @@ export const drills: Drill[] = [
     taughtIn: [
       { book: 2, chapter: '1' },
       { book: 6, chapter: '1' },
+      { book: 6, chapter: '9' },
     ],
   },
   {

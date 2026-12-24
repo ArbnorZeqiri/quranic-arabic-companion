@@ -1,6 +1,7 @@
 import { drills, type Drill } from '@/content/practice'
 import { ayahPath, chapterLabel, chapterPath, plainText } from '@/content/pages'
 import type { Block, Inline } from '@/content/schema'
+import { secondRoots } from '@/data/second-roots'
 import { loadChapter } from '@/lib/books'
 import { kahfParts, loadAyah, type WordCard } from '@/lib/kahf'
 import { findChapter, type BookChapter } from '@/lib/reference'
@@ -38,6 +39,8 @@ export interface Question {
   places?: Places
   /** The word's row in the table, to show with the answer. */
   card?: WordCard
+  /** What the reader should know in addition, after the answer. */
+  note?: Inline[]
   /** Where the books say more about it. */
   source: { path: string; title: Inline[]; short: string }
 }
@@ -137,17 +140,32 @@ const arabic = (text: string): Inline => ({ type: 'arabic', text })
 /** One word in Arabic letters, without spaces or signs. */
 const isOneWord = (text: string) => /^[\u0621-\u0652\u0670]+$/.test(text)
 
+function chapterLink(book: number, chapter: string): Inline {
+  return { type: 'chapter-link', book, chapter, content: [`Book ${book}, ${chapterLabel(chapter)}`] }
+}
+
 function rootOf(card: WordCard): string {
   return card.root?.root ?? factOf(card, 'Root')
 }
 
 function rootQuestion(word: Word): Question[] {
   const text = plainText(word.word)
-  const solutions = rootReadings(rootOf(word.card))
+  const root = rootOf(word.card)
+  // Some rows write the verb's forms behind the number of the family.
+  const [family] = (word.card.root?.family ?? factOf(word.card, 'Family / pattern')).split(' ')
+  const other = secondRoots.find((other) => other.root === root && other.family === family)
+  const solutions = [root, ...(other ? [other.second] : [])].flatMap(rootReadings)
   if (!solutions.length || !isOneWord(text)) return []
   const labels = ['First letter', 'Second letter', 'Third letter', 'Fourth letter'].slice(0, solutions[0]!.length)
   const tiles = letterTiles(text, solutions).map((letter) => [arabic(letter)])
-  return [{ ...word, choices: [], places: { labels, tiles, reuse: true, solutions } }]
+  const note = other && [
+    'Some derive it from the root ',
+    arabic(other.second),
+    ', so that is right too. See ',
+    chapterLink(other.book, other.chapter),
+    '.',
+  ]
+  return [{ ...word, choices: [], places: { labels, tiles, reuse: true, solutions }, note }]
 }
 
 /** The nouns whose pattern can be seen in the word, each with three patterns that are close to it. */
@@ -180,11 +198,14 @@ async function verbRows({ taughtIn }: Drill): Promise<Question[]> {
       section.blocks.filter(isVerbTable).flatMap(({ header, rows }) =>
         rows.map((row): Question => {
           const [past, ...forms] = row
+          // Book 6 writes the meaning behind the verb: "وَعَدَ promise".
+          const [verb, ...meaning] = past!
           // "—" means that the verb has no such form, or that it isn't used.
           const used = forms.map((form, i) => ({ form, label: plainText(header[i + 1]!) })).filter(({ form }) => plainText(form) !== '—')
           return {
             id: `${place.book}-${place.chapter}-${plainText(past!)}`,
-            word: past!,
+            word: [verb!],
+            hint: meaning.length ? ['It means', ...meaning, '.'] : undefined,
             choices: [],
             places: {
               labels: used.map(({ label }) => label),
