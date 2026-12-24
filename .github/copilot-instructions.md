@@ -8,6 +8,7 @@ The project is a study companion for Qurʾānic Arabic grammar: a Vue 3 and Type
 
 - Type, generate, re-vowel or "correct" Qurʾānic text anywhere, including tests and docs. It comes only from `content/quran/`, through `apps/web/src/lib/quran.ts`.
 - Edit anything in `content/quran/`, including `SHA256SUMS`. If the text looks wrong, stop and open an issue; a human decides.
+- Edit anything in `content/translations/`, or change the words of a published translation where the app shows it.
 - Invent grammar analyses or tafsīr. Analyses come from `content/books/`. If something is missing, say so and open an issue.
 - Add a dependency that the issue does not ask for.
 

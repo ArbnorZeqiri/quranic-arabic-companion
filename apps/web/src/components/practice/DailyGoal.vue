@@ -6,10 +6,12 @@ import { startOfDay } from '@/lib/days'
 
 const minutes = computed(() => minutesToday(now.value))
 const week = computed(() =>
-  lastWeek(now.value).map(({ day, isReached }) => {
+  lastWeek(now.value).map(({ day, isReached }, i, { length }) => {
     const date = new Date(startOfDay(day))
     const name = (weekday: 'narrow' | 'long') => date.toLocaleDateString('en', { weekday })
-    return { day, isReached, short: name('narrow'), long: name('long') }
+    const isToday = i === length - 1
+    const state = isReached ? 'goal reached' : isToday ? 'goal not reached yet' : 'goal not reached'
+    return { day, isReached, isToday, letter: name('narrow'), text: `${isToday ? 'Today' : name('long')}: ${state}` }
   }),
 )
 
@@ -24,9 +26,9 @@ const goalName = (goal: Goal) => (goal ? `${goal} minutes` : 'No goal')
       <!-- The sentence above says the same, so a screen reader can skip the bar. -->
       <progress :value="Math.min(minutes, study.goal)" :max="study.goal" aria-hidden="true"></progress>
       <ol>
-        <li v-for="{ day, isReached, short, long } in week" :key="day" :class="{ reached: isReached }">
-          <span aria-hidden="true">{{ short }}<span class="mark">{{ isReached ? '✓' : '·' }}</span></span>
-          <span class="visually-hidden">{{ long }}: {{ isReached ? 'goal reached' : 'goal not reached' }}</span>
+        <li v-for="{ day, isReached, isToday, letter, text } in week" :key="day" :class="{ reached: isReached, today: isToday }">
+          <span aria-hidden="true">{{ letter }}<span class="mark">{{ isReached ? '✓' : '·' }}</span></span>
+          <span class="visually-hidden">{{ text }}</span>
         </li>
       </ol>
     </template>
@@ -40,7 +42,7 @@ const goalName = (goal: Goal) => (goal ? `${goal} minutes` : 'No goal')
     </fieldset>
     <p class="hint">
       Drills, flashcards, chapters, āyāt and reference tables all count. The time stops when you do nothing for three
-      minutes.
+      minutes, and a day ends at four in the morning.
     </p>
   </section>
 </template>
@@ -106,6 +108,11 @@ li {
 .mark {
   display: block;
   font-weight: 600;
+}
+
+/* A line below, not a colour, because the colour already says whether the goal was reached. */
+.today {
+  border-block-end-width: 4px;
 }
 
 .reached {

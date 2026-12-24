@@ -17,14 +17,17 @@ import { createAppRouter } from './router'
 const router = createAppRouter(createWebHistory(import.meta.env.BASE_URL), followNavigation)
 followSettings()
 
-// Another tab has saved something. The tab that saved it doesn't get this event itself.
-window.addEventListener('storage', () => {
+function reloadAll() {
   reloadProgress()
   reloadResults()
   reloadSchedule()
   reloadSettings()
   reloadStudy()
-})
+}
+// Another tab has saved something. The tab that saved it doesn't get this event itself.
+window.addEventListener('storage', reloadAll)
+// The Back button can bring back a page from memory, which has missed those events.
+window.addEventListener('pageshow', reloadAll)
 
 createApp(App).use(router).mount('#app')
 followClock()

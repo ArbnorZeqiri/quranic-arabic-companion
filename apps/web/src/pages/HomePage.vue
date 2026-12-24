@@ -22,7 +22,7 @@ const phases = [
   },
   {
     name: 'Practise',
-    state: 'ready',
+    state: 'ready now',
     text: 'Drills built from the books: name a word’s status, find its root, weigh it on the scale فَعَلَ, fill a verb’s row. Flashcards come back when you are about to forget them, and a daily goal keeps you going.',
   },
   {

@@ -11,17 +11,20 @@ export interface Study {
   /** The last day with study time, and how many seconds it has. */
   day: number
   seconds: number
+  /** When time was added last, in milliseconds. Two windows side by side must not both add theirs. */
+  last: number
   /** The days on which the goal was reached. A later change of the goal doesn't change them. */
   reached: number[]
 }
 
 export function parseStudy(saved: unknown): Study {
-  const { goal, day, seconds, reached } = fieldsOf(saved)
+  const { goal, day, seconds, last, reached } = fieldsOf(saved)
   const isCount = (value: unknown): value is number => Number.isInteger(value) && Number(value) >= 0
   return {
     goal: GOALS.find((known) => known === goal) ?? 20,
     day: isCount(day) ? day : 0,
     seconds: isCount(seconds) ? seconds : 0,
+    last: isCount(last) ? last : 0,
     reached: Array.isArray(reached) ? [...new Set(reached.filter(isCount))].sort((a, b) => a - b) : [],
   }
 }
@@ -33,18 +36,21 @@ export const reloadStudy = reload
 
 /** Keeps the goal itself, because it is a setting. */
 export function resetStudy() {
-  change({ day: 0, seconds: 0, reached: [] })
+  change({ day: 0, seconds: 0, last: 0, reached: [] })
 }
 
 export function addStudyTime(seconds: number, now: number) {
   const today = dayNumber(now)
-  change({ day: today, seconds: secondsOn(today) + seconds })
+  change({ day: today, seconds: secondsOn(today) + seconds, last: now })
   markReached(today)
 }
 
 export function setGoal(goal: Goal, now: number) {
-  change({ goal })
-  markReached(dayNumber(now))
+  const today = dayNumber(now)
+  // Today isn't over, so the new goal decides about it. The days before stay as they are.
+  if (goal) change({ goal, reached: study.reached.filter((day) => day !== today) })
+  else change({ goal })
+  markReached(today)
 }
 
 function markReached(today: number) {

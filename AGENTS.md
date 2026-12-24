@@ -9,6 +9,7 @@ These rules apply to Claude Code, GitHub Copilot (chat, agent mode and coding ag
 - Display-only transformations (for example mapping the three open-tanween codepoints in `apps/web/src/lib/quran.ts`) are allowed only in code, never in the stored text.
 - Word-analysis data refers to words by **index** (`token`), never by copying the Arabic of the āyah.
 - `npm run verify:quran` must pass before any commit. Never change `content/quran/SHA256SUMS` to make it pass.
+- The published translations in `content/translations/` are read-only too. Never edit, shorten or reword one, in the file or where the app shows it, and never leave out its footnotes. A newer version replaces the whole file, as `content/translations/README.md` describes.
 
 ## 2. Arabic in lessons and data
 

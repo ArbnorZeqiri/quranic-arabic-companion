@@ -42,7 +42,7 @@ Every question and every answer comes from a table in the books. Nothing is made
 
 1. [x] **Word drills.** A page with all drills (`/practice`) and rounds of ten words (`/practice/:drill`): ism, fiʿl or ḥarf, and the status, number, gender and type of an ism, for every word of al-Kahf 1–10. Wrong words come back, and the results stay on the device.
 2. [x] **Root, pattern and verb drills.** Find the root letters of the words that Books 1, 2 and 6 analyse; choose the pattern of a noun (weigh it on فَعَلَ); put the forms of a verb in their places (ṣarf ṣaghīr).
-3. [x] **Flashcards** with spaced repetition (FSRS), stored on the device: 127 cards in seven decks (`/practice/cards/:deck`), such as grammar terms, particles, pronouns and verb families.
+3. [x] **Flashcards** with spaced repetition (FSRS), stored on the device: 128 cards in seven decks (`/practice/cards/:deck`), such as grammar terms, particles, pronouns and verb families.
 4. [x] **Daily goal and days in a row** on `/practice`: 10, 20 or 30 minutes, or no goal. Drills, flashcards and reading count.
 5. [ ] **Recitation audio per āyah**, from a source whose licence permits it. This waits for the owner's decision: see “Recitation audio” below.
 

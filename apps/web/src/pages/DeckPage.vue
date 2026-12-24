@@ -4,7 +4,8 @@ import InlineText from '@/components/reader/InlineText.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
 import type { Deck } from '@/content/decks'
 import { chapterPath, PRACTICE_PATH, PRACTICE_TITLE } from '@/content/pages'
-import { cardsForNow, daysToNext, previewAnswer, saveAnswer, schedule, waitText } from '@/lib/card-schedule'
+import { cardsForNow, daysToNext, forgetOldCards, previewAnswer, saveAnswer, schedule, waitText } from '@/lib/card-schedule'
+import { now } from '@/lib/clock'
 import { goalText } from '@/lib/daily-goal'
 import type { Flashcard } from '@/lib/decks'
 import { Rating } from '@/lib/fsrs'
@@ -25,7 +26,18 @@ function start(more = false) {
   isOpen.value = false
 }
 // Vue keeps this component when only the deck in the address changes, so start again then.
-watch(() => cards, () => start(), { immediate: true })
+watch(
+  () => cards,
+  () => {
+    forgetOldCards(deck.id, ids.value)
+    start()
+  },
+  { immediate: true },
+)
+// A page that stays open overnight has cards to repeat in the morning.
+watch(now, () => {
+  if (!card.value) start()
+})
 
 const answers = computed(() => {
   const id = queue.value[0]
@@ -34,10 +46,12 @@ const answers = computed(() => {
 })
 
 const next = computed(() => {
-  const days = daysToNext(ids.value, Date.now())
+  const days = daysToNext(ids.value, now.value)
   if (days === undefined) return ''
   return days === 0 ? 'later today' : days === 1 ? 'tomorrow' : `in ${days} days`
 })
+
+const today = computed(() => goalText(now.value))
 
 const main = useTemplateRef<HTMLElement>('main')
 
@@ -48,7 +62,9 @@ async function moveFocus() {
   main.value?.scrollIntoView({ block: 'nearest' })
 }
 
-function open() {
+function open(event: MouseEvent) {
+  // The second click of a double click on an answer lands here, on the next card.
+  if (event.detail > 1) return
   isOpen.value = true
   return moveFocus()
 }
@@ -65,8 +81,10 @@ function answer(rating: Rating, event?: MouseEvent) {
   return moveFocus()
 }
 
-/** The keys 1 to 4 give an answer while the keyboard focus is on the card. */
+/** The keys 1 to 4 give an answer while the keyboard focus is on the card or its buttons. */
 function onKey(event: KeyboardEvent) {
+  // A key that is held down would press the button again and again, card after card.
+  if (event.repeat && event.key === 'Enter') event.preventDefault()
   if (event.ctrlKey || event.altKey || event.metaKey || event.repeat) return
   const rating = Object.values(Rating).find((rating) => String(rating) === event.key)
   if (rating) answer(rating)
@@ -91,15 +109,15 @@ function learnMore() {
     </header>
 
     <div ref="main" class="main">
-      <section v-if="card" aria-labelledby="ask" @keydown="onKey">
+      <!-- With a `tabindex`, a click on the text keeps the keyboard focus in here, for the keys 1 to 4. -->
+      <section v-if="card" aria-labelledby="ask" tabindex="-1" @keydown="onKey">
         <p class="count">{{ queue.length }} {{ queue.length === 1 ? 'card' : 'cards' }} to go</p>
-        <!-- A new `key` makes new elements for each card, so a screen reader reads all of it. -->
-        <div :key="`${card.id} ${queue.length}`" class="card">
+        <div class="card">
           <p id="ask" class="ask">{{ card.ask }}</p>
           <p id="front" class="front"><InlineText :content="card.front" /></p>
           <div v-if="isOpen" id="back" class="back">
-            <dl v-for="(back, i) in card.backs" :key="i">
-              <div v-for="(fact, j) in back" :key="j">
+            <dl>
+              <div v-for="(fact, i) in card.back" :key="i">
                 <dt><InlineText :content="fact.name" /></dt>
                 <dd><InlineText :content="fact.value" /></dd>
               </div>
@@ -107,9 +125,11 @@ function learnMore() {
           </div>
         </div>
 
-        <button v-if="!isOpen" type="button" class="btn" data-next aria-describedby="front" @click="open">Show the answer</button>
+        <button v-if="!isOpen" type="button" class="btn" data-next aria-describedby="ask front" @click="open">
+          Show the answer
+        </button>
         <template v-else>
-          <p class="how">How well did you know it?</p>
+          <p class="how">How well did you know it?<span class="keys"> The keys 1 to 4 work too.</span></p>
           <div class="answers">
             <button
               v-for="{ name, rating, wait } in answers"
@@ -133,7 +153,7 @@ function learnMore() {
           {{ unseen }} {{ unseen === 1 ? 'card is' : 'cards are' }} still new to you. Ten a day is a good pace, because each new
           card comes back several times.
         </p>
-        <p v-if="goalText(Date.now())" class="today">{{ goalText(Date.now()) }}</p>
+        <p v-if="today" class="today">{{ today }}</p>
         <div class="actions">
           <button v-if="unseen" type="button" class="btn btn-second" @click="learnMore">Learn more now</button>
           <RouterLink class="btn" :to="PRACTICE_PATH">All drills and cards</RouterLink>
@@ -178,6 +198,8 @@ h2 {
 }
 
 .main {
+  /* The rule for the answers below asks for the width of this element. */
+  container-type: inline-size;
   scroll-margin-block: 1rem;
 }
 
@@ -214,8 +236,6 @@ section {
 }
 
 .back {
-  display: grid;
-  gap: 1rem;
   padding-block-start: 1rem;
   border-block-start: 1px solid var(--paper-edge);
   text-align: start;
@@ -223,15 +243,9 @@ section {
 
 dl {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
   gap: 0.6rem 1.25rem;
   margin: 0;
-}
-
-/* Two tables that explain the same word: a line between them. */
-dl + dl {
-  padding-block-start: 1rem;
-  border-block-start: 1px dashed var(--paper-edge);
 }
 
 dt {
@@ -251,6 +265,20 @@ dd {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.6rem;
   inline-size: 100%;
+}
+
+/* Unlike a media query, a container query counts in the `rem` that the reader has chosen. */
+@container (max-width: 17rem) {
+  .answers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* No keyboard on most devices without a mouse. */
+@media (hover: none) {
+  .keys {
+    display: none;
+  }
 }
 
 .answers button {
