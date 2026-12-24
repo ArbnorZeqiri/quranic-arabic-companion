@@ -42,7 +42,7 @@ Terms as read on 24 December 2026, dated 20 November 2026 (https://api-docs.qura
 - downloaded files are kept for a week at most, or are downloads that a reader asked for, under more conditions
 - the files are not put on another server
 
-The same terms have a section for apps that use the Foundation's API, which asks for a privacy policy and terms of use. This app doesn't use the API, only the addresses of the recordings.
+The same terms have a section for apps that use the Foundation's API, which asks for a privacy policy and terms of use. This app doesn't use the API, only the addresses of the recordings. It has a short privacy page (`/privacy`) all the same.
 
 ## Fonts
 

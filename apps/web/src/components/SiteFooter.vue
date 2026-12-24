@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import QuranText from '@/components/QuranText.vue'
+import { privacyPage } from '@/content/pages'
 import { isSaved } from '@/lib/offline'
 import { loadSurahs } from '@/lib/quran'
 import { repoUrl } from '@/lib/site'
@@ -22,6 +23,7 @@ loadSurahs([place.surah]).then(
       <nav aria-label="About this site">
         <RouterLink to="/#roadmap">Roadmap</RouterLink>
         <RouterLink to="/#sources">Sources</RouterLink>
+        <RouterLink :to="privacyPage.path">{{ privacyPage.title }}</RouterLink>
       </nav>
       <p class="verse"><QuranText v-if="isLoaded" :place="place" /></p>
       <p>

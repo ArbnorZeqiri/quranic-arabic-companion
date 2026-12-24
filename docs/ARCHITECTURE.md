@@ -49,6 +49,7 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 | `/practice/describe` | a drill |
 | `/practice/cards/terms` | a deck of flashcards |
 | `/search?q=…` | search; the address holds the query, so it can be shared |
+| `/privacy` | what the app saves on the device, and what others can see |
 
 - **Links between chapters:** the converter finds the chapter numbers in the books’ text (see `docs/CONTENT.md`), so the app only renders them. The last chapter of a book links to the next book.
 - **Loading:** `apps/web/src/router.ts` loads a chapter and the sūrahs it quotes before the page opens, so a page never shows without its text and a link to a section can scroll to it.
@@ -126,6 +127,8 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 ### What the app keeps on the device
 
 There are no accounts and no server, so everything is in the browser's `localStorage`.
+
+- **`pages/PrivacyPage.vue`** tells readers what is saved and which servers their browser contacts. `test/privacy.test.ts` fails when the code saves something else or names another server. Then change the page and its date first, and the list in the test after that.
 
 - **`lib/storage.ts`** is the only module that touches it. `stored(name, parse)` gives a reactive object that is saved with every change. If the storage is blocked or full, the app goes on with what it has in memory, and `ProgressNote.vue` says that progress isn't saved. Every value that is read goes through `parse`, which replaces anything it doesn't know with the default, so data of an older version can't break a page.
 - **`lib/progress.ts`** holds the last place in each book and the chapters marked as read.

@@ -1,5 +1,5 @@
 import { createRouter, type RouteLocationNormalized, type Router, type RouterHistory } from 'vue-router'
-import { ayahTitle, bookTitle, chapterTitle, deckTitle, drillTitle, KAHF_PATH, PRACTICE_PATH, PRACTICE_TITLE, REFERENCE_PATH, REFERENCE_TITLE, searchPage, topicTitle } from '@/content/pages'
+import { ayahTitle, bookTitle, chapterTitle, deckTitle, drillTitle, KAHF_PATH, PRACTICE_PATH, PRACTICE_TITLE, privacyPage, REFERENCE_PATH, REFERENCE_TITLE, searchPage, topicTitle } from '@/content/pages'
 import type { Book, Chapter } from '@/content/schema'
 import type { AyahPageData, KahfPart } from '@/lib/kahf'
 import type { LoadedDeck } from '@/lib/decks'
@@ -107,6 +107,12 @@ export function createAppRouter(history: RouterHistory, follow?: (router: Router
         name: 'search',
         component: () => import('@/pages/SearchPage.vue'),
         meta: { title: searchPage.title },
+      },
+      {
+        path: privacyPage.path,
+        name: 'privacy',
+        component: () => import('@/pages/PrivacyPage.vue'),
+        meta: { title: privacyPage.title },
       },
       {
         path: '/:path(.*)*',
