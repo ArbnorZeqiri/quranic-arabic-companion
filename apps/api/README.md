@@ -1,6 +1,6 @@
-# API (planned)
+# API (later, not planned now)
 
-The backend arrives in Stage 3 of the [roadmap](../../docs/ROADMAP.md). Until then the app is fully static.
+The app works without a server, and the owner decided on 24 December 2026 to keep it that way for now: see “Later” in the [roadmap](../../docs/ROADMAP.md). This page keeps the ideas for the day when that changes.
 
 ## Planned stack
 

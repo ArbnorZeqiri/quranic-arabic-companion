@@ -58,13 +58,29 @@ Checked on 24 December 2026:
 
 Using the Foundation's recordings means accepting its terms, so the owner decides.
 
-## Stage 3: Ask (NestJS API)
+## Stage 3: Albanian (no server)
 
-- [ ] `apps/api` with NestJS, PostgreSQL, Prisma
-- [ ] Accounts and progress sync
-- [ ] Tutor: answers only from the books' content, cites the chapter, labels answers as AI, declines tafsīr and rulings, rate-limited, keys kept on the server
-- [ ] Error reports and a review workflow: draft → reviewed → published
-- [ ] Albanian interface and content translations
+Goal: everything that the app has in English is there in Albanian too, under `/sq/`: the interface, the six books, the āyah pages, drills, flashcards, reference tables and search.
+
+The owner decided on 24 December 2026 that there are no accounts for now. Progress stays on the device, and both languages share it.
+
+AI translates the books, and no teacher has checked the result, so every page in Albanian says both. The rules and the list of terms are in `docs/ALBANIAN.md`.
+
+1. [ ] **All interface text in one place** (`apps/web/src/messages/`), so that a page holds no text of its own.
+2. [ ] **A published Albanian translation** of al-Kahf from QuranEnc.com, stored unchanged and checked like the English one.
+3. [ ] **Translated books in the converter**, which compares each chapter with the English one and stops if a block, an Arabic word, an āyah, a number or a link differs.
+4. [ ] **The six books in Albanian,** one pull request for each book. They are not published before all six are there.
+5. [ ] **Switch it on:** the pages under `/sq/`, a language link on every page, drills, cards and search in Albanian, all of it offline too.
+
+Not part of this stage: PDFs in Albanian.
+
+## Later: things that need a server
+
+Not planned for now. `apps/api/README.md` keeps the ideas.
+
+- Accounts and progress sync
+- Tutor: answers only from the books' content, cites the chapter, labels answers as AI, declines tafsīr and rulings, rate-limited, keys kept on the server
+- Error reports and a review workflow: draft → reviewed → published
 
 ## Always
 

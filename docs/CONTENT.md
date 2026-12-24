@@ -103,7 +103,7 @@ A few neighbouring āyāt share one analysis (for example 89 and 90). The app sh
 
 Every new data file with token indices must be added to `verify-quran.mjs` so that they are checked. `generated/kahf.json` is not one of them: the converter makes its indices from the word tables, and stops if a row fits no word of its āyah or stands in the wrong order.
 
-## Review states (Stage 3)
+## Review states (later, with a server)
 
 `draft` → `reviewed` (a teacher has checked it) → `published`. AI-generated content always starts as `draft`. Until this workflow exists, the rule in `AGENTS.md` applies: AI-written content may be published with the notice below.
 
