@@ -149,6 +149,9 @@ There are no accounts and no server, so everything is in the browser's `localSto
 ## The app's own text
 
 - **One file for each language:** `apps/web/src/messages/en.ts` has every text that doesn't come from the books. The type of that object is `Messages`, and a translation has that type, so TypeScript reports a missing text. A test fails if a template has text of its own.
+- **The language is in the address:** `lib/language.ts` reads it once, when the page loads. `/sq/…` is Albanian and everything else is English. The link to the other language is a plain link, so the app starts again with the other texts, books and translation. It also saves the choice, and the plain home page then opens `/sq/`.
+- **Loading:** English texts and the list of books are in the first download. The Albanian ones are loaded with `await` at the top of a file, so every file that uses them waits for them.
+- **The home page's word data:** `data/kahf-1-sq.ts` holds only the Albanian texts and takes the words from `data/kahf-1.ts`.
 - **Numbers and names:** a message that needs one is a function, so each language can use its own plurals.
 - **Links inside a sentence:** a message marks them with a tag, such as `<report>Report it</report>`. `components/MessageText.vue` gives each tag to the slot with that name, and the page draws the link there.
 - **Where it is used:** the app imports `messages` and the functions for titles from `lib/language.ts`. `vite.config.ts` gets the same titles from `content/titles.ts`, for the HTML file of each page.

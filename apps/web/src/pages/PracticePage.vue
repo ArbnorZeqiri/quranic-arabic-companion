@@ -18,11 +18,10 @@ closeFinishedRounds()
 
 /** "Book 1, Chapters 2, 3, 4 and 5" or "Book 2, Chapter 1; Book 6, Chapter 1" */
 function source(taughtIn: ChapterPlace[]): string {
-  const list = new Intl.ListFormat(messages.locale)
   return byBook(taughtIn.map(findChapter))
     .map(({ book, chapters }) => {
       const ids = chapters.map(({ id }) => id)
-      const label = ids.length > 1 ? messages.chapters(list.format(ids)) : chapterLabel(ids[0]!)!
+      const label = ids.length > 1 ? messages.chapters(messages.list(ids)) : chapterLabel(ids[0]!)!
       return messages.bookPlace(book.number, label)
     })
     .join('; ')

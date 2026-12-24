@@ -227,7 +227,7 @@ async function verbRows({ taughtIn }: Drill): Promise<Question[]> {
             },
             source: {
               path: `${chapterPath(place.book, place.chapter)}#${section.id}`,
-              title: [messages.bookTitle(place.book, ''), ...section.title],
+              title: [messages.bookPrefix(place.book), ...section.title],
               short: placeName(place.book, place.chapter),
             },
           }

@@ -4,13 +4,15 @@ import MessageText from '@/components/MessageText.vue'
 import WordPicker from '@/components/WordPicker.vue'
 import { KAHF_PATH } from '@/content/pages'
 import { kahf1, kahf1Meaning } from '@/data/kahf-1'
-import { messages } from '@/lib/language'
+import { kahf1MeaningSq, kahf1Sq } from '@/data/kahf-1-sq'
+import { language, messages } from '@/lib/language'
 
 const t = messages.words
 const { columns } = messages
 
 const selected = ref(0)
-const analysis = computed(() => kahf1.find((w) => w.token === selected.value))
+const [words, meaning] = language === 'sq' ? [kahf1Sq, kahf1MeaningSq] : [kahf1, kahf1Meaning]
+const analysis = computed(() => words.find((w) => w.token === selected.value))
 
 const facts = [
   ['status', columns.Status],
@@ -32,7 +34,7 @@ function kindLabel(kind: string, pronoun?: boolean) {
 
     <WordPicker v-model="selected" class="ayah" :ayah="1" />
 
-    <p class="meaning">{{ kahf1Meaning }}</p>
+    <p class="meaning">{{ meaning }}</p>
     <p class="ref">
       <MessageText :text="t.explorerNote">
         <template #status="{ text }"><RouterLink to="#review-status">{{ text }}</RouterLink></template>

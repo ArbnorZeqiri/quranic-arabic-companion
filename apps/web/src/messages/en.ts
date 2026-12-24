@@ -13,16 +13,26 @@ const count = (number: number, unit: string) => `${number} ${unit}${number === 1
 const books = 'six free books on the grammar of the Qur’an'
 
 export const en = {
-  /** For the names of days and for lists. */
-  locale: 'en-GB',
+  /** "24 December 2026", for a day without a time. JavaScript reads that as midnight in UTC. */
+  date: (day: Date) => day.toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' }),
+  weekday: (day: Date) => day.toLocaleDateString('en-GB', { weekday: 'long' }),
+  weekdayLetter: (day: Date) => day.toLocaleDateString('en-GB', { weekday: 'narrow' }),
+  /** "2, 3 and 4" */
+  list: (items: string[]) => new Intl.ListFormat('en-GB').format(items),
   siteName: 'Qur’anic Arabic Companion',
+  siteDescription:
+    'Learn the grammar of the Qur’an word by word: six books, an āyah explorer and practice drills, built around Sūrat al-Kahf.',
 
   /** "Chapter 3" or "Introduction". The appendix and afterword already say it in their title. */
   chapter: (number: string) => `Chapter ${number}`,
   chapters: (numbers: string) => `Chapters ${numbers}`,
   introduction: 'Introduction',
+  /** The parts of a book without a number, inside a sentence. */
+  partNames: { introduction: 'introduction', appendix: 'appendix', afterword: 'afterword' } as Record<string, string>,
   book: (number: number) => `Book ${number}`,
   bookTitle: (number: number, title: string) => `Book ${number}: ${title}`,
+  /** Before the title of a section. */
+  bookPrefix: (number: number) => `Book ${number}: `,
   /** `place` is a chapter or a list of them. */
   bookPlace: (number: number, place: string) => `Book ${number}, ${place}`,
   ayahTitle: (ayah: number) => `Sūrat al-Kahf, āyah ${ayah}`,
@@ -60,6 +70,8 @@ export const en = {
   },
 
   frame: {
+    /** The link to the same page in the other language, in that language. */
+    otherLanguage: 'Shqip',
     skip: 'Skip to content',
     loading: 'Loading…',
     failed: 'Check your internet connection, then <again>try again</again>.',
@@ -147,6 +159,7 @@ export const en = {
       'Every āyah on this page is shown exactly as published by the King Fahd Complex for the Printing of the Holy Qur’an (Madinah muṣḥaf, riwāyah of Ḥafṣ), via <quranenc>QuranEnc.com</quranenc>. The text is checked automatically on every build and is never written or edited by AI. The PDFs are made from the same text.',
     quranCopy:
       'The stored text is an unmodified copy from <json>quran-json 3.1.2</json> by Risan Bagja Pradana, licensed under <licence>CC BY-SA 4.0</licence>.',
+    translationId: 'english_saheeh',
     translationTitle: 'The translation',
     translation:
       'The pages of Sūrat al-Kahf show the English translation of the Noor International Center, version 1.1.2, from <quranenc>QuranEnc.com</quranenc>. It is shown unchanged and with its footnotes.',
@@ -347,6 +360,7 @@ export const en = {
 
   drill: {
     explainedIn: 'Explained in',
+    inBook: (number: number) => `Book ${number}:`,
     question: (number: number, total: number) => `Question ${number} of ${total}`,
     next: 'Next question',
     seeResult: 'See your result',
@@ -565,7 +579,7 @@ export const en = {
       'your place in each book, and the chapters you have marked as read',
       'which drill questions you got right or wrong, how well you know each flashcard, when you first and last saw it, and when it comes back',
       'your daily goal, when you last studied and for how long on that day, and the days on which you reached the goal',
-      'your text sizes, and your choice of light or dark',
+      'your text sizes, your choice of light or dark, and the language you chose',
       'a copy of the app, so that you can read without a connection',
     ],
     reset:
