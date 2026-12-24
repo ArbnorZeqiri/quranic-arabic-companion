@@ -27,6 +27,10 @@ The stored files also contain an English transliteration of each āyah, which qu
 
 The woff2 files in `apps/web/public/fonts/` are subsets of the originals from the Google Fonts repository. The four in `apps/web/print/fonts/`, for the PDFs, are made from them with fontTools and have a fixed weight and size.
 
+## Flashcards
+
+`apps/web/src/lib/fsrs.ts` follows **FSRS-6**, an open method for spaced repetition by the Open Spaced Repetition project. The formulas, the default weights and the test values come from its reference implementation py-fsrs (https://github.com/open-spaced-repetition/py-fsrs), MIT licence. The code itself is our own.
+
 ## The books
 
 The English meanings of āyāt in the six books (`content/books/` and `apps/web/public/books/`) are plain renderings written by AI for the grammar, not a published translation.

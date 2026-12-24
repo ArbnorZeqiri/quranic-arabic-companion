@@ -46,6 +46,7 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 | `/kahf` | the 110 āyāt of al-Kahf, by the book that explains them |
 | `/kahf/18` | what the book says about one āyah, with a card for each word that it describes |
 | `/practice/describe` | a drill |
+| `/practice/cards/terms` | a deck of flashcards |
 | `/search?q=…` | search; the address holds the query, so it can be shared |
 
 - **Links between chapters:** the converter finds the chapter numbers in the books’ text (see `docs/CONTENT.md`), so the app only renders them. The last chapter of a book links to the next book.
@@ -73,6 +74,15 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 - **Roots and patterns:** `lib/roots.ts` puts a root into a pattern and compares the result with the word. The pattern drill only asks about nouns whose pattern can be seen in this way, so not about نَارٌ on فَعَلٌ, where a weak letter changed. The other options are the patterns nearest to the right one, without any that the word would fit too.
 - **A round** has up to five questions that went wrong the last time, then new ones in the order of the sūrah. A round goes on after a look at another page, until the app is closed, and its result stays until the reader starts another one or goes back to the list of drills.
 - **`lib/practice-results.ts`** saves whether the last answer to each question was right.
+
+### Flashcards
+
+`/practice/cards/<deck>` goes through the cards of a deck that are due, then up to ten new ones a day.
+
+- **A card is a row of a table in the books.** `content/decks.ts` says which tables belong to a deck and which column is the front. `lib/decks.ts` loads them. If two tables explain the same word, it is one card with both explanations.
+- **When a card comes back** is decided by FSRS-6 (`lib/fsrs.ts`), the method that Anki uses too. It is one small file without a dependency, and `test/fsrs.test.ts` compares it with the test values of the reference implementation.
+- **`lib/card-schedule.ts`** saves what is known about each card. The id of a card is its deck and its front, so a changed front in the book makes a new card.
+- **Days** change at midnight where the reader is (`lib/days.ts`). A card that comes back in two days is due from that morning on, whatever the hour of the last answer.
 
 ### Offline
 

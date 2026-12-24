@@ -3,6 +3,7 @@
  * `vite.config.ts` uses them in Node to write one HTML file per page. So this file imports
  * nothing that only works in one of the two.
  */
+import { decks, type Deck } from './decks.ts'
 import { drills, type Drill } from './practice.ts'
 import type { Topic } from './reference.ts'
 import type { Book, ChapterSummary, Inline, QuranRef } from './schema.ts'
@@ -82,6 +83,14 @@ export function drillTitle(drill: Drill): string {
   return `${drill.title} · ${PRACTICE_TITLE}`
 }
 
+export function deckPath(deck: Pick<Deck, 'id'>): string {
+  return `${PRACTICE_PATH}/cards/${deck.id}`
+}
+
+export function deckTitle(deck: Deck): string {
+  return `${deck.title}: flashcards · ${PRACTICE_TITLE}`
+}
+
 export interface PageInfo {
   path: string
   title: string
@@ -153,12 +162,17 @@ function practicePages(): PageInfo[] {
     {
       path: PRACTICE_PATH,
       title: PRACTICE_TITLE,
-      description: 'Short drills on the words of Sūrat al-Kahf, made from six free books on the grammar of the Qur’an.',
+      description: 'Short drills on the words of Sūrat al-Kahf and flashcards, made from six free books on the grammar of the Qur’an.',
     },
     ...drills.map((drill) => ({
       path: drillPath(drill),
       title: drillTitle(drill),
       description: `${drill.description} A drill on the words of Sūrat al-Kahf.`,
+    })),
+    ...decks.map((deck) => ({
+      path: deckPath(deck),
+      title: deckTitle(deck),
+      description: `${deck.description} Flashcards from six free books on the grammar of the Qur’an.`,
     })),
   ]
 }

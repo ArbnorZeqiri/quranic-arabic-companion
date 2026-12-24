@@ -1,7 +1,8 @@
 import { createRouter, type RouteLocationNormalized, type Router, type RouterHistory } from 'vue-router'
-import { ayahTitle, bookTitle, chapterTitle, drillTitle, KAHF_PATH, PRACTICE_PATH, PRACTICE_TITLE, REFERENCE_PATH, REFERENCE_TITLE, searchPage, topicTitle } from '@/content/pages'
+import { ayahTitle, bookTitle, chapterTitle, deckTitle, drillTitle, KAHF_PATH, PRACTICE_PATH, PRACTICE_TITLE, REFERENCE_PATH, REFERENCE_TITLE, searchPage, topicTitle } from '@/content/pages'
 import type { Book, Chapter } from '@/content/schema'
 import type { AyahPageData, KahfPart } from '@/lib/kahf'
+import type { LoadedDeck } from '@/lib/decks'
 import type { LoadedDrill } from '@/lib/practice'
 import { progress } from '@/lib/progress'
 import { findTarget } from '@/lib/reading-place'
@@ -18,6 +19,7 @@ declare module 'vue-router' {
     ayah?: AyahPageData
     topic?: LoadedTopic
     drill?: LoadedDrill
+    deck?: LoadedDeck
   }
 }
 
@@ -28,6 +30,7 @@ const KahfPage = () => import('@/pages/KahfPage.vue')
 const AyahPage = () => import('@/pages/AyahPage.vue')
 const TopicPage = () => import('@/pages/TopicPage.vue')
 const DrillPage = () => import('@/pages/DrillPage.vue')
+const DeckPage = () => import('@/pages/DeckPage.vue')
 
 /**
  * Both parameters are here so that the tests can run without a browser. `follow` adds its own
@@ -92,6 +95,12 @@ export function createAppRouter(history: RouterHistory, follow?: (router: Router
         name: 'drill',
         component: DrillPage,
         props: (to) => ({ ...to.meta.drill }),
+      },
+      {
+        path: `${PRACTICE_PATH}/cards/:deck`,
+        name: 'deck',
+        component: DeckPage,
+        props: (to) => ({ ...to.meta.deck }),
       },
       {
         path: searchPage.path,
@@ -179,6 +188,16 @@ export function createAppRouter(history: RouterHistory, follow?: (router: Router
     if (!loaded) return notFound(to)
     to.meta.drill = loaded
     to.meta.title = drillTitle(loaded.drill)
+  })
+
+  router.beforeEach(async (to) => {
+    if (to.name !== 'deck') return
+
+    const { loadDeck } = await import('@/lib/decks')
+    const [loaded] = await Promise.all([loadDeck(String(to.params.deck)), DeckPage()])
+    if (!loaded) return notFound(to)
+    to.meta.deck = loaded
+    to.meta.title = deckTitle(loaded.deck)
   })
 
   return router

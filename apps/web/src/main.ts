@@ -3,6 +3,7 @@ import { createWebHistory } from 'vue-router'
 import './styles/main.css'
 import App from './App.vue'
 import { followSettings } from './lib/appearance'
+import { reloadSchedule } from './lib/card-schedule'
 import { followNavigation } from './lib/navigation'
 import { saveForOffline } from './lib/offline'
 import { reloadResults } from './lib/practice-results'
@@ -17,6 +18,7 @@ followSettings()
 window.addEventListener('storage', () => {
   reloadProgress()
   reloadResults()
+  reloadSchedule()
   reloadSettings()
 })
 
