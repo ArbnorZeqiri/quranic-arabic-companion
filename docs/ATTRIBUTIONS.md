@@ -42,7 +42,10 @@ Terms as read on 24 December 2026, dated 20 November 2026 (https://api-docs.qura
 - downloaded files are kept for a week at most, or are downloads that a reader asked for, under more conditions
 - the files are not put on another server
 
-The same terms have a section for apps that use the Foundation's API, which asks for a privacy policy and terms of use. This app doesn't use the API, only the addresses of the recordings.
+This app doesn't use the Foundation's API, only the addresses of the recordings. The terms count these recordings as the Foundation's content all the same, and don't make clear whether two more duties apply to an app that only plays them:
+
+- a public privacy policy and terms of use (section 3.2)
+- for a website “built from” the Foundation's content: the content must be obtained and refreshed through its Content Sync API at least every seven days (section 2.2)
 
 ## Fonts
 

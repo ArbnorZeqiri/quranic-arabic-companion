@@ -21,10 +21,16 @@ const { createPlayer, recitationUrl } = (await vite.ssrLoadModule('/src/lib/reci
   recitationUrl(place: { surah: number; ayah: number }): string
 }
 
-/** Does what a browser does: it sends the events, and a pause before the first sound ends `play()`. */
+/**
+ * The part of the browser's audio element that the player needs. `pause()` sends its event, and
+ * before the first sound it ends `play()`. The tests send the other events. A real element sends
+ * more of them, and later.
+ */
 class FakeAudio extends EventTarget {
   static all: FakeAudio[] = []
   currentTime = 0
+  paused = true
+  loads = 0
   src: string
   end?: (error: Error) => void
   constructor(src: string) {
@@ -36,16 +42,21 @@ class FakeAudio extends EventTarget {
     this.dispatchEvent(new Event(event))
   }
   play() {
+    this.paused = false
     return new Promise<void>((_, reject) => (this.end = reject))
   }
   pause() {
+    if (this.paused) return
+    this.paused = true
     this.send('pause')
     if (!this.currentTime) this.end?.(new DOMException('interrupted', 'AbortError'))
   }
   removeAttribute() {
     this.src = ''
   }
-  load() {}
+  load() {
+    this.loads++
+  }
 }
 
 const url = recitationUrl({ surah: 18, ayah: 1 })
@@ -91,11 +102,27 @@ test('it plays, pauses, goes on and starts again after the end', () => {
   assert.equal(FakeAudio.all.length, 1)
 })
 
-test('a pause before the first sound is not a problem', async () => {
+/** No sound and no download. */
+function assertGivenUp({ paused, src, loads }: FakeAudio) {
+  assert.deepEqual({ paused, src, loads }, { paused: true, src: '', loads: 1 })
+}
+
+test('a second press before the first sound ends the download, and a late error says nothing', async () => {
   player.toggle()
   player.toggle()
   await settled()
+  assertGivenUp(FakeAudio.all[0]!)
+  FakeAudio.all[0]!.send('error')
   assert.equal(player.state.value, 'ready')
+})
+
+test('a pause from outside before the first sound is not a problem', async () => {
+  player.toggle()
+  FakeAudio.all[0]!.pause()
+  await settled()
+  assert.equal(player.state.value, 'ready')
+  player.toggle()
+  assert.equal(FakeAudio.all.length, 1)
 })
 
 test('after a problem, the next try loads the recording again', async () => {
@@ -108,12 +135,30 @@ test('after a problem, the next try loads the recording again', async () => {
   FakeAudio.all[1]!.send('playing')
   FakeAudio.all[1]!.send('error') // the connection breaks in the middle
   assert.equal(player.state.value, 'failed')
+  assertGivenUp(FakeAudio.all[1]!)
 })
 
-test('leaving the page ends the sound and the download', async () => {
+test('a browser reports a problem twice, and the second report does not end the next try', async () => {
   player.toggle()
+  const [first] = FakeAudio.all
+  first!.send('error')
+  player.toggle()
+  first!.end!(new DOMException('no connection', 'NotSupportedError'))
+  await settled()
+  assert.equal(player.state.value, 'loading')
+  const second = FakeAudio.all[1]!
+  second.send('playing')
+  second.currentTime = 3
+  player.toggle()
+  assert.equal(second.paused, true)
+  assert.equal(player.state.value, 'paused')
+})
+
+test('stop() ends the sound and the download', async () => {
+  player.toggle()
+  FakeAudio.all[0]!.send('playing')
   player.stop()
   await settled()
-  assert.equal(FakeAudio.all[0]!.src, '')
+  assertGivenUp(FakeAudio.all[0]!)
   assert.equal(player.state.value, 'ready')
 })

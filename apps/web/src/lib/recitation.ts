@@ -21,40 +21,49 @@ export function createPlayer(url: string) {
 
   function open(): HTMLAudioElement {
     const element = new Audio(url)
+    // An element that was given up can still send events. They say nothing about the next one.
+    const on = (event: string, change: () => void) =>
+      element.addEventListener(event, () => {
+        if (element === audio) change()
+      })
     // Every event that changes the state, so that it is also right when the pause comes from
     // the keys of a headset or because another app starts to play.
-    element.addEventListener('playing', () => (state.value = 'playing'))
-    element.addEventListener('waiting', () => (state.value = 'loading'))
-    element.addEventListener('pause', () => (state.value = element.currentTime > 0 ? 'paused' : 'ready'))
-    element.addEventListener('ended', () => (state.value = 'ready'))
-    element.addEventListener('error', fail)
+    on('playing', () => (state.value = 'playing'))
+    on('waiting', () => (state.value = 'loading'))
+    on('pause', () => (state.value = element.currentTime > 0 ? 'paused' : 'ready'))
+    on('ended', () => (state.value = 'ready'))
+    on('error', fail)
     return element
   }
 
   function fail() {
-    audio = undefined // the next try starts afresh
+    stop() // the next try starts afresh
     state.value = 'failed'
   }
 
   function toggle() {
     if (state.value === 'playing' || state.value === 'loading') {
-      audio?.pause()
+      // Before the first sound there is nothing to continue, so the download ends too.
+      if (audio?.currentTime) audio.pause()
+      else stop()
       return
     }
     state.value = 'loading'
-    audio ??= open()
-    audio.play().catch((error: unknown) => {
+    const element = (audio ??= open())
+    element.play().catch((error: unknown) => {
       // A pause before the first sound ends `play()` with an AbortError. Nothing is wrong then.
-      if (!(error instanceof DOMException && error.name === 'AbortError')) fail()
+      const isPause = error instanceof DOMException && error.name === 'AbortError'
+      if (element === audio && !isPause) fail()
     })
   }
 
   /** Ends the sound and the download. */
   function stop() {
-    audio?.pause()
-    audio?.removeAttribute('src')
-    audio?.load()
+    const element = audio
     audio = undefined
+    element?.pause()
+    element?.removeAttribute('src')
+    element?.load() // without an address, this ends the download
     state.value = 'ready'
   }
 
