@@ -83,7 +83,7 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 
 - **A card is a row of a table in the books.** `content/decks.ts` says which tables belong to a deck and which column is the front. `lib/decks.ts` loads them. If two tables explain the same word, as for حَتَّى, each has its own question, so there are two cards.
 - **When a card comes back** is decided by FSRS-6 (`lib/fsrs.ts`), the method that Anki uses too. It is one small file without a dependency, and `test/fsrs.test.ts` compares it with the test values of the reference implementation.
-- **`lib/card-schedule.ts`** saves what is known about each card. The id of a card is its deck and its front, so a changed front in the book makes a new card. The old one is forgotten when the deck is opened.
+- **`lib/card-schedule.ts`** saves what is known about each card. The id of a card is its deck and its front, and the heading before the table where `content/decks.ts` names one. So a change of these in the book makes a new card. The old one is forgotten when the deck is opened.
 - **Days** start at four in the morning where the reader is (`lib/days.ts`), so an evening that ends after midnight counts as one day. A card that comes back in two days is due from that morning on, whatever the hour of the last answer.
 
 ### Daily goal
