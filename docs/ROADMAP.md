@@ -51,7 +51,7 @@ Every question and every answer comes from the books, nearly always from a table
 
 Checked on 24 December 2026:
 
-- **Quran Foundation** (Quran.com) is the only source found with written terms that cover this. Its [developer terms](https://api-docs.quran.foundation/legal/developer-terms/) (20 November 2026) let a website play recordings from its servers if the site credits the Foundation and the reciter. Copies on our own server may be kept for a week at most. A reader may download recordings to listen offline, under more conditions. Each time someone plays an āyah, their browser contacts the Foundation's server.
+- **Quran Foundation** (Quran.com) is the only source found with written terms that cover this. Its [developer terms](https://api-docs.quran.foundation/legal/developer-terms/) (20 November 2026) let a website play recordings from its servers if the site credits the Foundation and the reciter. Copies on our own server may be kept for a week at most. A reader may download recordings to listen offline, under more conditions. Whether the duties for websites in section 2.2 also cover an app that only plays them isn't clear: see `ATTRIBUTIONS.md`. Each time someone plays an āyah, their browser contacts the Foundation's server.
 - **alquran.cloud** allows streaming and downloads for personal and educational use, but says that it can't give permission for a specific use. The reciters keep their rights.
 - **EveryAyah** has one file per āyah but states no licence.
 - **King Fahd Complex:** its new website, still in a trial version, has no audio page.
