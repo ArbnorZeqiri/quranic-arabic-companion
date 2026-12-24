@@ -78,19 +78,23 @@ test('the questions about words of Book 1 have the answers of its tables', async
   const isms = rows.filter(([, value]) => value!.startsWith('ism'))
   const describe = (await practice.loadDrill('describe'))!.questions
   assert.equal(describe.length, isms.length)
-  const skipped = new Set<string>()
+  const skipped: string[] = []
   describe.forEach(({ choices }, i) => {
     const [word, , ...values] = isms[i]!
     ;['Status', 'Number', 'Gender', 'Type'].forEach((name, column) => {
       const choice = choices.find((choice) => choice.name === name)
       const value = values[column]!
-      if (!choice) return skipped.add(`${name}: ${value}`)
+      if (!choice) return skipped.push(`${word}, ${name}: ${value}`)
       const answer = plainText([choice.options[choice.answer]!])
       assert.ok(value.startsWith(answer) || answer.startsWith(value.replace('.', '')), `${word}: ${value}`)
     })
   })
-  // Without a question: columns that the book leaves empty, and the gender of the name of Allah.
-  assert.deepEqual([...skipped].sort(), ['Gender: masc.*', 'Gender: —', 'Number: —'])
+  // Without a question: empty columns, and the gender of the name of Allah and of broken plurals.
+  const filled = skipped.filter((row) => !row.endsWith('—'))
+  assert.deepEqual(filled.map((row) => row.split(', ')[1]), Array(7).fill('').map((_, i) => (i ? 'Gender: masc.' : 'Gender: masc.*')))
+  assert.equal(filled.filter((row) => row.replace(/[^\u0621-\u064A]/g, '') === 'الله').length, 2)
+  const plurals = isms.filter((row) => row[3] === 'plural (broken)').map(([word]) => `${word}, Gender: masc.`)
+  assert.deepEqual(filled.filter((row) => plurals.includes(row)), plurals)
 })
 
 test('every question has its own id, something to answer, and a word that is marked in its āyah', async () => {

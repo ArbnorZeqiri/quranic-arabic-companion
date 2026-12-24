@@ -29,7 +29,7 @@ export const drills: Drill[] = [
     title: 'Describe an ism',
     description: 'Name its status, number, gender and type.',
     ask: ['Describe ', ''],
-    taughtIn: ['2', '3', '4', '5'].map((chapter) => ({ book: 1, chapter })),
+    taughtIn: ['2', '3', '4', '5', '7'].map((chapter) => ({ book: 1, chapter })),
   },
   {
     id: 'root',

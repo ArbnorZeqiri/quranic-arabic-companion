@@ -1,5 +1,22 @@
 import { fieldsOf, stored } from './storage.ts'
 
+/** A round that the reader has started. */
+export interface Round<T = unknown> {
+  questions: T[]
+  position: number
+  /** How each answer went. */
+  outcomes: boolean[]
+  /** The answer to the question at `position`: the option of each choice, and the tile in each place. */
+  chosen: (number | undefined)[]
+  tiles: (number | undefined)[]
+}
+
+/**
+ * The unfinished round of each drill, so that it goes on after a look at another page. It is only
+ * kept while the app is open: the results themselves are stored.
+ */
+export const openRounds = new Map<string, Round>()
+
 /** How the last answer to each question went. A question is written as "kind/1-3". */
 export interface PracticeResults {
   right: string[]
@@ -18,6 +35,7 @@ export const results = state
 export const reloadResults = reload
 
 export function resetResults() {
+  openRounds.clear()
   change({ right: [], wrong: [] })
 }
 

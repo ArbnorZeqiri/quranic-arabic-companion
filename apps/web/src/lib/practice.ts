@@ -30,6 +30,7 @@ export interface Question {
   id: string
   /** The word as the book's table writes it. It can be a part of a word, such as an ending. */
   word: Inline[]
+  /** One more line below the question. */
   hint?: Inline[]
   /** Where the word stands in al-Kahf. `words` has the index of each word that it is a part of. */
   verse?: { ayah: number; words: number[] }
@@ -105,7 +106,8 @@ const OPTIONS: Record<string, string[]> = {
 const IN_FULL: Record<string, string> = { 'masc.': 'masculine', 'fem.': 'feminine' }
 
 function describe(word: Word, columns: string[]): Question[] {
-  const choices = columns.flatMap((column) => choiceFrom(column, factOf(word.card, column)) ?? [])
+  const asked = hasGender(word.card) ? columns : columns.filter((column) => column !== 'Gender')
+  const choices = asked.flatMap((column) => choiceFrom(column, factOf(word.card, column)) ?? [])
   return choices.length ? [{ ...word, choices }] : []
 }
 
@@ -119,6 +121,16 @@ function choiceFrom(column: string, value: string): Choice | undefined {
   const short = value.replace(/ \(.*\)$/, '')
   const answer = options.indexOf(IN_FULL[short] ?? short)
   return answer < 0 ? undefined : { name: column, options, answer }
+}
+
+/**
+ * Whether to ask for the gender of a word. Not for the name of Allah, which is masculine in
+ * grammar only. And not for a broken plural: the tables give the gender of its singular, but the
+ * plural of a thing is treated as feminine in a sentence (Book 1, Chapter 4), so both can be right.
+ */
+function hasGender(card: WordCard): boolean {
+  const letters = plainText(card.label).replace(/[^\u0621-\u064A]/g, '')
+  return letters !== 'الله' && !factOf(card, 'Number').includes('broken')
 }
 
 const arabic = (text: string): Inline => ({ type: 'arabic', text })

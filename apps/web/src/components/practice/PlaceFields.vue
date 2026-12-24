@@ -5,11 +5,13 @@ import { plainText } from '@/content/pages'
 import { checkPlaces, type Places } from '@/lib/practice'
 
 /** Places to fill by choosing tiles: the letters of a root, or the forms of a verb. */
-const { places, chosen, checked } = defineProps<{
+const { places, chosen, checked, questionId } = defineProps<{
   places: Places
   /** For each place the index of its tile. */
   chosen: (number | undefined)[]
   checked: boolean
+  /** The `id` of the question on the page. A screen reader reads it with the first place. */
+  questionId: string
 }>()
 const emit = defineEmits<{ choose: [place: number, tile: number | undefined] }>()
 
@@ -43,8 +45,7 @@ function pressTile(tile: number) {
 
 <template>
   <!-- `disabled` on a fieldset is enough for every button in it. -->
-  <fieldset class="fields" :class="places.reuse ? 'letters' : 'forms'" :disabled="checked">
-    <legend class="visually-hidden">Your answer</legend>
+  <fieldset class="fields" :class="places.reuse ? 'letters' : 'forms'" :disabled="checked" :aria-labelledby="questionId">
     <!-- Letters stand from right to left, like the root itself. -->
     <ol class="places" :dir="places.reuse ? 'rtl' : undefined">
       <li v-for="(label, i) in places.labels" :key="label">
@@ -70,7 +71,7 @@ function pressTile(tile: number) {
       </li>
     </ol>
     <!-- The tiles go away after the check, because then only the places matter. -->
-    <ul v-if="!checked" class="tiles" dir="rtl">
+    <ul v-if="!checked" class="tiles" :dir="places.reuse ? 'rtl' : undefined">
       <li v-for="(tile, i) in places.tiles" :key="i">
         <!-- A used tile isn't `disabled`: the keyboard focus would jump away from it. -->
         <button type="button" class="tile" :aria-disabled="isUsed(i) || target === undefined" @click="pressTile(i)">

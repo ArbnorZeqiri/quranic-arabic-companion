@@ -40,6 +40,8 @@ export interface WordCard {
   label: Inline[]
   /** The other columns of the table that say something. The last one is a note. */
   facts: { name: Inline[]; value: Inline[]; isNote: boolean }[]
+  /** What the asterisk in one of the columns means. The book has it below the table. */
+  footnote?: Inline[]
   root?: KahfRoot
 }
 
@@ -78,7 +80,7 @@ export async function loadAyah(ayah: number): Promise<AyahPageData | undefined> 
     chapter,
     meaning: verse.meaning,
     together: place.ayat,
-    words: table && wordCards(ayah, table, rows),
+    words: table && wordCards(ayah, table, rows, explanation.find(isFootnote)?.content),
     blocks: explanation.filter((block) => block !== table),
     guide: chapter.opening.find((block) => block.type === 'box' && plainText(block.title) === 'How to read the tables') as
       AyahPageData['guide'],
@@ -92,8 +94,14 @@ function bookOf(number: number) {
 }
 
 type Table = Extract<Block, { type: 'table' }>
+type Paragraph = Extract<Block, { type: 'paragraph' }>
 
-function wordCards(ayah: number, { header, rows }: Table, wordsOfRow: number[][]): WordCard[][] {
+function isFootnote(block: Block): block is Paragraph {
+  const start = block.type === 'paragraph' && block.content[0]
+  return typeof start === 'string' && start.startsWith('*')
+}
+
+function wordCards(ayah: number, { header, rows }: Table, wordsOfRow: number[][], footnote?: Inline[]): WordCard[][] {
   const count = getWords(18, ayah).length
   const cards = rows.map((row): WordCard => {
     const facts = header.map((name, i) => ({ name, value: row[i]!, isNote: i === header.length - 1 }))
@@ -102,6 +110,7 @@ function wordCards(ayah: number, { header, rows }: Table, wordsOfRow: number[][]
       label,
       // The first column is the word itself, and "—" means that nothing applies.
       facts: facts.slice(1).filter(({ value }) => !['', '—'].includes(plainText(value))),
+      footnote: row.some((value) => plainText(value).endsWith('*')) ? footnote : undefined,
       root: kahfRoots.find((root) => root.ayah === ayah && root.label === plainText(label)),
     }
   })
