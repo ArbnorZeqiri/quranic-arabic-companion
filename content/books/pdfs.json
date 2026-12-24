@@ -1,0 +1,32 @@
+{
+  "Book-1-Foundations.pdf": {
+    "edition": "24 December 2026",
+    "content": "d85c7c67124ac08fcb17f5e83af7198cc254047a3de39df45c0ddc5ce975f20f",
+    "pdf": "41987a1635bf219a188baf85d72563f1c1049b8cc0124baf689a926bfeea2418"
+  },
+  "Book-2-Morphology.pdf": {
+    "edition": "24 December 2026",
+    "content": "29bf1fa55b8b33cf5d6c6ea86c5f69e741fcce792c23a514280f6e2dfac58eb7",
+    "pdf": "ed22e4efdae3a750fd52ac0a776636d36cc9edcc034ab08f1923e0d3b66c131d"
+  },
+  "Book-3-Sentences.pdf": {
+    "edition": "24 December 2026",
+    "content": "7116a6bfb7872ef6653729b5290ea6bc41136a54c75d24a436bae6934b8f12dc",
+    "pdf": "6dbfeaaf8cf8738f77161a4f028199db3a17a3868ce93207fa12131b7a18745b"
+  },
+  "Book-4-Extension.pdf": {
+    "edition": "24 December 2026",
+    "content": "8e8dd9ac778c9a3ed84fce03f97030325c9376fd3937a98ccd7a82c24f00ea55",
+    "pdf": "b9915bf38fb89a9cb582d242522668ce8aaf6b509085e78625f7c4da9411a086"
+  },
+  "Book-5-Advanced-Grammar.pdf": {
+    "edition": "24 December 2026",
+    "content": "2c8fc05d1e03d0f90b1e1478085c8a63c39b08ea891ea329e9946dc421d0f586",
+    "pdf": "96a8d1b9a591df25de65f8af29c42123d207eb8d649092a4bd1c93b297a44f3b"
+  },
+  "Book-6-Irregular-Morphology.pdf": {
+    "edition": "24 December 2026",
+    "content": "111a877c8cbf93cf8190bb24bb34513d2dccd64da04aba4447a31dd52e703ca2",
+    "pdf": "e241d3a9d3421f844e8c1b7db2a43603e1b317d776bec0dee7c391ee05e5bd42"
+  }
+}

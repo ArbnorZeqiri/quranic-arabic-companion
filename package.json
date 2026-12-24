@@ -16,6 +16,7 @@
     "preview": "npm run preview -w @qac/web",
     "typecheck": "npm run content && npm run typecheck -w @qac/web",
     "content": "node scripts/convert-books.ts",
+    "print": "npm run content && node scripts/print-books.ts",
     "test": "npm run content && node --test --test-reporter=spec \"scripts/**/*.test.ts\" \"apps/web/test/**/*.test.ts\"",
     "verify:quran": "node scripts/verify-quran.mjs"
   }
