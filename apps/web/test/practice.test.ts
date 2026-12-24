@@ -6,11 +6,22 @@ import { fileURLToPath } from 'node:url'
 import { createServer, type ViteDevServer } from 'vite'
 import { plainText } from '../src/content/pages.ts'
 import { drills } from '../src/content/practice.ts'
-import type { Block, Chapter } from '../src/content/schema.ts'
+import type { Block, Chapter, Inline } from '../src/content/schema.ts'
 
 const web = fileURLToPath(new URL('..', import.meta.url))
+// Only what the tests use. Importing the types of `lib/practice.ts` would bring in modules that
+// only Vite can find.
+interface Question {
+  id: string
+  word: Inline[]
+  words: number[]
+  choices: { name: string; options: string[]; answer: number }[]
+}
 let vite: ViteDevServer
-let practice: typeof import('../src/lib/practice.ts')
+let practice: {
+  loadDrill: (id: string) => Promise<{ questions: Question[]; taughtIn: unknown[] } | undefined>
+  pickRound: <T>(questions: T[], lastResult: (id: string) => boolean | undefined) => T[]
+}
 let saved: typeof import('../src/lib/practice-results.ts')
 
 before(async () => {
