@@ -105,3 +105,15 @@ test('every Arabic letter is spelled as in the book’s own key', () => {
     assert.equal(plainLetters(inLatinLetters(plainText(letter!))), expected, plainText(letter!))
   }
 })
+
+test('the rows of a translated table keep their English text next to them', () => {
+  const table: Block = {
+    type: 'table',
+    header: [['Termi'], ['Kuptimi']],
+    rows: [[['ism'], ['emër']], [['ḥarf'], ['pjesëz']]],
+    source: { header: ['Term', 'Meaning'], rows: [['ism', 'noun'], ['ḥarf', 'particle']] },
+  }
+  assert.deepEqual(filterRows([table], 'pjesez'), [
+    { ...table, rows: [[['ḥarf'], ['pjesëz']]], source: { header: ['Term', 'Meaning'], rows: [['ḥarf', 'particle']] } },
+  ])
+})

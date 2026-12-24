@@ -1,11 +1,12 @@
 // Joins a translated book with the English one, so that both work with the same addresses.
-import type { Block, Chapter, Inline, TableText } from '../../apps/web/src/content/schema.ts'
+import { tableText } from '../../apps/web/src/content/pages.ts'
+import type { Block, Chapter } from '../../apps/web/src/content/schema.ts'
 import type { ConvertedBook } from './convert.ts'
 import { plainText } from './inline.ts'
 
 /**
  * Gives the chapters, sections and headings of a translated book the ids of the English one, and
- * its tables the English text by which the app recognises columns and answers. The two books
+ * its tables and boxes the English text by which the app recognises them. The two books
  * must have the same blocks: see compare.ts.
  */
 export function joinWithSource({ book, chapters }: ConvertedBook, source: ConvertedBook): ConvertedBook {
@@ -40,18 +41,13 @@ function joinChapter(chapter: Chapter, source: Chapter): Chapter {
 function joinBlocks(blocks: Block[], source: Block[], place: string): Block[] {
   return pairUp(blocks, source, place).map(([block, english]): Block => {
     if (block.type === 'heading' && english.type === 'heading') return { ...block, id: english.id }
-    if (block.type === 'table' && english.type === 'table') return { ...block, source: textOf(english) }
+    if (block.type === 'table' && english.type === 'table') return { ...block, source: tableText(english) }
     if (block.type === 'box' && english.type === 'box') {
-      return { ...block, blocks: joinBlocks(block.blocks, english.blocks, place) }
+      return { ...block, blocks: joinBlocks(block.blocks, english.blocks, place), source: plainText(english.title) }
     }
     if (block.type !== english.type) throw new Error(`${place}: "${block.type}" instead of "${english.type}"`)
     return block
   })
-}
-
-function textOf({ header, rows }: Extract<Block, { type: 'table' }>): TableText {
-  const texts = (cells: Inline[][]) => cells.map(plainText)
-  return { header: texts(header), rows: rows.map(texts) }
 }
 
 function pairUp<A, B>(items: A[], others: B[], place: string): [A, B][] {
