@@ -1,9 +1,12 @@
 <script setup lang="ts">
+import { useRoute } from 'vue-router'
 import ReadingSettings from '@/components/ReadingSettings.vue'
 import { KAHF_PATH, PRACTICE_PATH, REFERENCE_PATH, SEARCH_PATH } from '@/content/pages'
-import { messages } from '@/lib/language'
+import { baseOf, messages, otherLanguage } from '@/lib/language'
+import { save } from '@/lib/storage'
 
 const t = messages.frame
+const route = useRoute()
 </script>
 
 <template>
@@ -17,6 +20,16 @@ const t = messages.frame
         <RouterLink :to="REFERENCE_PATH">{{ t.reference }}</RouterLink>
         <RouterLink :to="SEARCH_PATH">{{ t.search }}</RouterLink>
       </nav>
+      <!-- A plain link and not a RouterLink, because the app starts again in the other language. -->
+      <a
+        class="language"
+        :href="baseOf(otherLanguage) + route.fullPath.slice(1)"
+        :lang="otherLanguage"
+        :hreflang="otherLanguage"
+        @click="save('language', otherLanguage)"
+        @click.middle="save('language', otherLanguage)"
+        >{{ t.otherLanguage }}</a
+      >
       <ReadingSettings />
     </div>
   </header>
@@ -35,7 +48,7 @@ const t = messages.frame
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 0.7em 1.9em;
+  gap: 0.7em 1.4em;
   padding-block: 1.2em;
 }
 
@@ -53,12 +66,14 @@ nav {
   gap: 0.3em 1.4em;
 }
 
-nav a {
+nav a,
+.language {
   text-decoration: none;
   color: var(--on-lapis-soft);
 }
 
-nav a:hover {
+nav a:hover,
+.language:hover {
   color: var(--on-lapis);
   text-decoration: underline;
 }

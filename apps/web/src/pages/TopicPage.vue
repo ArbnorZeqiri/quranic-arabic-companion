@@ -82,7 +82,7 @@ function countRows(blocks: Block[]): number {
         <p class="source">
           {{ t.from }}
           <RouterLink :to="`${chapterPath(book.number, chapter.id)}#${section.id}`">
-            {{ bookTitle(book) }}, {{ chapter.id }}</RouterLink>
+            {{ bookTitle(book) }}, {{ messages.partNames[chapter.id] ?? chapter.id }}</RouterLink>
         </p>
       </div>
 

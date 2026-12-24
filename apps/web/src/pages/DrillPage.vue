@@ -113,7 +113,7 @@ async function moveFocus() {
       <p class="taught">
         {{ t.explainedIn }}
         <template v-for="({ book, chapters }, i) in byBook(taughtIn)" :key="book.number">
-          <template v-if="i">; </template>{{ messages.book(book.number) }}:
+          <template v-if="i">; </template>{{ t.inBook(book.number) }}
           <template v-for="(chapter, j) in chapters" :key="chapter.id">
             <template v-if="j">, </template><RouterLink :to="chapterPath(book.number, chapter.id)"><InlineText :content="chapter.title" /></RouterLink></template></template>
       </p>

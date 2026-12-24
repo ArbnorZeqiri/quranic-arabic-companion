@@ -10,10 +10,14 @@ import { createServer } from 'vite'
 import { chapterAnchor, sectionAnchor } from '../apps/web/print/anchors.ts'
 import { plainText } from '../apps/web/src/content/pages.ts'
 import type { Book } from '../apps/web/src/content/schema.ts'
-import { chapterLabel } from '../apps/web/src/lib/language.ts'
+import { titlesIn } from '../apps/web/src/content/titles.ts'
+import { en } from '../apps/web/src/messages/en.ts'
 import { withPage, type Page } from './books/browser.ts'
 import { addBookmarks, pagesOf } from './books/pdf.ts'
 import { contentSum, pdfFile, pdfSum, readBooks, RECORD, type PdfRecord } from './books/pdf-record.ts'
+
+// The PDFs are in English.
+const { chapterLabel } = titlesIn(en)
 
 const SITE = 'https://arbnorzeqiri.github.io/quranic-arabic-companion/'
 const edition = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' }).format(new Date())

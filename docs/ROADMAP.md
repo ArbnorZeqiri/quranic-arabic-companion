@@ -68,11 +68,11 @@ Goal: everything that the app has in English is there in Albanian too, under `/s
 
 AI translates the books, and no teacher has checked the result, so every page in Albanian says both. The rules and the list of terms are in `docs/ALBANIAN.md`.
 
-1. [ ] **All interface text in one place** (`apps/web/src/messages/`), so that a page holds no text of its own.
+1. [x] **All interface text in one place** (`apps/web/src/messages/`), so that a page holds no text of its own.
 2. [x] **A published Albanian translation** of al-Kahf from QuranEnc.com, stored unchanged and checked like the English one.
-3. [ ] **Translated books in the converter**, which compares each chapter with the English one and stops if a line, an Arabic word, an āyah, a number or a link differs.
-4. [ ] **The six books in Albanian,** one pull request for each book. They are not published before all six are there.
-5. [ ] **Switch it on:** the pages under `/sq/`, a language link on every page, drills, cards and search in Albanian, all of it offline too.
+3. [x] **Translated books in the converter**, which compares each chapter with the English one and stops if a line, an Arabic word, an āyah, a number or a link differs.
+4. [x] **The six books in Albanian,** published together. An AI agent translated each book, and a second one compared it with the English.
+5. [x] **Switch it on:** the pages under `/sq/`, a language link on every page, drills, cards and search in Albanian, all of it offline too.
 
 Not part of this stage: PDFs in Albanian.
 

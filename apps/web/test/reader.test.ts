@@ -281,7 +281,9 @@ test('every link inside the site leads to a page, and to a place on it', async (
     const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((match) => match[1])
     assert.equal(new Set(ids).size, ids.length, `${path} uses an id twice`)
     for (const [, href] of html.matchAll(/<a [^>]*href="(\/[^"]*|#[^"]*)"/g)) {
-      links.add(href!.startsWith('#') ? path + href : href!)
+      // The link to the same page in Albanian loads the app again, so this test can't open it.
+      if (href!.startsWith('/sq/')) assert.equal(href, `/sq${path}`)
+      else links.add(href!.startsWith('#') ? path + href : href!)
     }
   }
   assert.ok(links.size > 80, `only ${links.size} links found`)

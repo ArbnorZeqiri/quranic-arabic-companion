@@ -29,12 +29,12 @@ test('the page names everything that the app saves', () => {
     cards: /how well you know each flashcard, when you first and last saw it, and when it comes back/,
     practice: /which drill questions you got right or wrong/,
     progress: /your place in each book, and the chapters you have marked as read/,
-    settings: /your text sizes, and your choice of light or dark/,
+    settings: /your text sizes, your choice of light or dark, and the language you chose/,
     study: /your daily goal, when you last studied and for how long on that day, and the days on which you reached the goal/,
   }
   assert.deepEqual(find(/\bstored(?:<[^(]*>)?\(\s*['"`]([^'"`]+)/g), Object.keys(names), HINT)
-  // Nothing else may use the storage, whatever the name is written like.
-  assert.deepEqual(places(/import \{[^}]*\b(stored|save)\b[^}]*\} from '[^']*\/storage/), ['card-schedule', 'daily-goal', 'practice-results', 'progress', 'settings'].map((name) => `src/lib/${name}.ts`), HINT)
+  // The header saves the language. Nothing else may use the storage, whatever the name is written like.
+  assert.deepEqual(places(/import \{[^}]*\b(stored|save)\b[^}]*\} from '[^']*\/storage/), ['src/components/SiteHeader.vue', ...['card-schedule', 'daily-goal', 'practice-results', 'progress', 'settings'].map((name) => `src/lib/${name}.ts`)], HINT)
   assert.deepEqual(places(/\blocalStorage\./), ['index.html', 'src/lib/storage.ts'], HINT)
   assert.deepEqual(places(/\bcaches\./), ['offline/service-worker.js'], HINT)
   const fields = [parseProgress, parseResults, parseStudy, parseSettings].map((parse) => Object.keys(parse(undefined)).join(' '))
@@ -45,6 +45,13 @@ test('the page names everything that the app saves', () => {
   for (const [name, words] of Object.entries(names)) assert.match(page, words, name)
   assert.match(page, /a copy of the app/)
   assert.deepEqual(find(/(document\.cookie|cookieStore|sessionStorage|indexedDB)/g), [], HINT)
+})
+
+test('the page shows every part of its text', () => {
+  // The other tests read the messages, so a part that the page leaves out would go unnoticed. The
+  // Albanian text has the same parts as the English one: see messages.test.ts.
+  const template = readFileSync(`${web}src/pages/PrivacyPage.vue`, 'utf8')
+  for (const key of Object.keys(en.privacyPage)) assert.match(template, new RegExp(`\\bt\\.${key}\\b`), `PrivacyPage.vue doesn't show "${key}"`)
 })
 
 test('only the player and the service worker load something, and only the player from another server', () => {

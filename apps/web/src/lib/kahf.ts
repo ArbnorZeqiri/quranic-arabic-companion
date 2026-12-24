@@ -1,14 +1,15 @@
-import translation from '@/content/generated/en/kahf-translation.json'
 import allAyat from '@/content/generated/kahf.json'
 import { boxTitle, tableText } from '@/content/pages'
 import type { Block, Book, Chapter, Inline, KahfAyah, TranslatedAyah, Translation } from '@/content/schema'
 import { kahfRoots, type KahfRoot } from '@/data/kahf-roots'
 import { findBook, loadChapter } from '@/lib/books'
-import { messages } from '@/lib/language'
+import { language, messages } from '@/lib/language'
 import { getWords } from '@/lib/quran'
 
 const ayat = allAyat as unknown as KahfAyah[]
-const { ayat: translatedAyat, ...translationSource }: Translation = translation
+// Each language shows a translation that was published in that language.
+const translations = import.meta.glob<Translation>('../content/generated/*/kahf-translation.json', { import: 'default' })
+const loadTranslation = translations[`../content/generated/${language}/kahf-translation.json`]!
 
 /** The āyāt that one book explains. */
 export interface KahfPart {
@@ -70,7 +71,10 @@ export interface AyahPageData {
 export async function loadAyah(ayah: number): Promise<AyahPageData | undefined> {
   const place = ayat.find((a) => a.ayah === ayah)
   if (!place) return
-  const chapter = await loadChapter(place.book, place.chapter)
+  const [chapter, { ayat: translatedAyat, ...translationSource }] = await Promise.all([
+    loadChapter(place.book, place.chapter),
+    loadTranslation(),
+  ])
   if (!chapter) throw new Error(`Book ${place.book} has no chapter ${place.chapter}`)
 
   const { section, rows } = place
