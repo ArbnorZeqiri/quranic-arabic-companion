@@ -106,6 +106,54 @@ function joinPhrases(nodes: Inline[]): Inline[] {
   return result
 }
 
+/** An arrow, "/", "+" or "=", or an English remark in brackets. */
+const SIGN_AFTER = /^\s*(?:[→←/+=]|\((?!\s*$))/
+const SIGN_BEFORE = /[→←/+=]\s*$/
+
+/**
+ * A list of Arabic words reads from right to left. But in "A → B، C → D" and in "A، B (remark)"
+ * that would put D next to B, and the remark next to A. So there each word is a piece of its own,
+ * and the list runs from left to right, like the English line that it stands in.
+ */
+function separateLists(nodes: Inline[]): Inline[] {
+  return nodes.flatMap((node, i) => {
+    const before = nodes[i - 1]
+    const after = nodes[i + 1]
+    const touchesSign =
+      (typeof before === 'string' && SIGN_BEFORE.test(before)) ||
+      (typeof after === 'string' && SIGN_AFTER.test(after)) ||
+      isRemark(after === ' ' ? nodes[i + 2] : after)
+    return touchesSign && isArabic(node) ? separateList(node) : [node]
+  })
+}
+
+/** An English translation in italics or bold. */
+function isRemark(node?: Inline): boolean {
+  return typeof node === 'object' && (node.type === 'em' || node.type === 'strong') && !isArabic(node)
+}
+
+function separateList(node: Inline): Inline[] {
+  if (typeof node === 'string' || node.type === 'quran') return [node]
+  if (node.type === 'arabic') {
+    return node.text.split(/([،؛]) /).flatMap((text, i): Inline[] => {
+      const piece: Inline = { type: 'arabic', text }
+      return i % 2 ? [piece, ' '] : [piece]
+    })
+  }
+  if (node.type !== 'phrase') return [{ ...node, content: node.content.flatMap(separateList) }]
+
+  // The words between two commas stay one phrase.
+  const items: Inline[][] = [[]]
+  for (const part of node.content.flatMap(separateList)) {
+    if (isComma(part)) items.push([part], [])
+    else items.at(-1)!.push(part)
+  }
+  return items.flatMap((item): Inline[] => {
+    const spaces = item[0] === ' ' ? item.splice(0, 1) : []
+    return [...spaces, ...(item.length > 1 ? [{ type: 'phrase' as const, content: item }] : item)]
+  })
+}
+
 /** Splits on `separator`, but not inside {braces}: a quote contains `|` too. */
 export function splitOutsideBraces(text: string, separator: string): string[] {
   const parts: string[] = []
@@ -152,7 +200,7 @@ export function parseInline(source: string, quran: QuranText, chapters?: Chapter
         if (end === mark || (end === '*' && (next === '*' || next === undefined || /\s/.test(next)))) {
           flush()
           position += end.length
-          return joinPhrases(nodes)
+          return separateLists(joinPhrases(nodes))
         }
         if (next === undefined || /\s/.test(next)) {
           // A star after a word, as in "masc.*", refers to a footnote. It opens nothing.
@@ -182,7 +230,7 @@ export function parseInline(source: string, quran: QuranText, chapters?: Chapter
     }
     if (end) throw new Error(`"${end}" is never closed`)
     flush()
-    return joinPhrases(nodes)
+    return separateLists(joinPhrases(nodes))
   }
 
   return parseUntil('')
