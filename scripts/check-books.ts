@@ -1,6 +1,8 @@
 // Compares the translated books with the English ones. Run: npm run check:books
+// It also lists places where the terms, the Arabic or the numbers have another order than in
+// English. Those are not mistakes by themselves, but read them again.
 // With a path it checks only that chapter: npm run check:books content/books/b1/sq/03-number.md
-import { compareLines } from './books/compare.ts'
+import { compareLines, findReordered } from './books/compare.ts'
 import { convertBook, countChapters } from './books/convert.ts'
 import { translations } from './books/languages.ts'
 import { readBooks, readQuran, readTranslatedBook, sourceOf } from './books/sources.ts'
@@ -22,6 +24,8 @@ for (const language of translations) {
         const source = sourceOf(file, book)
         const differences = compareLines(source, file, quran, { english: numbers, translated: { ...numbers, language } })
         for (const { line, message } of differences) problem(`${file.name}:${line}: ${message}`)
+        if (differences.length) continue
+        for (const { line, message } of findReordered(source, file)) console.log(`  ${file.name}:${line}: ${message}`)
         convertBook(translated.meta, [file], quran, counts, language)
       } catch (error) {
         problem(error instanceof Error ? error.message : String(error))

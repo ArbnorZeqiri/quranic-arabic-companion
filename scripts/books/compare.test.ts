@@ -1,12 +1,14 @@
 // Checks that a translated chapter can't differ from the English one unnoticed.
 import assert from 'node:assert/strict'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { join, relative } from 'node:path'
 import { test } from 'node:test'
 import type { Block } from '../../apps/web/src/content/schema.ts'
-import { compareLines } from './compare.ts'
+import { compareLines, findReordered } from './compare.ts'
 import { convertBook, countChapters, type BookMeta } from './convert.ts'
 import { albanian, english } from './languages.ts'
 import { buildSearchIndex } from './search.ts'
-import { readBooks, readQuran, readTranslatedBook, sourceOf } from './sources.ts'
+import { readBooks, readQuran, readTranslatedBook, root, sourceOf } from './sources.ts'
 import { joinWithSource } from './translated.ts'
 
 const quran = readQuran()
@@ -96,5 +98,55 @@ test('every translated chapter agrees with the English one', () => {
       })
       assert.deepEqual(found, [], translated.name)
     }
+  }
+})
+
+const inBook1 = { book: 1, counts: new Map([[1, 14]]) }
+const check = (english: string, translated: string) => {
+  const [source, translation] = [{ name: 'en', text: english }, { name: 'sq', text: translated }]
+  return {
+    errors: compareLines(source, translation, quran, { english: inBook1, translated: { ...inBook1, language: albanian } }).map(({ message }) => message),
+    notes: findReordered(source, translation).map(({ message }) => message),
+  }
+}
+
+test('Arabic phrases, endings and verb families must be the same', () => {
+  const wrong: [english: string, translated: string][] = [
+    ['The كِتَابُ اللَّهِ is here.', 'Këtu është اللَّهِ كِتَابُ.'],
+    ['EX: كِتَابُ اللَّهِ | kitābu llāhi | the Book of Allah', 'EX: اللَّهِ كِتَابُ | kitābu llāhi | Libri i Allahut'],
+    ['It ends in *-un*.', 'Mbaron me *-an*.'],
+    ['Family V is long.', 'Familja X është e gjatë.'],
+    ['Families I, V and X', 'Familjet I, V dhe IX'],
+    ['the pattern *fāʿil*', 'modeli *mafʿūl*'],
+  ]
+  for (const [english, translated] of wrong) assert.notDeepEqual(check(english, translated).errors, [], translated)
+
+  const right: [english: string, translated: string][] = [
+    ['The verbal nouns of IV and X, as I said.', 'Emrat prejfoljorë të Familjeve IV dhe X, siç thashë.'],
+    ['AR: نِعْمَ + doer (with الْ)', 'AR: نِعْمَ + vepruesi (me الْ)'],
+    ['an ending like *-ed*', 'një mbaresë si *-va*'],
+  ]
+  for (const [english, translated] of right) assert.deepEqual(check(english, translated), { errors: [], notes: [] }, translated)
+})
+
+test('another order is a note, because it can be right', () => {
+  const [english, translated] = ['The doer is in rafʿ, the object in naṣb.', 'Vepruesi është në naṣb, kundrinori në rafʿ.']
+  assert.deepEqual(check(english, translated), { errors: [], notes: ['terms in English: rafʿ naṣb | here: naṣb rafʿ'] })
+  assert.equal(check('from 3 to 7', 'nga 7 te 3').notes.length, 1)
+  assert.equal(check('rafʿ and rafʿ', 'rafʿ').notes.length, 1)
+})
+
+test('chapters without a meta.json stop the build', () => {
+  // Inside the repository, because the folder of a book is written from there.
+  const folder = mkdtempSync(join(root, 'node_modules/.book-'))
+  try {
+    const book = { ...readBooks()[0]!, folder: relative(root, folder) }
+    assert.equal(readTranslatedBook(book, albanian), undefined)
+    mkdirSync(join(folder, 'sq'))
+    assert.equal(readTranslatedBook(book, albanian), undefined)
+    writeFileSync(join(folder, 'sq/01-words.md'), '# Fjalët')
+    assert.throws(() => readTranslatedBook(book, albanian), /has chapters but no meta\.json/)
+  } finally {
+    rmSync(folder, { recursive: true })
   }
 })

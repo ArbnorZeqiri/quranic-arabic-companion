@@ -20,29 +20,52 @@ const TERMS = new Set(
   (
     'ism fiʿl ḥarf rafʿ naṣb jarr jazm marfūʿ manṣūb majrūr majzūm mubtadaʾ khabar muḍāf ilayhi jārr ' +
     'iḍāfah iʿrāb maṣdar ṣilah ḥāl tamyīz ẓarf badal tanwīn sukūn shaddah maddah fatḥah kasrah ḍammah ' +
-    'hamzah alif nūn wāw yāʾ tāʾ lām fāʾ bāʾ'
+    'hamzah alif nūn wāw yāʾ tāʾ lām fāʾ bāʾ fāʿil mafʿūl marbūṭah wāwī yāʾī nāqiṣ waṣl'
   ).split(' '),
 )
 const PLURALS: Record<string, string> = { ḥurūf: 'ḥarf', isms: 'ism', mubtadaʾs: 'mubtadaʾ', khabars: 'khabar', muḍāfs: 'muḍāf', wāws: 'wāw', yāʾs: 'yāʾ', fāʾs: 'fāʾ', ḥāls: 'ḥāl', tāʾs: 'tāʾ', iḍāfahs: 'iḍāfah', hamzated: 'hamzah', hamzahs: 'hamzah', sukūns: 'sukūn', nūns: 'nūn', maṣdars: 'maṣdar' }
 
 const QUOTE = /\{q:[^{}]*\}/g
-const ARABIC = /[،؛]|[\u0600-\u060B\u060D-\u061A\u061C-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+/g
+/** Arabic words with only spaces between them are one piece, so their order counts. */
+const ARABIC = /[،؛]|[\u0600-\u060B\u060D-\u061A\u061C-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+(?: [\u0600-\u060B\u060D-\u061A\u061C-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+)*/g
+
+/** An ending such as *-un*. Endings of English words, such as *-ed*, are translated. */
+const ENDING = /(?<=\*)-(?:[uai]n?|[ūī]na?|ā|āni?|ayni?|āt[ui]n?)(?=\*)/g
+/** Verb families: "Family V", "Families I, V and X", "II and X". Alone, "I", "V" and "X" can be something else. */
+const FAMILIES = /(?:\bFamil(?:y|ies|j\p{L}*)(?:-\p{L}+)?\s+)?\b[IVX]+\b(?:(?:\s*[,–/-]\s*|\s+(?:and|or|to|dhe|ose|e|deri\s+(?:te|në))\s+)[IVX]+\b)*/gu
 
 const find = (pattern: RegExp) => (text: string) => text.match(pattern) ?? []
 const withoutQuotes = (text: string) => text.replace(QUOTE, ' ')
 
+/** The terms in the order of the text, each as often as it is there. */
 function termsIn(text: string): string[] {
   const words = text.normalize('NFC').toLowerCase().match(/[\p{L}\p{M}]+/gu) ?? []
-  return [...new Set(words.map((word) => PLURALS[word] ?? word).filter((word) => TERMS.has(word)))]
+  return words.map((word) => PLURALS[word] ?? word).filter((word) => TERMS.has(word))
+}
+
+const arabicIn = (text: string) => find(ARABIC)(withoutQuotes(text))
+const numbersIn = (text: string) => find(/\d+/g)(withoutQuotes(text))
+
+function familiesIn(text: string): string[] {
+  return find(FAMILIES)(text)
+    .filter((family) => /^Famil|[IVX]{2}/.test(family))
+    .flatMap((family) => family.match(/\b[IVX]+\b/g) ?? [])
 }
 
 /** What must be the same in a piece of text, in any order. */
 const SAME: [name: string, read: (text: string) => string[]][] = [
   ['quotes of the Quran', find(QUOTE)],
-  ['Arabic', (text) => find(ARABIC)(withoutQuotes(text))],
-  ['numbers', (text) => find(/\d+/g)(withoutQuotes(text))],
-  // Family II, III and so on. "I", "V" and "X" can be something else.
-  ['Roman numbers', find(/\b(?:II|III|IV|VI|VII|VIII|IX)\b/g)],
+  ['Arabic', arabicIn],
+  ['numbers', numbersIn],
+  ['Roman numbers', familiesIn],
+  ['endings', find(ENDING)],
+  ['terms', (text) => [...new Set(termsIn(text))]],
+]
+
+/** What usually has the same order in both languages, and as often. */
+const ORDER: [name: string, read: (text: string) => string[]][] = [
+  ['Arabic', arabicIn],
+  ['numbers', numbersIn],
   ['terms', termsIn],
 ]
 
@@ -122,6 +145,11 @@ export function compareLines(
         if (piece !== other) report(`${place}the transliteration must stay "${piece}"`)
         return
       }
+      // A formula in an AR line has words to translate: "نِعْمَ + doer".
+      if ((mark === 'EX: ' || mark === 'AR: ') && p === 0 && latinWords(piece).length === 0) {
+        if (piece !== other) report(`${place}the Arabic must stay "${piece}"`)
+        return
+      }
       if ((piece === '') !== (other === '')) return report(`${place}must ${piece ? 'not ' : ''}be empty`)
       for (const [name, read] of SAME) {
         const lost = missing(read(piece), read(other))
@@ -141,4 +169,23 @@ export function compareLines(
     })
   }
   return differences
+}
+
+/**
+ * Places to read again. Languages order their words differently, so none of these must be a
+ * mistake, but "rafʿ" and "naṣb" in the other order can be a reversed rule. For chapters in which
+ * `compareLines` finds nothing, because then the lines and their pieces belong together.
+ */
+export function findReordered(source: SourceFile, translation: SourceFile): Difference[] {
+  const to = translation.text.split(/\r?\n/)
+  return source.text.split(/\r?\n/).flatMap((line, i) => {
+    const mark = MARK.exec(line)![0]
+    const others = piecesOf(to[i]!, mark)
+    return piecesOf(line, mark).flatMap((piece, p) =>
+      ORDER.flatMap(([name, read]) => {
+        const [english, translated] = [read(piece).join(' '), read(others[p]!).join(' ')]
+        return english === translated ? [] : [{ line: i + 1, message: `${name} in English: ${english} | here: ${translated}` }]
+      }),
+    )
+  })
 }

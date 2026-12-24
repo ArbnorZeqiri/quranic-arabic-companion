@@ -44,10 +44,17 @@ export function readBooks(): BookSource[] {
     .sort((a, b) => a.meta.num - b.meta.num)
 }
 
-/** The same book in another language, or `undefined` as long as nobody has translated it. */
+/**
+ * The same book in another language, or `undefined` as long as nobody has translated it. Chapters
+ * without a meta.json stop the build, because they would be left out without a word.
+ */
 export function readTranslatedBook(book: BookSource, { code }: BookLanguage): BookSource | undefined {
   const folder = `${book.folder}/${code}`
-  if (!existsSync(join(root, folder, 'meta.json'))) return
+  if (!existsSync(join(root, folder))) return
+  if (!existsSync(join(root, folder, 'meta.json'))) {
+    if (readFiles(folder).length > 0) throw new Error(`${folder} has chapters but no meta.json`)
+    return
+  }
   const meta = { ...book.meta, ...readJson<TranslatedMeta>(join(root, folder, 'meta.json')) }
   return { folder, meta, files: readFiles(folder) }
 }
