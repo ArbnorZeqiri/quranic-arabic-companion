@@ -5,6 +5,7 @@
 ```
 content/ (source of truth)          apps/web (Vue 3 + Vite)              apps/api (NestJS, planned)
 ├─ quran/   verified, read-only ──► lib/quran.ts ──► components          ──► progress, tutor, reviews
+├─ translations/  published, read-only ──► convert-books.ts ──► typed JSON
 └─ books/   markdown sources   ──► convert-books.ts ──► typed JSON ──► views
 ```
 

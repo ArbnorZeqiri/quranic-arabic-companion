@@ -107,3 +107,22 @@ export interface KahfAyah {
    */
   rows?: number[][]
 }
+
+/** A published translation of one sūrah, word for word as its publisher issued it. */
+export interface Translation {
+  /** Its name at QuranEnc.com, also the name of the file in `content/translations/`. */
+  id: string
+  publisher: string
+  version: string
+  /** Its page at QuranEnc.com. */
+  url: string
+  ayat: TranslatedAyah[]
+}
+
+export interface TranslatedAyah {
+  ayah: number
+  /** The text, divided where a footnote is marked. The source writes the mark as `[779]`. */
+  text: (string | { note: number })[]
+  /** The footnotes in the order of their marks. The numbers run through the whole Quran. */
+  notes: { number: number; text: string }[]
+}
