@@ -46,14 +46,15 @@ test('the page names everything that the app saves', () => {
   assert.deepEqual(find(/(document\.cookie|cookieStore|sessionStorage|indexedDB)/g), [], HINT)
 })
 
-test('only the service worker loads something, and nothing comes from another server', () => {
+test('only the player and the service worker load something, and only the player from another server', () => {
   assert.deepEqual(places(/\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource/), ['offline/service-worker.js'], HINT)
-  assert.deepEqual(places(/new (Audio|Image)\(|<(audio|video|iframe)\b/), [], HINT)
+  assert.deepEqual(places(/new (Audio|Image)\(|<(audio|video|iframe)\b/), ['src/lib/recitation.ts'], HINT)
   // Every address except those of links (`<a href>`) and the name of the SVG format.
   const addresses = code.flatMap(({ file, text }) =>
     [...text.replace(/<a\s[^>]*>|xmlns="[^"]*"/g, '').matchAll(/["'`(]\s*(?:https?:)?\/\/([\w-]+(?:\.[\w-]+)+)/g)].map((match) => `${file.replaceAll('\\', '/')} ${match[1]}`),
   )
-  assert.deepEqual(addresses.sort(), ['src/lib/site.ts github.com'], HINT)
+  assert.deepEqual(addresses.sort(), ['src/lib/recitation.ts verses.quran.foundation', 'src/lib/site.ts github.com'], HINT)
+  assert.match(page, /contacts its server only when you press “Listen”/)
 })
 
 test('other requests do not name the page, because the address of a search holds its words', () => {
