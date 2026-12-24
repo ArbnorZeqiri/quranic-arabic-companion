@@ -1,12 +1,14 @@
-// Converts content/books/ into JSON for the app. Run: npm run content
+// Converts content/books/ and the translation of al-Kahf into JSON for the app. Run: npm run content
 // `npm run dev`, `npm run typecheck` and `npm run build` run it first. The output is not in git.
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { plainText } from '../apps/web/src/content/pages.ts'
+import type { Translation } from '../apps/web/src/content/schema.ts'
 import { convertBook, countChapters, type BookMeta } from './books/convert.ts'
 import { mapKahf } from './books/kahf.ts'
 import type { QuranText } from './books/quran.ts'
 import { buildSearchIndex } from './books/search.ts'
+import { readTranslation } from './books/translation.ts'
 
 const root = join(import.meta.dirname, '..')
 const output = join(root, 'apps/web/src/content/generated')
@@ -40,6 +42,13 @@ const kahf = mapKahf(all.filter(({ title }) => plainText(title).startsWith('Sūr
 const list = books.map(({ book }) => book)
 const index = buildSearchIndex(list, all)
 
+const { surahs, ...source } = readTranslation(
+  readFileSync(join(root, 'content/translations/english_saheeh.csv'), 'utf8'),
+)
+const ayat = surahs.get(18)
+if (!ayat) throw new Error('the translation has no Sūrat al-Kahf')
+const translation: Translation = { ...source, ayat }
+
 // Everything is converted before the old output goes, so a mistake in a source keeps it.
 rmSync(output, { recursive: true, force: true })
 for (const chapter of all) {
@@ -49,6 +58,7 @@ for (const chapter of all) {
 }
 writeFileSync(join(output, 'books.json'), JSON.stringify(list))
 writeFileSync(join(output, 'kahf.json'), JSON.stringify(kahf))
+writeFileSync(join(output, 'kahf-translation.json'), JSON.stringify(translation))
 writeFileSync(join(output, 'search.json'), JSON.stringify(index))
 
 const count = (type: string) => JSON.stringify(all).split(`"type":"${type}"`).length - 1
@@ -57,3 +67,4 @@ console.log(`✓ ${count('quran')} Quran quotes placed, ${count('chapter-link')}
 console.log(`✓ ${kahf.length} āyāt of al-Kahf explained, ${kahf.filter(({ rows }) => rows).length} of them with a word table`)
 const texts = index.passages.reduce((sum, passage) => sum + passage.texts.length, 0)
 console.log(`✓ search index: ${texts} texts in ${index.passages.length} passages, ${index.roots.length} roots`)
+console.log(`✓ translation of al-Kahf: ${ayat.length} āyāt, ${translation.publisher}, version ${translation.version}`)

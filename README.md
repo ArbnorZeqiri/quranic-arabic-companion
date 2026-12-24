@@ -45,6 +45,7 @@ apps/
   api/              NestJS API (planned)
 content/
   quran/            Verified Quran text. Read-only. See content/quran/README.md
+  translations/     Published translations. Read-only. See content/translations/README.md
   books/            Markdown sources of the six books
 docs/               Architecture, roadmap, content rules, agent workflow
 scripts/            the Quran check and the book converter
