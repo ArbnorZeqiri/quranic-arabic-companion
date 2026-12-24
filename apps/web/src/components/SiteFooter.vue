@@ -57,7 +57,8 @@ loadSurahs([place.surah]).then(
 
 nav {
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
 }
 
 .verse {

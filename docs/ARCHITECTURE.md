@@ -128,13 +128,12 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 
 There are no accounts and no server, so everything is in the browser's `localStorage`.
 
-- **`pages/PrivacyPage.vue`** tells readers what is saved and which servers their browser contacts. `test/privacy.test.ts` fails when the code saves something else or names another server. Then change the page and its date first, and the list in the test after that.
-
 - **`lib/storage.ts`** is the only module that touches it. `stored(name, parse)` gives a reactive object that is saved with every change. If the storage is blocked or full, the app goes on with what it has in memory, and `ProgressNote.vue` says that progress isn't saved. Every value that is read goes through `parse`, which replaces anything it doesn't know with the default, so data of an older version can't break a page.
 - **`lib/progress.ts`** holds the last place in each book and the chapters marked as read.
 - **`lib/practice-results.ts`**, **`lib/card-schedule.ts`** and **`lib/daily-goal.ts`** hold what the sections above describe.
 - **`lib/settings.ts`** holds the text sizes and the choice of light or dark.
 - **`lib/reading-place.ts`** finds the place on the page. A place is the index of a block of text in the chapter, not a number of pixels, so it survives a change of screen or text size. After an edit to the book it can be a few paragraphs off. The address `/books/1/3#continue-reading` opens a chapter at that place.
+- **`pages/PrivacyPage.vue`** tells readers what is saved and which servers their browser contacts. `test/privacy.test.ts` fails when the code saves another field, uses the storage in another file, or names another server. It can't see an address that is put together from parts, or what a package does. When it fails, change the page and its date first, and the test after that.
 - **Other tabs:** the browser sends them a `storage` event, and `main.ts` then reads the saved values again. It also does so when the Back button brings a page back from memory.
 
 ### Text sizes and dark mode

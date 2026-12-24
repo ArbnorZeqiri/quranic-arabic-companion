@@ -3,13 +3,20 @@ import assert from 'node:assert/strict'
 import { globSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
+import { parseSchedule } from '../src/lib/card-schedule.ts'
+import { parseStudy } from '../src/lib/daily-goal.ts'
+import { parseResults } from '../src/lib/practice-results.ts'
+import { parseProgress } from '../src/lib/progress.ts'
+import { parseSettings } from '../src/lib/settings.ts'
 
 const web = fileURLToPath(new URL('../', import.meta.url))
-const code = globSync(['src/**/*.{ts,vue,css}', 'offline/service-worker.js', 'index.html'], { cwd: web })
+const code = globSync(['src/**/*.{ts,js,vue,css}', 'offline/service-worker.js', 'index.html', 'public/*.webmanifest'], { cwd: web })
   .filter((file) => !file.includes('generated'))
   .map((file) => ({ file, text: readFileSync(web + file, 'utf8') }))
 const page = readFileSync(`${web}src/pages/PrivacyPage.vue`, 'utf8').replace(/\s+/g, ' ')
 const HINT = 'First change src/pages/PrivacyPage.vue and its date, then this test.'
+
+const places = (pattern: RegExp) => code.filter(({ text }) => pattern.test(text)).map(({ file }) => file.replaceAll('\\', '/')).sort()
 
 /** Every match of the pattern's group, once, in order. */
 function find(pattern: RegExp): string[] {
@@ -18,26 +25,38 @@ function find(pattern: RegExp): string[] {
 
 test('the page names everything that the app saves', () => {
   const names: Record<string, RegExp> = {
-    cards: /how well you know each flashcard/,
-    practice: /which drill questions you got right/,
+    cards: /how well you know each flashcard, when you first and last saw it, and when it comes back/,
+    practice: /which drill questions you got right or wrong/,
     progress: /your place in each book, and the chapters you have marked as read/,
     settings: /your text sizes, and your choice of light or dark/,
-    study: /your daily goal, how long you studied on the last day, and the days/,
+    study: /your daily goal, when you last studied and for how long on that day, and the days on which you reached the goal/,
   }
-  assert.deepEqual(find(/\bstored\('([^']+)'/g), Object.keys(names), HINT)
+  assert.deepEqual(find(/\bstored(?:<[^(]*>)?\(\s*['"`]([^'"`]+)/g), Object.keys(names), HINT)
+  // Nothing else may use the storage, whatever the name is written like.
+  assert.deepEqual(places(/import \{[^}]*\b(stored|save)\b[^}]*\} from '[^']*\/storage/), ['card-schedule', 'daily-goal', 'practice-results', 'progress', 'settings'].map((name) => `src/lib/${name}.ts`), HINT)
+  assert.deepEqual(places(/\blocalStorage\./), ['index.html', 'src/lib/storage.ts'], HINT)
+  assert.deepEqual(places(/\bcaches\./), ['offline/service-worker.js'], HINT)
+  const fields = [parseProgress, parseResults, parseStudy, parseSettings].map((parse) => Object.keys(parse(undefined)).join(' '))
+  assert.deepEqual(fields, ['places read', 'right wrong', 'goal day seconds last reached', 'theme arabic english'], HINT)
+  const card = { stability: 1, difficulty: 1, due: 1, last: 1, first: 1, step: 0, relearning: true, other: 1 }
+  const saved = Object.keys(parseSchedule({ cards: { card } }).cards.card!)
+  assert.deepEqual(saved, ['stability', 'difficulty', 'due', 'last', 'first', 'step', 'relearning'], HINT)
   for (const [name, words] of Object.entries(names)) assert.match(page, words, name)
   assert.match(page, /a copy of the app/)
   assert.deepEqual(find(/(document\.cookie|cookieStore|sessionStorage|indexedDB)/g), [], HINT)
 })
 
 test('only the player and the service worker load something, and only the player from another server', () => {
-  const places = (pattern: RegExp) => code.filter(({ text }) => pattern.test(text)).map(({ file }) => file.replaceAll('\\', '/'))
   assert.deepEqual(places(/\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource/), ['offline/service-worker.js'], HINT)
-  assert.deepEqual(places(/new (Audio|Image)\(|<(audio|video|iframe|img)\b/), ['src/lib/recitation.ts'], HINT)
-  // An address outside a link: the recordings, and the names of formats such as SVG.
-  const addresses = code.flatMap(({ text }) =>
-    [...text.matchAll(/(href="|url\(['"]?|src="|['"`])(https?:\/\/[^\s'"`)]+)/g)].filter((match) => match[1] !== 'href="').map((match) => new URL(match[2]!).host),
+  assert.deepEqual(places(/new (Audio|Image)\(|<(audio|video|iframe)\b/), ['src/lib/recitation.ts'], HINT)
+  // Every address except those of links (`<a href>`) and the name of the SVG format.
+  const addresses = code.flatMap(({ file, text }) =>
+    [...text.replace(/<a\s[^>]*>|xmlns="[^"]*"/g, '').matchAll(/["'`(]\s*(?:https?:)?\/\/([\w-]+(?:\.[\w-]+)+)/g)].map((match) => `${file.replaceAll('\\', '/')} ${match[1]}`),
   )
-  assert.deepEqual([...new Set(addresses)].sort(), ['github.com', 'verses.quran.foundation'], HINT)
+  assert.deepEqual(addresses.sort(), ['src/lib/recitation.ts verses.quran.foundation', 'src/lib/site.ts github.com'], HINT)
   assert.match(page, /contacts its server only when you press “Listen”/)
+})
+
+test('other requests do not name the page, because the address of a search holds its words', () => {
+  assert.match(readFileSync(`${web}index.html`, 'utf8'), /<meta name="referrer" content="strict-origin" \/>/)
 })

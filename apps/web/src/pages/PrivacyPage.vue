@@ -4,7 +4,7 @@ import { repoUrl } from '@/lib/site'
 </script>
 
 <!-- Every sentence here must be true. If the app saves something new or contacts another server,
-     change this page and its date. `test/privacy.test.ts` fails then. -->
+     change this page and its date. `test/privacy.test.ts` notices most such changes. -->
 <template>
   <div class="privacy wrap">
     <header>
@@ -18,35 +18,47 @@ import { repoUrl } from '@/lib/site'
       <p>The app saves these things in your browser and doesn’t send them to anyone:</p>
       <ul>
         <li>your place in each book, and the chapters you have marked as read</li>
-        <li>which drill questions you got right, how well you know each flashcard, and when you last saw it</li>
-        <li>your daily goal, how long you studied on the last day, and the days on which you reached the goal</li>
+        <li>
+          which drill questions you got right or wrong, how well you know each flashcard, when you first
+          and last saw it, and when it comes back
+        </li>
+        <li>
+          your daily goal, when you last studied and for how long on that day, and the days on which you
+          reached the goal
+        </li>
         <li>your text sizes, and your choice of light or dark</li>
         <li>a copy of the app, so that you can read without a connection</li>
       </ul>
       <p>
-        “Reset progress” on the <RouterLink :to="PRACTICE_PATH">Practise page</RouterLink> clears the
-        first three, but keeps the goal itself. To remove everything, delete the data of this site in
-        the settings of your browser.
+        When you have made progress, the <RouterLink :to="PRACTICE_PATH">Practise page</RouterLink> has a
+        button “Reset progress”. It deletes your places and the marks of the chapters you have read, your
+        results in the drills and flashcards, and your study days. It keeps your daily goal, your settings
+        and the copy of the app. To remove everything, delete the data of this site in the settings of
+        your browser.
       </p>
+      <p>Your browser’s own history and cache can also keep your searches and the recordings you played.</p>
     </section>
 
     <section aria-labelledby="others">
       <h2 id="others">What others can see</h2>
       <ul>
         <li>
-          <strong>GitHub</strong> hosts this site. When you open it, GitHub
+          <strong>GitHub</strong> hosts this site. Your browser contacts GitHub when you open the site,
+          and when you come back to it, to look for a new version. GitHub can see which page you open, and
           <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">records your IP address</a>
           for security. See
           <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.
         </li>
         <li>
           <strong>Your searches</strong> run on your device. But the words are part of the page’s
-          address, so GitHub receives them when you reload a search or open a link to one.
+          address. So GitHub receives them when your browser loads that address, for example when you
+          reload a search or open a link to one.
         </li>
         <li>
           <strong>The Quran Foundation</strong> has the recordings of the recitation. Your browser
           contacts its server only when you press “Listen” on the page of an āyah. The server can then
-          see your IP address, which āyah you play, and that you came from this site. See
+          see your IP address, the kind of browser you use, which āyah you play, and that you came from
+          this site. See
           <a href="https://quran.com/en/privacy">the Foundation’s privacy policy</a>.
         </li>
         <li><strong>Other websites</strong> that this app links to have their own rules.</li>
