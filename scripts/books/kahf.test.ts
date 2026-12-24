@@ -9,7 +9,7 @@ import { mapKahf } from './kahf.ts'
 const root = join(import.meta.dirname, '../..')
 const readJson = <T>(path: string) => JSON.parse(readFileSync(join(root, path), 'utf8')) as T
 
-const generated = 'apps/web/src/content/generated'
+const generated = 'apps/web/src/content/generated/en'
 const verses = readJson<{ verses: { text: string }[] }>('content/quran/18-al-kahf.json').verses.map((v) => v.text)
 const quran = new Map([[18, verses]])
 const wordsOf = (ayah: number) => verses[ayah - 1]!.split(' ')

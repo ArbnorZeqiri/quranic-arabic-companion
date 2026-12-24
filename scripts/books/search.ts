@@ -1,8 +1,9 @@
 // Makes the search index of the app from the converted books: see
 // apps/web/src/content/search-index.ts for its shape.
-import { ayahAnchor } from '../../apps/web/src/content/pages.ts'
+import { ayahAnchor, tableText } from '../../apps/web/src/content/pages.ts'
 import type { Block, Book, Chapter, Inline, QuranRef } from '../../apps/web/src/content/schema.ts'
 import type { Passage, RootPlace, SearchIndex, SearchText } from '../../apps/web/src/content/search-index.ts'
+import { english } from './languages.ts'
 
 /** Running text without bold and italic. */
 type Plain = Exclude<Inline, { content: Inline[] }>
@@ -94,7 +95,7 @@ function rootsInRow(row: Inline[][], wordColumn: number, rootColumn: number): St
   return stated
 }
 
-export function buildSearchIndex(books: Book[], chapters: Chapter[]): SearchIndex {
+export function buildSearchIndex(books: Book[], chapters: Chapter[], language = english): SearchIndex {
   const passages: Passage[] = []
   const roots = new Map<string, RootPlace[]>()
 
@@ -108,11 +109,11 @@ export function buildSearchIndex(books: Book[], chapters: Chapter[]): SearchInde
     texts.push(toSearchText(nodes))
   }
 
-  const addTable = ({ header, rows }: Extract<Block, { type: 'table' }>) => {
-    const names = header.map((cell) => toSearchText(plain(cell)).join(''))
+  const addTable = (table: Extract<Block, { type: 'table' }>) => {
+    const names = tableText(table).header
     const rootColumn = names.indexOf('Root')
     const wordColumn = Math.max(names.indexOf('Some words'), 0)
-    for (const row of rows) {
+    for (const row of table.rows) {
       const nodes = joinCells(row)
       const stated = rootsInText(nodes)
       if (rootColumn >= 0) for (const [root, words] of rootsInRow(row, wordColumn, rootColumn)) stated.set(root, words)
@@ -137,7 +138,7 @@ export function buildSearchIndex(books: Book[], chapters: Chapter[]): SearchInde
           const introduction = before?.type === 'paragraph' ? plain(before.content) : []
           const last = introduction.at(-1)
           const [root, ...others] = rootsIn(introduction)
-          const isIntroduced = root && !others.length && typeof last === 'string' && / builds:$/.test(last)
+          const isIntroduced = root && !others.length && typeof last === 'string' && language.introducesRoot.test(last)
           return block.rows.forEach((row) => {
             const nodes = joinCells([rightToLeft(row.arabic), row.transliteration ?? [], row.english])
             const stated = rootsInText(nodes)

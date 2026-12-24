@@ -12,7 +12,7 @@ import { buildSearchIndex } from './search.ts'
 
 const root = join(import.meta.dirname, '../..')
 const read = (path: string) => readFileSync(join(root, path), 'utf8')
-const generated = 'apps/web/src/content/generated'
+const generated = 'apps/web/src/content/generated/en'
 
 const file = read(`${generated}/search.json`)
 const index = JSON.parse(file) as SearchIndex
@@ -21,7 +21,7 @@ const chapters = books.flatMap(({ number, chapters }) =>
   chapters.map(({ id }) => JSON.parse(read(`${generated}/${number}/${id}.json`)) as Chapter),
 )
 const sources = readdirSync(join(root, 'content/books'), { recursive: true, encoding: 'utf8' })
-  .filter((name) => name.endsWith('.md'))
+  .filter((name) => /^b\d+[\\/][^\\/]+\.md$/.test(name)) // not the translations in b1/sq/
   .map((name) => read(`content/books/${name}`))
 const surahs = readdirSync(join(root, 'content/quran'))
   .filter((name) => name.endsWith('.json'))

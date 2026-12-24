@@ -22,11 +22,11 @@ export interface PdfRecord {
 }
 
 export function readBooks(): Book[] {
-  return JSON.parse(readFileSync(url('apps/web/src/content/generated/books.json'), 'utf8')) as Book[]
+  return JSON.parse(readFileSync(url('apps/web/src/content/generated/en/books.json'), 'utf8')) as Book[]
 }
 
 export function contentSum(book: Book): string {
-  const chapters = book.chapters.map(({ id }) => readFileSync(url(`apps/web/src/content/generated/${book.number}/${id}.json`)))
+  const chapters = book.chapters.map(({ id }) => readFileSync(url(`apps/web/src/content/generated/en/${book.number}/${id}.json`)))
   return sha256(JSON.stringify(book), ...chapters)
 }
 

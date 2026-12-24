@@ -98,7 +98,7 @@ test('saved rubbish and data of an older version give the defaults', () => {
 
 // From here on: the pages of the app, rendered in Node as in reader.test.ts.
 const web = fileURLToPath(new URL('..', import.meta.url))
-const books = JSON.parse(readFileSync(`${web}src/content/generated/books.json`, 'utf8')) as Book[]
+const books = JSON.parse(readFileSync(`${web}src/content/generated/en/books.json`, 'utf8')) as Book[]
 
 let vite: ViteDevServer
 let App: Parameters<typeof createSSRApp>[0]

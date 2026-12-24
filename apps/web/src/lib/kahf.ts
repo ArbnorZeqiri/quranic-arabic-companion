@@ -1,4 +1,4 @@
-import translation from '@/content/generated/kahf-translation.json'
+import translation from '@/content/generated/en/kahf-translation.json'
 import allAyat from '@/content/generated/kahf.json'
 import { plainText } from '@/content/pages'
 import type { Block, Book, Chapter, Inline, KahfAyah, TranslatedAyah, Translation } from '@/content/schema'

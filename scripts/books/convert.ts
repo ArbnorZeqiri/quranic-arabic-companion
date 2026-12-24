@@ -3,6 +3,7 @@
 // mistake in a source file breaks the build instead of showing up on the page.
 import type { Block, Book, BoxKind, Chapter, ExampleRow, Inline, Section } from '../../apps/web/src/content/schema.ts'
 import { parseInline, plainText, splitOutsideBraces, type ChapterNumbers } from './inline.ts'
+import { english, type BookLanguage } from './languages.ts'
 import { findQuote, type QuranText } from './quran.ts'
 
 export interface SourceFile {
@@ -37,11 +38,10 @@ export function slug(title: string): string {
     .replace(/^-|-$/g, '')
 }
 
-function unnumberedId(title: string): string {
-  if (/^(Before You Begin|Introduction)\b/.test(title)) return 'introduction'
-  if (title.startsWith('Appendix')) return 'appendix'
-  if (title.startsWith('Afterword')) return 'afterword'
-  throw new Error(`no address is defined for the unnumbered chapter "${title}"`)
+function unnumberedId(title: string, { unnumbered }: BookLanguage): string {
+  const known = unnumbered.find((chapter) => chapter.title.test(title))
+  if (!known) throw new Error(`no address is defined for the unnumbered chapter "${title}"`)
+  return known.id
 }
 
 const hasArabic = (nodes: Inline[]): boolean =>
@@ -213,13 +213,19 @@ class ChapterParser {
   }
 }
 
+export interface ConvertedBook {
+  book: Book
+  chapters: Chapter[]
+}
+
 /** `chapterCounts` holds the result of `countChapters` for every book, by book number. */
 export function convertBook(
   meta: BookMeta,
   files: SourceFile[],
   quran: QuranText,
   chapterCounts: Map<number, number>,
-): { book: Book; chapters: Chapter[] } {
+  language = english,
+): ConvertedBook {
   const chapters: Chapter[] = []
   let number = 0
 
@@ -233,9 +239,9 @@ export function convertBook(
         const [, star, text] = /^# (\*?)(.+)$/.exec(line) ?? []
         if (text) {
           const title = parseInline(text, quran)
-          const id = star ? unnumberedId(plainText(title)) : String(++number)
+          const id = star ? unnumberedId(plainText(title), language) : String(++number)
           if (chapters.some((chapter) => chapter.id === id)) throw new Error(`the book has two chapters "${id}"`)
-          parser = new ChapterParser(id, title, quran, { book: meta.num, counts: chapterCounts })
+          parser = new ChapterParser(id, title, quran, { book: meta.num, counts: chapterCounts, language })
           chapters.push(parser.chapter)
           i++
         } else if (line === '') i++

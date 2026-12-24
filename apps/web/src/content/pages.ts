@@ -5,7 +5,7 @@
 import type { Deck } from './decks.ts'
 import type { Drill } from './practice.ts'
 import type { Topic } from './reference.ts'
-import type { Inline, QuranRef } from './schema.ts'
+import type { Block, Inline, QuranRef, TableText } from './schema.ts'
 
 /** Text without its formatting, for places that can't hold HTML, such as the browser tab. */
 export function plainText(content: Inline[]): string {
@@ -17,6 +17,13 @@ export function plainText(content: Inline[]): string {
       return plainText(node.content)
     })
     .join('')
+}
+
+/** The English text of a table: its own, or the one that a translated table brings along. */
+export function tableText({ header, rows, source }: Extract<Block, { type: 'table' }>): TableText {
+  // Not `plainText`: a cell can quote the Quran, and no column or answer is recognised by that.
+  const text = (cells: Inline[][]) => cells.map((cell) => plainText(cell.filter((node) => typeof node === 'string' || node.type !== 'quran')))
+  return source ?? { header: text(header), rows: rows.map(text) }
 }
 
 export function bookPath(book: number): string {

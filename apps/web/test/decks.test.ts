@@ -73,7 +73,7 @@ test('a word that two tables explain is two cards with different questions', asy
 })
 
 test('the effect of a particle is what the appendix of Book 1 says', async () => {
-  const appendix = JSON.parse(readFileSync(`${web}src/content/generated/1/appendix.json`, 'utf8')) as Chapter
+  const appendix = JSON.parse(readFileSync(`${web}src/content/generated/en/1/appendix.json`, 'utf8')) as Chapter
   const table = appendix.sections.find(({ id }) => id === 'f-particles-by-effect')!.blocks.find((block) => block.type === 'table')!
   const particles = new Map(table.rows.map((row) => [plainText(row[0]!), plainText(row[1]!)]))
   const { cards } = (await loadDeck('particles'))!

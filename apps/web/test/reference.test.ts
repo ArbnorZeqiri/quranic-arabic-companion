@@ -8,7 +8,7 @@ import { glossary, topicGroups, topics } from '../src/content/reference.ts'
 import type { Block, Book, Chapter } from '../src/content/schema.ts'
 import { filterRows, inLatinLetters, plainLetters } from '../src/lib/filter.ts'
 
-const generated = new URL('../src/content/generated/', import.meta.url)
+const generated = new URL('../src/content/generated/en/', import.meta.url)
 const readJson = <T>(path: string) => JSON.parse(readFileSync(new URL(path, generated), 'utf8')) as T
 const books = readJson<Book[]>('books.json')
 

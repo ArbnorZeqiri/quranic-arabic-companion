@@ -116,7 +116,7 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 
 `/search?q=…` searches the six books and every āyah of al-Kahf in the browser, without a search library.
 
-- **Index:** `scripts/books/search.ts` writes `generated/search.json` as part of `npm run content`. A passage is a chapter, a section, a heading or an āyah block, with its texts and its address. An āyah is stored as a place (sūrah, āyah, word indices), never as text. It is a normal file of the build (about 156 KB compressed) that loads with the first search.
+- **Index:** `scripts/books/search.ts` writes `generated/en/search.json` as part of `npm run content`. A passage is a chapter, a section, a heading or an āyah block, with its texts and its address. An āyah is stored as a place (sūrah, āyah, word indices), never as text. It is a normal file of the build (about 156 KB compressed) that loads with the first search.
 - **Comparing letters:** `lib/normalise.ts` reduces what someone types and every word of the index to the same plain letters: no capitals, vowel marks or signs, one form of alif, ى as ي and ة as ه. The muṣḥaf spells some words differently from standard spelling. `content/spelling.ts` holds those rules, and the converter uses the same ones to locate quotes.
 - **Order:** `lib/search.ts` puts titles before running text, and in each of them phrases before whole words, and whole words before parts of words.
 - **Roots:** a root written letter by letter (ك ت ب or ك-ت-ب) finds only the words to which a book gives that root. Written as one word (كتب), it is searched both ways. See `docs/CONTENT.md`.

@@ -63,7 +63,7 @@ function htmlPerPage(): Plugin {
     writeBundle({ dir }) {
       if (!dir) return
       const home = readFileSync(join(dir, 'index.html'), 'utf8')
-      const list = new URL('./src/content/generated/books.json', import.meta.url)
+      const list = new URL('./src/content/generated/en/books.json', import.meta.url)
       const books = JSON.parse(readFileSync(list, 'utf8')) as Book[]
 
       for (const page of titlesIn(en).allPages(books, topics)) {
