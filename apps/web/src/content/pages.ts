@@ -104,9 +104,15 @@ export const searchPage: PageInfo = {
     'Search the six books and Sūrat al-Kahf: in Arabic with or without vowel marks, by root, and in English.',
 }
 
+export const privacyPage: PageInfo = {
+  path: '/privacy',
+  title: 'Privacy',
+  description: 'What this app saves on your device, and what others can see when you use it.',
+}
+
 /** Every page except the home page. */
 export function allPages(books: Book[], topics: Topic[]): PageInfo[] {
-  return [...readerPages(books), ...kahfPages(), ...referencePages(topics), ...practicePages(), searchPage]
+  return [...readerPages(books), ...kahfPages(), ...referencePages(topics), ...practicePages(), searchPage, privacyPage]
 }
 
 function kahfPages(): PageInfo[] {

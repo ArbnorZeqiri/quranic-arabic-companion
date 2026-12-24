@@ -10,7 +10,7 @@ content/ (source of truth)          apps/web (Vue 3 + Vite)              apps/ap
 ```
 
 - **One source of truth.** Content lives in `content/`. The app never stores its own copy of Qurʾānic text or rewrites the books; it reads and renders them.
-- **Static first.** Stages 1 and 2 need no server: content is bundled, progress is kept locally. The API arrives in Stage 3 for things that genuinely need one.
+- **Static first.** The app needs no server: content is bundled, progress is kept locally. The API arrives in Stage 3 for accounts, and the app keeps working without one.
 - **Typed content.** Every piece of content has a TypeScript type, and the converter fails the build if a book source does not match it.
 
 ## Monorepo
@@ -49,6 +49,7 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 | `/practice/describe` | a drill |
 | `/practice/cards/terms` | a deck of flashcards |
 | `/search?q=…` | search; the address holds the query, so it can be shared |
+| `/privacy` | what the app saves on the device, and what others can see |
 
 - **Links between chapters:** the converter finds the chapter numbers in the books’ text (see `docs/CONTENT.md`), so the app only renders them. The last chapter of a book links to the next book.
 - **Loading:** `apps/web/src/router.ts` loads a chapter and the sūrahs it quotes before the page opens, so a page never shows without its text and a link to a section can scroll to it.
@@ -132,6 +133,7 @@ There are no accounts and no server, so everything is in the browser's `localSto
 - **`lib/practice-results.ts`**, **`lib/card-schedule.ts`** and **`lib/daily-goal.ts`** hold what the sections above describe.
 - **`lib/settings.ts`** holds the text sizes and the choice of light or dark.
 - **`lib/reading-place.ts`** finds the place on the page. A place is the index of a block of text in the chapter, not a number of pixels, so it survives a change of screen or text size. After an edit to the book it can be a few paragraphs off. The address `/books/1/3#continue-reading` opens a chapter at that place.
+- **`pages/PrivacyPage.vue`** tells readers what is saved and which servers their browser contacts. `test/privacy.test.ts` fails when the code saves another field, uses the storage in another file, or names another server. It can't see an address that is put together from parts, or what a package does. When it fails, change the page and its date first, and the test after that.
 - **Other tabs:** the browser sends them a `storage` event, and `main.ts` then reads the saved values again. It also does so when the Back button brings a page back from memory.
 
 ### Text sizes and dark mode
@@ -146,7 +148,7 @@ There are no accounts and no server, so everything is in the browser's `localSto
 
 ## API (Stage 3)
 
-NestJS modules: `auth`, `progress`, `reviews`, `tutor`. PostgreSQL with Prisma. The tutor module calls a language model with retrieved passages from the books only, and returns the chapter references it used. Model keys stay server-side.
+NestJS modules: `auth` and `progress`, later `reviews` and `tutor`. PostgreSQL with Prisma. The tutor module calls a language model with retrieved passages from the books only, and returns the chapter references it used. Model keys stay server-side.
 
 ## Decisions
 
@@ -156,3 +158,6 @@ NestJS modules: `auth`, `progress`, `reviews`, `tutor`. PostgreSQL with Prisma. 
 | 2 | No UI component library; hand-written CSS | accepted |
 | 3 | Static site first, API later | accepted |
 | 4 | Claude Code is the lead agent; Copilot takes scoped issues | accepted |
+| 5 | An account is optional. Without one, progress stays on the device, as before | accepted |
+| 6 | Albanian under `/sq/`, with English as the source. A translated chapter has exactly the blocks of the English one, so ids and saved progress work in both languages | accepted |
+| 7 | The API runs on Vercel and its PostgreSQL database at Neon (24 December 2026). The web app stays on GitHub Pages | accepted |
