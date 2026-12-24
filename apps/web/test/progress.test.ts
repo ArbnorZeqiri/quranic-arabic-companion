@@ -68,6 +68,19 @@ test('without storage the app works with the defaults, and changes last until it
   assert.equal(saving.works, true)
 })
 
+test('in a full storage, a change that did not fit stays, also when a smaller one fits', () => {
+  const big = stored('big', parseNumber)
+  const small = stored('small', parseNumber)
+  storage.setItem = (key, value) => {
+    if (key === `${PREFIX}big`) throw new Error('QuotaExceededError')
+    storage.items.set(key, value)
+  }
+  big.change({ n: 40 })
+  small.change({ n: 1 })
+  big.reload()
+  assert.equal(big.state.n, 40)
+})
+
 test('saved rubbish and data of an older version give the defaults', () => {
   const empty = { places: [], read: [] }
   for (const text of ['', '{', 'undefined', 'null', '42', '"text"', '[]', '[1]', '{}', '{"places":{},"read":"1/3"}']) {
