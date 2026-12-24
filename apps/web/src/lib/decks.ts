@@ -2,6 +2,7 @@ import { decks, type Deck } from '@/content/decks'
 import { plainText } from '@/content/pages'
 import type { Inline } from '@/content/schema'
 import { loadChapter } from '@/lib/books'
+import { messages } from '@/lib/language'
 import { findChapter, type BookChapter } from '@/lib/reference'
 
 /** One side of a row: the name of each column, and what the row says there. */
@@ -41,9 +42,9 @@ export async function loadDeck(id: string): Promise<LoadedDeck | undefined> {
         const back = block.header
           .map((name, i) => ({ name, value: row[i]! }))
           .filter(({ value }, i) => i !== column && value.length > 0)
-        if (effect) back.push({ name: ['Effect'], value: [effect] })
+        if (effect) back.push({ name: [messages.cards.effect], value: [messages.effects[effect]] })
         const id = [deck.id, table.heading, plainText(row[column]!)].filter(Boolean).join('/')
-        cards.push({ id, ask, front: row[column]!, back })
+        cards.push({ id, ask: messages.asks[ask], front: row[column]!, back })
       }
     }
   }

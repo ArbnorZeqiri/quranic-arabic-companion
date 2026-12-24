@@ -1,8 +1,9 @@
 import { createRouter, type RouteLocationNormalized, type Router, type RouterHistory } from 'vue-router'
-import { ayahTitle, bookTitle, chapterTitle, deckTitle, drillTitle, KAHF_PATH, PRACTICE_PATH, PRACTICE_TITLE, privacyPage, REFERENCE_PATH, REFERENCE_TITLE, searchPage, topicTitle } from '@/content/pages'
+import { KAHF_PATH, PRACTICE_PATH, PRIVACY_PATH, REFERENCE_PATH, SEARCH_PATH } from '@/content/pages'
 import type { Book, Chapter } from '@/content/schema'
 import type { AyahPageData, KahfPart } from '@/lib/kahf'
 import type { LoadedDeck } from '@/lib/decks'
+import { bookTitle, chapterTitle, deckTitle, drillTitle, messages, topicTitle } from '@/lib/language'
 import type { LoadedDrill } from '@/lib/practice'
 import { progress } from '@/lib/progress'
 import { findTarget } from '@/lib/reading-place'
@@ -64,7 +65,7 @@ export function createAppRouter(history: RouterHistory, follow?: (router: Router
         name: 'kahf',
         component: KahfPage,
         props: (to) => ({ parts: to.meta.kahfParts }),
-        meta: { title: 'Sūrat al-Kahf, āyah by āyah' },
+        meta: { title: messages.pages.kahf.title },
       },
       {
         path: `${KAHF_PATH}/:ayah([1-9]\\d*)`,
@@ -76,7 +77,7 @@ export function createAppRouter(history: RouterHistory, follow?: (router: Router
         path: REFERENCE_PATH,
         name: 'reference',
         component: () => import('@/pages/ReferenceIndexPage.vue'),
-        meta: { title: REFERENCE_TITLE },
+        meta: { title: messages.pages.reference.title },
       },
       {
         path: `${REFERENCE_PATH}/:topic`,
@@ -88,7 +89,7 @@ export function createAppRouter(history: RouterHistory, follow?: (router: Router
         path: PRACTICE_PATH,
         name: 'practice',
         component: () => import('@/pages/PracticePage.vue'),
-        meta: { title: PRACTICE_TITLE },
+        meta: { title: messages.pages.practice.title },
       },
       {
         path: `${PRACTICE_PATH}/:drill`,
@@ -103,22 +104,22 @@ export function createAppRouter(history: RouterHistory, follow?: (router: Router
         props: (to) => ({ ...to.meta.deck }),
       },
       {
-        path: searchPage.path,
+        path: SEARCH_PATH,
         name: 'search',
         component: () => import('@/pages/SearchPage.vue'),
-        meta: { title: searchPage.title },
+        meta: { title: messages.pages.search.title },
       },
       {
-        path: privacyPage.path,
+        path: PRIVACY_PATH,
         name: 'privacy',
         component: () => import('@/pages/PrivacyPage.vue'),
-        meta: { title: privacyPage.title },
+        meta: { title: messages.pages.privacy.title },
       },
       {
         path: '/:path(.*)*',
         name: 'not-found',
         component: () => import('@/pages/NotFoundPage.vue'),
-        meta: { title: 'Page not found' },
+        meta: { title: messages.pages.notFound },
       },
     ],
     scrollBehavior(to, from, saved) {
@@ -153,7 +154,7 @@ export function createAppRouter(history: RouterHistory, follow?: (router: Router
       const [ayah] = await Promise.all([loadAyah(number), AyahPage()])
       if (!ayah) return notFound(to)
       to.meta.ayah = ayah
-      to.meta.title = ayahTitle(number)
+      to.meta.title = messages.ayahTitle(number)
       return
     }
     if (to.name !== 'book' && to.name !== 'chapter') return

@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import MessageText from '@/components/MessageText.vue'
 import type { TranslatedAyah, Translation } from '@/content/schema'
+import { messages } from '@/lib/language'
 
 /**
  * A published translation of one āyah. Its publisher allows it to be shown only unchanged and
@@ -10,6 +12,8 @@ defineProps<{
   ayah: TranslatedAyah
   source: Pick<Translation, 'publisher' | 'version' | 'url'>
 }>()
+
+const t = messages.translation
 
 // The sign for "may Allah's blessing and peace be upon him" is one Arabic character. Literata
 // doesn't have it. The brackets in the pattern make `split` keep the sign as a piece of its own.
@@ -28,19 +32,20 @@ const pieces = (text: string) => text.split(new RegExp(`(${BLESSING})`)).filter(
             ><template v-else>{{ piece }}</template></template
           ></template
         ><sup v-else :id="`mark-${part.note}`"
-          ><RouterLink :to="{ hash: `#note-${part.note}` }" :aria-label="`Footnote ${part.note}`">[{{ part.note }}]</RouterLink></sup
+          ><RouterLink :to="{ hash: `#note-${part.note}` }" :aria-label="t.footnote(part.note)">[{{ part.note }}]</RouterLink></sup
         ></template
       ></p
     >
-    <ul v-if="ayah.notes.length" class="notes" role="list" aria-label="Footnotes of the translation">
+    <ul v-if="ayah.notes.length" class="notes" role="list" :aria-label="t.footnotes">
       <li v-for="note in ayah.notes" :id="`note-${note.number}`" :key="note.number">
-        <RouterLink :to="{ hash: `#mark-${note.number}` }" :aria-label="`Footnote ${note.number}, back to the text`">[{{ note.number }}]</RouterLink>
+        <RouterLink :to="{ hash: `#mark-${note.number}` }" :aria-label="t.back(note.number)">[{{ note.number }}]</RouterLink>
         {{ note.text }}
       </li>
     </ul>
     <p class="source">
-      Translation: {{ source.publisher }}, version {{ source.version }}, from
-      <a :href="source.url">QuranEnc.com</a>
+      <MessageText :text="t.source(source.publisher, source.version)">
+        <template #quranenc="{ text }"><a :href="source.url">{{ text }}</a></template>
+      </MessageText>
     </p>
   </div>
 </template>

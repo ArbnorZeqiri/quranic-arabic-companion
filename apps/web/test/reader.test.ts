@@ -8,8 +8,10 @@ import { createServer, type InlineConfig, type ViteDevServer } from 'vite'
 import type { App as VueApp } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { createMemoryHistory, type Router } from 'vue-router'
+import { titlesIn } from '../src/content/titles.ts'
+import { en } from '../src/messages/en.ts'
 import { kahfRoots } from '../src/data/kahf-roots.ts'
-import { allPages, chapterPath, plainText, topicPath } from '../src/content/pages.ts'
+import { chapterPath, plainText, topicPath } from '../src/content/pages.ts'
 import { glossary, topicGroups, topics } from '../src/content/reference.ts'
 import type { Block, Book, Chapter, Inline, KahfAyah, QuranRef, TranslatedAyah, Translation } from '../src/content/schema.ts'
 
@@ -19,7 +21,7 @@ const quran = fileURLToPath(new URL('../../../content/quran/', import.meta.url))
 
 const readJson = <T>(path: string) => JSON.parse(readFileSync(path, 'utf8')) as T
 const books = readJson<Book[]>(`${generated}books.json`)
-const allPaths = ['/', ...allPages(books, topics).map((page) => page.path)]
+const allPaths = ['/', ...titlesIn(en).allPages(books, topics).map((page) => page.path)]
 /** Every chapter of every book, with its text. */
 const chapters = books.flatMap((book) =>
   book.chapters.map((summary) => ({

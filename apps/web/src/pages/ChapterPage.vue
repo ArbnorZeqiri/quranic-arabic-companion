@@ -2,14 +2,18 @@
 import { computed } from 'vue'
 import BlockList from '@/components/reader/BlockList.vue'
 import InlineText from '@/components/reader/InlineText.vue'
+import MessageText from '@/components/MessageText.vue'
 import ProgressNote from '@/components/ProgressNote.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
-import { bookPath, bookTitle, chapterLabel, chapterPath, chapterTitle } from '@/content/pages'
+import { bookPath, chapterPath } from '@/content/pages'
 import type { Book, Chapter } from '@/content/schema'
 import { findBook } from '@/lib/books'
+import { bookTitle, chapterLabel, chapterTitle, messages } from '@/lib/language'
 import { isRead, markAsRead } from '@/lib/progress'
 import { useReadingPlace } from '@/lib/reading-place'
 import { repoUrl } from '@/lib/site'
+
+const t = messages.chapterPage
 
 const { book, chapter } = defineProps<{ book: Book; chapter: Chapter }>()
 
@@ -26,7 +30,7 @@ const previous = computed(() => book.chapters[index.value - 1])
 const next = computed(() => book.chapters[index.value + 1])
 const nextBook = computed(() => findBook(book.number + 1))
 const reportUrl = computed(
-  () => `${repoUrl}/issues/new?title=${encodeURIComponent(`Mistake in ${chapterTitle(book, chapter)}`)}`,
+  () => `${repoUrl}/issues/new?title=${encodeURIComponent(messages.mistakeIn(chapterTitle(book, chapter)))}`,
 )
 </script>
 
@@ -41,7 +45,7 @@ const reportUrl = computed(
     </header>
 
     <nav v-if="chapter.sections.length" class="sections" aria-labelledby="sections-title">
-      <p id="sections-title">In this chapter</p>
+      <p id="sections-title">{{ t.sections }}</p>
       <ul>
         <li v-for="section in chapter.sections" :key="section.id">
           <RouterLink :to="`#${section.id}`"><InlineText :content="section.title" /></RouterLink>
@@ -51,10 +55,10 @@ const reportUrl = computed(
 
     <article>
       <ReviewNotice>
-        AI wrote this book, and no one who teaches Arabic has checked it. Compare anything important
-        with a teacher or a trusted grammar book. Found a mistake?
-        <a :href="reportUrl">Report it on GitHub</a>.
-      </ReviewNotice>
+        <MessageText :text="t.notice">
+          <template #report="{ text }"><a :href="reportUrl">{{ text }}</a></template>
+        </MessageText>
+        </ReviewNotice>
       <BlockList :blocks="chapter.opening" />
       <section v-for="section in chapter.sections" :key="section.id" :aria-labelledby="section.id">
         <h2 :id="section.id"><InlineText :content="section.title" /></h2>
@@ -63,26 +67,26 @@ const reportUrl = computed(
     </article>
 
     <div class="done">
-      <label><input v-model="read" type="checkbox" /> I have read this chapter</label>
+      <label><input v-model="read" type="checkbox" /> {{ t.done }}</label>
       <ProgressNote class="note" />
     </div>
 
-    <nav class="pager" aria-label="Previous and next chapter">
+    <nav class="pager" :aria-label="t.pager">
       <RouterLink v-if="previous" :to="chapterPath(book.number, previous.id)" rel="prev">
-        <span>Previous</span>
+        <span>{{ t.previous }}</span>
         <InlineText :content="previous.title" />
       </RouterLink>
       <RouterLink v-if="next" class="next" :to="chapterPath(book.number, next.id)" rel="next">
-        <span>Next</span>
+        <span>{{ t.next }}</span>
         <InlineText :content="next.title" />
       </RouterLink>
       <RouterLink v-else-if="nextBook" class="next" :to="bookPath(nextBook.number)">
-        <span>Next book</span>
+        <span>{{ t.nextBook }}</span>
         {{ bookTitle(nextBook) }}
       </RouterLink>
       <RouterLink v-else class="next" :to="bookPath(book.number)">
-        <span>End of the last book</span>
-        Contents of {{ bookTitle(book) }}
+        <span>{{ t.end }}</span>
+        {{ t.contentsOf(bookTitle(book)) }}
       </RouterLink>
     </nav>
   </div>

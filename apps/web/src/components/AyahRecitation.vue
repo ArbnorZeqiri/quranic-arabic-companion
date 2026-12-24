@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { onBeforeUnmount } from 'vue'
+import MessageText from '@/components/MessageText.vue'
 import type { QuranRef } from '@/content/schema'
+import { messages } from '@/lib/language'
 import { latinForDisplay } from '@/lib/latin'
 import { isOnline } from '@/lib/offline'
-import { createPlayer, RECITER, recitationUrl, type PlayerState } from '@/lib/recitation'
+import { createPlayer, RECITER, recitationUrl } from '@/lib/recitation'
 
 /** Give it a `:key` with the āyah: another āyah needs a new player. */
 const { place } = defineProps<{ place: QuranRef }>()
@@ -11,13 +13,7 @@ const { place } = defineProps<{ place: QuranRef }>()
 const { state, toggle, stop } = createPlayer(recitationUrl(place))
 onBeforeUnmount(stop)
 
-const LABELS: Record<PlayerState, string> = {
-  ready: 'Listen',
-  loading: 'Loading…',
-  playing: 'Pause',
-  paused: 'Continue',
-  failed: 'Try again',
-}
+const t = messages.recitation
 </script>
 
 <template>
@@ -28,16 +24,18 @@ const LABELS: Record<PlayerState, string> = {
           <path v-if="state === 'playing' || state === 'loading'" d="M3 2h4v12H3zM9 2h4v12H9z" />
           <path v-else d="M4 2l10 6-10 6z" />
         </svg>
-        {{ LABELS[state] }}
+        {{ t.labels[state] }}
       </button>
       <p class="credit">
-        Recitation: {{ latinForDisplay(RECITER) }}, played from the server of the
-        <a href="https://quran.foundation">Quran Foundation</a><template v-if="!isOnline"> (needs a connection)</template>
+        <MessageText :text="t.credit(latinForDisplay(RECITER))">
+          <template #foundation="{ text }"><a href="https://quran.foundation">{{ text }}</a></template>
+        </MessageText>
+        <template v-if="!isOnline">{{ ` ${messages.frame.needsConnection}` }}</template>
       </p>
     </div>
     <!-- Always there, because a screen reader only reads out changes in a region that it knows. -->
     <p class="problem" role="status">
-      <template v-if="state === 'failed'">The recording didn’t load. Check your connection, and try again.</template>
+      <template v-if="state === 'failed'">{{ t.failed }}</template>
     </p>
   </div>
 </template>

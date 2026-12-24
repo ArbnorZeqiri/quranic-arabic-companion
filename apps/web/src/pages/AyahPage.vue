@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import AyahRecitation from '@/components/AyahRecitation.vue'
 import BlockList from '@/components/reader/BlockList.vue'
 import InlineText from '@/components/reader/InlineText.vue'
+import MessageText from '@/components/MessageText.vue'
 import QuranText from '@/components/QuranText.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
 import TranslationText from '@/components/TranslationText.vue'
@@ -11,16 +12,17 @@ import WordPicker from '@/components/WordPicker.vue'
 import {
   ayahAnchor,
   ayahPath,
-  ayahTitle,
-  bookTitle,
   chapterPath,
   KAHF_AYAH_COUNT,
   KAHF_PATH,
 } from '@/content/pages'
 import type { AyahPageData } from '@/lib/kahf'
+import { bookTitle, messages } from '@/lib/language'
 import { latinForDisplay } from '@/lib/latin'
 import { toArabicDigits } from '@/lib/quran'
 import { repoUrl } from '@/lib/site'
+
+const t = messages.ayahPage
 
 const { data } = defineProps<{ data: AyahPageData }>()
 
@@ -43,18 +45,18 @@ const chapterLink = computed(
 )
 const others = computed(() => data.together.filter((ayah) => ayah !== data.ayah))
 const reportUrl = computed(
-  () => `${repoUrl}/issues/new?title=${encodeURIComponent(`Mistake in ${ayahTitle(data.ayah)}`)}`,
+  () => `${repoUrl}/issues/new?title=${encodeURIComponent(messages.mistakeIn(messages.ayahTitle(data.ayah)))}`,
 )
 </script>
 
 <template>
   <div class="page wrap accent" :style="{ '--book': data.book.accent }">
     <header>
-      <p class="crumbs"><RouterLink :to="KAHF_PATH">All āyāt</RouterLink></p>
-      <h1>{{ latinForDisplay(ayahTitle(data.ayah)) }}</h1>
+      <p class="crumbs"><RouterLink :to="KAHF_PATH">{{ t.all }}</RouterLink></p>
+      <h1>{{ latinForDisplay(messages.ayahTitle(data.ayah)) }}</h1>
     </header>
 
-    <section class="verse" aria-label="The āyah">
+    <section class="verse" :aria-label="t.ayah">
       <WordPicker v-if="hasCards" v-model="selected" class="text" :ayah="data.ayah" :explained="isExplained" />
       <p v-else class="text" lang="ar" dir="rtl">
         <QuranText :place="{ surah: 18, ayah: data.ayah }" />
@@ -65,30 +67,33 @@ const reportUrl = computed(
     </section>
 
     <section v-if="hasCards" aria-labelledby="word-title">
-      <h2 id="word-title">The selected word</h2>
+      <h2 id="word-title">{{ t.word }}</h2>
       <div class="cards" aria-live="polite">
         <WordFacts v-for="(card, i) in cards" :key="`${selected}-${i}`" :card="card" />
         <p v-if="!cards.length" class="none">
-          The books don’t analyse this word on its own.
-          <template v-if="data.blocks.length">The notes below may still mention it.</template>
-          Words with a line under them have a card.
+          {{ t.noCard }}
+          <template v-if="data.blocks.length">{{ t.noCardNotes }}</template>
+          {{ t.noCardHint }}
         </p>
       </div>
     </section>
 
     <section class="explanation" aria-labelledby="book-title">
-      <h2 id="book-title">What Book {{ data.book.number }} says</h2>
+      <h2 id="book-title">{{ t.whatBookSays(data.book.number) }}</h2>
       <p>
-        For this part of the sūrah, <RouterLink :to="chapterLink">{{ bookTitle(data.book) }}</RouterLink>
-        explains {{ data.coverage }}.
-        <template v-if="others.length">
-          It explains this āyah together with
-          <template v-for="(ayah, i) in others" :key="ayah">
-            <template v-if="i"> and </template><RouterLink :to="ayahPath(ayah)">āyah {{ ayah }}</RouterLink></template>.
-        </template>
-        <template v-if="data.words && !hasCards">Its table has no word from this āyah.</template>
+        <MessageText :text="t.explains(data.coverage)">
+          <template #book><RouterLink :to="chapterLink">{{ bookTitle(data.book) }}</RouterLink></template>
+        </MessageText>
+        {{ ' ' }}
+        <MessageText v-if="others.length" :text="t.together">
+          <template #others>
+            <template v-for="(ayah, i) in others" :key="ayah">
+              <template v-if="i">{{ ` ${t.and} ` }}</template><RouterLink :to="ayahPath(ayah)">{{ t.other(ayah) }}</RouterLink></template>
+          </template>
+        </MessageText>
+        <template v-if="data.words && !hasCards">{{ ` ${t.noWord}` }}</template>
       </p>
-      <p>The book’s own rendering, written by AI: <span class="meaning"><InlineText :content="data.meaning" /></span></p>
+      <p>{{ t.rendering }} <span class="meaning"><InlineText :content="data.meaning" /></span></p>
       <BlockList :blocks="data.blocks" />
       <details v-if="data.guide">
         <summary><InlineText :content="data.guide.title" /></summary>
@@ -97,18 +102,18 @@ const reportUrl = computed(
     </section>
 
     <ReviewNotice>
-      AI wrote the book’s rendering and the analysis, and no one who teaches Arabic has checked them.
-      It did not write the translation under the āyah. Compare anything important with a teacher or a
-      trusted grammar book. Found a mistake? <a :href="reportUrl">Report it on GitHub</a>, or
-      <a href="https://quranenc.com/en/home/contact_us">tell QuranEnc</a> if it is in the translation.
+      <MessageText :text="t.notice">
+        <template #report="{ text }"><a :href="reportUrl">{{ text }}</a></template>
+        <template #quranenc="{ text }"><a href="https://quranenc.com/en/home/contact_us">{{ text }}</a></template>
+      </MessageText>
     </ReviewNotice>
 
-    <nav class="pager" aria-label="Previous and next āyah">
+    <nav class="pager" :aria-label="t.pager">
       <RouterLink v-if="data.ayah > 1" :to="ayahPath(data.ayah - 1)" rel="prev">
-        <span>Previous</span> Āyah {{ data.ayah - 1 }}
+        <span>{{ t.previous }}</span> {{ t.neighbour(data.ayah - 1) }}
       </RouterLink>
       <RouterLink v-if="data.ayah < KAHF_AYAH_COUNT" class="next" :to="ayahPath(data.ayah + 1)" rel="next">
-        <span>Next</span> Āyah {{ data.ayah + 1 }}
+        <span>{{ t.next }}</span> {{ t.neighbour(data.ayah + 1) }}
       </RouterLink>
     </nav>
   </div>

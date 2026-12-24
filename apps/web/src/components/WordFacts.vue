@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import InlineText from '@/components/reader/InlineText.vue'
 import type { WordCard } from '@/lib/kahf'
+import { messages } from '@/lib/language'
 
 /** What the books say about one word, or about one part of it. */
 const { card } = defineProps<{ card: WordCard }>()
@@ -12,11 +13,11 @@ const { card } = defineProps<{ card: WordCard }>()
     <dl>
       <template v-if="card.root">
         <div>
-          <dt>Root</dt>
+          <dt>{{ messages.words.root }}</dt>
           <dd><span class="ar-inline" lang="ar" dir="rtl">{{ card.root.root }}</span></dd>
         </div>
         <div v-if="card.root.family">
-          <dt>Verb family</dt>
+          <dt>{{ messages.words.family }}</dt>
           <dd>{{ card.root.family }}</dd>
         </div>
       </template>

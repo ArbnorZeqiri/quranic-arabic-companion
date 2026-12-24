@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import InlineText from '@/components/reader/InlineText.vue'
+import { messages } from '@/lib/language'
 import type { Choice } from '@/lib/practice'
+
+const t = messages.drill
 
 const { choices, chosen, checked, questionId } = defineProps<{
   choices: Choice[]
@@ -36,7 +39,7 @@ function verdict(choice: number, option: number): 'right' | 'wrong' | undefined 
         <InlineText :content="[option]" />
         <span v-if="verdict(i, j)" class="verdict">
           <span aria-hidden="true">{{ verdict(i, j) === 'right' ? '✓' : '✗' }}</span>
-          <span class="visually-hidden">{{ verdict(i, j) === 'right' ? '(right answer)' : '(your answer, wrong)' }}</span>
+          <span class="visually-hidden">{{ verdict(i, j) === 'right' ? t.rightAnswer : t.wrongAnswer }}</span>
         </span>
       </label>
     </fieldset>

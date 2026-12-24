@@ -2,7 +2,10 @@
 import { computed, ref } from 'vue'
 import InlineText from '@/components/reader/InlineText.vue'
 import { plainText } from '@/content/pages'
+import { messages } from '@/lib/language'
 import { checkPlaces, type Places } from '@/lib/practice'
+
+const t = messages.drill
 
 /** Places to fill by choosing tiles: the letters of a root, or the forms of a verb. */
 const { places, chosen, checked, questionId } = defineProps<{
@@ -33,7 +36,7 @@ const announcement = ref('')
 function pressPlace(place: number) {
   if (chosen[place] !== undefined) emit('choose', place, undefined)
   pressed.value = place
-  announcement.value = `${places.labels[place]} is empty`
+  announcement.value = t.isEmpty(places.labels[place]!)
 }
 
 function pressTile(tile: number) {
@@ -60,14 +63,14 @@ function pressTile(tile: number) {
         >
           <span class="visually-hidden">{{ label }}: </span>
           <InlineText v-if="chosen[i] !== undefined" :content="places.tiles[chosen[i]]!" />
-          <span class="visually-hidden">{{ chosen[i] === undefined ? 'empty' : checked ? '' : ', take it out' }}</span>
+          <span class="visually-hidden">{{ chosen[i] === undefined ? t.empty : checked ? '' : `, ${t.takeOut}` }}</span>
           <span v-if="outcome" class="verdict">
             <span aria-hidden="true">{{ outcome.right[i] ? '✓' : '✗' }}</span>
-            <span class="visually-hidden">{{ outcome.right[i] ? '(right)' : '(wrong)' }}</span>
+            <span class="visually-hidden">{{ outcome.right[i] ? t.rightPlace : t.wrongPlace }}</span>
           </span>
         </button>
         <span v-if="outcome && !outcome.right[i]" class="solution">
-          <span class="visually-hidden">Right answer: </span>
+          <span class="visually-hidden">{{ `${t.solution} ` }}</span>
           <InlineText :content="solutionOf(i)" />
         </span>
       </li>

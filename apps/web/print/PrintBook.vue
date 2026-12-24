@@ -2,8 +2,8 @@
 import ReviewNotice from '@/components/ReviewNotice.vue'
 import BlockList from '@/components/reader/BlockList.vue'
 import InlineText from '@/components/reader/InlineText.vue'
-import { bookTitle, chapterLabel } from '@/content/pages'
 import type { Book, Chapter } from '@/content/schema'
+import { bookTitle, chapterLabel } from '@/lib/language'
 import { latinForDisplay } from '@/lib/latin'
 import { chapterAnchor, sectionAnchor } from './anchors'
 

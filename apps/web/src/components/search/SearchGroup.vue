@@ -3,6 +3,8 @@
 // below receives the same type of item that the page passes in.
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
 
+import { messages } from '@/lib/language'
+
 const { items } = defineProps<{ items: T[] }>()
 defineSlots<{ title(): unknown; intro(): unknown; default(props: { item: T }): unknown }>()
 
@@ -30,7 +32,7 @@ async function showMore() {
       <slot v-for="item in shown" :item="item" />
     </ul>
     <button v-if="items.length > limit" type="button" @click="showMore">
-      Show {{ Math.min(STEP, items.length - limit) }} more
+      {{ messages.searchPage.more(Math.min(STEP, items.length - limit)) }}
     </button>
   </section>
 </template>

@@ -1,46 +1,40 @@
 <script setup lang="ts">
 import ReviewNotice from '@/components/ReviewNotice.vue'
-import { REFERENCE_TITLE, topicPath } from '@/content/pages'
+import { topicPath } from '@/content/pages'
 import { glossary, topicGroups, type Topic } from '@/content/reference'
+import { messages } from '@/lib/language'
+
+const t = messages.referencePage
 
 /** "Book 1" or "Books 1 and 4" */
-function sources(topic: Topic): string {
-  const books = [...new Set(topic.tables.map((table) => table.book))].sort()
-  return `${books.length > 1 ? 'Books' : 'Book'} ${books.join(' and ')}`
-}
+const sources = (topic: Topic) => t.books([...new Set(topic.tables.map((table) => table.book))].sort())
 </script>
 
 <template>
   <div class="reference wrap">
     <header>
-      <h1>{{ REFERENCE_TITLE }}</h1>
-      <p>
-        The tables from the back of the six books, sorted by subject. Each one links to the chapter
-        that explains it.
-      </p>
+      <h1>{{ messages.pages.reference.title }}</h1>
+      <p>{{ t.lead }}</p>
     </header>
 
     <RouterLink class="glossary" :to="topicPath(glossary)">
-      <strong>{{ glossary.title }}</strong>
-      <span>Look up a grammar term, in Arabic or in English</span>
+      <strong>{{ messages.topics[glossary.id] }}</strong>
+      <span>{{ t.glossary }}</span>
     </RouterLink>
 
     <div class="groups">
-      <section v-for="(group, i) in topicGroups" :key="group.title" :aria-labelledby="`group-${i}`">
-        <h2 :id="`group-${i}`">{{ group.title }}</h2>
+      <section v-for="(group, i) in topicGroups" :key="group.id" :aria-labelledby="`group-${i}`">
+        <h2 :id="`group-${i}`">{{ messages.topicGroups[group.id] }}</h2>
         <ul>
           <li v-for="topic in group.topics" :key="topic.id">
-            <RouterLink :to="topicPath(topic)">{{ topic.title }}</RouterLink>
+            <RouterLink :to="topicPath(topic)">{{ messages.topics[topic.id] }}</RouterLink>
             <span class="source">{{ sources(topic) }}</span>
           </li>
         </ul>
       </section>
     </div>
 
-    <ReviewNotice>
-      AI wrote the books that these tables come from, and no one who teaches Arabic has checked them.
-      Compare anything important with a teacher or a trusted grammar book.
-    </ReviewNotice>
+    <ReviewNotice>{{ t.notice }}</ReviewNotice>
   </div>
 </template>
 

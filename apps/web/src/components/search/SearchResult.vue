@@ -2,8 +2,9 @@
 import { computed } from 'vue'
 import MarkedText from './MarkedText.vue'
 import InlineText from '@/components/reader/InlineText.vue'
-import { ayahPath, bookPath, bookTitle, chapterLabel, chapterPath } from '@/content/pages'
+import { ayahPath, bookPath, chapterPath } from '@/content/pages'
 import { findBook } from '@/lib/books'
+import { bookTitle, chapterLabel, messages } from '@/lib/language'
 import type { PassageResult } from '@/lib/search'
 
 const { result } = defineProps<{ result: PassageResult }>()
@@ -40,7 +41,7 @@ const showsChapterTitle = computed(() => ![heading.value, 'introduction'].includ
     </p>
     <p v-if="shown.excerpt.length" class="excerpt"><MarkedText :runs="shown.excerpt" /></p>
     <p v-if="result.passage.ayah" class="more">
-      <RouterLink :to="ayahPath(result.passage.ayah)">Go to al-Kahf 18:{{ result.passage.ayah }}</RouterLink>
+      <RouterLink :to="ayahPath(result.passage.ayah)">{{ messages.searchPage.goToAyah(result.passage.ayah) }}</RouterLink>
     </p>
   </li>
 </template>

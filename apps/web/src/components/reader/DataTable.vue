@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
 import InlineText from './InlineText.vue'
 import type { Inline } from '@/content/schema'
+import { messages } from '@/lib/language'
 
 defineProps<{ header: Inline[][]; rows: Inline[][][] }>()
 
@@ -28,7 +29,7 @@ onBeforeUnmount(() => observer?.disconnect())
     class="frame"
     :class="{ 'is-wide': isWide }"
     :role="isWide ? 'region' : undefined"
-    :aria-label="isWide ? 'Table, scrolls sideways' : undefined"
+    :aria-label="isWide ? messages.frame.wideTable : undefined"
     :tabindex="isWide ? 0 : undefined"
   >
     <table ref="table" :class="{ wide: header.length > 4 }">

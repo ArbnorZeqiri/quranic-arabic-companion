@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import InlineText from '@/components/reader/InlineText.vue'
-import { chapterLabel } from '@/content/pages'
 import type { Book } from '@/content/schema'
+import { chapterLabel, messages } from '@/lib/language'
 import type { LastPlace } from '@/lib/progress'
 import { continuePath } from '@/lib/reading-place'
 
@@ -10,10 +10,10 @@ defineProps<{ book: Book; place: LastPlace }>()
 
 <template>
   <RouterLink :to="continuePath(book.number, place.chapter.id)">
-    Continue reading:
-    {{ [`Book ${book.number}`, chapterLabel(place.chapter.id)].filter(Boolean).join(', ') }}
+    {{ messages.progress.continue }}
+    {{ [messages.book(book.number), chapterLabel(place.chapter.id)].filter(Boolean).join(', ') }}
     <span><InlineText :content="place.chapter.title" /></span>
-    <span v-if="place.section">Section: <InlineText :content="place.section.title" /></span>
+    <span v-if="place.section">{{ messages.progress.section }} <InlineText :content="place.section.title" /></span>
   </RouterLink>
 </template>
 

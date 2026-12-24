@@ -1,11 +1,15 @@
 import { drills, type Drill } from '@/content/practice'
-import { ayahPath, chapterLabel, chapterPath, plainText } from '@/content/pages'
+import { ayahPath, chapterPath, plainText } from '@/content/pages'
 import type { Block, Inline } from '@/content/schema'
+import type { Messages } from '@/messages/en'
 import { secondRoots } from '@/data/second-roots'
 import { loadChapter } from '@/lib/books'
 import { kahfParts, loadAyah, type WordCard } from '@/lib/kahf'
+import { chapterLabel, messages } from '@/lib/language'
 import { findChapter, type BookChapter } from '@/lib/reference'
 import { distance, letterTiles, rootReadings, weigh } from '@/lib/roots'
+
+const t = messages.drill
 
 /** One thing to choose, such as the status of a word. */
 export interface Choice {
@@ -87,7 +91,7 @@ async function loadWords(...books: number[]): Promise<Word[]> {
       word: card.label,
       verse: { ayah, words: [...words.keys()].filter((word) => words[word]!.includes(card)) },
       card,
-      source: { path: ayahPath(ayah), title: [`What the book says about āyah ${ayah}`], short: `āyah ${ayah}` },
+      source: { path: ayahPath(ayah), title: [t.aboutAyah(ayah)], short: t.ayah(ayah) },
     }))
   })
 }
@@ -98,8 +102,11 @@ function factOf(card: WordCard, column: string): string {
   return fact ? plainText(fact.value) : ''
 }
 
+type Column = keyof Messages['columns']
+type Value = keyof Messages['values']
+
 /** What the columns can say, in the order in which the books teach it. */
-const OPTIONS: Record<string, string[]> = {
+const OPTIONS: Record<Column, Value[]> = {
   Kind: ['ism', 'fiʿl', 'ḥarf'],
   Status: ['rafʿ', 'naṣb', 'jarr'],
   Number: ['singular', 'dual', 'plural'],
@@ -108,7 +115,7 @@ const OPTIONS: Record<string, string[]> = {
 }
 const IN_FULL: Record<string, string> = { 'masc.': 'masculine', 'fem.': 'feminine' }
 
-function describe(word: Word, columns: string[]): Question[] {
+function describe(word: Word, columns: Column[]): Question[] {
   const asked = hasGender(word.card) ? columns : columns.filter((column) => column !== 'Gender')
   const choices = asked.flatMap((column) => choiceFrom(column, factOf(word.card, column)) ?? [])
   return choices.length ? [{ ...word, choices }] : []
@@ -119,11 +126,12 @@ function describe(word: Word, columns: string[]): Question[] {
  * That stays out of the question, and the card shows it with the answer. Where a column says
  * something else, or nothing, there is no question about it.
  */
-function choiceFrom(column: string, value: string): Choice | undefined {
-  const options = OPTIONS[column]!
+function choiceFrom(column: Column, value: string): Choice | undefined {
+  const options = OPTIONS[column]
   const short = value.replace(/ \(.*\)$/, '')
-  const answer = options.indexOf(IN_FULL[short] ?? short)
-  return answer < 0 ? undefined : { name: column, options, answer }
+  const answer = options.findIndex((option) => option === (IN_FULL[short] ?? short))
+  if (answer < 0) return
+  return { name: messages.columns[column], options: options.map((option) => messages.values[option]), answer }
 }
 
 /**
@@ -140,8 +148,11 @@ const arabic = (text: string): Inline => ({ type: 'arabic', text })
 /** One word in Arabic letters, without spaces or signs. */
 const isOneWord = (text: string) => /^[\u0621-\u0652\u0670]+$/.test(text)
 
+/** "Book 6, Chapter 9" */
+const placeName = (book: number, chapter: string) => messages.bookPlace(book, chapterLabel(chapter)!)
+
 function chapterLink(book: number, chapter: string): Inline {
-  return { type: 'chapter-link', book, chapter, content: [`Book ${book}, ${chapterLabel(chapter)}`] }
+  return { type: 'chapter-link', book, chapter, content: [placeName(book, chapter)] }
 }
 
 function rootOf(card: WordCard): string {
@@ -156,12 +167,12 @@ function rootQuestion(word: Word): Question[] {
   const other = secondRoots.find((other) => other.root === root && other.family === family)
   const solutions = [root, ...(other ? [other.second] : [])].flatMap(rootReadings)
   if (!solutions.length || !isOneWord(text)) return []
-  const labels = ['First letter', 'Second letter', 'Third letter', 'Fourth letter'].slice(0, solutions[0]!.length)
+  const labels = t.letters.slice(0, solutions[0]!.length)
   const tiles = letterTiles(text, solutions).map((letter) => [arabic(letter)])
   const note = other && [
-    'Some derive it from the root ',
+    `${t.otherRoot} `,
     arabic(other.second),
-    ', so that is right too. See ',
+    `${t.otherRootToo} `,
     chapterLink(other.book, other.chapter),
     '.',
   ]
@@ -185,8 +196,8 @@ function patternQuestions(words: Word[]): Question[] {
       .sort((a, b) => distance(a, right) - distance(b, right))
       .slice(0, 6)
     const options = shuffle([right, ...shuffle(others).slice(0, 3)])
-    const choice = { name: 'Pattern', options: options.map(arabic), answer: options.indexOf(right) }
-    return [{ ...noun, hint: ['Its root is ', arabic(root.join(' ')), '.'], choices: [choice] }]
+    const choice = { name: t.pattern, options: options.map(arabic), answer: options.indexOf(right) }
+    return [{ ...noun, hint: [`${t.itsRoot} `, arabic(root.join(' ')), '.'], choices: [choice] }]
   })
 }
 
@@ -205,7 +216,7 @@ async function verbRows({ taughtIn }: Drill): Promise<Question[]> {
           return {
             id: `${place.book}-${place.chapter}-${plainText(past!)}`,
             word: [verb!],
-            hint: meaning.length ? ['It means', ...meaning, '.'] : undefined,
+            hint: meaning.length ? [t.itMeans, ...meaning, '.'] : undefined,
             choices: [],
             places: {
               labels: used.map(({ label }) => label),
@@ -215,8 +226,8 @@ async function verbRows({ taughtIn }: Drill): Promise<Question[]> {
             },
             source: {
               path: `${chapterPath(place.book, place.chapter)}#${section.id}`,
-              title: [`Book ${place.book}: `, ...section.title],
-              short: `Book ${place.book}, ${chapterLabel(place.chapter)}`,
+              title: [messages.bookTitle(place.book, ''), ...section.title],
+              short: placeName(place.book, place.chapter),
             },
           }
         }),

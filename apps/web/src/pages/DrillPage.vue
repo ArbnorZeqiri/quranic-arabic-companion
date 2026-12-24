@@ -3,13 +3,15 @@ import { computed, nextTick, reactive, ref, useTemplateRef, watch } from 'vue'
 import ChoiceFields from '@/components/practice/ChoiceFields.vue'
 import PlaceFields from '@/components/practice/PlaceFields.vue'
 import InlineText from '@/components/reader/InlineText.vue'
+import MessageText from '@/components/MessageText.vue'
 import QuranText from '@/components/QuranText.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
 import WordFacts from '@/components/WordFacts.vue'
-import { chapterPath, PRACTICE_PATH, PRACTICE_TITLE } from '@/content/pages'
+import { chapterPath, PRACTICE_PATH } from '@/content/pages'
 import type { Drill } from '@/content/practice'
 import { now } from '@/lib/clock'
 import { goalText } from '@/lib/daily-goal'
+import { messages } from '@/lib/language'
 import { latinForDisplay } from '@/lib/latin'
 import { checkPlaces, pickRound, type Question } from '@/lib/practice'
 import { lastResult, openRounds, saveResult, type Round } from '@/lib/practice-results'
@@ -17,12 +19,15 @@ import { toArabicDigits } from '@/lib/quran'
 import { byBook, type BookChapter } from '@/lib/reference'
 import { repoUrl } from '@/lib/site'
 
+const t = messages.drill
+
 const { drill, taughtIn, questions } = defineProps<{
   drill: Drill
   taughtIn: BookChapter[]
   questions: Question[]
 }>()
 
+const texts = computed(() => messages.drills[drill.id])
 const round = ref(newRound())
 /** Whether someone pressed "Check" too early. */
 const isIncomplete = ref(false)
@@ -103,12 +108,12 @@ async function moveFocus() {
 <template>
   <div class="page wrap">
     <header>
-      <p class="crumbs"><RouterLink :to="PRACTICE_PATH">{{ PRACTICE_TITLE }}</RouterLink></p>
-      <h1>{{ latinForDisplay(drill.title) }}</h1>
+      <p class="crumbs"><RouterLink :to="PRACTICE_PATH">{{ messages.pages.practice.title }}</RouterLink></p>
+      <h1>{{ latinForDisplay(texts.title) }}</h1>
       <p class="taught">
-        Explained in
+        {{ t.explainedIn }}
         <template v-for="({ book, chapters }, i) in byBook(taughtIn)" :key="book.number">
-          <template v-if="i">; </template>Book {{ book.number }}:
+          <template v-if="i">; </template>{{ messages.book(book.number) }}:
           <template v-for="(chapter, j) in chapters" :key="chapter.id">
             <template v-if="j">, </template><RouterLink :to="chapterPath(book.number, chapter.id)"><InlineText :content="chapter.title" /></RouterLink></template></template>
       </p>
@@ -116,12 +121,12 @@ async function moveFocus() {
 
     <!-- A new `key` makes a new form for each question, so nothing of the last one stays behind. -->
     <form v-if="question" :key="question.id" ref="form" @submit.prevent="check">
-      <p class="count">Question {{ round.position + 1 }} of {{ round.questions.length }}</p>
+      <p class="count">{{ t.question(round.position + 1, round.questions.length) }}</p>
       <p v-if="question.verse" class="text" lang="ar" dir="rtl">
         <QuranText :place="{ surah: 18, ayah: question.verse.ayah }" :marked="question.verse.words" />
         <span class="quran ayah-end" aria-hidden="true">{{ '\u06DD' + toArabicDigits(question.verse.ayah) }}</span>
       </p>
-      <h2 id="question">{{ drill.ask[0] }}<InlineText :content="question.word" />{{ drill.ask[1] }}</h2>
+      <h2 id="question">{{ texts.before }}<InlineText :content="question.word" />{{ texts.after }}</h2>
       <p v-if="question.hint"><InlineText :content="question.hint" /></p>
       <ChoiceFields
         v-if="question.choices.length"
@@ -135,13 +140,13 @@ async function moveFocus() {
 
       <div class="bar">
         <button v-if="isChecked" ref="next" type="button" class="btn" @click="goOn">
-          {{ round.position + 1 < round.questions.length ? 'Next question' : 'See your result' }}
+          {{ round.position + 1 < round.questions.length ? t.next : t.seeResult }}
         </button>
-        <button v-else class="btn">Check</button>
+        <button v-else class="btn">{{ t.check }}</button>
         <!-- A screen reader reads out what appears in an element with this role. -->
         <p class="outcome" role="status" :class="{ right: isRight }">
-          <template v-if="isChecked">{{ isRight ? 'Right.' : 'Not quite.' }}</template>
-          <template v-else-if="isIncomplete">Fill every place first.</template>
+          <template v-if="isChecked">{{ isRight ? t.right : t.wrong }}</template>
+          <template v-else-if="isIncomplete">{{ t.incomplete }}</template>
         </p>
       </div>
       <template v-if="isChecked">
@@ -154,10 +159,10 @@ async function moveFocus() {
 
     <section v-else class="result" aria-labelledby="result-title">
       <h2 id="result-title" ref="result" tabindex="-1">
-        {{ round.questions.length - missed.length }} of {{ round.questions.length }} right
+        {{ t.result(round.questions.length - missed.length, round.questions.length) }}
       </h2>
       <template v-if="missed.length">
-        <p>These come back in the next rounds:</p>
+        <p>{{ t.missed }}</p>
         <ul>
           <li v-for="{ id, word, source } in missed" :key="id">
             <InlineText :content="word" />
@@ -167,14 +172,15 @@ async function moveFocus() {
       </template>
       <p v-if="today" class="today">{{ today }}</p>
       <div class="actions">
-        <button type="button" class="btn" @click="again">Another round</button>
-        <RouterLink class="btn btn-second" :to="PRACTICE_PATH">All drills</RouterLink>
+        <button type="button" class="btn" @click="again">{{ t.again }}</button>
+        <RouterLink class="btn btn-second" :to="PRACTICE_PATH">{{ t.all }}</RouterLink>
       </div>
     </section>
 
     <ReviewNotice>
-      AI wrote the books that the answers come from, and no one who teaches Arabic has checked them.
-      Found a mistake? <a :href="`${repoUrl}/issues/new`">Report it on GitHub</a>.
+      <MessageText :text="t.notice">
+        <template #report="{ text }"><a :href="`${repoUrl}/issues/new`">{{ text }}</a></template>
+      </MessageText>
     </ReviewNotice>
   </div>
 </template>
