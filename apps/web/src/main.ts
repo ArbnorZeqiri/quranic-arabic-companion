@@ -5,6 +5,7 @@ import App from './App.vue'
 import { followSettings } from './lib/appearance'
 import { followNavigation } from './lib/navigation'
 import { saveForOffline } from './lib/offline'
+import { reloadResults } from './lib/practice-results'
 import { reloadProgress } from './lib/progress'
 import { reloadSettings } from './lib/settings'
 import { createAppRouter } from './router'
@@ -15,6 +16,7 @@ followSettings()
 // Another tab has saved something. The tab that saved it doesn't get this event itself.
 window.addEventListener('storage', () => {
   reloadProgress()
+  reloadResults()
   reloadSettings()
 })
 

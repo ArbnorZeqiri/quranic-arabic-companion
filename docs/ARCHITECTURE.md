@@ -45,6 +45,7 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 | `/books/1/3` | a chapter; also `introduction`, `appendix` and `afterword` |
 | `/kahf` | the 110 āyāt of al-Kahf, by the book that explains them |
 | `/kahf/18` | what the book says about one āyah, with a card for each word that it describes |
+| `/practice/describe` | a drill |
 | `/search?q=…` | search; the address holds the query, so it can be shared |
 
 - **Links between chapters:** the converter finds the chapter numbers in the books’ text (see `docs/CONTENT.md`), so the app only renders them. The last chapter of a book links to the next book.
@@ -61,6 +62,15 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 - **No copies:** a topic in `apps/web/src/content/reference.ts` is only a title, an address and a list of places: book, chapter and section, and the chapters that explain the table. `lib/reference.ts` loads those sections from the books' JSON, and `pages/TopicPage.vue` shows them with the reader's `BlockList.vue`.
 - **Adding a table to an appendix:** put its section in a topic too. `apps/web/test/reference.test.ts` fails if an appendix section belongs to no topic or to two, or if a place doesn't exist. Section ids come from the headings in the books, so a changed heading needs a change here.
 - **The glossary's filter** (`lib/filter.ts`) ignores capitals, vowel marks and the signs on letters. The glossary has no Latin spelling of its terms, so the filter works one out from the vowels to compare with. That spelling is never shown.
+
+### Practice
+
+`/practice` lists the drills, and `/practice/<drill>` is one drill, in rounds of ten words.
+
+- **Questions come from the books.** `content/practice.ts` holds only the title of each drill and the chapters that teach it. `lib/practice.ts` makes a question from each row of the word tables, through the same cards as the āyah pages, so the answers are written only once. `apps/web/test/practice.test.ts` compares every answer with the table.
+- **No question where the book is not clear:** a value that isn't one of the choices, such as an empty column, gives no question. What a table adds in brackets, such as “naṣb (in place)”, is shown with the answer. There is no question about the gender of the name of Allah, or of a broken plural, which can be treated as feminine in a sentence.
+- **A round** has up to five words that went wrong the last time, then new ones in the order of the sūrah. An unfinished round goes on after a look at another page, until the app is closed.
+- **`lib/practice-results.ts`** saves whether the last answer to each question was right.
 
 ### Offline
 

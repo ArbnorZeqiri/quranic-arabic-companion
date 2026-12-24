@@ -1,7 +1,8 @@
 import { createRouter, type RouteLocationNormalized, type Router, type RouterHistory } from 'vue-router'
-import { ayahTitle, bookTitle, chapterTitle, KAHF_PATH, REFERENCE_PATH, REFERENCE_TITLE, searchPage, topicTitle } from '@/content/pages'
+import { ayahTitle, bookTitle, chapterTitle, drillTitle, KAHF_PATH, PRACTICE_PATH, PRACTICE_TITLE, REFERENCE_PATH, REFERENCE_TITLE, searchPage, topicTitle } from '@/content/pages'
 import type { Book, Chapter } from '@/content/schema'
 import type { AyahPageData, KahfPart } from '@/lib/kahf'
+import type { LoadedDrill } from '@/lib/practice'
 import { progress } from '@/lib/progress'
 import { findTarget } from '@/lib/reading-place'
 import type { LoadedTopic } from '@/lib/reference'
@@ -16,6 +17,7 @@ declare module 'vue-router' {
     kahfParts?: KahfPart[]
     ayah?: AyahPageData
     topic?: LoadedTopic
+    drill?: LoadedDrill
   }
 }
 
@@ -25,6 +27,7 @@ const ChapterPage = () => import('@/pages/ChapterPage.vue')
 const KahfPage = () => import('@/pages/KahfPage.vue')
 const AyahPage = () => import('@/pages/AyahPage.vue')
 const TopicPage = () => import('@/pages/TopicPage.vue')
+const DrillPage = () => import('@/pages/DrillPage.vue')
 
 /**
  * Both parameters are here so that the tests can run without a browser. `follow` adds its own
@@ -77,6 +80,18 @@ export function createAppRouter(history: RouterHistory, follow?: (router: Router
         name: 'topic',
         component: TopicPage,
         props: (to) => ({ ...to.meta.topic }),
+      },
+      {
+        path: PRACTICE_PATH,
+        name: 'practice',
+        component: () => import('@/pages/PracticePage.vue'),
+        meta: { title: PRACTICE_TITLE },
+      },
+      {
+        path: `${PRACTICE_PATH}/:drill`,
+        name: 'drill',
+        component: DrillPage,
+        props: (to) => ({ ...to.meta.drill }),
       },
       {
         path: searchPage.path,
@@ -153,6 +168,17 @@ export function createAppRouter(history: RouterHistory, follow?: (router: Router
     if (!loaded) return notFound(to)
     to.meta.topic = loaded
     to.meta.title = topicTitle(loaded.topic)
+  })
+
+  // And for a drill, whose questions come from the tables in the books.
+  router.beforeEach(async (to) => {
+    if (to.name !== 'drill') return
+
+    const { loadDrill } = await import('@/lib/practice')
+    const [loaded] = await Promise.all([loadDrill(String(to.params.drill)), DrillPage()])
+    if (!loaded) return notFound(to)
+    to.meta.drill = loaded
+    to.meta.title = drillTitle(loaded.drill)
   })
 
   return router

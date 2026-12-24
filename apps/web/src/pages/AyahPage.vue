@@ -4,6 +4,7 @@ import BlockList from '@/components/reader/BlockList.vue'
 import InlineText from '@/components/reader/InlineText.vue'
 import QuranText from '@/components/QuranText.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
+import WordFacts from '@/components/WordFacts.vue'
 import WordPicker from '@/components/WordPicker.vue'
 import {
   ayahAnchor,
@@ -63,25 +64,7 @@ const reportUrl = computed(
     <section v-if="hasCards" aria-labelledby="word-title">
       <h2 id="word-title">The selected word</h2>
       <div class="cards" aria-live="polite">
-        <article v-for="(card, i) in cards" :key="`${selected}-${i}`">
-          <h3><InlineText :content="card.label" /></h3>
-          <dl>
-            <template v-if="card.root">
-              <div>
-                <dt>Root</dt>
-                <dd><span class="ar-inline" lang="ar" dir="rtl">{{ card.root.root }}</span></dd>
-              </div>
-              <div v-if="card.root.family">
-                <dt>Verb family</dt>
-                <dd>{{ card.root.family }}</dd>
-              </div>
-            </template>
-            <div v-for="(fact, j) in card.facts" :key="j" :class="{ note: fact.isNote }">
-              <dt><InlineText :content="fact.name" /></dt>
-              <dd><InlineText :content="fact.value" /></dd>
-            </div>
-          </dl>
-        </article>
+        <WordFacts v-for="(card, i) in cards" :key="`${selected}-${i}`" :card="card" />
         <p v-if="!cards.length" class="none">
           The books don’t analyse this word on its own.
           <template v-if="data.blocks.length">The notes below may still mention it.</template>
@@ -174,45 +157,6 @@ h2 {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: 1rem;
   margin-block-start: 0.9rem;
-}
-
-.cards article {
-  padding: 1rem 1.25rem 1.25rem;
-  border-block-start: 3px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 8%, var(--paper));
-}
-
-h3 {
-  font-size: 1.5rem;
-  font-weight: 400;
-  line-height: 1.7;
-}
-
-dl {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
-  gap: 0.6rem 1.25rem;
-  margin: 0.5rem 0 0;
-}
-
-dt {
-  font-size: 0.8rem;
-  line-height: 1.4;
-  color: var(--ink-soft);
-}
-
-dd {
-  margin: 0;
-  font-weight: 500;
-  line-height: 1.6;
-}
-
-.note {
-  grid-column: 1 / -1;
-}
-
-.note dd {
-  font-weight: 400;
 }
 
 .explanation {

@@ -22,8 +22,8 @@ const phases = [
   },
   {
     name: 'Practise',
-    state: 'planned',
-    text: 'Drills built from the books: name a word’s status, find its root, weigh it on the scale فَعَلَ, recite a verb family’s row. Flashcards that come back when you are about to forget them.',
+    state: 'being built',
+    text: 'Drills built from the books: name a word’s status, number, gender and type. Coming next: find its root, weigh it on the scale فَعَلَ, recite a verb family’s row, and flashcards that come back when you are about to forget them.',
   },
   {
     name: 'Ask',
@@ -78,7 +78,7 @@ const phases = [
 
   <section id="roadmap" class="section section-rule wrap" aria-labelledby="roadmap-title">
     <h2 id="roadmap-title">What the app does, and what comes next</h2>
-    <p class="section-lead">The app is being built around the books in three stages. The first one is ready.</p>
+    <p class="section-lead">The app is being built around the books in three stages.</p>
     <ol class="phases">
       <li v-for="(phase, i) in phases" :key="phase.name">
         <span class="phase-step">Stage {{ i + 1 }}, {{ phase.state }}</span>

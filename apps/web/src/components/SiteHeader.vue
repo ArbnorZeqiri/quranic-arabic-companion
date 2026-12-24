@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import ReadingSettings from '@/components/ReadingSettings.vue'
-import { KAHF_PATH, REFERENCE_PATH, searchPage } from '@/content/pages'
+import { KAHF_PATH, PRACTICE_PATH, REFERENCE_PATH, searchPage } from '@/content/pages'
 </script>
 
 <template>
@@ -10,6 +10,7 @@ import { KAHF_PATH, REFERENCE_PATH, searchPage } from '@/content/pages'
       <nav aria-label="Main">
         <RouterLink to="/#books">Books</RouterLink>
         <RouterLink :to="KAHF_PATH">Al-Kahf</RouterLink>
+        <RouterLink :to="PRACTICE_PATH">Practise</RouterLink>
         <RouterLink :to="REFERENCE_PATH">Reference</RouterLink>
         <RouterLink :to="searchPage.path">Search</RouterLink>
       </nav>
@@ -66,9 +67,13 @@ nav a:hover {
     flex: 1 1 0;
   }
 
+  /* A little smaller, so that the five links fit in one row on most phones. */
   nav {
     order: 1;
     flex-basis: 100%;
+    justify-content: space-between;
+    gap: 0.3em 0.7em;
+    font-size: 0.92em;
   }
 }
 </style>

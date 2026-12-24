@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useTemplateRef } from 'vue'
+import { resetResults, results } from '@/lib/practice-results'
 import { progress, resetProgress } from '@/lib/progress'
 import { saving } from '@/lib/storage'
 
-const hasProgress = computed(() => progress.places.length > 0 || progress.read.length > 0)
+const hasProgress = computed(() =>
+  [progress.places, progress.read, results.right, results.wrong].some((list) => list.length > 0),
+)
 const wasReset = ref(false)
 const hasNews = computed(() => !saving.works || hasProgress.value || wasReset.value)
 
@@ -18,6 +21,7 @@ async function onClose() {
   if (dialog.value?.returnValue !== RESET) return
   dialog.value.returnValue = '' // Escape doesn't change it, so the next time starts empty
   resetProgress()
+  resetResults()
   wasReset.value = true
   // The button that had the keyboard focus is gone now. The note says what happened.
   await nextTick()
@@ -43,8 +47,8 @@ async function onClose() {
       <form method="dialog">
         <h2 id="reset-title">Reset your progress?</h2>
         <p>
-          This removes your place and the marks of the chapters you have read, in all six books. You
-          can’t undo it.
+          This removes your place in all six books, the marks of the chapters you have read, and your
+          results in the drills. You can’t undo it.
         </p>
         <div class="actions">
           <button>Cancel</button>
