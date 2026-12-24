@@ -238,13 +238,29 @@ test('chapters are numbered as in the printed book, and sections get readable an
 test('an Arabic phrase with bold words stays one phrase, and the English around it stays out', () => {
   const arabic = (text: string): Inline => ({ type: 'arabic', text })
   const bold = (text: string): Inline => ({ type: 'strong', content: [arabic(text)] })
-  assert.deepEqual(inline('see **هُوَ** كِتَابٌ، **هِيَ** (it)'), [
-    'see ', { type: 'phrase', content: [bold('هُوَ'), ' ', arabic('كِتَابٌ'), arabic('،'), ' ', bold('هِيَ')] }, ' (it)',
+  assert.deepEqual(inline('see **هُوَ** كِتَابٌ، **هِيَ** here'), [
+    'see ', { type: 'phrase', content: [bold('هُوَ'), ' ', arabic('كِتَابٌ'), arabic('،'), ' ', bold('هِيَ')] }, ' here',
   ])
   assert.deepEqual(inline('**بَيْتٌ** (house)، **كِتَابٌ** (book)'), [
     bold('بَيْتٌ'), ' (house)', arabic('،'), ' ', bold('كِتَابٌ'), ' (book)',
   ])
   assert.deepEqual(inline('is (هُوَ) كِتَابٌ'), ['is ', arabic('(هُوَ) كِتَابٌ')])
+})
+
+test('the words of a list next to a sign or a remark are pieces of their own', () => {
+  const arabic = (text: string): Inline => ({ type: 'arabic', text })
+  const bold = (text: string): Inline => ({ type: 'strong', content: [arabic(text)] })
+  assert.deepEqual(inline('كَبِيرٌ → كَبِيرَةٌ، مُسْلِمٌ → مُسْلِمَةٌ'), [
+    arabic('كَبِيرٌ'), ' → ', arabic('كَبِيرَةٌ'), arabic('،'), ' ', arabic('مُسْلِمٌ'), ' → ', arabic('مُسْلِمَةٌ'),
+  ])
+  assert.deepEqual(inline('هُوَ كِتَابٌ، هِيَ (it)'), [arabic('هُوَ كِتَابٌ'), arabic('،'), ' ', arabic('هِيَ'), ' (it)'])
+  assert.deepEqual(inline('كِتَابٌ، قَلَمٌ *a pen*'), [
+    arabic('كِتَابٌ'), arabic('،'), ' ', arabic('قَلَمٌ'), ' ', { type: 'em', content: ['a pen'] },
+  ])
+  assert.deepEqual(inline('**هُوَ** كِتَابٌ، **هِيَ** (it)'), [
+    { type: 'phrase', content: [bold('هُوَ'), ' ', arabic('كِتَابٌ')] }, arabic('،'), ' ', bold('هِيَ'), ' (it)',
+  ])
+  assert.deepEqual(inline('from كِتَابٌ، قَلَمٌ (and more'), ['from ', arabic('كِتَابٌ'), arabic('،'), ' ', arabic('قَلَمٌ'), ' (and more'])
 })
 
 // The real books. Each chapter is written back as Markdown and compared with its source,

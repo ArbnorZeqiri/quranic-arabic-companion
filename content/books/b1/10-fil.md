@@ -102,7 +102,7 @@ EX: {q:18:110|يوحى إلي} | yūḥā ilayya | it is revealed to me (Kahf 11
 
 :::summary Chapter summary
 - **Past** (كَتَبَ): doer shown by endings. **Present** (يَكْتُبُ): doer shown by prefixes (and some endings). **Command** (اُكْتُبْ): from the present, with the endings of jazm.
-- The present verb has **rafʿ** (default), **naṣb** (after أَنْ، لَنْ، كَيْ، لِـ) and **jazm** (after لَمْ، لَمَّا، لِـ of command، لَا of prohibition، إِنْ).
+- The present verb has **rafʿ** (default), **naṣb** (after أَنْ، لَنْ، كَيْ، لِـ) and **jazm** (after لَمْ, لَمَّا, لِـ of command, لَا of prohibition, إِنْ).
 - The **five verbs** keep the nūn for rafʿ and drop it for naṣb and jazm.
 - **Passive**: فُعِلَ / يُفْعَلُ; the stand-in doer is marfūʿ.
 :::
