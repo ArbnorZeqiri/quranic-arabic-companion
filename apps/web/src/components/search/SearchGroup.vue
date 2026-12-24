@@ -39,7 +39,7 @@ async function showMore() {
 
 <style scoped>
 h2 {
-  font-size: 1.5rem;
+  font-size: min(1.5rem, var(--h2-most));
   line-height: 1.4;
 }
 

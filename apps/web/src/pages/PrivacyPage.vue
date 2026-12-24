@@ -81,13 +81,13 @@ section {
 }
 
 h1 {
-  font-size: clamp(2rem, 4.8vw, 3.2rem);
+  font-size: clamp(min(2rem, var(--h1-most)), 4.8vw, 3.2rem);
   font-variation-settings: 'opsz' 72;
   letter-spacing: -0.01em;
 }
 
 h2 {
-  font-size: 1.5rem;
+  font-size: min(1.5rem, var(--h2-most));
 }
 
 .date {

@@ -252,7 +252,7 @@ h1 {
 
 @media (max-width: 48rem) {
   .hero-intro {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

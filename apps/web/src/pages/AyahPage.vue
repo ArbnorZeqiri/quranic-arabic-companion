@@ -135,7 +135,7 @@ const reportUrl = computed(
 }
 
 h1 {
-  font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+  font-size: clamp(min(1.7rem, var(--h1-most)), 3.6vw, 2.3rem);
   letter-spacing: -0.01em;
   margin-block-start: 0.5rem;
 }

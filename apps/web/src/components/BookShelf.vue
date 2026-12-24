@@ -245,4 +245,24 @@ function onKey(event: KeyboardEvent, i: number) {
     padding-inline-end: 0.6rem;
   }
 }
+
+/* Large text on a narrow phone: the Arabic title gets a line of its own. */
+@container (max-width: 15rem) {
+  .shelf {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .spine,
+  .spine:nth-child(n) {
+    flex-wrap: wrap;
+    gap: 0.6rem 1rem;
+  }
+  .spine-title {
+    flex: 1;
+    text-align: start;
+  }
+  .spine-arabic {
+    flex-basis: 100%;
+    text-align: end;
+  }
+}
 </style>

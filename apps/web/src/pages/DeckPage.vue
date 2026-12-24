@@ -194,13 +194,13 @@ function learnMore() {
 }
 
 h1 {
-  font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+  font-size: clamp(min(1.7rem, var(--h1-most)), 3.6vw, 2.3rem);
   letter-spacing: -0.01em;
   margin-block: 0.5rem;
 }
 
 h2 {
-  font-size: 1.4rem;
+  font-size: min(1.4rem, var(--h2-most));
 }
 
 .main {
