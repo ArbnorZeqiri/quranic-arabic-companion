@@ -4,13 +4,17 @@ import ReviewNotice from '@/components/ReviewNotice.vue'
 import { drillPath, PRACTICE_TITLE } from '@/content/pages'
 import { drills, type Drill } from '@/content/practice'
 import { latinForDisplay } from '@/lib/latin'
-import { countRight } from '@/lib/practice-results'
+import { closeFinishedRounds, countRight } from '@/lib/practice-results'
+import { byBook, findChapter } from '@/lib/reference'
 
-/** "Book 1, Chapter 1" or "Book 1, Chapters 2, 3 and 4" */
+closeFinishedRounds()
+
+/** "Book 1, Chapters 2, 3, 4 and 5" or "Book 2, Chapter 1; Book 6, Chapter 1" */
 function source({ taughtIn }: Drill): string {
-  const chapters = taughtIn.map(({ chapter }) => chapter)
-  const list = new Intl.ListFormat('en-GB').format(chapters)
-  return `Book ${taughtIn[0]!.book}, Chapter${chapters.length > 1 ? 's' : ''} ${list}`
+  const list = new Intl.ListFormat('en-GB')
+  return byBook(taughtIn.map(findChapter))
+    .map(({ book, chapters }) => `Book ${book.number}, Chapter${chapters.length > 1 ? 's' : ''} ${list.format(chapters.map(({ id }) => id))}`)
+    .join('; ')
 }
 </script>
 
@@ -19,8 +23,8 @@ function source({ taughtIn }: Drill): string {
     <header>
       <h1>{{ PRACTICE_TITLE }}</h1>
       <p>
-        Short drills on the words of Sūrat al-Kahf, ten words at a time. Words that you got wrong come
-        back later.
+        Short drills, ten questions at a time, most of them on the words of Sūrat al-Kahf. What you got
+        wrong comes back later.
       </p>
       <ProgressNote class="progress" />
     </header>
