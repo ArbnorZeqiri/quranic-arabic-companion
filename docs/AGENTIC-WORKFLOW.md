@@ -39,3 +39,18 @@ A vague issue gives a vague PR. If an issue can't be written precisely, it isn't
 - Is any Arabic typed by hand? Is any Qurʾānic text not coming from `lib/quran.ts`?
 - Are logical CSS properties used? Does it work at 390px wide and with the keyboard?
 - Would you be able to maintain this code without the agent?
+
+## Reviews on GitHub
+
+`.github/workflows/claude-review.yml` reviews a pull request when it is opened and after each push. The review comes from `claude[bot]`, so the reviewer is not the author. It posts comments and a verdict. It isn't allowed to approve, push or merge, and the owner still merges.
+
+It needs two things, set up once by the owner:
+
+1. The [Claude GitHub App](https://github.com/apps/claude), installed on this repository only.
+2. A repository secret named `CLAUDE_CODE_OAUTH_TOKEN`, made with `claude setup-token`. Reviews then count towards the owner's Claude subscription. The token lasts one year. After that, reviews stop until it is replaced.
+
+What it doesn't cover:
+
+- **Drafts, forks and runs started by a bot are skipped.** Forks don't receive the secret, and the action refuses bots. A Copilot pull request is reviewed when the owner marks it ready, but not after Copilot's own pushes, so review those in Claude Code, as in step 5.
+- **It doesn't use the `arabic-content-reviewer` sub-agent.** Run that in Claude Code when Arabic is involved.
+- **A pull request that changes this workflow may not be reviewed, even though its check passes.** Look for the verdict comment, not only the green check.
