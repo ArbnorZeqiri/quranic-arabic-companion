@@ -220,12 +220,17 @@ button:hover {
   font-weight: 600;
 }
 
-@media (max-width: 30rem) {
+/* `rem` grows with the text size, but the screen doesn't. (In a media query it never grows.) So this
+   layout also has to fit the largest text. */
+@media (max-width: 40rem) {
   .forms .places li {
     grid-template-columns: 36% minmax(0, 1fr);
   }
 
-  /* `rem` grows with the text size, but the screen doesn't. */
+  .forms .label {
+    font-size: min(1rem, 5.2vw); /* the longest word still fits its column */
+  }
+
   .forms .place {
     min-inline-size: 0;
   }
