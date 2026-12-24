@@ -22,6 +22,10 @@ export const otherLanguage: Language = language === 'en' ? 'sq' : 'en'
  * The app's own text in the language of this page. `await` outside a function makes every file that
  * imports this one wait, so the text is there before any page needs it. English is always in the
  * first download, and Albanian is only loaded when a page needs it.
+ *
+ * Only this file and books.ts may wait like that, because main.ts has both before the app starts. In
+ * a file that a page loads later, Safari before version 27 can hand out values that aren't there yet
+ * (WebKit bug 242740).
  */
 export const messages: Messages = language === 'sq' ? (await import('../messages/sq.ts')).sq : en
 

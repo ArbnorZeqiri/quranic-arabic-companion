@@ -27,6 +27,7 @@ const route = useRoute()
         :lang="otherLanguage"
         :hreflang="otherLanguage"
         @click="save('language', otherLanguage)"
+        @click.middle="save('language', otherLanguage)"
         >{{ t.otherLanguage }}</a
       >
       <ReadingSettings />

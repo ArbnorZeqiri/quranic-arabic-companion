@@ -9,7 +9,7 @@ import { getWords } from '@/lib/quran'
 const ayat = allAyat as unknown as KahfAyah[]
 // Each language shows a translation that was published in that language.
 const translations = import.meta.glob<Translation>('../content/generated/*/kahf-translation.json', { import: 'default' })
-const { ayat: translatedAyat, ...translationSource } = await translations[`../content/generated/${language}/kahf-translation.json`]!()
+const loadTranslation = translations[`../content/generated/${language}/kahf-translation.json`]!
 
 /** The āyāt that one book explains. */
 export interface KahfPart {
@@ -71,7 +71,10 @@ export interface AyahPageData {
 export async function loadAyah(ayah: number): Promise<AyahPageData | undefined> {
   const place = ayat.find((a) => a.ayah === ayah)
   if (!place) return
-  const chapter = await loadChapter(place.book, place.chapter)
+  const [chapter, { ayat: translatedAyat, ...translationSource }] = await Promise.all([
+    loadChapter(place.book, place.chapter),
+    loadTranslation(),
+  ])
   if (!chapter) throw new Error(`Book ${place.book} has no chapter ${place.chapter}`)
 
   const { section, rows } = place

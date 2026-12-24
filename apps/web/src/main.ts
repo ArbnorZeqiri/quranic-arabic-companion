@@ -36,6 +36,10 @@ window.addEventListener('storage', reloadAll)
 // The Back button can bring back a page from memory, which has missed those events.
 window.addEventListener('pageshow', reloadAll)
 
+// The Albanian list of books is a file of its own. It has to be there before the pages ask for it:
+// see language.ts. The English one is part of books.ts, so nobody has to wait for it.
+if (language !== 'en') await import('./lib/books')
+
 createApp(App).use(router).mount('#app')
 followClock()
 followStudyTime(router)

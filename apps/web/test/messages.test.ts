@@ -88,3 +88,13 @@ test('dates and lists are Albanian too, although Chrome has none', () => {
   const code = components.map((name) => readFileSync(src + name, 'utf8')).join('\n')
   assert.doesNotMatch(code, /toLocale|Intl\./, 'the browser may not know the language: use a message')
 })
+
+test('only files that are ready before the app starts wait outside a function', () => {
+  // In a file that a page loads later, older versions of Safari get this wrong: see language.ts.
+  const files = readdirSync(src, { recursive: true, encoding: 'utf8' }).filter((name) => /\.(ts|vue)$/.test(name) && !name.includes('generated'))
+  const waiting = files.filter((name) => /^(?:export )?(?:const|let)\b.*\bawait\b|^await\b|^if .*\bawait\b/m.test(readFileSync(src + name, 'utf8')))
+  assert.deepEqual(waiting.map((name) => name.replaceAll('\\', '/')).sort(), ['lib/books.ts', 'lib/language.ts', 'main.ts'])
+  const main = readFileSync(`${src}main.ts`, 'utf8')
+  assert.match(main, /from '\.\/lib\/language'/)
+  assert.ok(main.indexOf("await import('./lib/books')") > 0 && main.indexOf("await import('./lib/books')") < main.indexOf('createApp(App)'))
+})

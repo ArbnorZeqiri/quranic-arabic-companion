@@ -7,7 +7,7 @@ import { repoUrl } from '@/lib/site'
 const t = messages.privacyPage
 
 /** The day of the last change to the text, which stands in src/messages/. */
-const CHANGED = '2026-12-24'
+const CHANGED = '2026-12-25'
 </script>
 
 <template>
