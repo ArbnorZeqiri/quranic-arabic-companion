@@ -19,6 +19,11 @@ export function plainText(content: Inline[]): string {
     .join('')
 }
 
+/** The English title of a box, by which the app recognises it. */
+export function boxTitle({ title, source }: Extract<Block, { type: 'box' }>): string {
+  return source ?? plainText(title)
+}
+
 /** The English text of a table: its own, or the one that a translated table brings along. */
 export function tableText({ header, rows, source }: Extract<Block, { type: 'table' }>): TableText {
   // Not `plainText`: a cell can quote the Quran, and no column or answer is recognised by that.

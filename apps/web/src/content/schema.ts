@@ -59,7 +59,7 @@ export type Block =
   | { type: 'examples'; rows: ExampleRow[] }
   | { type: 'arabic-line'; arabic: Inline[]; english?: Inline[] }
   | { type: 'ayah'; ref: QuranRef; meaning: Inline[] }
-  | { type: 'box'; kind: BoxKind; title: Inline[]; blocks: Block[] }
+  | { type: 'box'; kind: BoxKind; title: Inline[]; blocks: Block[]; /** The English title, in a translated book. */ source?: string }
 
 export interface Section {
   /** Unique in its chapter. Used as the anchor in the page address. */

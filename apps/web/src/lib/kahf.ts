@@ -1,6 +1,6 @@
 import translation from '@/content/generated/en/kahf-translation.json'
 import allAyat from '@/content/generated/kahf.json'
-import { plainText } from '@/content/pages'
+import { boxTitle, tableText } from '@/content/pages'
 import type { Block, Book, Chapter, Inline, KahfAyah, TranslatedAyah, Translation } from '@/content/schema'
 import { kahfRoots, type KahfRoot } from '@/data/kahf-roots'
 import { findBook, loadChapter } from '@/lib/books'
@@ -28,11 +28,20 @@ export function kahfParts(): KahfPart[] {
   return [...parts.values()]
 }
 
+/** What one column says about a word. */
+export interface Fact {
+  name: Inline[]
+  value: Inline[]
+  /** The same two in English, for the app to recognise. In the English books they are the same. */
+  english: { name: string; value: string }
+  isNote: boolean
+}
+
 /** What the word table of a book says about one word, or about one part of it. */
 export interface WordCard {
   label: Inline[]
   /** The other columns of the table that say something. The last one is a note. */
-  facts: { name: Inline[]; value: Inline[]; isNote: boolean }[]
+  facts: Fact[]
   /** What the asterisk in one of the columns means. The book has it below the table. */
   footnote?: Inline[]
   root?: KahfRoot
@@ -73,7 +82,7 @@ export async function loadAyah(ayah: number): Promise<AyahPageData | undefined> 
   if (!translated) throw new Error(`18:${ayah} has no translation`)
 
   const explanation = all.slice(...place.blocks)
-  const table = rows && explanation.filter((block) => block.type === 'table').find(({ header }) => header[0]?.[0] === 'Word')
+  const table = rows && explanation.filter((block) => block.type === 'table').find((table) => tableText(table).header[0] === 'Word')
   return {
     ayah,
     ...bookOf(place.book),
@@ -84,7 +93,7 @@ export async function loadAyah(ayah: number): Promise<AyahPageData | undefined> 
     together: place.ayat,
     words: table && wordCards(ayah, table, rows, explanation.find(isFootnote)?.content),
     blocks: explanation.filter((block) => block !== table),
-    guide: chapter.opening.find((block) => block.type === 'box' && plainText(block.title) === 'How to read the tables') as
+    guide: chapter.opening.find((block) => block.type === 'box' && boxTitle(block) === 'How to read the tables') as
       AyahPageData['guide'],
   }
 }
@@ -103,17 +112,24 @@ function isFootnote(block: Block): block is Paragraph {
   return typeof start === 'string' && start.startsWith('*')
 }
 
-function wordCards(ayah: number, { header, rows }: Table, wordsOfRow: number[][], footnote?: Inline[]): WordCard[][] {
+function wordCards(ayah: number, table: Table, wordsOfRow: number[][], footnote?: Inline[]): WordCard[][] {
   const count = getWords(18, ayah).length
-  const cards = rows.map((row): WordCard => {
-    const facts = header.map((name, i) => ({ name, value: row[i]!, isNote: i === header.length - 1 }))
-    const label = row[0]!
+  const { header } = table
+  const english = tableText(table)
+  const cards = table.rows.map((row, r): WordCard => {
+    const values = english.rows[r]!
+    const facts = header.map((name, i) => ({
+      name,
+      value: row[i]!,
+      english: { name: english.header[i]!, value: values[i]! },
+      isNote: i === header.length - 1,
+    }))
     return {
-      label,
+      label: row[0]!,
       // The first column is the word itself, and "—" means that nothing applies.
-      facts: facts.slice(1).filter(({ value }) => !['', '—'].includes(plainText(value))),
-      footnote: row.some((value) => plainText(value).endsWith('*')) ? footnote : undefined,
-      root: kahfRoots.find((root) => root.ayah === ayah && root.label === plainText(label)),
+      facts: facts.slice(1).filter(({ english }) => !['', '—'].includes(english.value)),
+      footnote: values.some((value) => value.endsWith('*')) ? footnote : undefined,
+      root: kahfRoots.find((root) => root.ayah === ayah && root.label === values[0]),
     }
   })
   return Array.from({ length: count }, (_, word) => cards.filter((_, i) => wordsOfRow[i]!.includes(word)))
