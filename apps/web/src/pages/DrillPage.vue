@@ -1,0 +1,262 @@
+<script setup lang="ts">
+import { computed, nextTick, reactive, ref, useTemplateRef, watch } from 'vue'
+import ChoiceFields from '@/components/practice/ChoiceFields.vue'
+import InlineText from '@/components/reader/InlineText.vue'
+import QuranText from '@/components/QuranText.vue'
+import ReviewNotice from '@/components/ReviewNotice.vue'
+import WordFacts from '@/components/WordFacts.vue'
+import { ayahPath, chapterPath, PRACTICE_PATH, PRACTICE_TITLE } from '@/content/pages'
+import type { Drill } from '@/content/practice'
+import { latinForDisplay } from '@/lib/latin'
+import { pickRound, type Question } from '@/lib/practice'
+import { lastResult, openRounds, saveResult, type Round } from '@/lib/practice-results'
+import { toArabicDigits } from '@/lib/quran'
+import type { BookChapter } from '@/lib/reference'
+import { repoUrl } from '@/lib/site'
+
+const { drill, taughtIn, questions } = defineProps<{
+  drill: Drill
+  taughtIn: BookChapter[]
+  questions: Question[]
+}>()
+
+const round = ref(newRound())
+const question = computed(() => round.value.questions[round.value.position])
+const isChecked = computed(() => round.value.outcomes.length > round.value.position)
+const isRight = computed(() => round.value.outcomes[round.value.position])
+const missed = computed(() => round.value.questions.filter((_, i) => !round.value.outcomes[i]))
+
+function newRound(): Round<Question> {
+  const picked = pickRound(questions, (id) => lastResult(drill.id, id))
+  return reactive({ questions: picked, position: 0, outcomes: [], chosen: [] })
+}
+
+function start() {
+  round.value = newRound()
+  openRounds.set(drill.id, round.value)
+}
+
+function goToOpenRound() {
+  const open = openRounds.get(drill.id) as Round<Question> | undefined
+  if (open && open.position < open.questions.length) round.value = open
+  else start()
+}
+// Vue keeps this component when only the drill in the address changes, so look again then.
+watch(() => questions, goToOpenRound, { immediate: true })
+
+const form = useTemplateRef<HTMLFormElement>('form')
+const next = useTemplateRef<HTMLButtonElement>('next')
+const result = useTemplateRef<HTMLElement>('result')
+
+async function check() {
+  if (!question.value || isChecked.value) return
+  const right = question.value.choices.every(({ answer }, i) => round.value.chosen[i] === answer)
+  round.value.outcomes.push(right)
+  saveResult(drill.id, question.value.id, right)
+  // "Next word" takes the place of "Check", so it also takes the keyboard focus.
+  await nextTick()
+  next.value?.focus()
+}
+
+function goOn(event: MouseEvent) {
+  // The second click of a double click on "Check" lands here, before anyone has seen the answer.
+  if (event.detail > 1) return
+  round.value.position++
+  round.value.chosen = []
+  return moveFocus()
+}
+
+function again() {
+  start()
+  return moveFocus()
+}
+
+/** Shows the top of the new word or of the result, and puts the keyboard focus there. */
+async function moveFocus() {
+  await nextTick()
+  const target = form.value?.querySelector('input') ?? result.value
+  target?.focus({ preventScroll: true })
+  ;(form.value ?? result.value)?.scrollIntoView()
+}
+</script>
+
+<template>
+  <div class="page wrap">
+    <header>
+      <p class="crumbs"><RouterLink :to="PRACTICE_PATH">{{ PRACTICE_TITLE }}</RouterLink></p>
+      <h1>{{ latinForDisplay(drill.title) }}</h1>
+      <p class="taught">
+        Explained in Book {{ taughtIn[0]?.book.number }}:
+        <template v-for="({ book, chapter }, i) in taughtIn" :key="chapter.id">
+          <template v-if="i">, </template><RouterLink :to="chapterPath(book.number, chapter.id)"><InlineText :content="chapter.title" /></RouterLink></template>
+      </p>
+    </header>
+
+    <!-- A new `key` makes a new form for each word, so nothing of the last one stays behind. -->
+    <form v-if="question" :key="question.id" ref="form" @submit.prevent="check">
+      <p class="count">Word {{ round.position + 1 }} of {{ round.questions.length }}</p>
+      <p class="text" lang="ar" dir="rtl">
+        <QuranText :place="{ surah: 18, ayah: question.ayah }" :marked="question.words" />
+        <span class="quran ayah-end" aria-hidden="true">{{ '\u06DD' + toArabicDigits(question.ayah) }}</span>
+      </p>
+      <h2 id="question">{{ drill.ask }} <InlineText :content="question.word" />{{ drill.ask.startsWith('What') ? '?' : '' }}</h2>
+      <ChoiceFields
+        :choices="question.choices"
+        :chosen="round.chosen"
+        :checked="isChecked"
+        question-id="question"
+        @choose="(choice, option) => (round.chosen[choice] = option)"
+      />
+
+      <div class="bar">
+        <button v-if="isChecked" ref="next" type="button" class="btn" @click="goOn">
+          {{ round.position + 1 < round.questions.length ? 'Next word' : 'See your result' }}
+        </button>
+        <button v-else class="btn">Check</button>
+        <!-- A screen reader reads out what appears in an element with this role. -->
+        <p class="outcome" role="status" :class="{ right: isRight }">
+          <template v-if="isChecked">{{ isRight ? 'Right.' : 'Not quite.' }}</template>
+        </p>
+      </div>
+      <template v-if="isChecked">
+        <WordFacts :card="question.card" />
+        <p v-if="question.card.footnote"><InlineText :content="question.card.footnote" /></p>
+        <p><RouterLink :to="ayahPath(question.ayah)">What the book says about āyah {{ question.ayah }}</RouterLink></p>
+      </template>
+    </form>
+
+    <section v-else class="result" aria-labelledby="result-title">
+      <h2 id="result-title" ref="result" tabindex="-1">
+        {{ round.questions.length - missed.length }} of {{ round.questions.length }} right
+      </h2>
+      <template v-if="missed.length">
+        <p>These words come back in the next rounds:</p>
+        <ul>
+          <li v-for="word in missed" :key="word.id">
+            <InlineText :content="word.word" />
+            <RouterLink :to="ayahPath(word.ayah)">āyah {{ word.ayah }}</RouterLink>
+          </li>
+        </ul>
+      </template>
+      <div class="actions">
+        <button type="button" class="btn" @click="again">Another round</button>
+        <RouterLink class="btn btn-second" :to="PRACTICE_PATH">All drills</RouterLink>
+      </div>
+    </section>
+
+    <ReviewNotice>
+      AI wrote the book that the answers come from, and no one who teaches Arabic has checked it.
+      Found a mistake? <a :href="`${repoUrl}/issues/new`">Report it on GitHub</a>.
+    </ReviewNotice>
+  </div>
+</template>
+
+<style scoped>
+.page {
+  --accent: var(--malachite);
+  display: grid;
+  grid-template-columns: minmax(0, 46rem);
+  justify-content: center;
+  gap: 2.25rem;
+  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 7vw, 5rem);
+}
+
+.crumbs,
+.taught,
+.count {
+  font-size: var(--small);
+  color: var(--ink-soft);
+}
+
+h1 {
+  font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+  letter-spacing: -0.01em;
+  margin-block: 0.5rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+}
+
+form,
+.result {
+  scroll-margin-block-start: 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.text {
+  max-inline-size: none;
+  font-size: calc(clamp(1.5rem, 4.4vw * var(--english), 2rem) * var(--arabic-scale));
+  line-height: 2.2;
+}
+
+.ayah-end {
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin-block-start: 0.5rem;
+}
+
+.outcome {
+  font-weight: 600;
+  color: var(--brick);
+}
+
+.outcome.right {
+  color: var(--malachite);
+}
+
+.btn {
+  padding: 0.65rem 1.3rem;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: color-mix(in srgb, var(--accent) 85%, var(--ink));
+}
+
+.btn-second {
+  background: none;
+  color: var(--accent);
+}
+
+.btn-second:hover {
+  background: color-mix(in srgb, var(--accent) 8%, var(--tint-base));
+}
+
+.result ul {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.result li {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 0.5rem;
+}
+</style>

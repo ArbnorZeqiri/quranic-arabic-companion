@@ -17,7 +17,8 @@ Learn the grammar of the Qurʾān one word at a time. The project has two parts:
 | Remembers your place; text sizes and dark mode | Done |
 | Works without a connection | Done |
 | Search in Arabic, by root and in English | Done |
-| Drills and flashcards | Planned |
+| Drills on the words of al-Kahf | Being built |
+| Flashcards | Planned |
 | Accounts, sync, tutor (NestJS API) | Planned |
 
 ## Stack
@@ -34,6 +35,7 @@ nvm use            # Node 22.18+
 npm install
 npm run dev        # http://localhost:5173
 npm test           # tests the book converter and the reader
+npm run print      # makes the PDFs again (needs Chrome or Edge)
 npm run build      # verifies the Quran text, tests, type-checks and builds
 ```
 

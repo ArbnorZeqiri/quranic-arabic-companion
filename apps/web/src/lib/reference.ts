@@ -31,7 +31,7 @@ export async function loadTopic(id: string): Promise<LoadedTopic | undefined> {
   return { topic, tables: await Promise.all(tables) }
 }
 
-function findChapter(place: ChapterPlace): BookChapter {
+export function findChapter(place: ChapterPlace): BookChapter {
   const book = findBook(place.book)
   const chapter = book?.chapters.find((chapter) => chapter.id === place.chapter)
   if (!book || !chapter) throw missing(place)

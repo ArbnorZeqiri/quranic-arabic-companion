@@ -22,8 +22,8 @@ const phases = [
   },
   {
     name: 'Practise',
-    state: 'planned',
-    text: 'Drills built from the books: name a word’s status, find its root, weigh it on the scale فَعَلَ, recite a verb family’s row. Flashcards that come back when you are about to forget them.',
+    state: 'being built',
+    text: 'Drills built from the books: name a word’s status, number, gender and type. Coming next: find its root, weigh it on the scale فَعَلَ, recite a verb family’s row, and flashcards that come back when you are about to forget them.',
   },
   {
     name: 'Ask',
@@ -68,8 +68,9 @@ const phases = [
     <ReviewNotice id="review-status" class="notice">
       AI wrote the books and the word analyses, and no one who teaches Arabic has checked them. They
       were also reviewed with AI, which can miss mistakes, so compare anything important with a
-      teacher or a trusted grammar book. The PDFs still contain the mistakes that this review found:
-      see <a :href="`${repoUrl}/pull/14`">what was corrected</a>. Found another mistake?
+      teacher or a trusted grammar book. The mistakes that this review found
+      <a :href="`${repoUrl}/pull/14`">are corrected</a>, but PDFs without an edition date on the cover
+      still contain them. Found another mistake?
       <a :href="`${repoUrl}/issues/new`">Report it on GitHub</a>.
     </ReviewNotice>
     <BookShelf />
@@ -77,7 +78,7 @@ const phases = [
 
   <section id="roadmap" class="section section-rule wrap" aria-labelledby="roadmap-title">
     <h2 id="roadmap-title">What the app does, and what comes next</h2>
-    <p class="section-lead">The app is being built around the books in three stages. The first one is ready.</p>
+    <p class="section-lead">The app is being built around the books in three stages.</p>
     <ol class="phases">
       <li v-for="(phase, i) in phases" :key="phase.name">
         <span class="phase-step">Stage {{ i + 1 }}, {{ phase.state }}</span>
@@ -96,7 +97,7 @@ const phases = [
           Every āyah on this page is shown exactly as published by the King Fahd Complex for the
           Printing of the Holy Qur’an (Madinah muṣḥaf, riwāyah of Ḥafṣ), via
           <a href="https://quranenc.com/en/home">QuranEnc.com</a>. The text is checked automatically on
-          every build and is never written or edited by AI. This check doesn’t cover the PDFs.
+          every build and is never written or edited by AI. The PDFs are made from the same text.
         </p>
         <p>
           The stored text is an unmodified copy from
@@ -113,8 +114,7 @@ const phases = [
         </p>
         <p>
           In the explanations and tables, AI also wrote out many phrases from āyāt, instead of
-          copying them from the checked text. In Book 4’s PDF, a word from 18:50 on page 16 is missing
-          the letter fa.
+          copying them from the checked text.
         </p>
       </div>
     </div>
