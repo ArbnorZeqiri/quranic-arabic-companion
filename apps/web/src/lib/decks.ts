@@ -1,0 +1,51 @@
+import { decks, type Deck } from '@/content/decks'
+import { plainText } from '@/content/pages'
+import type { Inline } from '@/content/schema'
+import { loadChapter } from '@/lib/books'
+import { findChapter, type BookChapter } from '@/lib/reference'
+
+/** One side of a row: the name of each column, and what the row says there. */
+export type Facts = { name: Inline[]; value: Inline[] }[]
+
+export interface Flashcard {
+  /** The deck and the front, so a card stays the same when the book gets more rows. */
+  id: string
+  ask: string
+  front: Inline[]
+  back: Facts
+}
+
+export interface LoadedDeck {
+  deck: Deck
+  taughtIn: BookChapter[]
+  cards: Flashcard[]
+}
+
+/** Loads the cards of a deck from the books. Unknown decks give `undefined`. */
+export async function loadDeck(id: string): Promise<LoadedDeck | undefined> {
+  const deck = decks.find((deck) => deck.id === id)
+  if (!deck) return
+
+  const cards: Flashcard[] = []
+  for (const table of deck.tables) {
+    const { front, ask, effect } = table
+    const chapter = await loadChapter(table.book, table.chapter)
+    const section = chapter?.sections.find((section) => section.id === table.section)
+    let heading: string | undefined
+    for (const block of section?.blocks ?? []) {
+      if (block.type === 'heading') heading = block.id
+      if (block.type !== 'table' || (table.heading && table.heading !== heading)) continue
+      const column = block.header.findIndex((name) => plainText(name) === front)
+      if (column < 0) continue
+      for (const row of block.rows) {
+        const back = block.header
+          .map((name, i) => ({ name, value: row[i]! }))
+          .filter(({ value }, i) => i !== column && value.length > 0)
+        if (effect) back.push({ name: ['Effect'], value: [effect] })
+        const id = [deck.id, table.heading, plainText(row[column]!)].filter(Boolean).join('/')
+        cards.push({ id, ask, front: row[column]!, back })
+      }
+    }
+  }
+  return { deck, taughtIn: deck.taughtIn.map(findChapter), cards }
+}
