@@ -6,9 +6,13 @@ import type { ChapterPlace } from './reference.ts'
 
 export interface DeckTable extends ChapterPlace {
   section: string
+  /** The heading right before the table, where a section has more than one table. */
+  heading?: string
   /** The name of the column that is the front. */
   front: string
   ask: string
+  /** What all the particles of the table do, as Book 1 says it in table F of its appendix. */
+  effect?: string
 }
 
 export interface Deck {
@@ -21,8 +25,9 @@ export interface Deck {
   taughtIn: ChapterPlace[]
 }
 
-function particles(section: string): DeckTable {
-  return { book: 1, chapter: '9', section, front: 'Particle', ask: 'What does this particle mean or do?' }
+/** The same word can stand in two of these tables, so each one asks its own question. */
+function particles(table: Pick<DeckTable, 'section' | 'heading' | 'ask' | 'effect'>): DeckTable {
+  return { book: 1, chapter: '9', front: 'Particle', ...table }
 }
 
 export const decks: Deck[] = [
@@ -51,12 +56,33 @@ export const decks: Deck[] = [
   {
     id: 'particles',
     title: 'Particles',
-    description: 'What each one means, and what it does to the next word.',
+    description: 'What each one means, and how it changes the next word, if it does.',
     tables: [
-      particles('particles-that-cause-jarr'),
-      particles('particles-that-cause-nasb-on-isms-and-its-sisters'),
-      particles('particles-that-affect-verbs'),
-      particles('particles-that-change-meaning-only'),
+      particles({
+        section: 'particles-that-cause-jarr',
+        ask: 'What does this particle mean, and what does it do to the ism after it?',
+        effect: 'Jarr on the next ism',
+      }),
+      particles({
+        section: 'particles-that-cause-nasb-on-isms-and-its-sisters',
+        ask: 'What does this particle mean, and what does it do to the ism after it?',
+        effect: 'Naṣb on the next ism',
+      }),
+      particles({
+        section: 'particles-that-affect-verbs',
+        ask: 'What does this particle mean before a present verb, and what does it do to the verb?',
+      }),
+      particles({
+        section: 'particles-that-change-meaning-only',
+        heading: 'joining-particles',
+        ask: 'What does this particle mean when it joins two words or sentences?',
+        effect: 'Copy the status (joining)',
+      }),
+      particles({
+        section: 'particles-that-change-meaning-only',
+        heading: 'other-common-particles',
+        ask: 'What is this particle used for?',
+      }),
     ],
     taughtIn: [{ book: 1, chapter: '9' }],
   },
