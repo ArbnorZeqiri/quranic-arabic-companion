@@ -42,7 +42,7 @@ function start() {
 function goToOpenRound() {
   isIncomplete.value = false
   const open = openRounds.get(drill.id) as Round<Question> | undefined
-  if (open && open.position < open.questions.length) round.value = open
+  if (open) round.value = open
   else start()
 }
 // Vue keeps this component when only the drill in the address changes, so look again then.

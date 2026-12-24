@@ -4,8 +4,10 @@ import ReviewNotice from '@/components/ReviewNotice.vue'
 import { drillPath, PRACTICE_TITLE } from '@/content/pages'
 import { drills, type Drill } from '@/content/practice'
 import { latinForDisplay } from '@/lib/latin'
-import { countRight } from '@/lib/practice-results'
+import { closeFinishedRounds, countRight } from '@/lib/practice-results'
 import { byBook, findChapter } from '@/lib/reference'
+
+closeFinishedRounds()
 
 /** "Book 1, Chapters 2, 3, 4 and 5" or "Book 2, Chapter 1; Book 6, Chapter 1" */
 function source({ taughtIn }: Drill): string {
