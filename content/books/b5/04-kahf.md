@@ -17,7 +17,7 @@ AYAH: 18:61
 MEAN: But when they reached the junction between them, they forgot their fish, and it took its way into the sea, burrowing away.
 
 - فَلَمَّا بَلَغَا… نَسِيَا: **لَمَّا + past**, answered by a past verb: *when… they forgot*. Both verbs are dual (ـَا).
-- مَجْمَعَ بَيْنِهِمَا: بَيْن here is a noun, owned: *the meeting-place of what was between them*.
+- مَجْمَعَ بَيْنِهِمَا: بَيْن here is a noun, the owner of the word before it: *the meeting-place of what was between them*.
 - فَاتَّخَذَ سَبِيلَهُ فِي الْبَحْرِ سَرَبًا: اتَّخَذَ with **two objects** (sister of ظَنَّ, transformation): *it made its way a tunnel*. The doer is the fish (hidden هُوَ).
 
 AYAH: 18:62

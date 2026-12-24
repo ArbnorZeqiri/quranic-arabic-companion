@@ -30,7 +30,7 @@
 | Ḥāl-i (pas një fjale të shquar) | naṣb | Fillimi i ri |
 | Përshkrimi (pas një fjale të pashquar) | ndjek emrin | Fjalia lidhëse pas një fjale lidhore |
 | Kundrinori (ligjërata e drejtë; foljet e mendimit) | naṣb | Përgjigjja e një betimi |
-| E zotëruar nga إِذْ، إِذَا، حِينَ، يَوْمَ، حَيْثُ | jarr | Përgjigjja e një kushti pa jazm (لَوْ، لَوْلَا، إِذَا) |
+| Zotëruese e إِذْ، إِذَا، حِينَ، يَوْمَ، حَيْثُ | jarr | Përgjigjja e një kushti pa jazm (لَوْ، لَوْلَا، إِذَا) |
 | Përgjigjja e një kushti me jazm, me فَـ ose إِذَا | jazm | Fjalia shpjeguese dhe fjalia e ndërkallur |
 | Pasuesja e cilësdo prej tyre | i njëjti | Pasuesja e cilësdo prej tyre |
 

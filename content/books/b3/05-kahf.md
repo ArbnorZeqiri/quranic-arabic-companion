@@ -16,7 +16,7 @@ MEAN: And likewise We caused them to be found, so that (people) would know that 
 | 3 | أَنَّ وَعْدَ اللّٰهِ حَقٌّ | N (under أَنَّ) | وَعْدَ / حَقٌّ | fills the objects of يَعْلَمُوا |
 | 4 | وَأَنَّ السَّاعَةَ لَا رَيْبَ فِيهَا | N (under أَنَّ) | السَّاعَةَ / the sentence لَا رَيْبَ فِيهَا | joined to 3 |
 | 4a | لَا رَيْبَ فِيهَا | N (inside) | رَيْبَ / فِيهَا | rafʿ, khabar of أَنَّ; linked by ـهَا |
-| 5 | إِذْ يَتَنَازَعُونَ بَيْنَهُمْ أَمْرَهُمْ | V | يَتَنَازَعُ + wāw | jarr, owned by إِذْ |
+| 5 | إِذْ يَتَنَازَعُونَ بَيْنَهُمْ أَمْرَهُمْ | V | يَتَنَازَعُ + wāw | jarr, owner of إِذْ |
 | 6 | فَقَالُوا | V | قَالَ + wāw | jarr, joined to 5; or none, as a fresh start |
 | 7 | ابْنُوا عَلَيْهِمْ بُنْيَانًا | V (command) | ابْنُوا + wāw | naṣb, quoted by قَالُوا |
 | 8 | رَبُّهُمْ أَعْلَمُ بِهِمْ | N | رَبُّ / أَعْلَمُ | none (a comment set within the speech) |
@@ -71,7 +71,7 @@ MEAN: except (with the words) "if Allah wills." And remember your Lord when you 
 | 2 | إِنِّي فَاعِلٌ ذٰلِكَ غَدًا | N (under إِنَّ) | ـي / فَاعِلٌ | naṣb, quoted by تَقُولَنَّ |
 | 3 | إِلَّا أَنْ يَشَاءَ اللّٰهُ | V (as a maṣdar) | يَشَاءَ / اللّٰهُ | excepted: *except (saying it) with Allah's willing* |
 | 4 | وَاذْكُرْ رَبَّكَ | V (command) | اذْكُرْ + hidden أَنْتَ | none |
-| 5 | إِذَا نَسِيتَ | V | نَسِيَ + تَ | jarr, owned by إِذَا |
+| 5 | إِذَا نَسِيتَ | V | نَسِيَ + تَ | jarr, owner of إِذَا |
 | 6 | وَقُلْ | V | قُلْ + hidden أَنْتَ | none |
 | 7 | عَسَى أَنْ يَهْدِيَنِ رَبِّي… | V | عَسَى / the maṣdar أَنْ يَهْدِيَنِي | naṣb, quoted |
 
@@ -208,6 +208,6 @@ Set āyāt 29 and 31 side by side. Of the Fire: **بِئْسَ** الشَّرَ�
 
 - Nominal sentences with **fronted khabars** (لَهُ غَيْبُ…، لَهُمْ جَنَّاتُ…) and **omitted mubtadaʾ** (ثَلَاثَةٌ، خَمْسَةٌ).
 - **لَا of the whole kind**: لَا رَيْبَ فِيهَا، لَا مُبَدِّلَ لِكَلِمَاتِهِ.
-- Sentences as **khabar**, **ḥāl** (يُرِيدُونَ وَجْهَهُ، تُرِيدُ زِينَةَ…), **description** (أَحَاطَ بِهِمْ سُرَادِقُهَا، يَشْوِي الْوُجُوهَ), **object** (quoted speech), and **owned by إِذْ / إِذَا**.
+- Sentences as **khabar**, **ḥāl** (يُرِيدُونَ وَجْهَهُ، تُرِيدُ زِينَةَ…), **description** (أَحَاطَ بِهِمْ سُرَادِقُهَا، يَشْوِي الْوُجُوهَ), **object** (quoted speech), and **owner of إِذْ / إِذَا**.
 - Sentences with **no position**: connecting sentences of الَّذِينَ / مَنْ / مَا, and the answer of an oath (لَنَتَّخِذَنَّ).
 - **Manṣūb details**: time words (غَدًا، ثَلَاثَ مِائَةٍ), ḥāl (مُتَّكِئِينَ), tamyīz (رَشَدًا، مُرْتَفَقًا), emphasising maṣdar (مِرَاءً ظَاهِرًا), the excepted (إِلَّا أَنْ يَشَاءَ اللّٰهُ).

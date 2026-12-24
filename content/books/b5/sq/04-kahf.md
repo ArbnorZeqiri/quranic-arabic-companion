@@ -17,7 +17,7 @@ AYAH: 18:61
 MEAN: Por kur arritën vendin e bashkimit mes tyre, ata të dy harruan peshkun e tyre, dhe ai mori rrugën e vet për në det, duke hapur një tunel.
 
 - فَلَمَّا بَلَغَا… نَسِيَا: **لَمَّا + e shkuara**, me përgjigje një folje në të shkuarën: *kur… ata harruan*. Të dyja foljet janë në dyjës (ـَا).
-- مَجْمَعَ بَيْنِهِمَا: بَيْن këtu është emër, fjalë e zotëruar: *vendi i takimit të asaj që ishte mes tyre*.
+- مَجْمَعَ بَيْنِهِمَا: بَيْن këtu është emër, zotëruesi i fjalës para tij: *vendi i takimit të asaj që ishte mes tyre*.
 - فَاتَّخَذَ سَبِيلَهُ فِي الْبَحْرِ سَرَبًا: اتَّخَذَ me **dy kundrinorë** (motër e ظَنَّ, shndërrim): *e bëri rrugën e vet tunel*. Vepruesi është peshku (هُوَ i fshehur).
 
 AYAH: 18:62

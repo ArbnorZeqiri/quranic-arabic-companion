@@ -178,7 +178,7 @@ MEAN: And on that Day We will leave them surging over one another, and the Horn 
 | Word | Root | Family / pattern | Form | Weakness and note |
 |---|---|---|---|---|
 | تَرَكْنَا | ت ر ك | I | past, نَحْنُ | past for a certain future |
-| يَوْمَئِذٍ | — | يَوْمَ + إِذٍ | time word | the tanwīn of إِذٍ replaces the sentence it would own |
+| يَوْمَئِذٍ | — | يَوْمَ + إِذٍ | time word | the tanwīn of إِذٍ replaces the sentence that would own it |
 | يَمُوجُ | م و ج | I (مَاجَ يَمُوجُ) | present, هُوَ | hollow; *surges like waves* |
 | نُفِخَ | ن ف خ | I passive | past passive | sound |
 | الصُّورِ | ص و ر | فُعْلٌ | noun | hollow; *the Horn* |

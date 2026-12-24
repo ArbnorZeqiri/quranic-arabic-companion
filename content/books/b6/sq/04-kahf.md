@@ -178,7 +178,7 @@ MEAN: Dhe atë Ditë Ne do t’i lëmë të vërshojnë njëri mbi tjetrin, dhe 
 | Fjala | Rrënja | Familja / modeli | Forma | Dobësia dhe shënim |
 |---|---|---|---|---|
 | تَرَكْنَا | ت ر ك | I | e shkuara, نَحْنُ | e shkuara për një të ardhme të sigurt |
-| يَوْمَئِذٍ | — | يَوْمَ + إِذٍ | fjalë e kohës | tanwīn-i i إِذٍ zëvendëson fjalinë që ajo do të zotëronte |
+| يَوْمَئِذٍ | — | يَوْمَ + إِذٍ | fjalë e kohës | tanwīn-i i إِذٍ zëvendëson fjalinë që do ta zotëronte atë |
 | يَمُوجُ | م و ج | I (مَاجَ يَمُوجُ) | e tashmja, هُوَ | e zbrazët; *vërshon si dallgët* |
 | نُفِخَ | ن ف خ | I pësore | e shkuara pësore | e shëndoshë |
 | الصُّورِ | ص و ر | فُعْلٌ | emër | e zbrazët; *Briri* |

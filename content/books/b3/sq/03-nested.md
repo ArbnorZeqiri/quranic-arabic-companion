@@ -46,7 +46,7 @@ Në arabisht fjalia pas قَالَ nuk lidhet kurrë me një fjalë si *se*; ajo
 
 Pas disa fjalëve të kohës dhe të vendit. **إِذْ** *kur (në të shkuarën)*, **إِذَا** *kur (në të ardhmen)* dhe **حَيْثُ** *ku* zotërohen gjithmonë nga një fjali. **حِينَ** *në kohën kur* dhe **يَوْمَ** *ditën kur* mund të zotërohen nga një fjali ose nga një emër.
 
-EX: {q:18:10|إذ أوى الفتية إلى الكهف} | fjalia أَوَى الْفِتْيَةُ… zotërohet nga إِذْ (El-Kehf 10)
+EX: {q:18:10|إذ أوى الفتية إلى الكهف} | fjalia أَوَى الْفِتْيَةُ… është zotëruesja e إِذْ (El-Kehf 10)
 EX: {q:18:14|إذ قاموا} | *kur ata u ngritën* (El-Kehf 14)
 EX: {q:18:17|إذا طلعت} | *kur ai (dielli) lindi* (El-Kehf 17)
 EX: {q:18:24|إذا نسيت} | *kur harron* (El-Kehf 24)
