@@ -4,9 +4,10 @@ import { fileURLToPath, URL } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { offline } from './offline/plugin.ts'
-import { allPages, SITE_NAME } from './src/content/pages.ts'
 import { topics } from './src/content/reference.ts'
 import type { Book } from './src/content/schema.ts'
+import { titlesIn } from './src/content/titles.ts'
+import { en } from './src/messages/en.ts'
 
 /** The fields to bundle. Keep in step with `SurahFile` in src/lib/quran.ts. */
 interface BundledSurah {
@@ -65,9 +66,9 @@ function htmlPerPage(): Plugin {
       const list = new URL('./src/content/generated/books.json', import.meta.url)
       const books = JSON.parse(readFileSync(list, 'utf8')) as Book[]
 
-      for (const page of allPages(books, topics)) {
+      for (const page of titlesIn(en).allPages(books, topics)) {
         const html = replaceOnce(
-          replaceOnce(home, /<title>[^<]*<\/title>/, `<title>${escapeHtml(`${page.title} · ${SITE_NAME}`)}</title>`),
+          replaceOnce(home, /<title>[^<]*<\/title>/, `<title>${escapeHtml(`${page.title} · ${en.siteName}`)}</title>`),
           /(<meta name="description" content=")[^"]*/,
           `$1${escapeHtml(page.description)}`,
         )

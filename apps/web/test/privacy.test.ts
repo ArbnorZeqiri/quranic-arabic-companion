@@ -8,13 +8,14 @@ import { parseStudy } from '../src/lib/daily-goal.ts'
 import { parseResults } from '../src/lib/practice-results.ts'
 import { parseProgress } from '../src/lib/progress.ts'
 import { parseSettings } from '../src/lib/settings.ts'
+import { en } from '../src/messages/en.ts'
 
 const web = fileURLToPath(new URL('../', import.meta.url))
 const code = globSync(['src/**/*.{ts,js,vue,css}', 'offline/service-worker.js', 'index.html', 'public/*.webmanifest'], { cwd: web })
   .filter((file) => !file.includes('generated'))
   .map((file) => ({ file, text: readFileSync(web + file, 'utf8') }))
-const page = readFileSync(`${web}src/pages/PrivacyPage.vue`, 'utf8').replace(/\s+/g, ' ')
-const HINT = 'First change src/pages/PrivacyPage.vue and its date, then this test.'
+const page = JSON.stringify(en.privacyPage)
+const HINT = 'First change `privacyPage` in src/messages/ and the date in PrivacyPage.vue, then this test.'
 
 const places = (pattern: RegExp) => code.filter(({ text }) => pattern.test(text)).map(({ file }) => file.replaceAll('\\', '/')).sort()
 

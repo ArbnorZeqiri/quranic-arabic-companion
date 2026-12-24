@@ -1,5 +1,9 @@
+<script setup lang="ts">
+import { messages } from '@/lib/language'
+</script>
+
 <template>
-  <p class="notice"><strong>Written by AI, not checked by a teacher yet.</strong> <slot /></p>
+  <p class="notice"><strong>{{ messages.unchecked }}</strong> <slot /></p>
 </template>
 
 <style scoped>

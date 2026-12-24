@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import QuranText from '@/components/QuranText.vue'
-import { privacyPage } from '@/content/pages'
+import { PRIVACY_PATH } from '@/content/pages'
+import { messages } from '@/lib/language'
 import { isSaved } from '@/lib/offline'
 import { loadSurahs } from '@/lib/quran'
 import { repoUrl } from '@/lib/site'
+
+const t = messages.frame
 
 /** "And say: My Lord, increase me in knowledge." */
 const place = { surah: 20, ayah: 114, words: [13, 16] as [number, number] }
@@ -20,20 +23,17 @@ loadSurahs([place.surah]).then(
 <template>
   <footer class="site-footer">
     <div class="wrap inner">
-      <nav aria-label="About this site">
-        <RouterLink to="/#roadmap">Roadmap</RouterLink>
-        <RouterLink to="/#sources">Sources</RouterLink>
-        <RouterLink :to="privacyPage.path">{{ privacyPage.title }}</RouterLink>
+      <nav :aria-label="t.aboutMenu">
+        <RouterLink to="/#roadmap">{{ t.roadmap }}</RouterLink>
+        <RouterLink to="/#sources">{{ t.sources }}</RouterLink>
+        <RouterLink :to="PRIVACY_PATH">{{ messages.pages.privacy.title }}</RouterLink>
       </nav>
       <p class="verse"><QuranText v-if="isLoaded" :place="place" /></p>
       <p>
-        Fonts: Amiri, Amiri Quran and Literata, under the SIL Open Font License.
-        <a :href="repoUrl">Source code on GitHub</a>
+        {{ t.fonts }}
+        <a :href="repoUrl">{{ t.code }}</a>
       </p>
-      <p v-if="isSaved">
-        Every page is now saved on this device, so you can read without a connection. Only the PDFs
-        need one.
-      </p>
+      <p v-if="isSaved">{{ t.saved }}</p>
     </div>
   </footer>
 </template>

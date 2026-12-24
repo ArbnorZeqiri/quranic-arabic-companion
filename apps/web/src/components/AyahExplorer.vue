@@ -1,37 +1,42 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import MessageText from '@/components/MessageText.vue'
 import WordPicker from '@/components/WordPicker.vue'
 import { KAHF_PATH } from '@/content/pages'
 import { kahf1, kahf1Meaning } from '@/data/kahf-1'
+import { messages } from '@/lib/language'
+
+const t = messages.words
+const { columns } = messages
 
 const selected = ref(0)
 const analysis = computed(() => kahf1.find((w) => w.token === selected.value))
 
 const facts = [
-  ['status', 'Status'],
-  ['number', 'Number'],
-  ['gender', 'Gender'],
-  ['type', 'Type'],
-  ['root', 'Root'],
+  ['status', columns.Status],
+  ['number', columns.Number],
+  ['gender', columns.Gender],
+  ['type', columns.Type],
+  ['root', t.root],
 ] as const
 
 function kindLabel(kind: string, pronoun?: boolean) {
-  if (pronoun) return 'ism (pronoun)'
+  if (pronoun) return t.pronoun
   return kind
 }
 </script>
 
 <template>
   <section class="explorer" aria-labelledby="explorer-title">
-    <h2 id="explorer-title" class="visually-hidden">Āyah explorer: Sūrat al-Kahf, āyah 1</h2>
+    <h2 id="explorer-title" class="visually-hidden">{{ t.explorer }}</h2>
 
     <WordPicker v-model="selected" class="ayah" :ayah="1" />
 
     <p class="meaning">{{ kahf1Meaning }}</p>
     <p class="ref">
-      Sūrat al-Kahf 18:1. Select a word to see how it works. AI wrote the
-      meaning and the analysis, and
-      <RouterLink to="#review-status">no teacher has checked them yet</RouterLink>.
+      <MessageText :text="t.explorerNote">
+        <template #status="{ text }"><RouterLink to="#review-status">{{ text }}</RouterLink></template>
+      </MessageText>
     </p>
 
     <div v-if="analysis" class="card" aria-live="polite">
@@ -42,7 +47,7 @@ function kindLabel(kind: string, pronoun?: boolean) {
         </header>
         <dl class="facts">
           <div>
-            <dt>Kind</dt>
+            <dt>{{ columns.Kind }}</dt>
             <dd>{{ kindLabel(part.kind, part.pronoun) }}</dd>
           </div>
           <template v-for="[key, label] in facts" :key="key">
@@ -56,7 +61,7 @@ function kindLabel(kind: string, pronoun?: boolean) {
       </article>
     </div>
 
-    <p class="more"><RouterLink :to="KAHF_PATH">Explore all 110 āyāt of Sūrat al-Kahf</RouterLink></p>
+    <p class="more"><RouterLink :to="KAHF_PATH">{{ t.exploreAll }}</RouterLink></p>
   </section>
 </template>
 

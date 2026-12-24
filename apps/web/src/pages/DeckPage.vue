@@ -1,16 +1,20 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
+import MessageText from '@/components/MessageText.vue'
 import InlineText from '@/components/reader/InlineText.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
 import type { Deck } from '@/content/decks'
-import { chapterPath, PRACTICE_PATH, PRACTICE_TITLE } from '@/content/pages'
+import { chapterPath, PRACTICE_PATH } from '@/content/pages'
 import { cardsForNow, daysToNext, forgetOldCards, previewAnswer, saveAnswer, schedule, waitText } from '@/lib/card-schedule'
 import { now } from '@/lib/clock'
 import { goalText } from '@/lib/daily-goal'
 import type { Flashcard } from '@/lib/decks'
 import { Rating } from '@/lib/fsrs'
+import { messages } from '@/lib/language'
 import type { BookChapter } from '@/lib/reference'
 import { repoUrl } from '@/lib/site'
+
+const t = messages.cards
 
 const { deck, taughtIn, cards } = defineProps<{ deck: Deck; taughtIn: BookChapter[]; cards: Flashcard[] }>()
 
@@ -42,13 +46,17 @@ watch(now, () => {
 const answers = computed(() => {
   const id = queue.value[0]
   if (!id || !isOpen.value) return []
-  return Object.entries(Rating).map(([name, rating]) => ({ name, rating, wait: waitText(previewAnswer(id, rating, Date.now())) }))
+  const names = Object.keys(Rating) as (keyof typeof Rating)[]
+  return names.map((name) => ({
+    name: t.ratings[name],
+    rating: Rating[name],
+    wait: waitText(previewAnswer(id, Rating[name], Date.now())),
+  }))
 })
 
 const next = computed(() => {
   const days = daysToNext(ids.value, now.value)
-  if (days === undefined) return ''
-  return days === 0 ? 'later today' : days === 1 ? 'tomorrow' : `in ${days} days`
+  return days === undefined ? '' : t.next(days)
 })
 
 const today = computed(() => goalText(now.value))
@@ -99,10 +107,10 @@ function learnMore() {
 <template>
   <div class="page wrap">
     <header>
-      <p class="crumbs"><RouterLink :to="PRACTICE_PATH">{{ PRACTICE_TITLE }}</RouterLink></p>
-      <h1>{{ deck.title }}</h1>
+      <p class="crumbs"><RouterLink :to="PRACTICE_PATH">{{ messages.pages.practice.title }}</RouterLink></p>
+      <h1>{{ messages.decks[deck.id].title }}</h1>
       <p class="taught">
-        Explained in Book {{ taughtIn[0]?.book.number }}:
+        {{ t.explainedIn(taughtIn[0]!.book.number) }}
         <template v-for="({ book, chapter }, i) in taughtIn" :key="chapter.id">
           <template v-if="i">, </template><RouterLink :to="chapterPath(book.number, chapter.id)"><InlineText :content="chapter.title" /></RouterLink></template>
       </p>
@@ -111,7 +119,7 @@ function learnMore() {
     <div ref="main" class="main">
       <!-- With a `tabindex`, a click on the text keeps the keyboard focus in here, for the keys 1 to 4. -->
       <section v-if="card" aria-labelledby="ask" tabindex="-1" @keydown="onKey">
-        <p class="count">{{ queue.length }} {{ queue.length === 1 ? 'card' : 'cards' }} to go</p>
+        <p class="count">{{ t.left(queue.length) }}</p>
         <div class="card">
           <p id="ask" class="ask">{{ card.ask }}</p>
           <p id="front" class="front"><InlineText :content="card.front" /></p>
@@ -126,10 +134,10 @@ function learnMore() {
         </div>
 
         <button v-if="!isOpen" type="button" class="btn" data-next aria-describedby="ask front" @click="open">
-          Show the answer
+          {{ t.show }}
         </button>
         <template v-else>
-          <p class="how">How well did you know it?<span class="keys"> The keys 1 to 4 work too.</span></p>
+          <p class="how">{{ t.howWell }}<span class="keys">{{ ` ${t.keys}` }}</span></p>
           <div class="answers">
             <button
               v-for="{ name, rating, wait } in answers"
@@ -140,30 +148,28 @@ function learnMore() {
               @click="answer(rating, $event)"
             >
               <strong>{{ name }}</strong>
-              <span><span class="visually-hidden">, comes back in </span>{{ wait }}</span>
+              <span><span class="visually-hidden">{{ `${t.comesBackIn} ` }}</span>{{ wait }}</span>
             </button>
           </div>
         </template>
       </section>
 
       <section v-else class="done" aria-labelledby="done">
-        <h2 id="done" tabindex="-1" data-next>Nothing more to repeat now</h2>
-        <p v-if="next">The next card comes back {{ next }}.</p>
-        <p v-if="unseen">
-          {{ unseen }} {{ unseen === 1 ? 'card is' : 'cards are' }} still new to you. Ten a day is a good pace, because each new
-          card comes back several times.
-        </p>
+        <h2 id="done" tabindex="-1" data-next>{{ t.done }}</h2>
+        <p v-if="next">{{ next }}</p>
+        <p v-if="unseen">{{ t.unseen(unseen) }}</p>
         <p v-if="today" class="today">{{ today }}</p>
         <div class="actions">
-          <button v-if="unseen" type="button" class="btn btn-second" @click="learnMore">Learn more now</button>
-          <RouterLink class="btn" :to="PRACTICE_PATH">All drills and cards</RouterLink>
+          <button v-if="unseen" type="button" class="btn btn-second" @click="learnMore">{{ t.more }}</button>
+          <RouterLink class="btn" :to="PRACTICE_PATH">{{ t.all }}</RouterLink>
         </div>
       </section>
     </div>
 
     <ReviewNotice>
-      AI wrote the books that the cards come from, and no one who teaches Arabic has checked them.
-      Found a mistake? <a :href="`${repoUrl}/issues/new`">Report it on GitHub</a>.
+      <MessageText :text="t.notice">
+        <template #report="{ text }"><a :href="`${repoUrl}/issues/new`">{{ text }}</a></template>
+      </MessageText>
     </ReviewNotice>
   </div>
 </template>

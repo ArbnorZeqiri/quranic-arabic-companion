@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, useTemplateRef, watch } from 'vue'
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
+import MessageText from '@/components/MessageText.vue'
 import QuranText from '@/components/QuranText.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
 import SearchGroup from '@/components/search/SearchGroup.vue'
 import SearchResult from '@/components/search/SearchResult.vue'
 import { ayahPath } from '@/content/pages'
+import { messages } from '@/lib/language'
 import { toArabicDigits } from '@/lib/quran'
 import {
   areQuotesLoaded,
@@ -19,6 +21,7 @@ import {
   search,
 } from '@/lib/search'
 
+const t = messages.searchPage
 const route = useRoute()
 const router = useRouter()
 
@@ -62,15 +65,11 @@ const total = computed(() => {
 
 const summary = computed(() => {
   if (!query.value) return ''
-  if (isTooShort(query.value)) return 'Type at least two letters.'
-  if (!results.value) return failed.value ? '' : 'Loading…'
-  // The two invisible characters keep Arabic between the quotation marks from moving them.
-  const what = `for “\u2068${query.value}\u2069”`
-  const found = total.value === 1 ? `1 result ${what}` : `${total.value || 'No'} results ${what}`
+  if (isTooShort(query.value)) return t.tooShort
+  if (!results.value) return failed.value ? '' : t.loading
+  const found = t.results(total.value, query.value)
   if (!needsQuotes.value || areQuotesLoaded()) return found
-  return failed.value
-    ? `${found}. The āyāt that the books quote couldn’t be loaded, so some may be missing.`
-    : `${found}. Loading more…`
+  return `${found}. ${failed.value ? t.quotesFailed : t.loadingMore}`
 })
 
 // ---- the address follows the text, once the typing pauses
@@ -125,7 +124,6 @@ watch(asked, (q) => {
 })
 
 const EXAMPLES = {
-  latin: ['mudaf', 'irab', 'verbal noun'],
   arabic: ['كتاب', 'رحمة'],
   root: ['ك ت ب', 'ق و ل'],
 }
@@ -133,10 +131,10 @@ const EXAMPLES = {
 
 <template>
   <div class="search wrap">
-    <h1>Search</h1>
+    <h1>{{ messages.pages.search.title }}</h1>
 
     <form role="search" @submit.prevent="submit">
-      <label for="search-box">Search the six books and Sūrat al-Kahf</label>
+      <label for="search-box">{{ t.label }}</label>
       <div class="box">
         <!-- Not `v-model`: on many phones that waits until a whole word is typed. -->
         <input
@@ -152,7 +150,7 @@ const EXAMPLES = {
           :value="text"
           @input="onInput"
         />
-        <button type="submit">Search</button>
+        <button type="submit">{{ t.button }}</button>
       </div>
     </form>
 
@@ -160,42 +158,47 @@ const EXAMPLES = {
     <p class="visually-hidden" role="status">{{ announced }}</p>
 
     <p v-if="failed && !results">
-      The search couldn’t be loaded. Check your internet connection, then
-      <a :href="router.resolve({ query: { q: query } }).href">try again</a>.
+      <MessageText :text="t.failed">
+        <template #again="{ text }"><a :href="router.resolve({ query: { q: query } }).href">{{ text }}</a></template>
+      </MessageText>
     </p>
 
     <template v-if="results && total">
-      <ReviewNotice>
-        This is about the books. The āyāt come from the published Qur’an text.
-      </ReviewNotice>
+      <ReviewNotice>{{ t.notice }}</ReviewNotice>
 
       <template v-for="root in results.roots" :key="root.letters">
         <SearchGroup :items="root.words">
-          <template #title>Words with the root <span lang="ar" dir="rtl">{{ root.letters }}</span></template>
+          <template #title>
+            <MessageText :text="t.withRoot"><template #root><span lang="ar" dir="rtl">{{ root.letters }}</span></template></MessageText>
+          </template>
           <template #intro>
-            <p class="intro">
-              Only words whose root a book states. The books do that for {{ countWordsWithRoot() }} words,
-              so other words can have this root too.
-            </p>
+            <p class="intro">{{ t.withRootNote(countWordsWithRoot()) }}</p>
           </template>
           <template #default="{ item }"><SearchResult :result="item" /></template>
         </SearchGroup>
         <SearchGroup :items="root.mentions">
-          <template #title>Where the books mention <span lang="ar" dir="rtl">{{ root.letters }}</span></template>
+          <template #title>
+            <MessageText :text="t.mentions"><template #root><span lang="ar" dir="rtl">{{ root.letters }}</span></template></MessageText>
+          </template>
           <template #default="{ item }"><SearchResult :result="item" /></template>
         </SearchGroup>
       </template>
 
       <p v-if="joined">
-        This is the search by root. You can also
-        <RouterLink :to="{ query: { q: joined } }">search for <span lang="ar" dir="rtl">{{ joined }}</span> as a word</RouterLink>.
+        <MessageText :text="t.byRoot">
+          <template #word="{ text }">
+            <RouterLink :to="{ query: { q: joined } }">
+              <MessageText :text="text"><template #ar><span lang="ar" dir="rtl">{{ joined }}</span></template></MessageText>
+            </RouterLink>
+          </template>
+        </MessageText>
       </p>
 
       <SearchGroup :items="results.ayat">
-        <template #title>Āyāt of Sūrat al-Kahf</template>
+        <template #title>{{ t.ayat }}</template>
         <template #default="{ item }">
           <li>
-            <h3><RouterLink :to="ayahPath(item.ayah)">Al-Kahf 18:{{ item.ayah }}</RouterLink></h3>
+            <h3><RouterLink :to="ayahPath(item.ayah)">{{ t.ayah(item.ayah) }}</RouterLink></h3>
             <p class="ayah" lang="ar" dir="rtl">
               <QuranText :place="{ surah: 18, ayah: item.ayah }" :marked="item.marked" />
               <span class="quran ayah-end" aria-hidden="true">{{ '\u06DD' + toArabicDigits(item.ayah) }}</span>
@@ -205,47 +208,41 @@ const EXAMPLES = {
       </SearchGroup>
 
       <SearchGroup :items="results.passages">
-        <template #title>{{ isArabicQuery(query) ? 'Arabic in the books' : 'English in the books' }}</template>
+        <template #title>{{ isArabicQuery(query) ? t.arabicInBooks : t.textInBooks }}</template>
         <template #default="{ item }"><SearchResult :result="item" /></template>
       </SearchGroup>
     </template>
 
     <p v-if="results && !total && joined">
-      The books don’t say that any word has this root. Other words can still have it, so
-      <RouterLink :to="{ query: { q: joined } }">search for <span lang="ar" dir="rtl">{{ joined }}</span> as a word</RouterLink>.
+      <MessageText :text="t.noRoot">
+        <template #word="{ text }">
+          <RouterLink :to="{ query: { q: joined } }">
+            <MessageText :text="text"><template #ar><span lang="ar" dir="rtl">{{ joined }}</span></template></MessageText>
+          </RouterLink>
+        </template>
+      </MessageText>
     </p>
 
     <section v-if="!query || (results && !total)" class="tips" aria-labelledby="tips-title">
-      <h2 id="tips-title">{{ query ? 'Try it another way' : 'Three ways to search' }}</h2>
+      <h2 id="tips-title">{{ query ? t.otherTips : t.tips }}</h2>
       <dl>
         <div>
-          <dt>In English</dt>
-          <dd>
-            Words from the explanations, or an Arabic term in Latin letters. Capitals and the signs on
-            letters don’t matter: “irab” finds <i>i‘rāb</i>. Try fewer words, or only the start of one.
-          </dd>
+          <dt>{{ t.inText }}</dt>
+          <dd><MessageText :text="t.inTextTip" /></dd>
           <dd class="examples">
-            <RouterLink v-for="q in EXAMPLES.latin" :key="q" :to="{ query: { q } }">{{ q }}</RouterLink>
+            <RouterLink v-for="q in t.examples" :key="q" :to="{ query: { q } }">{{ q }}</RouterLink>
           </dd>
         </div>
         <div>
-          <dt>In Arabic</dt>
-          <dd>
-            With or without vowel marks. The forms of alif count as one letter, and so do
-            <span class="ar-inline" lang="ar" dir="rtl">ى</span> and <span class="ar-inline" lang="ar" dir="rtl">ي</span>, and
-            <span class="ar-inline" lang="ar" dir="rtl">ة</span> and <span class="ar-inline" lang="ar" dir="rtl">ه</span>. Āyāt of other
-            sūrahs are found only if a book quotes them.
-          </dd>
+          <dt>{{ t.inArabic }}</dt>
+          <dd><MessageText :text="t.inArabicTip" /></dd>
           <dd class="examples">
             <RouterLink v-for="q in EXAMPLES.arabic" :key="q" lang="ar" dir="rtl" :to="{ query: { q } }">{{ q }}</RouterLink>
           </dd>
         </div>
         <div>
-          <dt>By root</dt>
-          <dd>
-            Type the three or four root letters with spaces or hyphens between them. This finds only
-            words whose root a book states, so try the word itself too.
-          </dd>
+          <dt>{{ t.rootTitle }}</dt>
+          <dd>{{ t.rootTip }}</dd>
           <dd class="examples">
             <RouterLink v-for="q in EXAMPLES.root" :key="q" lang="ar" dir="rtl" :to="{ query: { q } }">{{ q }}</RouterLink>
           </dd>

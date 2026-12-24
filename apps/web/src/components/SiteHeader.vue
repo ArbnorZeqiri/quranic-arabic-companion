@@ -1,18 +1,21 @@
 <script setup lang="ts">
 import ReadingSettings from '@/components/ReadingSettings.vue'
-import { KAHF_PATH, PRACTICE_PATH, REFERENCE_PATH, searchPage } from '@/content/pages'
+import { KAHF_PATH, PRACTICE_PATH, REFERENCE_PATH, SEARCH_PATH } from '@/content/pages'
+import { messages } from '@/lib/language'
+
+const t = messages.frame
 </script>
 
 <template>
   <header class="site-header">
     <div class="wrap inner">
-      <RouterLink class="wordmark" to="/">Qur’anic Arabic Companion</RouterLink>
-      <nav aria-label="Main">
-        <RouterLink to="/#books">Books</RouterLink>
-        <RouterLink :to="KAHF_PATH">Al-Kahf</RouterLink>
-        <RouterLink :to="PRACTICE_PATH">Practise</RouterLink>
-        <RouterLink :to="REFERENCE_PATH">Reference</RouterLink>
-        <RouterLink :to="searchPage.path">Search</RouterLink>
+      <RouterLink class="wordmark" to="/">{{ messages.siteName }}</RouterLink>
+      <nav :aria-label="t.mainMenu">
+        <RouterLink to="/#books">{{ t.books }}</RouterLink>
+        <RouterLink :to="KAHF_PATH">{{ t.kahf }}</RouterLink>
+        <RouterLink :to="PRACTICE_PATH">{{ t.practice }}</RouterLink>
+        <RouterLink :to="REFERENCE_PATH">{{ t.reference }}</RouterLink>
+        <RouterLink :to="SEARCH_PATH">{{ t.search }}</RouterLink>
       </nav>
       <ReadingSettings />
     </div>

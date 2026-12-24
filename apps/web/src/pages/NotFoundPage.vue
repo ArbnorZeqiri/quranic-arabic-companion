@@ -1,14 +1,20 @@
 <script setup lang="ts">
+import MessageText from '@/components/MessageText.vue'
 import { bookPath } from '@/content/pages'
+import { messages } from '@/lib/language'
+
+const t = messages.notFound
 </script>
 
 <template>
   <div class="not-found wrap">
-    <h1>Page not found</h1>
-    <p>There is no page, book or chapter at this address.</p>
+    <h1>{{ messages.pages.notFound }}</h1>
+    <p>{{ t.text }}</p>
     <p>
-      Go to <RouterLink :to="bookPath(1)">the contents of Book 1</RouterLink> or
-      <RouterLink to="/">the home page</RouterLink>.
+      <MessageText :text="t.goTo">
+        <template #book="{ text }"><RouterLink :to="bookPath(1)">{{ text }}</RouterLink></template>
+        <template #home="{ text }"><RouterLink to="/">{{ text }}</RouterLink></template>
+      </MessageText>
     </p>
   </div>
 </template>

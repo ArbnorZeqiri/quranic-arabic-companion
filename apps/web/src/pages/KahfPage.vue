@@ -1,9 +1,13 @@
 <script setup lang="ts">
+import MessageText from '@/components/MessageText.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
-import { ayahAnchor, ayahPath, bookTitle, chapterPath } from '@/content/pages'
+import { ayahAnchor, ayahPath, chapterPath } from '@/content/pages'
+import { bookTitle, messages } from '@/lib/language'
 import { latinForDisplay } from '@/lib/latin'
 import type { KahfPart } from '@/lib/kahf'
 import { repoUrl } from '@/lib/site'
+
+const t = messages.kahfPage
 
 defineProps<{ parts: KahfPart[] }>()
 </script>
@@ -11,19 +15,14 @@ defineProps<{ parts: KahfPart[] }>()
 <template>
   <div class="kahf wrap">
     <header>
-      <h1>{{ latinForDisplay('Sūrat al-Kahf, āyah by āyah') }}</h1>
-      <p class="lead">
-        Each of the six books ends with a part of this sūrah. Choose an āyah to read a published
-        translation and see what the books say about it. The first books explain more words than the
-        later ones.
-      </p>
+      <h1>{{ latinForDisplay(messages.pages.kahf.title) }}</h1>
+      <p class="lead">{{ t.lead }}</p>
     </header>
 
     <ReviewNotice>
-      AI wrote the books’ renderings and the analyses, and no one who teaches Arabic has checked them.
-      It did not write the translation. Compare anything important with a teacher or a trusted grammar
-      book. Found a mistake?
-      <a :href="`${repoUrl}/issues/new`">Report it on GitHub</a>.
+      <MessageText :text="t.notice">
+        <template #report="{ text }"><a :href="`${repoUrl}/issues/new`">{{ text }}</a></template>
+      </MessageText>
     </ReviewNotice>
 
     <section
@@ -33,14 +32,17 @@ defineProps<{ parts: KahfPart[] }>()
       class="accent"
       :style="{ '--book': book.accent }"
     >
-      <h2 :id="`book-${book.number}`">Āyāt {{ ayat[0] }}–{{ ayat.at(-1) }}</h2>
+      <h2 :id="`book-${book.number}`">{{ t.ayat(ayat[0]!, ayat.at(-1)!) }}</h2>
       <p>
-        <RouterLink :to="`${chapterPath(book.number, chapter)}#${ayahAnchor({ surah: 18, ayah: ayat[0]! })}`">{{ bookTitle(book) }}</RouterLink>
-        explains {{ coverage }}.
+        <MessageText :text="t.explains(coverage)">
+          <template #book>
+            <RouterLink :to="`${chapterPath(book.number, chapter)}#${ayahAnchor({ surah: 18, ayah: ayat[0]! })}`">{{ bookTitle(book) }}</RouterLink>
+          </template>
+        </MessageText>
       </p>
       <ul>
         <li v-for="ayah in ayat" :key="ayah">
-          <RouterLink :to="ayahPath(ayah)"><span class="visually-hidden">Āyah </span>{{ ayah }}</RouterLink>
+          <RouterLink :to="ayahPath(ayah)"><span class="visually-hidden">{{ `${t.ayah} ` }}</span>{{ ayah }}</RouterLink>
         </li>
       </ul>
     </section>

@@ -6,9 +6,10 @@
 import { createApp, reactive } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import '@/styles/main.css'
-import { bookPath, bookTitle, chapterPath } from '@/content/pages'
+import { bookPath, chapterPath } from '@/content/pages'
 import type { Chapter } from '@/content/schema'
 import { findBook, loadChapter } from '@/lib/books'
+import { bookTitle } from '@/lib/language'
 import PrintBook from './PrintBook.vue'
 import { chapterAnchor } from './anchors'
 

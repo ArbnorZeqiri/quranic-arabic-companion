@@ -2,9 +2,12 @@
 import { computed, nextTick, ref, useTemplateRef } from 'vue'
 import { resetSchedule, schedule } from '@/lib/card-schedule'
 import { resetStudy, study } from '@/lib/daily-goal'
+import { messages } from '@/lib/language'
 import { resetResults, results } from '@/lib/practice-results'
 import { progress, resetProgress } from '@/lib/progress'
 import { saving } from '@/lib/storage'
+
+const t = messages.progress
 
 const hasProgress = computed(() =>
   [
@@ -43,27 +46,22 @@ async function onClose() {
 <template>
   <!-- One element around everything, so that a page can pass a class. On a first visit it is hidden. -->
   <div v-show="hasNews">
-    <p v-if="!saving.works">
-      Your progress isn’t saved, because this browser doesn’t let the app store it.
-    </p>
+    <p v-if="!saving.works">{{ t.notSaved }}</p>
     <p v-else-if="hasProgress">
-      Your progress stays on this device.
-      <button type="button" class="link" @click="dialog?.showModal()">Reset progress</button>
+      {{ t.stays }}
+      <button type="button" class="link" @click="dialog?.showModal()">{{ t.reset }}</button>
     </p>
-    <p v-else-if="wasReset" ref="note" tabindex="-1">Your progress has been reset.</p>
+    <p v-else-if="wasReset" ref="note" tabindex="-1">{{ t.wasReset }}</p>
 
     <!-- `showModal()` keeps the keyboard focus inside, and Escape closes the dialog. A button in a
          form with `method="dialog"` closes it too. The first button gets the focus. -->
     <dialog ref="dialog" aria-labelledby="reset-title" @close="onClose">
       <form method="dialog">
-        <h2 id="reset-title">Reset your progress?</h2>
-        <p>
-          This removes your place in all six books, the marks of the chapters you have read, your
-          results in the drills, what you know of the flashcards, and your days in a row. You can’t undo it.
-        </p>
+        <h2 id="reset-title">{{ t.question }}</h2>
+        <p>{{ t.warning }}</p>
         <div class="actions">
-          <button>Cancel</button>
-          <button :value="RESET">Reset progress</button>
+          <button>{{ t.cancel }}</button>
+          <button :value="RESET">{{ t.reset }}</button>
         </div>
       </form>
     </dialog>

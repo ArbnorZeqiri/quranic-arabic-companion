@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { messages } from '@/lib/language'
 import { hasUpdate, update } from '@/lib/offline'
 </script>
 
@@ -6,8 +7,8 @@ import { hasUpdate, update } from '@/lib/offline'
   <!-- Always on the page: a screen reader only announces a change inside a status it knows. -->
   <div role="status">
     <p v-if="hasUpdate" class="notice">
-      A new version of the app is ready.
-      <button type="button" @click="update">Update now</button>
+      {{ messages.frame.newVersion }}
+      <button type="button" @click="update">{{ messages.frame.update }}</button>
     </p>
   </div>
 </template>

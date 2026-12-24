@@ -6,7 +6,7 @@ import {
   type RouteLocationNormalized,
   type Router,
 } from 'vue-router'
-import { SITE_NAME } from '@/content/pages'
+import { messages } from '@/lib/language'
 import { findTarget } from '@/lib/reading-place'
 
 /** What the page frame shows while a page loads, or when that fails. */
@@ -40,7 +40,7 @@ export function followNavigation(router: Router) {
     if (failure && !(isSamePage && navigation.failed)) return
 
     navigation.failed = undefined
-    document.title = to.meta.title ? `${to.meta.title} · ${SITE_NAME}` : SITE_NAME
+    document.title = to.meta.title ? `${to.meta.title} · ${messages.siteName}` : messages.siteName
     if (from === START_LOCATION) return
     // While someone types a search, only the address changes. The focus stays in the box.
     if (to.name === 'search' && from.name === 'search' && to.query.q) return
@@ -56,7 +56,7 @@ export function followNavigation(router: Router) {
     // before then asks for files that are gone, and loading the address afresh fixes that.
     if (from !== START_LOCATION && navigator.onLine) return openAfresh(address)
     navigation.failed = address
-    document.title = `This page couldn’t be loaded · ${SITE_NAME}`
+    document.title = `${messages.pages.failed} · ${messages.siteName}`
     await moveFocus()
   })
 }

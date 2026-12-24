@@ -3,6 +3,9 @@ import { computed, ref, useTemplateRef } from 'vue'
 import PdfLink from '@/components/PdfLink.vue'
 import { bookPath } from '@/content/pages'
 import { books } from '@/data/books'
+import { messages } from '@/lib/language'
+
+const t = messages.shelf
 
 const active = ref(0)
 const tabs = useTemplateRef<HTMLButtonElement[]>('spines')
@@ -30,7 +33,7 @@ function onKey(event: KeyboardEvent, i: number) {
 
 <template>
   <div class="shelf-wrap">
-    <div class="shelf" role="tablist" aria-label="The six books">
+    <div class="shelf" role="tablist" :aria-label="t.label">
       <button
         v-for="(b, i) in books"
         :id="`spine-${b.number}`"
@@ -49,7 +52,7 @@ function onKey(event: KeyboardEvent, i: number) {
       >
         <span class="spine-number">{{ b.number }}</span>
         <span class="spine-arabic ar" lang="ar">{{ b.arabic }}</span>
-        <span class="spine-title">{{ b.title }}</span>
+        <span class="spine-title">{{ t.books[b.number].title }}</span>
       </button>
     </div>
 
@@ -60,23 +63,23 @@ function onKey(event: KeyboardEvent, i: number) {
       :aria-labelledby="`spine-${book.number}`"
       :style="{ '--book': book.colour }"
     >
-      <h3>Book {{ book.number }}: {{ book.title }}</h3>
-      <p class="summary">{{ book.summary }}</p>
+      <h3>{{ messages.bookTitle(book.number, t.books[book.number].title) }}</h3>
+      <p class="summary">{{ t.books[book.number].summary }}</p>
       <dl class="meta">
         <div>
-          <dt>Sūrat al-Kahf</dt>
-          <dd>{{ book.kahf }}</dd>
+          <dt>{{ t.kahf }}</dt>
+          <dd>{{ t.books[book.number].kahf }}</dd>
         </div>
         <div>
-          <dt>Length</dt>
-          <dd>{{ book.pages }} pages</dd>
+          <dt>{{ t.length }}</dt>
+          <dd>{{ t.pages(book.pages) }}</dd>
         </div>
       </dl>
       <div class="actions">
         <RouterLink class="btn btn-main" :to="bookPath(book.number)">
-          Read Book {{ book.number }}
+          {{ t.read(book.number) }}
         </RouterLink>
-        <PdfLink :file="book.file">Download Book {{ book.number }} (PDF)</PdfLink>
+        <PdfLink :file="book.file">{{ t.download(book.number) }}</PdfLink>
       </div>
     </div>
   </div>

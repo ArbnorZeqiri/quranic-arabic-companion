@@ -3,24 +3,27 @@ import { computed } from 'vue'
 import { now } from '@/lib/clock'
 import { goalText, GOALS, lastWeek, minutesToday, setGoal, study, type Goal } from '@/lib/daily-goal'
 import { startOfDay } from '@/lib/days'
+import { messages } from '@/lib/language'
+
+const t = messages.goal
 
 const minutes = computed(() => minutesToday(now.value))
 const week = computed(() =>
   lastWeek(now.value).map(({ day, isReached }, i, { length }) => {
     const date = new Date(startOfDay(day))
-    const name = (weekday: 'narrow' | 'long') => date.toLocaleDateString('en', { weekday })
+    const name = (weekday: 'narrow' | 'long') => date.toLocaleDateString(messages.locale, { weekday })
     const isToday = i === length - 1
-    const state = isReached ? 'goal reached' : isToday ? 'goal not reached yet' : 'goal not reached'
-    return { day, isReached, isToday, letter: name('narrow'), text: `${isToday ? 'Today' : name('long')}: ${state}` }
+    const state = isReached ? t.dayReached : isToday ? t.dayNotYet : t.dayMissed
+    return { day, isReached, isToday, letter: name('narrow'), text: `${isToday ? t.today : name('long')}: ${state}` }
   }),
 )
 
-const goalName = (goal: Goal) => (goal ? `${goal} minutes` : 'No goal')
+const goalName = (goal: Goal) => (goal ? t.minutes(goal) : t.none)
 </script>
 
 <template>
   <section class="goal" aria-labelledby="goal">
-    <h2 id="goal">Your day</h2>
+    <h2 id="goal">{{ t.title }}</h2>
     <template v-if="study.goal">
       <p>{{ goalText(now) }}</p>
       <!-- The sentence above says the same, so a screen reader can skip the bar. -->
@@ -34,16 +37,13 @@ const goalName = (goal: Goal) => (goal ? `${goal} minutes` : 'No goal')
     </template>
 
     <fieldset>
-      <legend>Daily goal</legend>
+      <legend>{{ t.label }}</legend>
       <label v-for="goal in GOALS" :key="goal">
         <input type="radio" name="goal" :checked="study.goal === goal" @change="setGoal(goal, Date.now())" />
         {{ goalName(goal) }}
       </label>
     </fieldset>
-    <p class="hint">
-      Drills, flashcards, chapters, āyāt and reference tables all count. The time stops when you do nothing for three
-      minutes, and a day ends at four in the morning.
-    </p>
+    <p class="hint">{{ t.hint }}</p>
   </section>
 </template>
 

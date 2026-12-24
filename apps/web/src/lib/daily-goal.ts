@@ -1,4 +1,5 @@
 import { dayNumber } from './days.ts'
+import { messages } from './language.ts'
 import { fieldsOf, stored } from './storage.ts'
 
 /** The goals to choose from, in minutes. 0 means no goal. */
@@ -82,15 +83,13 @@ export function lastWeek(now: number): { day: number; isReached: boolean }[] {
   return Array.from({ length: 7 }, (_, i) => today - 6 + i).map((day) => ({ day, isReached: study.reached.includes(day) }))
 }
 
-const count = (number: number, unit: string) => `${number} ${unit}${number === 1 ? '' : 's'}`
-
 /** "12 of 20 minutes today, 3 days in a row", or nothing without a goal. */
 export function goalText(now: number): string {
   if (!study.goal) return ''
   const minutes = minutesToday(now)
   const days = streak(now)
   const today = study.reached.includes(dayNumber(now))
-    ? `Goal reached: ${count(minutes, 'minute')} today`
-    : `${minutes} of ${study.goal} minutes today`
-  return days ? `${today}, ${count(days, 'day')} in a row` : today
+    ? messages.goal.reached(minutes)
+    : messages.goal.soFar(minutes, study.goal)
+  return days ? `${today}, ${messages.goal.inARow(days)}` : today
 }

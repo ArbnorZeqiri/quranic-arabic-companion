@@ -4,20 +4,11 @@ import { plainText } from '@/content/pages'
 import type { Block, Book, Chapter, Inline, KahfAyah, TranslatedAyah, Translation } from '@/content/schema'
 import { kahfRoots, type KahfRoot } from '@/data/kahf-roots'
 import { findBook, loadChapter } from '@/lib/books'
+import { messages } from '@/lib/language'
 import { getWords } from '@/lib/quran'
 
 const ayat = allAyat as unknown as KahfAyah[]
 const { ayat: translatedAyat, ...translationSource }: Translation = translation
-
-/** What each book says about its āyāt of al-Kahf. They get harder, so the books explain less. */
-const COVERAGE: Record<number, string> = {
-  1: 'every word',
-  2: 'the verbs and nouns, without particles and pronouns',
-  3: 'the sentences, not each word',
-  4: 'some of the words and phrases',
-  5: 'some of the words and phrases',
-  6: 'the important words',
-}
 
 /** The āyāt that one book explains. */
 export interface KahfPart {
@@ -101,7 +92,7 @@ export async function loadAyah(ayah: number): Promise<AyahPageData | undefined> 
 function bookOf(number: number) {
   const book = findBook(number)
   if (!book) throw new Error(`There is no Book ${number}`)
-  return { book, coverage: COVERAGE[number]! }
+  return { book, coverage: messages.kahfPage.coverage[number]! }
 }
 
 type Table = Extract<Block, { type: 'table' }>

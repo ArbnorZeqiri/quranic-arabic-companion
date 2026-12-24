@@ -72,7 +72,7 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 
 `/reference` lists the tables of the appendices by subject, and `/reference/<topic>` shows one subject.
 
-- **No copies:** a topic in `apps/web/src/content/reference.ts` is only a title, an address and a list of places: book, chapter and section, and the chapters that explain the table. `lib/reference.ts` loads those sections from the books' JSON, and `pages/TopicPage.vue` shows them with the reader's `BlockList.vue`.
+- **No copies:** a topic in `apps/web/src/content/reference.ts` is only an address and a list of places: book, chapter and section, and the chapters that explain the table. `lib/reference.ts` loads those sections from the books' JSON, and `pages/TopicPage.vue` shows them with the reader's `BlockList.vue`.
 - **Adding a table to an appendix:** put its section in a topic too. `apps/web/test/reference.test.ts` fails if an appendix section belongs to no topic or to two, or if a place doesn't exist. Section ids come from the headings in the books, so a changed heading needs a change here.
 - **The glossary's filter** (`lib/filter.ts`) ignores capitals, vowel marks and the signs on letters. The glossary has no Latin spelling of its terms, so the filter works one out from the vowels to compare with. That spelling is never shown.
 
@@ -145,6 +145,13 @@ There are no accounts and no server, so everything is in the browser's `localSto
 - **Book colours:** an element with the class `accent` and a `--book` colour gets `--accent`, which is lighter on a dark page. Text on a filled button uses `--on-accent`.
 - **Before the first paint:** a small script in `index.html` reads the saved choice and sets `data-theme`, so a dark page never flashes white. Keep its storage name in step with `lib/storage.ts`; a test compares them.
 - **Sizes:** `rem` grows with the English size. Arabic sizes are multiplied by `--arabic-scale`; see `docs/ARABIC-TYPOGRAPHY.md`.
+
+## The app's own text
+
+- **One file for each language:** `apps/web/src/messages/en.ts` has every text that doesn't come from the books. The type of that object is `Messages`, and a translation has that type, so TypeScript reports a missing text. A test fails if a template has text of its own.
+- **Numbers and names:** a message that needs one is a function, so each language can use its own plurals.
+- **Links inside a sentence:** a message marks them with a tag, such as `<report>Report it</report>`. `components/MessageText.vue` gives each tag to the slot with that name, and the page draws the link there.
+- **Where it is used:** the app imports `messages` and the functions for titles from `lib/language.ts`. `vite.config.ts` gets the same titles from `content/titles.ts`, for the HTML file of each page.
 
 ## API (Stage 3)
 

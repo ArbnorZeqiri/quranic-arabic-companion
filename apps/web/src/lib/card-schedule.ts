@@ -1,5 +1,6 @@
 import { dayNumber, startOfDay } from './days.ts'
 import { answerCard, type CardState, type Rating, type Wait } from './fsrs.ts'
+import { messages } from './language.ts'
 import { fieldsOf, stored } from './storage.ts'
 
 /** What is saved about a card. All moments are in milliseconds, as from `Date.now()`. */
@@ -108,8 +109,8 @@ export function daysToNext(ids: string[], now: number): number | undefined {
 
 /** "10 min", "3 days", "2 months" */
 export function waitText(wait: Wait): string {
-  if ('minutes' in wait) return `${Math.round(wait.minutes)} min`
+  if ('minutes' in wait) return messages.cards.minutes(Math.round(wait.minutes))
   const { days } = wait
-  const [count, unit] = days < 31 ? [days, 'day'] : days < 365 ? [Math.round(days / 30.4), 'month'] : [Math.round(days / 365), 'year']
-  return `${count} ${unit}${count === 1 ? '' : 's'}`
+  if (days < 31) return messages.cards.days(days)
+  return days < 365 ? messages.cards.months(Math.round(days / 30.4)) : messages.cards.years(Math.round(days / 365))
 }

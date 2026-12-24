@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, useTemplateRef } from 'vue'
+import { messages } from '@/lib/language'
 import { forDisplay, getWords, toArabicDigits } from '@/lib/quran'
 
 // The words of an āyah of al-Kahf as buttons. `v-model` holds the index of the selected word.
@@ -39,7 +40,7 @@ function onKey(event: KeyboardEvent, index: number) {
     lang="ar"
     dir="rtl"
     role="toolbar"
-    :aria-label="`Words of Sūrat al-Kahf, āyah ${ayah}. Use the arrow keys to move between words.`"
+    :aria-label="messages.words.toolbar(ayah)"
   >
     <!-- The space after each button lets the line break there. -->
     <template v-for="(word, i) in words" :key="i">

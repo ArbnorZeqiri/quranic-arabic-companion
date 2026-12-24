@@ -1,22 +1,29 @@
 <script setup lang="ts">
 import { useTemplateRef } from 'vue'
+import MessageText from '@/components/MessageText.vue'
 import SiteFooter from '@/components/SiteFooter.vue'
 import SiteHeader from '@/components/SiteHeader.vue'
 import UpdateNotice from '@/components/UpdateNotice.vue'
+import { messages } from '@/lib/language'
 import { navigation, openAfresh } from '@/lib/navigation'
 
+const t = messages.frame
 const main = useTemplateRef<HTMLElement>('main')
 </script>
 
 <template>
-  <a class="skip" href="#main" @click.prevent="main?.focus()">Skip to content</a>
+  <a class="skip" href="#main" @click.prevent="main?.focus()">{{ t.skip }}</a>
   <SiteHeader />
-  <p class="status" role="status">{{ navigation.isSlow ? 'Loading…' : '' }}</p>
+  <p class="status" role="status">{{ navigation.isSlow ? t.loading : '' }}</p>
 
   <main id="main" ref="main" tabindex="-1">
     <div v-if="navigation.failed" class="failed wrap">
-      <h1>This page couldn’t be loaded</h1>
-      <p>Check your internet connection, then <a :href="navigation.failed" @click.prevent="openAfresh(navigation.failed)">try again</a>.</p>
+      <h1>{{ messages.pages.failed }}</h1>
+      <p>
+        <MessageText :text="t.failed">
+          <template #again="{ text }"><a :href="navigation.failed" @click.prevent="openAfresh(navigation.failed)">{{ text }}</a></template>
+        </MessageText>
+      </p>
     </div>
     <RouterView v-else />
   </main>

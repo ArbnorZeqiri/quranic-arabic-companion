@@ -2,18 +2,22 @@
 import { computed, ref } from 'vue'
 import BlockList from '@/components/reader/BlockList.vue'
 import InlineText from '@/components/reader/InlineText.vue'
+import MessageText from '@/components/MessageText.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
-import { bookTitle, chapterLabel, chapterPath, REFERENCE_PATH, REFERENCE_TITLE, topicTitle } from '@/content/pages'
+import { chapterPath, REFERENCE_PATH } from '@/content/pages'
 import { glossary, type Topic } from '@/content/reference'
 import type { Block } from '@/content/schema'
 import { filterRows } from '@/lib/filter'
+import { bookTitle, chapterLabel, messages, topicTitle } from '@/lib/language'
 import type { ReferenceTable } from '@/lib/reference'
 import { repoUrl } from '@/lib/site'
+
+const t = messages.topicPage
 
 const { topic, tables } = defineProps<{ topic: Topic; tables: ReferenceTable[] }>()
 
 const reportUrl = computed(
-  () => `${repoUrl}/issues/new?title=${encodeURIComponent(`Mistake in ${topicTitle(topic)}`)}`,
+  () => `${repoUrl}/issues/new?title=${encodeURIComponent(messages.mistakeIn(topicTitle(topic)))}`,
 )
 
 // Only the glossary has a box to filter its rows. A table without a match is left out.
@@ -39,18 +43,18 @@ function countRows(blocks: Block[]): number {
 <template>
   <div class="topic wrap">
     <header>
-      <p class="crumbs"><RouterLink :to="REFERENCE_PATH">{{ REFERENCE_TITLE }}</RouterLink></p>
-      <h1>{{ topic.title }}</h1>
+      <p class="crumbs"><RouterLink :to="REFERENCE_PATH">{{ messages.pages.reference.title }}</RouterLink></p>
+      <h1>{{ messages.topics[topic.id] }}</h1>
     </header>
 
     <ReviewNotice>
-      AI wrote the books that these tables come from, and no one who teaches Arabic has checked them.
-      Compare anything important with a teacher or a trusted grammar book. Found a mistake?
-      <a :href="reportUrl">Report it on GitHub</a>.
+      <MessageText :text="t.notice">
+        <template #report="{ text }"><a :href="reportUrl">{{ text }}</a></template>
+      </MessageText>
     </ReviewNotice>
 
     <div v-if="hasFilter" class="filter">
-      <label for="filter">Find a term</label>
+      <label for="filter">{{ t.find }}</label>
       <!-- Not `v-model`: on many phone keyboards it only updates when a word is finished. -->
       <input
         id="filter"
@@ -62,11 +66,8 @@ function countRows(blocks: Block[]): number {
         aria-describedby="filter-hint"
         @input="query = ($event.target as HTMLInputElement).value"
       />
-      <p id="filter-hint">
-        In English, in Arabic or in Latin letters. You can leave out capitals, vowel marks and the
-        signs on letters.
-      </p>
-      <p role="status">{{ found === 0 ? 'No term matches.' : `${found} of ${total} entries` }}</p>
+      <p id="filter-hint">{{ t.findHint }}</p>
+      <p role="status">{{ found === 0 ? t.noMatch : t.matches(found, total) }}</p>
     </div>
 
     <section
@@ -79,7 +80,7 @@ function countRows(blocks: Block[]): number {
       <div>
         <h2 :id="section.id"><InlineText :content="section.title" /></h2>
         <p class="source">
-          From
+          {{ t.from }}
           <RouterLink :to="`${chapterPath(book.number, chapter.id)}#${section.id}`">
             {{ bookTitle(book) }}, {{ chapter.id }}</RouterLink>
         </p>
@@ -88,11 +89,11 @@ function countRows(blocks: Block[]): number {
       <BlockList :blocks="blocks" />
 
       <div v-if="taughtIn.length > 0" class="taught">
-        <p :id="`${section.id}-taught`">Explained in</p>
+        <p :id="`${section.id}-taught`">{{ t.explainedIn }}</p>
         <ul :aria-labelledby="`${section.id}-taught`">
           <li v-for="place in taughtIn" :key="chapterPath(place.book.number, place.chapter.id)">
             <RouterLink :to="chapterPath(place.book.number, place.chapter.id)">
-              Book {{ place.book.number }}, {{ chapterLabel(place.chapter.id) }}:
+              {{ messages.bookPlace(place.book.number, chapterLabel(place.chapter.id)!) }}:
               <InlineText :content="place.chapter.title" />
             </RouterLink>
           </li>

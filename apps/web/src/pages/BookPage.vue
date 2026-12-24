@@ -3,13 +3,17 @@ import { computed } from 'vue'
 import PdfLink from '@/components/PdfLink.vue'
 import InlineText from '@/components/reader/InlineText.vue'
 import ContinueLink from '@/components/ContinueLink.vue'
+import MessageText from '@/components/MessageText.vue'
 import ProgressNote from '@/components/ProgressNote.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
-import { chapterLabel, chapterPath } from '@/content/pages'
+import { chapterPath } from '@/content/pages'
 import type { Book } from '@/content/schema'
+import { chapterLabel, messages } from '@/lib/language'
 import { latinForDisplay } from '@/lib/latin'
 import { isRead, lastPlace } from '@/lib/progress'
 import { repoUrl } from '@/lib/site'
+
+const t = messages.bookPage
 
 const { book } = defineProps<{ book: Book }>()
 
@@ -20,7 +24,7 @@ const last = computed(() => lastPlace(book))
 <template>
   <div class="book wrap accent" :style="{ '--book': book.accent }">
     <header>
-      <p class="number">Book {{ book.number }}</p>
+      <p class="number">{{ messages.book(book.number) }}</p>
       <h1>{{ latinForDisplay(book.title) }}</h1>
       <p class="arabic-title" lang="ar" dir="rtl">{{ book.arabicTitle }}</p>
       <p>{{ latinForDisplay(book.subtitle) }}</p>
@@ -32,29 +36,28 @@ const last = computed(() => lastPlace(book))
           :class="last ? 'btn-second' : 'btn-main'"
           :to="chapterPath(book.number, first.id)"
         >
-          {{ last ? 'Start from the beginning' : 'Start reading' }}
+          {{ last ? t.restart : t.start }}
         </RouterLink>
-        <PdfLink class="btn-second" :file="book.pdf">Download the PDF</PdfLink>
+        <PdfLink class="btn-second" :file="book.pdf">{{ t.download }}</PdfLink>
       </div>
       <ProgressNote class="progress" />
     </header>
 
     <ReviewNotice>
-      AI wrote this book, and no one who teaches Arabic has checked it. Compare anything important with
-      a teacher or a trusted grammar book. Did you download the PDF before? If its cover shows no
-      edition date, it contains
-      <a :href="`${repoUrl}/pull/14`">mistakes that are corrected now</a>.
+      <MessageText :text="t.notice">
+        <template #corrected="{ text }"><a :href="`${repoUrl}/pull/14`">{{ text }}</a></template>
+      </MessageText>
     </ReviewNotice>
 
     <section aria-labelledby="contents">
-      <h2 id="contents">Contents</h2>
+      <h2 id="contents">{{ t.contents }}</h2>
       <ol>
         <li v-for="chapter in book.chapters" :key="chapter.id">
           <span class="label">{{ chapterLabel(chapter.id) }}</span>
           <RouterLink :to="chapterPath(book.number, chapter.id)">
             <InlineText :content="chapter.title" />
           </RouterLink>
-          <span v-if="isRead(book.number, chapter.id)" class="read"><span aria-hidden="true">✓</span> Read</span>
+          <span v-if="isRead(book.number, chapter.id)" class="read"><span aria-hidden="true">✓</span> {{ t.read }}</span>
         </li>
       </ol>
     </section>

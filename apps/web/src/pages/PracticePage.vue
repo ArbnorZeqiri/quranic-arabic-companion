@@ -3,25 +3,27 @@ import DailyGoal from '@/components/practice/DailyGoal.vue'
 import ProgressNote from '@/components/ProgressNote.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
 import { decks } from '@/content/decks'
-import { chapterLabel, deckPath, drillPath, PRACTICE_TITLE } from '@/content/pages'
+import { deckPath, drillPath } from '@/content/pages'
 import { drills } from '@/content/practice'
 import type { ChapterPlace } from '@/content/reference'
 import { countDue, countStarted } from '@/lib/card-schedule'
 import { now } from '@/lib/clock'
+import { chapterLabel, messages } from '@/lib/language'
 import { latinForDisplay } from '@/lib/latin'
 import { closeFinishedRounds, countRight } from '@/lib/practice-results'
 import { byBook, findChapter } from '@/lib/reference'
 
+const t = messages.practicePage
 closeFinishedRounds()
 
 /** "Book 1, Chapters 2, 3, 4 and 5" or "Book 2, Chapter 1; Book 6, Chapter 1" */
 function source(taughtIn: ChapterPlace[]): string {
-  const list = new Intl.ListFormat('en-GB')
+  const list = new Intl.ListFormat(messages.locale)
   return byBook(taughtIn.map(findChapter))
     .map(({ book, chapters }) => {
       const ids = chapters.map(({ id }) => id)
-      const label = ids.length > 1 ? `Chapters ${list.format(ids)}` : chapterLabel(ids[0]!)
-      return `Book ${book.number}, ${label}`
+      const label = ids.length > 1 ? messages.chapters(list.format(ids)) : chapterLabel(ids[0]!)!
+      return messages.bookPlace(book.number, label)
     })
     .join('; ')
 }
@@ -30,33 +32,30 @@ function source(taughtIn: ChapterPlace[]): string {
 function status(deck: string): string {
   const due = countDue(deck, now.value)
   const started = countStarted(deck)
-  return due ? ` · ${due} to repeat` : started ? ` · ${started} started` : ''
+  return due ? ` · ${t.toRepeat(due)}` : started ? ` · ${t.started(started)}` : ''
 }
 </script>
 
 <template>
   <div class="practice wrap">
     <header>
-      <h1>{{ PRACTICE_TITLE }}</h1>
-      <p>
-        Short drills and flashcards, made from the tables of the six books. What you got wrong comes
-        back later.
-      </p>
+      <h1>{{ messages.pages.practice.title }}</h1>
+      <p>{{ t.lead }}</p>
       <ProgressNote class="progress" />
     </header>
 
     <DailyGoal />
 
     <section class="list" aria-labelledby="drills">
-      <h2 id="drills">Drills</h2>
-      <p>Ten questions at a time, most of them on the words of Sūrat al-Kahf.</p>
+      <h2 id="drills">{{ t.drills }}</h2>
+      <p>{{ t.drillsLead }}</p>
       <ul>
         <li v-for="drill in drills" :key="drill.id">
           <RouterLink :to="drillPath(drill)">
-            <strong>{{ latinForDisplay(drill.title) }}</strong>
-            <span>{{ drill.description }}</span>
+            <strong>{{ latinForDisplay(messages.drills[drill.id].title) }}</strong>
+            <span>{{ messages.drills[drill.id].description }}</span>
             <span class="source">
-              From {{ source(drill.taughtIn) }}<template v-if="countRight(drill.id)"> · {{ countRight(drill.id) }} right so far</template>
+              {{ t.from(source(drill.taughtIn)) }}<template v-if="countRight(drill.id)"> · {{ t.right(countRight(drill.id)) }}</template>
             </span>
           </RouterLink>
         </li>
@@ -64,26 +63,20 @@ function status(deck: string): string {
     </section>
 
     <section class="list" aria-labelledby="cards">
-      <h2 id="cards">Flashcards</h2>
-      <p>
-        Say the answer to yourself, look, and tell the app how well you knew it. It shows a card again
-        just before you are likely to forget it.
-      </p>
+      <h2 id="cards">{{ t.cards }}</h2>
+      <p>{{ t.cardsLead }}</p>
       <ul>
         <li v-for="deck in decks" :key="deck.id">
           <RouterLink :to="deckPath(deck)">
-            <strong>{{ deck.title }}</strong>
-            <span>{{ latinForDisplay(deck.description) }}</span>
-            <span class="source">From {{ source(deck.taughtIn) }}{{ status(deck.id) }}</span>
+            <strong>{{ messages.decks[deck.id].title }}</strong>
+            <span>{{ latinForDisplay(messages.decks[deck.id].description) }}</span>
+            <span class="source">{{ t.from(source(deck.taughtIn)) }}{{ status(deck.id) }}</span>
           </RouterLink>
         </li>
       </ul>
     </section>
 
-    <ReviewNotice>
-      AI wrote the books that the answers come from, and no one who teaches Arabic has checked them.
-      Compare anything important with a teacher or a trusted grammar book.
-    </ReviewNotice>
+    <ReviewNotice>{{ t.notice }}</ReviewNotice>
   </div>
 </template>
 

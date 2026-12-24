@@ -1,18 +1,9 @@
 <script setup lang="ts">
+import MessageText from '@/components/MessageText.vue'
+import { messages } from '@/lib/language'
 import { changeSettings, resetSettings, settings, SIZES, THEMES } from '@/lib/settings'
 
-// `Record` with the type of the list: TypeScript reports a choice that has no name here.
-const sizeNames: Record<(typeof SIZES)[number], string> = {
-  normal: 'Normal',
-  large: 'Large',
-  larger: 'Larger',
-  largest: 'Largest',
-}
-const themeNames: Record<(typeof THEMES)[number], string> = {
-  device: 'Same as my device',
-  light: 'Light',
-  dark: 'Dark',
-}
+const t = messages.settings
 </script>
 
 <template>
@@ -21,12 +12,12 @@ const themeNames: Record<(typeof THEMES)[number], string> = {
          Escape and a click outside it. -->
     <button type="button" class="open" popovertarget="reading-settings">
       <span class="icon" aria-hidden="true">Aa</span>
-      <span class="name">Reading settings</span>
+      <span class="name">{{ t.title }}</span>
     </button>
 
-    <div id="reading-settings" class="panel" popover role="group" aria-label="Reading settings">
+    <div id="reading-settings" class="panel" popover role="group" :aria-label="t.title">
       <fieldset>
-        <legend>Arabic text size</legend>
+        <legend>{{ t.arabicSize }}</legend>
         <label v-for="size in SIZES" :key="size">
           <input
             type="radio"
@@ -34,11 +25,11 @@ const themeNames: Record<(typeof THEMES)[number], string> = {
             :checked="settings.arabic === size"
             @change="changeSettings({ arabic: size })"
           />
-          {{ sizeNames[size] }}
+          {{ t.sizes[size] }}
         </label>
       </fieldset>
       <fieldset>
-        <legend>English text size</legend>
+        <legend>{{ t.textSize }}</legend>
         <label v-for="size in SIZES" :key="size">
           <input
             type="radio"
@@ -46,11 +37,11 @@ const themeNames: Record<(typeof THEMES)[number], string> = {
             :checked="settings.english === size"
             @change="changeSettings({ english: size })"
           />
-          {{ sizeNames[size] }}
+          {{ t.sizes[size] }}
         </label>
       </fieldset>
       <fieldset>
-        <legend>Colours</legend>
+        <legend>{{ t.colours }}</legend>
         <label v-for="theme in THEMES" :key="theme">
           <input
             type="radio"
@@ -58,16 +49,14 @@ const themeNames: Record<(typeof THEMES)[number], string> = {
             :checked="settings.theme === theme"
             @change="changeSettings({ theme })"
           />
-          {{ themeNames[theme] }}
+          {{ t.themes[theme] }}
         </label>
       </fieldset>
 
-      <button type="button" class="reset" @click="resetSettings">Restore the defaults</button>
+      <button type="button" class="reset" @click="resetSettings">{{ t.reset }}</button>
 
       <!-- Last, so that nothing moves away from under the pointer when it grows. -->
-      <p class="preview">
-        <span class="ar-inline" lang="ar" dir="rtl">كِتَابٌ</span> means <em>a book</em>.
-      </p>
+      <p class="preview"><MessageText :text="t.preview" /></p>
     </div>
   </div>
 </template>
