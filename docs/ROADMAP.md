@@ -81,7 +81,7 @@ Not part of this stage: PDFs in Albanian.
 Goal: a learner who wants to can sign in and find the same progress on every device. Without an account, everything keeps working as it does today, and the progress stays on the device.
 
 1. [ ] `apps/api` with NestJS, PostgreSQL and Prisma, tested in CI
-2. [ ] Register the app at Google and see whether Google accepts its addresses, before the sign-in is built ([why](ACCOUNTS.md#2-google))
+2. [ ] Register the app at Google and see whether Google accepts its addresses and wants terms of service, before the sign-in is built ([why](ACCOUNTS.md#2-google))
 3. [ ] Accounts: sign in with Google ([how it works](ACCOUNTS.md)), sign out on one or all devices, get a copy of the saved data, delete the account
 4. [ ] Sync: reading places, chapters marked as read, drill results, flashcard schedules and study time. When two devices differ, nothing that was learned gets lost.
 5. [ ] The privacy page says which data is stored, where and for how long

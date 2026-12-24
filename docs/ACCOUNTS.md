@@ -27,14 +27,17 @@ The token is kept in `localStorage`, where a script could read it. What protects
 2. The API sends the reader to Google with `state`, `nonce` and PKCE, and asks for `openid email`. Google wants at least one of email and profile with `openid`, and the email address is the smaller one. The API doesn't store it.
 3. Google sends the reader back to the API. A library checks the answer: signature, issuer, audience, expiry and nonce.
 4. The API opens the app with a code. The code works once, for one minute, and stands after the `#`, so that no server gets it with the address. The app takes it out of the address at once.
-5. The app exchanges the code and its secret for a token. Without the secret the code is worthless, so nobody can sign a reader in to a foreign account with a prepared link.
+5. The app exchanges the code and its secret for a token. It sends both in the body of the request, never in the address, because addresses end up in logs. Without the secret the code is worthless, so nobody can sign a reader in to a foreign account with a prepared link.
 
-Two rules without which this isn't safe:
+If the secret is gone when the reader comes back, the app says "please try again" instead of staying on an empty page. That may happen on an iPhone when the app was opened from the home screen, and has to be tried there.
+
+Three rules without which this isn't safe:
 
 - **The address for step 4 comes only from the API's own settings.** The request can choose nothing but the language. Whoever starts a sign-in knows its secret. If they could also choose the address, they would get another person's code, and with it the account.
 - **A code is read and used up in one step in the database** (one `DELETE … RETURNING`), so that two requests at the same time can't both use it.
+- **`state` is encrypted, not only signed, and ends after 10 minutes.** It holds what the API has to remember between steps 2 and 3, also the secret part of PKCE. Everyone who sees the address could read a value that is only signed.
 
-What the API has to remember between steps 2 and 3 goes signed in `state`. So a visitor who only starts a sign-in leaves nothing in the database. The API doesn't keep any of Google's tokens.
+Because of `state`, a visitor who only starts a sign-in leaves nothing in the database. The API doesn't keep any of Google's tokens.
 
 ### Link by email (later)
 
@@ -48,6 +51,10 @@ What the API has to remember between steps 2 and 3 goes signed in `state`. So a 
 An account is found only by what the reader signs in with: Google's number for the person (`sub`), or the address that got the link. The same address in both is not enough. Google [says itself](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) that an address it doesn't manage may belong to someone else by now, and then two people would share an account.
 
 So a reader who wants both ways adds the second one in the settings while signed in, and proves it by using it. If it already has an account of its own, the two become one, and the progress of both is kept.
+
+**The second way is added only at the very last step, in the browser that started it.** That step needs three things together: the code, the secret from the start, and the token of the signed-in account. Nothing is added when Google sends the reader back, and nothing by a link alone. Otherwise someone could start this in their own account and send the link to another person, whose sign-in and progress would then belong to the stranger's account.
+
+The page behind such a link says "Add this address to your account" and not "Sign in". In another browser it adds nothing and says why.
 
 ### Progress on the device
 
@@ -72,7 +79,7 @@ No name, no picture, no list of visited pages, and no email address as long as t
 Deleting the account deletes all of it from the database at once. Two things outside of it end a little later, and the privacy page has to say so:
 
 - **Neon** keeps the history of the database to restore it after a mistake: 6 hours in the free plan, and 1 day in the paid ones, where it can be set to up to 30 days ([history window](https://neon.com/docs/postgres/backup-restore/history-window)).
-- **Vercel** keeps the log of the requests: 1 hour in the free plan ([runtime logs](https://vercel.com/docs/logs/runtime)). The API writes no tokens, codes or addresses into it.
+- **Vercel** keeps the log of the requests: 1 hour in the free plan ([runtime logs](https://vercel.com/docs/logs/runtime)). The API writes no tokens, codes or email addresses into it. But Vercel itself notes the address of each request, and in step 3 that has Google's code and `state` in it. They are of no use to anyone: the code works once and only with the API's own secret, and `state` is encrypted.
 
 The privacy page says today that the app has no accounts and sends nothing to anyone. It changes in the same pull request that switches accounts on, in English and in Albanian, and `test/privacy.test.ts` with it. It then names Google, Vercel and Neon, and the region.
 
@@ -91,6 +98,7 @@ Register the app in the Google Cloud console as a web application, with the API'
 - **Support address:** Google shows readers an email address. It has to be the one of the signed-in Google account or of a Google Group that this account manages ([branding](https://support.google.com/cloud/answer/15549049)). To keep a private address private, create a Google Group for the app first and choose that.
 - **Without a domain of our own:** Google asks for a review only if an app wants its name and logo on the sign-in page. Without it, readers see the API's address there instead of the app's name. The app asks for nothing else that needs one ([verification](https://support.google.com/cloud/answer/13463073)).
 - **Not certain yet:** Google's [rules](https://developers.google.com/identity/protocols/oauth2/policies) want the home page on "a verified domain under your ownership". `github.io` and `vercel.app` are on the [list of public suffixes](https://publicsuffix.org), so Google should treat our two addresses as domains of their own. Its pages don't say whether it accepts them. **So this registration comes first, before the sign-in is built.** If Google refuses, a domain of our own is needed for Google too.
+- **Terms of service:** the same rules want the home page to link to a privacy policy and to terms of service. The app has a privacy page but no terms. The owner decides whether it gets some.
 
 ### 3. Email, later
 
