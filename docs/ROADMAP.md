@@ -81,13 +81,14 @@ Not part of this stage: PDFs in Albanian.
 Goal: a learner who wants to can sign in and find the same progress on every device. Without an account, everything keeps working as it does today, and the progress stays on the device.
 
 1. [ ] `apps/api` with NestJS, PostgreSQL and Prisma, tested in CI
-2. [ ] Accounts: sign in with Google ([how it works](ACCOUNTS.md)), sign out, get a copy of the saved data, delete the account
-3. [ ] Sync: reading places, chapters marked as read, drill results, flashcard schedules and study time. When two devices differ, nothing that was learned gets lost.
-4. [ ] The privacy page says which data is stored, where and for how long
-5. [ ] Put it online: the API on Vercel and the database at Neon, as the owner decided
-6. [ ] Sign in with a link by email too, once there is a domain for it
+2. [ ] Register the app at Google and see whether Google accepts its addresses, before the sign-in is built ([why](ACCOUNTS.md#2-google))
+3. [ ] Accounts: sign in with Google ([how it works](ACCOUNTS.md)), sign out on one or all devices, get a copy of the saved data, delete the account
+4. [ ] Sync: reading places, chapters marked as read, drill results, flashcard schedules and study time. When two devices differ, nothing that was learned gets lost.
+5. [ ] The privacy page says which data is stored, where and for how long
+6. [ ] Put it online: the API on Vercel and the database at Neon, as the owner decided
+7. [ ] Sign in with a link by email too, once there is a domain for it
 
-Only the owner can do some of the last two steps: create the projects at Vercel and Neon, enter the secrets there, register the app at Google, and later choose a service that sends emails, which needs a domain of its own. The list is in [ACCOUNTS.md](ACCOUNTS.md).
+Only the owner can do some of this: register the app at Google, create the projects at Vercel and Neon, enter the secrets there, and later choose a service that sends emails, which needs a domain of its own. The list is in [ACCOUNTS.md](ACCOUNTS.md).
 
 ## Later
 
