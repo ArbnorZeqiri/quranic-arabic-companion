@@ -84,6 +84,12 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 - **`lib/card-schedule.ts`** saves what is known about each card. The id of a card is its deck and its front, so a changed front in the book makes a new card.
 - **Days** change at midnight where the reader is (`lib/days.ts`). A card that comes back in two days is due from that morning on, whatever the hour of the last answer.
 
+### Daily goal
+
+- **What counts:** `lib/study-time.ts` adds ten seconds at a time while a chapter, an āyah, a reference table, a drill or a deck is open and in view, until three minutes after the last touch, key, scroll or mouse movement.
+- **`lib/daily-goal.ts`** saves the goal, the seconds of the last day and the days on which the goal was reached. A higher goal later takes no day away. Today breaks the row of days only when it is over.
+- **`lib/clock.ts`** is a reactive clock, so a page that stays open overnight shows the new day.
+
 ### Offline
 
 - **What is saved:** on the first visit, a service worker (`apps/web/offline/service-worker.js`) saves the whole app on the device, about 1.5 MB to download. The PDFs are not saved.
@@ -111,6 +117,7 @@ There are no accounts and no server, so everything is in the browser's `localSto
 
 - **`lib/storage.ts`** is the only module that touches it. `stored(name, parse)` gives a reactive object that is saved with every change. If the storage is blocked or full, the app goes on with what it has in memory, and `ProgressNote.vue` says that progress isn't saved. Every value that is read goes through `parse`, which replaces anything it doesn't know with the default, so data of an older version can't break a page.
 - **`lib/progress.ts`** holds the last place in each book and the chapters marked as read.
+- **`lib/practice-results.ts`**, **`lib/card-schedule.ts`** and **`lib/daily-goal.ts`** hold what the sections above describe.
 - **`lib/settings.ts`** holds the text sizes and the choice of light or dark.
 - **`lib/reading-place.ts`** finds the place on the page. A place is the index of a block of text in the chapter, not a number of pixels, so it survives a change of screen or text size. After an edit to the book it can be a few paragraphs off. The address `/books/1/3#continue-reading` opens a chapter at that place.
 - **Other tabs:** the browser sends them a `storage` event, and `main.ts` then reads the saved values again.

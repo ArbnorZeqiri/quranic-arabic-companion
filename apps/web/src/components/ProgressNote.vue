@@ -7,7 +7,14 @@ import { progress, resetProgress } from '@/lib/progress'
 import { saving } from '@/lib/storage'
 
 const hasProgress = computed(() =>
-  [progress.places, progress.read, results.right, results.wrong, Object.keys(schedule.cards), study.reached].some((list) => list.length > 0),
+  [
+    progress.places,
+    progress.read,
+    results.right,
+    results.wrong,
+    Object.keys(schedule.cards),
+    study.reached,
+  ].some((list) => list.length > 0),
 )
 const wasReset = ref(false)
 const hasNews = computed(() => !saving.works || hasProgress.value || wasReset.value)

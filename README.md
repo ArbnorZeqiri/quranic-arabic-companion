@@ -19,6 +19,7 @@ Learn the grammar of the Qurʾān one word at a time. The project has two parts:
 | Search in Arabic, by root and in English | Done |
 | Drills on the words of al-Kahf | Done |
 | Flashcards that come back when you need them | Done |
+| Daily goal and days in a row | Done |
 | Accounts, sync, tutor (NestJS API) | Planned |
 
 ## Stack

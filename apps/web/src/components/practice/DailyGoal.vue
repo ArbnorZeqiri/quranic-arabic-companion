@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { now } from '@/lib/clock'
 import { goalText, GOALS, lastWeek, minutesToday, setGoal, study, type Goal } from '@/lib/daily-goal'
 import { startOfDay } from '@/lib/days'
 
-const minutes = computed(() => minutesToday(Date.now()))
+const minutes = computed(() => minutesToday(now.value))
 const week = computed(() =>
-  lastWeek(Date.now()).map(({ day, isReached }) => {
+  lastWeek(now.value).map(({ day, isReached }) => {
     const date = new Date(startOfDay(day))
     const name = (weekday: 'narrow' | 'long') => date.toLocaleDateString('en', { weekday })
     return { day, isReached, short: name('narrow'), long: name('long') }
@@ -19,7 +20,7 @@ const goalName = (goal: Goal) => (goal ? `${goal} minutes` : 'No goal')
   <section class="goal" aria-labelledby="goal">
     <h2 id="goal">Your day</h2>
     <template v-if="study.goal">
-      <p>{{ goalText(Date.now()) }}</p>
+      <p>{{ goalText(now) }}</p>
       <!-- The sentence above says the same, so a screen reader can skip the bar. -->
       <progress :value="Math.min(minutes, study.goal)" :max="study.goal" aria-hidden="true"></progress>
       <ol>
