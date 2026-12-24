@@ -141,9 +141,9 @@ test('after a problem, the next try loads the recording again', async () => {
 test('a browser reports a problem twice, and the second report does not end the next try', async () => {
   player.toggle()
   const [first] = FakeAudio.all
+  first!.end!(new DOMException('no connection', 'NotSupportedError')) // arrives after this step
   first!.send('error')
   player.toggle()
-  first!.end!(new DOMException('no connection', 'NotSupportedError'))
   await settled()
   assert.equal(player.state.value, 'loading')
   const second = FakeAudio.all[1]!
