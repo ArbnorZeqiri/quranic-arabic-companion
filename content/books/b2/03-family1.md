@@ -87,7 +87,7 @@ The traditional recitation strings these together: نَصَرَ يَنْصُرُ
 | Instrument | مِضْرَبٌ | مِفْتَاحٌ | — | — |
 
 :::warn Place nouns follow the present vowel
-The place/time noun is **مَفْعَلٌ** when the present has *a* or *u* on the ʿayn (مَفْتَحٌ، مَدْخَلٌ، مَخْرَجٌ، مَقْعَدٌ), and **مَفْعِلٌ** when it has *i* (مَجْلِسٌ from يَجْلِسُ، مَنْزِلٌ from يَنْزِلُ). A few words take مَفْعِلٌ against the rule, fixed by usage: مَسْجِدٌ (from يَسْجُدُ), and مَشْرِقٌ and مَغْرِبٌ (from يَشْرُقُ، يَغْرُبُ). Two groups ignore the vowel: a weak last letter always gives مَفْعَلٌ (مَأْوًى *refuge*, from يَأْوِي), and a first letter و gives مَفْعِلٌ (مَوْضِعٌ *place*, from يَضَعُ).
+The place/time noun is **مَفْعَلٌ** when the present has *a* or *u* on the ʿayn (مَفْتَحٌ، مَدْخَلٌ، مَخْرَجٌ، مَقْعَدٌ), and **مَفْعِلٌ** when it has *i* (مَجْلِسٌ from يَجْلِسُ, مَنْزِلٌ from يَنْزِلُ). A few words take مَفْعِلٌ against the rule, fixed by usage: مَسْجِدٌ (from يَسْجُدُ), and مَشْرِقٌ and مَغْرِبٌ (from يَشْرُقُ, يَغْرُبُ). Two groups ignore the vowel: a weak last letter always gives مَفْعَلٌ (مَأْوًى *refuge*, from يَأْوِي), and a first letter و gives مَفْعِلٌ (مَوْضِعٌ *place*, from يَضَعُ).
 :::
 
 ## Transitive and intransitive
