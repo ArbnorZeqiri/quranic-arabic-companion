@@ -19,7 +19,7 @@ Fjala është e njëjta; lëviz vetëm zanorja e fundit: *-u*, *-a*, *-i*. Këto
 | Gjinore | جَرٌّ *jarr* | مَجْرُورٌ *majrūr* | ـِ kasrah | ـٍ *-in* |
 
 :::rule Statusi i përgjigjet një pyetjeje
-**Çfarë bën ky ism në fjali?** Kur e dini detyrën e tij, e dini statusin; kur ia shihni statusin, mund ta ngushtoni se cila është detyra.
+**Çfarë bën ky ism në fjali?** Kur e dini detyrën e tij, e dini statusin; kur ia shihni statusin, mund ta ngushtoni rrethin e detyrave të mundshme.
 :::
 
 ## Statusi rafʿ: vepruesit dhe pjesët kryesore
@@ -79,7 +79,7 @@ Kjo fjala e fundit tregon diçka të rëndësishme: **jo çdo fjalë e tregon st
 
 Disa ism-e mbarojnë me një shkronjë që nuk e mban lehtë një zanore, për shembull me alif: هُدًى *udhëzim*, مُوسَى *Musai*. Statusi është përsëri aty, por është i **nënkuptuar** (مُقَدَّرٌ) dhe nuk shihet. Në {q:18:55|إذ جاءهم الهدى} *kur atyre u erdhi udhëzimi*, fjala الْهُدَى është marfūʿ, por në të nuk shihet ḍammah. Statusin e dini nga detyra: ajo është vepruesi. Libri 4 i trajton hollësisht këto fjalë.
 
-Po ashtu, ism-et **e pandryshueshme** (Kapitulli 5), si هُوَ، هٰذَا، الَّذِي, nuk e ndryshojnë kurrë mbaresën. Megjithatë ato *zënë* një vend të rafʿ-it, naṣb-it ose jarr-it, dhe gramatikanët thonë se janë “në vend të” atij statusi (فِي مَحَلِّ رَفْعٍ, *në vend të rafʿ-it*).
+Po ashtu, ism-et **e pandryshueshme** (Kapitulli 5), si هُوَ، هٰذَا، الَّذِي, nuk e ndryshojnë kurrë mbaresën. Megjithatë ato *zënë* një vend të rafʿ-it, naṣb-it ose jarr-it, dhe gramatikanët thonë se janë “në vendin e” atij statusi (فِي مَحَلِّ رَفْعٍ, *në vendin e rafʿ-it*).
 
 :::summary Përmbledhja e kapitullit
 - **Statusi** tregon detyrën e fjalës. Arabishtja e shënon te shkronja e fundit.

@@ -170,6 +170,26 @@ A name stays in transliteration where the text is about its **form** as an Arabi
 | hamzated, doubled, assimilated, hollow, defective, doubly weak | *me hamzah, e dyfishuar, e asimiluar, e zbrazët, e mangët, dyfish e dobët* |
 | sound change; to merge; to drop | *ndryshimi tingullor; shkrihet; bie* |
 
+### Added while reviewing the books
+
+| English | Albanian |
+|---|---|
+| in the place of rafʿ (naṣb, jarr, jazm) | *në vendin e rafʿ-it*, never *në vend të*, which means “instead of” |
+| agreement, to agree | *përshtatja, përshtatet* |
+| ṣilah sentence | *fjalia lidhëse* |
+| maṣdar sentence; particle that forms a maṣdar | *fjalia-maṣdar; pjesëza që formon maṣdar* |
+| joining hamzah | *hamzah lidhëse* |
+| لَا of the whole kind | *لَا e gjithë llojit* |
+| the five nouns | *pesë emrat* |
+| noun with a shortened alif | *emër me alif të shkurtër* |
+| incomplete verb, complete verb | *folje e paplotë, folje e plotë* |
+| lightened | *e lehtësuar* |
+| nūn of protection | *nūn-i mbrojtës* |
+| emptied exception | *përjashtim i zbrazur* |
+| verbs of becoming | *foljet e shndërrimit* |
+| throat letter | *shkronjë e fytit* |
+| parable | *shëmbëlltyrë* |
+
 ### Parts of a book
 
 | English | Albanian |
