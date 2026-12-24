@@ -123,7 +123,8 @@ function separateLists(nodes: Inline[]): Inline[] {
       (typeof before === 'string' && SIGN_BEFORE.test(before)) ||
       (typeof after === 'string' && SIGN_AFTER.test(after)) ||
       isRemark(after === ' ' ? nodes[i + 2] : after)
-    return touchesSign && isArabic(node) ? separateList(node) : [node]
+    const isPhrase = typeof node === 'object' && node.type === 'phrase'
+    return touchesSign && (isPhrase || isArabic(node)) ? separateList(node) : [node]
   })
 }
 
