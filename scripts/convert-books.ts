@@ -51,12 +51,18 @@ for (const language of translations) {
 const all = books.flatMap(({ chapters }) => chapters)
 const kahf = mapKahf(all.filter(({ title }) => plainText(title).startsWith('Sūrat al-Kahf, Āyāt')), quran)
 
-const { surahs, ...source } = readTranslation(
-  readFileSync(join(root, 'content/translations/english_saheeh.csv'), 'utf8'),
-)
-const ayat = surahs.get(18)
-if (!ayat) throw new Error('the translation has no Sūrat al-Kahf')
-const translation: Translation = { ...source, ayat }
+/** The published translation that the āyah pages show in each language. */
+const published = new Map([
+  ['en', 'english_saheeh'],
+  ['sq', 'albanian_rwwad'],
+])
+
+function readKahfTranslation(id: string): Translation {
+  const { surahs, ...source } = readTranslation(readFileSync(join(root, `content/translations/${id}.csv`), 'utf8'))
+  const ayat = surahs.get(18)
+  if (!ayat) throw new Error(`the translation "${id}" has no Sūrat al-Kahf`)
+  return { ...source, ayat }
+}
 
 const files = new Map<string, unknown>([['kahf.json', kahf]])
 const count = (value: unknown, type: string) => JSON.stringify(value).split(`"type":"${type}"`).length - 1
@@ -73,9 +79,12 @@ for (const [language, converted] of languages) {
   console.log(`  ${count(chapters, 'quran')} Quran quotes placed, ${count(chapters, 'chapter-link')} links between chapters`)
   console.log(`  search index: ${texts} texts in ${index.passages.length} passages, ${index.roots.length} roots`)
 }
-files.set('en/kahf-translation.json', translation)
 console.log(`✓ ${kahf.length} āyāt of al-Kahf explained, ${kahf.filter(({ rows }) => rows).length} of them with a word table`)
-console.log(`✓ translation of al-Kahf: ${ayat.length} āyāt, ${translation.publisher}, version ${translation.version}`)
+for (const [language, id] of published) {
+  const translation = readKahfTranslation(id)
+  files.set(`${language}/kahf-translation.json`, translation)
+  console.log(`✓ ${language}: translation of al-Kahf, ${translation.ayat.length} āyāt, ${translation.publisher}, version ${translation.version}`)
+}
 
 // Everything is converted before the old output goes, so a mistake in a source keeps it.
 rmSync(output, { recursive: true, force: true })

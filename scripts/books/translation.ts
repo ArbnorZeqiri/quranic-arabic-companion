@@ -4,7 +4,10 @@
 import type { TranslatedAyah, Translation } from '../../apps/web/src/content/schema.ts'
 
 /** The files name their ID, version and address, but not their publisher. */
-const PUBLISHERS = new Map([['english_saheeh', 'Noor International Center']])
+const PUBLISHERS = new Map([
+  ['english_saheeh', 'Noor International Center'],
+  ['albanian_rwwad', 'Rowwad Translation Center'],
+])
 
 const COLUMNS = ['id', 'sura', 'aya', 'translation', 'footnotes']
 

@@ -20,11 +20,13 @@ The 50 sūrahs that the books quote were added on that day, under these terms. C
 
 The stored files also contain an English transliteration of each āyah, which quran-json 3.1.2 took from Tanzil (https://tanzil.net/trans/en.transliteration). Tanzil offers it for non-commercial purposes only. The app doesn't use it, and the build leaves it out.
 
-## Translation
+## Translations
 
 The English translation issued by the **Noor International Center**, version 1.1.2, from The Noble Qurʾān Encyclopedia (https://quranenc.com/en/browse/english_saheeh). `content/translations/english_saheeh.csv` is QuranEnc's own file, unchanged, downloaded on 24 December 2026. On that day its text of al-Kahf was the same as the text that QuranEnc's API serves.
 
-Terms as read on the same day at https://quranenc.com/en/home. The translation may be downloaded and republished if:
+The Albanian translation issued by the **Rowwad Translation Center**, version 1.0.5, from the same encyclopedia (https://quranenc.com/en/browse/albanian_rwwad). QuranEnc describes it as “translated by the team of Rowwad Translation Center, in cooperation with the Rabwah Dawah Association, the Islamic Content Service Association in Languages, and the IslamHouse.com website”. `content/translations/albanian_rwwad.csv` is QuranEnc's own file, unchanged, downloaded on 24 December 2026.
+
+Terms for both, as read on the same day at https://quranenc.com/en/home. The translation may be downloaded and republished if:
 
 - nothing is changed, added or left out
 - the publisher and the source (QuranEnc.com) are clearly named, with the version number
