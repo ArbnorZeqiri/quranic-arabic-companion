@@ -145,6 +145,7 @@ async function moveFocus() {
       <template v-if="isChecked">
         <WordFacts v-if="question.card" :card="question.card" />
         <p v-if="question.card?.footnote"><InlineText :content="question.card.footnote" /></p>
+        <p v-if="question.note"><InlineText :content="question.note" /></p>
         <p><RouterLink :to="question.source.path"><InlineText :content="question.source.title" /></RouterLink></p>
       </template>
     </form>

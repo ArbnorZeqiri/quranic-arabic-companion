@@ -26,6 +26,8 @@ const target = computed(() => {
 
 const isUsed = (tile: number) => !places.reuse && chosen.includes(tile)
 const outcome = computed(() => (checked ? checkPlaces(places, chosen) : undefined))
+/** The right tile for a place, in the same words as the tile itself. */
+const solutionOf = (place: number) => places.tiles.find((tile) => plainText(tile) === outcome.value?.solution[place]) ?? []
 const announcement = ref('')
 
 function pressPlace(place: number) {
@@ -66,7 +68,7 @@ function pressTile(tile: number) {
         </button>
         <span v-if="outcome && !outcome.right[i]" class="solution">
           <span class="visually-hidden">Right answer: </span>
-          <span class="ar-inline" lang="ar" dir="rtl">{{ outcome.solution[i] }}</span>
+          <InlineText :content="solutionOf(i)" />
         </span>
       </li>
     </ol>
@@ -220,7 +222,12 @@ button:hover {
 
 @media (max-width: 30rem) {
   .forms .places li {
-    grid-template-columns: 6.5rem minmax(0, 1fr);
+    grid-template-columns: 36% minmax(0, 1fr);
+  }
+
+  /* `rem` grows with the text size, but the screen doesn't. */
+  .forms .place {
+    min-inline-size: 0;
   }
 
   .forms .solution {
