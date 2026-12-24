@@ -13,7 +13,7 @@ The backend arrives in Stage 3 of the [roadmap](../../docs/ROADMAP.md), for acco
 
 | Module | Purpose |
 |---|---|
-| `auth` | accounts (email link or OAuth) |
+| `auth` | accounts: sign in with Google or with a link by email, see [ACCOUNTS.md](../../docs/ACCOUNTS.md) |
 | `progress` | sync reading progress, drill results and flashcard schedules across devices |
 | `reviews` (later) | error reports and the draft → reviewed → published workflow |
 | `tutor` (later) | answers questions using only passages from `content/books/`, cites chapters, labels answers as AI, declines tafsīr and rulings |

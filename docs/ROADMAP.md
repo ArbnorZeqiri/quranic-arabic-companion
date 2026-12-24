@@ -81,12 +81,12 @@ Not part of this stage: PDFs in Albanian.
 Goal: a learner who wants to can sign in and find the same progress on every device. Without an account, everything keeps working as it does today, and the progress stays on the device.
 
 1. [ ] `apps/api` with NestJS, PostgreSQL and Prisma, tested in CI
-2. [ ] Accounts: sign in, sign out, get a copy of the saved data, delete the account
+2. [ ] Accounts: sign in with Google or a link by email ([how it works](ACCOUNTS.md)), sign out, get a copy of the saved data, delete the account
 3. [ ] Sync: reading places, chapters marked as read, drill results, flashcard schedules and study time. When two devices differ, nothing that was learned gets lost.
 4. [ ] A page that says which data is stored, where and for how long
 5. [ ] Put it online: the API on Vercel and the database at Neon, as the owner decided
 
-Only the owner can do some of the last step: create the projects at Vercel and Neon, enter the secrets there, and set up how people sign in (a service that sends emails, or an app registration for signing in with another account).
+Only the owner can do some of the last step: create the projects at Vercel and Neon, enter the secrets there, register the app at Google, and choose a service that sends the emails, which needs a domain of its own. The list is in [ACCOUNTS.md](ACCOUNTS.md).
 
 ## Later
 
