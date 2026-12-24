@@ -10,7 +10,7 @@ content/ (source of truth)          apps/web (Vue 3 + Vite)              apps/ap
 ```
 
 - **One source of truth.** Content lives in `content/`. The app never stores its own copy of Qurʾānic text or rewrites the books; it reads and renders them.
-- **Static first.** Stages 1 and 2 need no server: content is bundled, progress is kept locally. The API arrives in Stage 3 for things that genuinely need one.
+- **Static first.** The app needs no server: content is bundled, progress is kept locally. The API arrives in Stage 3 for accounts, and the app keeps working without one.
 - **Typed content.** Every piece of content has a TypeScript type, and the converter fails the build if a book source does not match it.
 
 ## Monorepo
@@ -136,7 +136,7 @@ There are no accounts and no server, so everything is in the browser's `localSto
 
 ## API (Stage 3)
 
-NestJS modules: `auth`, `progress`, `reviews`, `tutor`. PostgreSQL with Prisma. The tutor module calls a language model with retrieved passages from the books only, and returns the chapter references it used. Model keys stay server-side.
+NestJS modules: `auth` and `progress`, later `reviews` and `tutor`. PostgreSQL with Prisma. The tutor module calls a language model with retrieved passages from the books only, and returns the chapter references it used. Model keys stay server-side.
 
 ## Decisions
 
@@ -146,3 +146,6 @@ NestJS modules: `auth`, `progress`, `reviews`, `tutor`. PostgreSQL with Prisma. 
 | 2 | No UI component library; hand-written CSS | accepted |
 | 3 | Static site first, API later | accepted |
 | 4 | Claude Code is the lead agent; Copilot takes scoped issues | accepted |
+| 5 | An account is optional. Without one, progress stays on the device, as before | accepted |
+| 6 | Albanian under `/sq/`, with English as the source. A translated chapter has exactly the blocks of the English one, so ids and saved progress work in both languages | accepted |
+| 7 | The API runs on Vercel and its PostgreSQL database at Neon (24 December 2026). The web app stays on GitHub Pages | accepted |
