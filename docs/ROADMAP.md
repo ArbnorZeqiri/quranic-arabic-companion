@@ -87,7 +87,7 @@ Goal: a learner who wants to can sign in and find the same progress on every dev
 5. [ ] Put it online: the API on Vercel and the database at Neon, as the owner decided
 6. [ ] Sign in with a link by email too, once there is a domain for it
 
-Only the owner can do some of the last step: create the projects at Vercel and Neon, enter the secrets there, register the app at Google, and later choose a service that sends emails, which needs a domain of its own. The list is in [ACCOUNTS.md](ACCOUNTS.md).
+Only the owner can do some of the last two steps: create the projects at Vercel and Neon, enter the secrets there, register the app at Google, and later choose a service that sends emails, which needs a domain of its own. The list is in [ACCOUNTS.md](ACCOUNTS.md).
 
 ## Later
 
