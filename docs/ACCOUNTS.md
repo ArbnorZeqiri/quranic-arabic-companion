@@ -8,6 +8,8 @@ An account is optional. It has one purpose: the same progress on every device.
 
 Decided by the owner on 25 December 2026: **Google** and a **link by email**. Neither needs a password, so the app never has one to lose.
 
+**Google comes first.** The link by email needs a domain of our own (see the end of this page) and follows once there is one. The tables and the API are planned for both from the start, so that nothing has to change then.
+
 ### Why there is no cookie
 
 The web app is on GitHub Pages and the API on Vercel, so they are two different sites. Browsers block or limit cookies between sites, and signing in would fail for some readers. So the API gives the app a random token, and the app sends it with each request in the `Authorization` header.
@@ -37,7 +39,7 @@ The API doesn't keep any of Google's tokens.
 The same address leads to the same account in both ways, but only when it is certain that both belong to the same person:
 
 - A link by email proves it.
-- Google proves it for addresses that Google itself manages: `@gmail.com`, and Google Workspace (the answer then has `hd`). For any other address it may have changed hands since. If an account with that address already exists, the reader confirms once with a link by email.
+- Google proves it for addresses that Google itself manages: `@gmail.com`, and Google Workspace (the answer then has `hd`). For any other address it may have changed hands since. If an account with that address already exists, the reader confirms once with a link by email. As long as there is only Google, this can't happen: every account is found by Google's number and not by its address.
 
 After that, the account knows Google's fixed number for the person (`sub`), and a new address at Google changes nothing.
 
@@ -61,6 +63,6 @@ None of this is needed before the API is built and tested. It runs in CI with a 
 
 1. **Vercel and Neon:** create a project at each, and enter the addresses of the database in Vercel's settings.
 2. **Google:** register the app in the Google Cloud console as a web application, with the API's address as the only place that Google may send readers back to. Then publish it: while it is in testing, only people on a list can sign in.
-3. **Email:** choose a service that sends the emails. Such services want proof that the sender's address is yours, so this needs a **domain of your own**, which costs a yearly fee. Google works without it, so accounts can start with Google and get the email link later.
+3. **Email, later:** choose a service that sends the emails. Such services want proof that the sender's address is yours, so this needs a **domain of your own**, which costs a yearly fee. Google works without it.
 
 The secrets go only into Vercel's settings, never into the repository or a chat.
