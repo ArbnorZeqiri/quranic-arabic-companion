@@ -21,6 +21,8 @@ All three are self-hosted woff2 files in `apps/web/public/fonts/`.
 7. Do not letter-space Arabic: it breaks joining.
 8. For keyboard navigation through right-to-left content, ArrowLeft moves forward (to the next word) and ArrowRight moves back.
 
+9. The sign U+FDFA (one character for the blessing on the Prophet) isn't in Literata. In the published translation, `TranslationText.vue` gives it the class `ar-inline`, so Amiri draws it.
+
 ## Testing checklist
 
 - Vowel marks and the small Quranic signs (small high seen, small waw, the end-of-āyah sign) render and do not overlap.

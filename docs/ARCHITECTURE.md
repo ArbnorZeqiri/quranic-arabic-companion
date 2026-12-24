@@ -5,7 +5,7 @@
 ```
 content/ (source of truth)          apps/web (Vue 3 + Vite)              apps/api (NestJS, planned)
 ├─ quran/   verified, read-only ──► lib/quran.ts ──► components          ──► progress, tutor, reviews
-├─ translations/  published, read-only ──► convert-books.ts ──► typed JSON
+├─ translations/  published, read-only ──► convert-books.ts ──► typed JSON ──► āyah pages
 └─ books/   markdown sources   ──► convert-books.ts ──► typed JSON ──► views
 ```
 
@@ -45,7 +45,7 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 | `/books/1` | contents of a book, and its PDF |
 | `/books/1/3` | a chapter; also `introduction`, `appendix` and `afterword` |
 | `/kahf` | the 110 āyāt of al-Kahf, by the book that explains them |
-| `/kahf/18` | what the book says about one āyah, with a card for each word that it describes |
+| `/kahf/18` | one āyah with a published translation, and what the book says about it, with a card for each word that it describes |
 | `/practice/describe` | a drill |
 | `/practice/cards/terms` | a deck of flashcards |
 | `/search?q=…` | search; the address holds the query, so it can be shared |
