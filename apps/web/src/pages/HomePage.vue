@@ -107,6 +107,14 @@ const phases = [
         </p>
       </div>
       <div>
+        <h3>The translation</h3>
+        <p>
+          The pages of Sūrat al-Kahf show the English translation of the Noor International Center,
+          version 1.1.2, from <a href="https://quranenc.com/en/browse/english_saheeh">QuranEnc.com</a>.
+          It is shown unchanged and with its footnotes.
+        </p>
+      </div>
+      <div>
         <h3>The books</h3>
         <p>
           AI wrote the books. The English meanings of āyāt in them are its own plain renderings, to

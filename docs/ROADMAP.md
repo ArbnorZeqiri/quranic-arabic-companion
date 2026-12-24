@@ -26,6 +26,7 @@ Every merge publishes, so each release is useful by itself. All of them work at 
 7. [x] **Explore al-Kahf 11–110.** Word cards, sentence tables and notes, exactly as far as the books go (see `docs/CONTENT.md`). Each page links to its chapter, and a word that the books don't analyse says so.
 8. [x] **Search.** Arabic without vowel marks, by root, and in English, in all six books and Sūrat al-Kahf (`/search?q=…`). A root finds only the words to which a book gives that root.
 9. [x] **Reference pages.** Pronouns, pointing words, the ten verb families, noun patterns, a glossary with a filter, and the rest of the tables in the six appendices, sorted by subject (`/reference`).
+10. [x] **A published translation.** Each āyah of al-Kahf has the English translation of the Noor International Center from QuranEnc.com under it, unchanged and with its footnotes. The books' own renderings, which AI wrote, stay with the explanation.
 
 ### Left open in Stage 1
 
