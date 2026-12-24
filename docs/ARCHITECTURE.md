@@ -5,6 +5,7 @@
 ```
 content/ (source of truth)          apps/web (Vue 3 + Vite)              apps/api (NestJS, planned)
 ├─ quran/   verified, read-only ──► lib/quran.ts ──► components          ──► progress, tutor, reviews
+├─ translations/  published, read-only ──► convert-books.ts ──► typed JSON
 └─ books/   markdown sources   ──► convert-books.ts ──► typed JSON ──► views
 ```
 
@@ -80,15 +81,15 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 
 `/practice/cards/<deck>` goes through the cards of a deck that are due, then up to ten new ones a day.
 
-- **A card is a row of a table in the books.** `content/decks.ts` says which tables belong to a deck and which column is the front. `lib/decks.ts` loads them. If two tables explain the same word, it is one card with both explanations.
+- **A card is a row of a table in the books.** `content/decks.ts` says which tables belong to a deck and which column is the front. `lib/decks.ts` loads them. If two tables explain the same word, as for حَتَّى, each has its own question, so there are two cards.
 - **When a card comes back** is decided by FSRS-6 (`lib/fsrs.ts`), the method that Anki uses too. It is one small file without a dependency, and `test/fsrs.test.ts` compares it with the test values of the reference implementation.
-- **`lib/card-schedule.ts`** saves what is known about each card. The id of a card is its deck and its front, so a changed front in the book makes a new card.
-- **Days** change at midnight where the reader is (`lib/days.ts`). A card that comes back in two days is due from that morning on, whatever the hour of the last answer.
+- **`lib/card-schedule.ts`** saves what is known about each card. The id of a card is its deck and its front, so a changed front in the book makes a new card. The old one is forgotten when the deck is opened.
+- **Days** start at four in the morning where the reader is (`lib/days.ts`), so an evening that ends after midnight counts as one day. A card that comes back in two days is due from that morning on, whatever the hour of the last answer.
 
 ### Daily goal
 
-- **What counts:** `lib/study-time.ts` adds ten seconds at a time while a chapter, an āyah, a reference table, a drill or a deck is open and in view, until three minutes after the last touch, key, scroll or mouse movement.
-- **`lib/daily-goal.ts`** saves the goal, the seconds of the last day and the days on which the goal was reached. A higher goal later takes no day away. Today breaks the row of days only when it is over.
+- **What counts:** `lib/study-time.ts` adds ten seconds at a time while a chapter, an āyah, a reference table, a drill or a deck is open and in view, until three minutes after the last touch, key, scroll or mouse movement. Two windows side by side count once.
+- **`lib/daily-goal.ts`** saves the goal, the seconds of the last day and the days on which the goal was reached. A new goal decides about today, and takes no earlier day away. Today breaks the row of days only when it is over.
 - **`lib/clock.ts`** is a reactive clock, so a page that stays open overnight shows the new day.
 
 ### Offline
@@ -121,7 +122,7 @@ There are no accounts and no server, so everything is in the browser's `localSto
 - **`lib/practice-results.ts`**, **`lib/card-schedule.ts`** and **`lib/daily-goal.ts`** hold what the sections above describe.
 - **`lib/settings.ts`** holds the text sizes and the choice of light or dark.
 - **`lib/reading-place.ts`** finds the place on the page. A place is the index of a block of text in the chapter, not a number of pixels, so it survives a change of screen or text size. After an edit to the book it can be a few paragraphs off. The address `/books/1/3#continue-reading` opens a chapter at that place.
-- **Other tabs:** the browser sends them a `storage` event, and `main.ts` then reads the saved values again.
+- **Other tabs:** the browser sends them a `storage` event, and `main.ts` then reads the saved values again. It also does so when the Back button brings a page back from memory.
 
 ### Text sizes and dark mode
 

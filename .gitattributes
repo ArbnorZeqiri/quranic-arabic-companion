@@ -2,3 +2,4 @@
 *.pdf binary
 *.woff2 binary
 content/quran/* -text
+content/translations/* -text

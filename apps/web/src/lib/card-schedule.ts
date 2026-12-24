@@ -25,7 +25,8 @@ export function parseSchedule(saved: unknown): Schedule {
     const numbers = [stability, difficulty, due, last, first]
     if (!numbers.every((number) => typeof number === 'number' && number > 0)) return []
     const card = { stability, difficulty, due, last, first } as SavedCard
-    if (step === 0 || step === 1) card.step = step
+    // A card that is learned again has one step, and a new one has two.
+    if (step === 0 || (step === 1 && relearning !== true)) card.step = step
     if (card.step !== undefined && relearning === true) card.relearning = true
     return [[id, card]]
   })
@@ -78,8 +79,17 @@ export function cardsForNow(ids: string[], now: number, more = false): string[] 
   return [...due, ...fresh.slice(0, more ? NEW_PER_DAY : Math.max(NEW_PER_DAY - startedToday, 0))]
 }
 
+const isInDeck = (id: string, deck: string) => id.startsWith(`${deck}/`)
+
+/** Forgets the cards of a deck that it no longer has, because a front in the book has changed. */
+export function forgetOldCards(deck: string, ids: string[]) {
+  const saved = Object.entries(schedule.cards)
+  const kept = saved.filter(([id]) => !isInDeck(id, deck) || ids.includes(id))
+  if (kept.length < saved.length) change({ cards: Object.fromEntries(kept) })
+}
+
 function savedCards(deck: string): SavedCard[] {
-  return Object.entries(schedule.cards).flatMap(([id, card]) => (id.startsWith(`${deck}/`) ? [card] : []))
+  return Object.entries(schedule.cards).flatMap(([id, card]) => (isInDeck(id, deck) ? [card] : []))
 }
 
 export function countStarted(deck: string): number {

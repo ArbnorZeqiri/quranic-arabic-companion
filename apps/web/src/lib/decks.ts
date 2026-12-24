@@ -12,8 +12,7 @@ export interface Flashcard {
   id: string
   ask: string
   front: Inline[]
-  /** Usually one. Two where two tables explain the same word, such as لَا. */
-  backs: Facts[]
+  back: Facts
 }
 
 export interface LoadedDeck {
@@ -27,24 +26,26 @@ export async function loadDeck(id: string): Promise<LoadedDeck | undefined> {
   const deck = decks.find((deck) => deck.id === id)
   if (!deck) return
 
-  const cards = new Map<string, Flashcard>()
-  for (const { book, chapter: chapterId, section: sectionId, front, ask } of deck.tables) {
-    const chapter = await loadChapter(book, chapterId)
-    const section = chapter?.sections.find((section) => section.id === sectionId)
+  const cards: Flashcard[] = []
+  for (const table of deck.tables) {
+    const { front, ask, effect } = table
+    const chapter = await loadChapter(table.book, table.chapter)
+    const section = chapter?.sections.find((section) => section.id === table.section)
+    let heading: string | undefined
     for (const block of section?.blocks ?? []) {
-      if (block.type !== 'table') continue
+      if (block.type === 'heading') heading = block.id
+      if (block.type !== 'table' || (table.heading && table.heading !== heading)) continue
       const column = block.header.findIndex((name) => plainText(name) === front)
       if (column < 0) continue
       for (const row of block.rows) {
-        const id = `${deck.id}/${plainText(row[column]!)}`
         const back = block.header
           .map((name, i) => ({ name, value: row[i]! }))
           .filter(({ value }, i) => i !== column && value.length > 0)
-        const card = cards.get(id)
-        if (card) card.backs.push(back)
-        else cards.set(id, { id, ask, front: row[column]!, backs: [back] })
+        if (effect) back.push({ name: ['Effect'], value: [effect] })
+        const id = [deck.id, table.heading, plainText(row[column]!)].filter(Boolean).join('/')
+        cards.push({ id, ask, front: row[column]!, back })
       }
     }
   }
-  return { deck, taughtIn: deck.taughtIn.map(findChapter), cards: [...cards.values()] }
+  return { deck, taughtIn: deck.taughtIn.map(findChapter), cards }
 }

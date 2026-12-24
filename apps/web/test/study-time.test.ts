@@ -60,6 +60,14 @@ test('time counts on a page to study, and not on another page', () => {
   assert.equal(study.seconds, 90)
 })
 
+test('two windows side by side count once', () => {
+  pass(4 * SECOND)
+  followStudyTime({ currentRoute: { value: { name: 'drill' } } })
+  pass(5 * MINUTE - 4 * SECOND)
+  page.dispatchEvent(new Event('scroll'))
+  assert.ok(study.seconds >= 170 && study.seconds <= 190, `${study.seconds} seconds`)
+})
+
 test('time stops while the page is out of view', () => {
   page.visibilityState = 'hidden'
   pass(MINUTE)
