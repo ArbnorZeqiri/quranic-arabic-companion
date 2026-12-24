@@ -16,6 +16,7 @@
 - **In the app:** `npm run content` writes only al-Kahf to `generated/kahf-translation.json` (the type is `Translation` in `schema.ts`). `scripts/books/translation.ts` reads the file and takes the marks of the footnotes, such as `[779]`, out of the text.
 - **On the page:** `/kahf/:ayah` shows it directly under the āyah with `TranslationText.vue`: every letter, bracket and footnote as in the source, with the publisher, the version and a link. The landing page credits it too. The book's own rendering stands further down, under "What Book N says", and says that AI wrote it.
 - **Checks:** `npm run verify:quran` compares the checksum and fails if an āyah, a footnote or its mark is missing. `npm test` puts every āyah together again and compares it with the file.
+- **New versions:** QuranEnc's terms ask us to keep the copy up to date. `npm run check:translations` compares its version with QuranEnc's list. GitHub runs it on the 3rd of every month (`.github/workflows/translations.yml`), without Claude or any other agent. If the version is different, or if the check can't be made, the run fails, and GitHub emails the person who last changed the schedule in that file. A person then replaces the file as `content/translations/README.md` describes. GitHub switches the schedule off after 60 days without activity in the repository, and it can be switched on again under Actions.
 - The books' own English meanings (`MEAN:`) are something else: AI wrote them, to explain the grammar.
 
 ## Book sources (`content/books/b1` … `b6`)

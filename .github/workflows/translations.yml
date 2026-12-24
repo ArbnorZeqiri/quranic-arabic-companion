@@ -1,0 +1,29 @@
+name: Check for new translation versions
+
+# QuranEnc asks everyone who republishes a translation to keep it up to date. If there is a
+# newer version, this run fails and GitHub sends an email about it. Nothing is changed.
+on:
+  schedule:
+    - cron: '17 6 3 * *' # on the 3rd of every month
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Compare the versions with QuranEnc
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      # The script needs only Node, so nothing is installed.
+      - name: Check the translations
+        run: npm run check:translations
