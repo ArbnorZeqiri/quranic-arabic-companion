@@ -8,6 +8,7 @@ import ReviewNotice from '@/components/ReviewNotice.vue'
 import WordFacts from '@/components/WordFacts.vue'
 import { chapterPath, PRACTICE_PATH, PRACTICE_TITLE } from '@/content/pages'
 import type { Drill } from '@/content/practice'
+import { goalText } from '@/lib/daily-goal'
 import { latinForDisplay } from '@/lib/latin'
 import { checkPlaces, pickRound, type Question } from '@/lib/practice'
 import { lastResult, openRounds, saveResult, type Round } from '@/lib/practice-results'
@@ -161,6 +162,7 @@ async function moveFocus() {
           </li>
         </ul>
       </template>
+      <p v-if="goalText(Date.now())" class="today">{{ goalText(Date.now()) }}</p>
       <div class="actions">
         <button type="button" class="btn" @click="again">Another round</button>
         <RouterLink class="btn btn-second" :to="PRACTICE_PATH">All drills</RouterLink>
@@ -186,7 +188,8 @@ async function moveFocus() {
 
 .crumbs,
 .taught,
-.count {
+.count,
+.today {
   font-size: var(--small);
   color: var(--ink-soft);
 }

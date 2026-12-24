@@ -5,6 +5,7 @@ import ReviewNotice from '@/components/ReviewNotice.vue'
 import type { Deck } from '@/content/decks'
 import { chapterPath, PRACTICE_PATH, PRACTICE_TITLE } from '@/content/pages'
 import { cardsForNow, daysToNext, previewAnswer, saveAnswer, schedule, waitText } from '@/lib/card-schedule'
+import { goalText } from '@/lib/daily-goal'
 import type { Flashcard } from '@/lib/decks'
 import { Rating } from '@/lib/fsrs'
 import type { BookChapter } from '@/lib/reference'
@@ -132,6 +133,7 @@ function learnMore() {
           {{ unseen }} {{ unseen === 1 ? 'card is' : 'cards are' }} still new to you. Ten a day is a good pace, because each new
           card comes back several times.
         </p>
+        <p v-if="goalText(Date.now())" class="today">{{ goalText(Date.now()) }}</p>
         <div class="actions">
           <button v-if="unseen" type="button" class="btn btn-second" @click="learnMore">Learn more now</button>
           <RouterLink class="btn" :to="PRACTICE_PATH">All drills and cards</RouterLink>
@@ -159,7 +161,8 @@ function learnMore() {
 .crumbs,
 .taught,
 .count,
-.how {
+.how,
+.today {
   font-size: var(--small);
   color: var(--ink-soft);
 }

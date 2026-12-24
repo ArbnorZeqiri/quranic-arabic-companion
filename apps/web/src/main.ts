@@ -4,11 +4,13 @@ import './styles/main.css'
 import App from './App.vue'
 import { followSettings } from './lib/appearance'
 import { reloadSchedule } from './lib/card-schedule'
+import { reloadStudy } from './lib/daily-goal'
 import { followNavigation } from './lib/navigation'
 import { saveForOffline } from './lib/offline'
 import { reloadResults } from './lib/practice-results'
 import { reloadProgress } from './lib/progress'
 import { reloadSettings } from './lib/settings'
+import { followStudyTime } from './lib/study-time'
 import { createAppRouter } from './router'
 
 const router = createAppRouter(createWebHistory(import.meta.env.BASE_URL), followNavigation)
@@ -20,7 +22,9 @@ window.addEventListener('storage', () => {
   reloadResults()
   reloadSchedule()
   reloadSettings()
+  reloadStudy()
 })
 
 createApp(App).use(router).mount('#app')
+followStudyTime(router)
 saveForOffline()
