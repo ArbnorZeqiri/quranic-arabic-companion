@@ -56,7 +56,7 @@ Checked on 24 December 2026:
 - **EveryAyah** has one file per āyah but states no licence.
 - **King Fahd Complex:** its new website, still in a trial version, has no audio page.
 
-The owner chose the Foundation's recordings on the same day. Its other reciters are possible too, but some of their files come from EveryAyah.
+The owner chose the Foundation's recordings on the same day, and decided to publish them knowing that the point about section 2.2 isn't clear. If the Foundation objects, the button goes. Its other reciters are possible too, but some of their files come from EveryAyah.
 
 ## Stage 3: Albanian and accounts
 
