@@ -380,6 +380,16 @@ test('the landing page credits the translation that the app shows', async () => 
   for (const part of [publisher, `version ${version}`, `href="${url}"`]) assert.ok(credit.includes(part), part)
 })
 
+test('the page of an āyah and the landing page name the reciter and the source of the recordings', async () => {
+  for (const address of ['/kahf/1', '/kahf/110', '/']) {
+    const { main } = await open(address)
+    assert.match(visibleText(main), /Mishari Rashid al-‘Afasy/, address)
+    assert.match(main, /<a href="https:\/\/quran\.foundation"[^>]*>Quran Foundation<\/a>/, address)
+    // Not even its address is in the page, so the browser can't load it before someone wants to listen.
+    assert.doesNotMatch(main, /\.mp3|<audio/, address)
+  }
+})
+
 test('each root comes from the place in Book 2 that the data names', () => {
   const kahf = readJson<KahfAyah[]>(`${generated}kahf.json`)
   const cells = (blocks: Block[]) => blocks.flatMap((block) => (block.type === 'table' ? block.rows : []))

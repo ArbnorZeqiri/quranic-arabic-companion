@@ -32,6 +32,18 @@ Terms as read on the same day at https://quranenc.com/en/home. The translation m
 - the copy is updated to the latest version
 - no inappropriate advertisements are shown with it
 
+## Recitation
+
+Recordings of single āyāt by **Mishari Rashid al-ʿAfasy** from the **Quran Foundation** (https://quran.foundation), which runs Quran.com. The app plays them from the Foundation's server and keeps no copy.
+
+Terms as read on 24 December 2026, dated 20 November 2026 (https://api-docs.quran.foundation/legal/developer-terms/, “Direct audio URLs”). Recordings may be played directly from the Foundation's servers if:
+
+- the Foundation and the reciter are credited
+- downloaded files are kept for a week at most, or are downloads that a reader asked for, under more conditions
+- the files are not put on another server
+
+The same terms have a section for apps that use the Foundation's API, which asks for a privacy policy and terms of use. This app doesn't use the API, only the addresses of the recordings.
+
 ## Fonts
 
 - **Amiri** and **Amiri Quran** by Khaled Hosny, SIL Open Font License 1.1.

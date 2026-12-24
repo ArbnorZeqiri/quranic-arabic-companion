@@ -45,7 +45,7 @@ Every question and every answer comes from the books, nearly always from a table
 2. [x] **Root, pattern and verb drills.** Find the root letters of the words that Books 1, 2 and 6 analyse; choose the pattern of a noun (weigh it on فَعَلَ); put the forms of a verb in their places (ṣarf ṣaghīr).
 3. [x] **Flashcards** with spaced repetition (FSRS), stored on the device: 128 cards in seven decks (`/practice/cards/:deck`), such as grammar terms, particles, pronouns and verb families.
 4. [x] **Daily goal and days in a row** on `/practice`: 10, 20 or 30 minutes, or no goal. Drills, flashcards and reading count.
-5. [ ] **Recitation audio per āyah**, from a source whose licence permits it. This waits for the owner's decision: see “Recitation audio” below.
+5. [x] **Recitation audio per āyah** of al-Kahf, played from the Quran Foundation's server. See “Recitation audio” below.
 
 ### Recitation audio
 
@@ -56,7 +56,7 @@ Checked on 24 December 2026:
 - **EveryAyah** has one file per āyah but states no licence.
 - **King Fahd Complex:** its new website, still in a trial version, has no audio page.
 
-Using the Foundation's recordings means accepting its terms, so the owner decides.
+The owner chose the Foundation's recordings on the same day. Its other reciters are possible too, but some of their files come from EveryAyah.
 
 ## Stage 3: Ask (NestJS API)
 
