@@ -13,14 +13,16 @@ defineProps<{ parts: KahfPart[] }>()
     <header>
       <h1>{{ latinForDisplay('Sūrat al-Kahf, āyah by āyah') }}</h1>
       <p class="lead">
-        Each of the six books ends with a part of this sūrah. Choose an āyah to see what the books say
-        about it. The first books explain more words than the later ones.
+        Each of the six books ends with a part of this sūrah. Choose an āyah to read a published
+        translation and see what the books say about it. The first books explain more words than the
+        later ones.
       </p>
     </header>
 
     <ReviewNotice>
-      AI wrote the meanings and the analyses, and no one who teaches Arabic has checked them. Compare
-      anything important with a teacher or a trusted grammar book. Found a mistake?
+      AI wrote the books’ renderings and the analyses, and no one who teaches Arabic has checked them.
+      It did not write the translation. Compare anything important with a teacher or a trusted grammar
+      book. Found a mistake?
       <a :href="`${repoUrl}/issues/new`">Report it on GitHub</a>.
     </ReviewNotice>
 

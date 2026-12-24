@@ -11,7 +11,7 @@ import { createMemoryHistory, type Router } from 'vue-router'
 import { kahfRoots } from '../src/data/kahf-roots.ts'
 import { allPages, chapterPath, plainText, topicPath } from '../src/content/pages.ts'
 import { glossary, topicGroups, topics } from '../src/content/reference.ts'
-import type { Block, Book, Chapter, Inline, KahfAyah, QuranRef } from '../src/content/schema.ts'
+import type { Block, Book, Chapter, Inline, KahfAyah, QuranRef, TranslatedAyah, Translation } from '../src/content/schema.ts'
 
 const web = fileURLToPath(new URL('..', import.meta.url))
 const generated = `${web}src/content/generated/`
@@ -339,6 +339,45 @@ test('the page of an āyah shows its stored words, and the cards that the book g
     assert.ok(main.includes(`href="/books/${book}/${id}#ayah-18-${ayah}"`), `18:${ayah} links to its chapter`)
     assert.match(main, /Written by AI, not checked by a teacher yet\./)
   }
+})
+
+test('the page of an āyah shows the published translation unchanged, with its footnotes and source', async () => {
+  const { ayat, publisher, version, url } = readJson<Translation>(`${generated}kahf-translation.json`)
+  // Unlike `visibleText`, this puts nothing between the pieces, so an extra space would show.
+  const shownText = (html: string) =>
+    html.replace(/<!--[\s\S]*?-->|<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&')
+  const published = ({ text }: TranslatedAyah) =>
+    text.map((piece) => (typeof piece === 'string' ? piece : `[${piece.note}]`)).join('')
+
+  for (const translated of ayat) {
+    const { ayah, notes } = translated
+    const { main } = await open(`/kahf/${ayah}`)
+    const text = /<p class="translated"[^>]*>([\s\S]*?)<\/p>/.exec(main)![1]!
+    assert.equal(shownText(text), published(translated), `18:${ayah}`)
+
+    const items = [...main.matchAll(/<li id="note-(\d+)"[^>]*>([\s\S]*?)<\/li>/g)]
+    assert.deepEqual(
+      items.map((item) => shownText(item[2]!).trim()),
+      notes.map(({ number, text }) => `[${number}] ${text}`),
+      `the footnotes of 18:${ayah}`,
+    )
+    for (const { number } of notes) {
+      assert.ok(text.includes(`id="mark-${number}"`) && text.includes(`href="/kahf/${ayah}#note-${number}"`), `mark ${number}`)
+      assert.ok(main.includes(`href="/kahf/${ayah}#mark-${number}"`), `footnote ${number} leads back to the text`)
+    }
+
+    const source = /<p class="source"[^>]*>([\s\S]*?)<\/p>/.exec(main)![1]!
+    assert.equal(shownText(source).trim(), `Translation: ${publisher}, version ${version}, from QuranEnc.com`)
+    assert.ok(source.includes(`href="${url}"`))
+    assert.match(main, /AI wrote the book’s rendering and the analysis[\s\S]*It did not write the translation/)
+  }
+})
+
+test('the landing page credits the translation that the app shows', async () => {
+  const { publisher, version, url } = readJson<Translation>(`${generated}kahf-translation.json`)
+  const { main } = await open('/')
+  const credit = /<h3[^>]*>The translation<\/h3>[\s\S]*?<\/div>/.exec(main)![0].replace(/\s+/g, ' ')
+  for (const part of [publisher, `version ${version}`, `href="${url}"`]) assert.ok(credit.includes(part), part)
 })
 
 test('each root comes from the place in Book 2 that the data names', () => {

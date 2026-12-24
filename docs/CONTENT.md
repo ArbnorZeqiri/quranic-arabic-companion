@@ -13,7 +13,8 @@
 - **Files:** `content/translations/<id>.csv`, each a complete, unchanged download from QuranEnc.com with its own ID and version in the first lines. `content/translations/README.md` names the publisher and says how to store a newer version, and `docs/ATTRIBUTIONS.md` has the terms.
 - **Stored today:** `english_saheeh`, the English translation of the Noor International Center. It was chosen because it puts the words it adds in square brackets, which helps a learner to compare it with the Arabic.
 - **Why the CSV file:** QuranEnc's API also returns the Arabic text, and storing that would make a second copy of the Quran.
-- **In the app:** `npm run content` writes only al-Kahf to `generated/kahf-translation.json` (the type is `Translation` in `schema.ts`). `scripts/books/translation.ts` reads the file and takes the marks of the footnotes, such as `[779]`, out of the text. No page shows the translation yet.
+- **In the app:** `npm run content` writes only al-Kahf to `generated/kahf-translation.json` (the type is `Translation` in `schema.ts`). `scripts/books/translation.ts` reads the file and takes the marks of the footnotes, such as `[779]`, out of the text.
+- **On the page:** `/kahf/:ayah` shows it directly under the āyah with `TranslationText.vue`: every letter, bracket and footnote as in the source, with the publisher, the version and a link. The landing page credits it too. The book's own rendering stands further down, under "What Book N says", and says that AI wrote it.
 - **Checks:** `npm run verify:quran` compares the checksum and fails if an āyah, a footnote or its mark is missing. `npm test` puts every āyah together again and compares it with the file.
 - The books' own English meanings (`MEAN:`) are something else: AI wrote them, to explain the grammar.
 

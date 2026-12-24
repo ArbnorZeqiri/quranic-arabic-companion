@@ -1,11 +1,13 @@
+import translation from '@/content/generated/kahf-translation.json'
 import allAyat from '@/content/generated/kahf.json'
 import { plainText } from '@/content/pages'
-import type { Block, Book, Chapter, Inline, KahfAyah } from '@/content/schema'
+import type { Block, Book, Chapter, Inline, KahfAyah, TranslatedAyah, Translation } from '@/content/schema'
 import { kahfRoots, type KahfRoot } from '@/data/kahf-roots'
 import { findBook, loadChapter } from '@/lib/books'
 import { getWords } from '@/lib/quran'
 
 const ayat = allAyat as unknown as KahfAyah[]
+const { ayat: translatedAyat, ...translationSource }: Translation = translation
 
 /** What each book says about its āyāt of al-Kahf. They get harder, so the books explain less. */
 const COVERAGE: Record<number, string> = {
@@ -50,7 +52,11 @@ export interface AyahPageData {
   book: Book
   coverage: string
   chapter: Chapter
+  /** The book's own rendering, which AI wrote. */
   meaning: Inline[]
+  /** A published translation, and who published it. */
+  translation: TranslatedAyah
+  translationSource: Omit<Translation, 'ayat'>
   /** The āyāt that the book explains together, this one included. */
   together: number[]
   /** For each word its cards, or none. Missing when the book has no word table here. */
@@ -72,6 +78,9 @@ export async function loadAyah(ayah: number): Promise<AyahPageData | undefined> 
   const verse = all.find((block) => block.type === 'ayah' && block.ref.surah === 18 && block.ref.ayah === ayah)
   if (verse?.type !== 'ayah') throw new Error(`18:${ayah} is not in its chapter`)
 
+  const translated = translatedAyat.find((a) => a.ayah === ayah)
+  if (!translated) throw new Error(`18:${ayah} has no translation`)
+
   const explanation = all.slice(...place.blocks)
   const table = rows && explanation.filter((block) => block.type === 'table').find(({ header }) => header[0]?.[0] === 'Word')
   return {
@@ -79,6 +88,8 @@ export async function loadAyah(ayah: number): Promise<AyahPageData | undefined> 
     ...bookOf(place.book),
     chapter,
     meaning: verse.meaning,
+    translation: translated,
+    translationSource,
     together: place.ayat,
     words: table && wordCards(ayah, table, rows, explanation.find(isFootnote)?.content),
     blocks: explanation.filter((block) => block !== table),

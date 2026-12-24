@@ -4,6 +4,7 @@ import BlockList from '@/components/reader/BlockList.vue'
 import InlineText from '@/components/reader/InlineText.vue'
 import QuranText from '@/components/QuranText.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
+import TranslationText from '@/components/TranslationText.vue'
 import WordFacts from '@/components/WordFacts.vue'
 import WordPicker from '@/components/WordPicker.vue'
 import {
@@ -58,7 +59,7 @@ const reportUrl = computed(
         <QuranText :place="{ surah: 18, ayah: data.ayah }" />
         <span class="quran ayah-end" aria-hidden="true">{{ '\u06DD' + toArabicDigits(data.ayah) }}</span>
       </p>
-      <p class="meaning"><InlineText :content="data.meaning" /></p>
+      <TranslationText :ayah="data.translation" :source="data.translationSource" />
     </section>
 
     <section v-if="hasCards" aria-labelledby="word-title">
@@ -85,6 +86,7 @@ const reportUrl = computed(
         </template>
         <template v-if="data.words && !hasCards">Its table has no word from this āyah.</template>
       </p>
+      <p>The book’s own rendering, written by AI: <span class="meaning"><InlineText :content="data.meaning" /></span></p>
       <BlockList :blocks="data.blocks" />
       <details v-if="data.guide">
         <summary><InlineText :content="data.guide.title" /></summary>
@@ -93,9 +95,10 @@ const reportUrl = computed(
     </section>
 
     <ReviewNotice>
-      AI wrote the meaning and the analysis, and no one who teaches Arabic has checked them. Compare
-      anything important with a teacher or a trusted grammar book. Found a mistake?
-      <a :href="reportUrl">Report it on GitHub</a>.
+      AI wrote the book’s rendering and the analysis, and no one who teaches Arabic has checked them.
+      It did not write the translation under the āyah. Compare anything important with a teacher or a
+      trusted grammar book. Found a mistake? <a :href="reportUrl">Report it on GitHub</a>, or
+      <a href="https://quranenc.com/en/home/contact_us">tell QuranEnc</a> if it is in the translation.
     </ReviewNotice>
 
     <nav class="pager" aria-label="Previous and next āyah">
@@ -148,7 +151,6 @@ h2 {
 }
 
 .meaning {
-  margin-block-start: 0.75rem;
   font-style: italic;
 }
 
