@@ -1,12 +1,20 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useTemplateRef } from 'vue'
 import { resetSchedule, schedule } from '@/lib/card-schedule'
+import { resetStudy, study } from '@/lib/daily-goal'
 import { resetResults, results } from '@/lib/practice-results'
 import { progress, resetProgress } from '@/lib/progress'
 import { saving } from '@/lib/storage'
 
 const hasProgress = computed(() =>
-  [progress.places, progress.read, results.right, results.wrong, Object.keys(schedule.cards)].some((list) => list.length > 0),
+  [
+    progress.places,
+    progress.read,
+    results.right,
+    results.wrong,
+    Object.keys(schedule.cards),
+    study.reached,
+  ].some((list) => list.length > 0),
 )
 const wasReset = ref(false)
 const hasNews = computed(() => !saving.works || hasProgress.value || wasReset.value)
@@ -24,6 +32,7 @@ async function onClose() {
   resetProgress()
   resetResults()
   resetSchedule()
+  resetStudy()
   wasReset.value = true
   // The button that had the keyboard focus is gone now. The note says what happened.
   await nextTick()
@@ -50,7 +59,7 @@ async function onClose() {
         <h2 id="reset-title">Reset your progress?</h2>
         <p>
           This removes your place in all six books, the marks of the chapters you have read, your
-          results in the drills, and what you know of the flashcards. You can’t undo it.
+          results in the drills, what you know of the flashcards, and your days in a row. You can’t undo it.
         </p>
         <div class="actions">
           <button>Cancel</button>

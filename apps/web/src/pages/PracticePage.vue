@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DailyGoal from '@/components/practice/DailyGoal.vue'
 import ProgressNote from '@/components/ProgressNote.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
 import { decks } from '@/content/decks'
@@ -6,6 +7,7 @@ import { chapterLabel, deckPath, drillPath, PRACTICE_TITLE } from '@/content/pag
 import { drills } from '@/content/practice'
 import type { ChapterPlace } from '@/content/reference'
 import { countDue, countStarted } from '@/lib/card-schedule'
+import { now } from '@/lib/clock'
 import { latinForDisplay } from '@/lib/latin'
 import { closeFinishedRounds, countRight } from '@/lib/practice-results'
 import { byBook, findChapter } from '@/lib/reference'
@@ -26,7 +28,7 @@ function source(taughtIn: ChapterPlace[]): string {
 
 /** "3 to repeat" or "12 started", or nothing for a deck that is new. */
 function status(deck: string): string {
-  const due = countDue(deck, Date.now())
+  const due = countDue(deck, now.value)
   const started = countStarted(deck)
   return due ? ` · ${due} to repeat` : started ? ` · ${started} started` : ''
 }
@@ -43,7 +45,9 @@ function status(deck: string): string {
       <ProgressNote class="progress" />
     </header>
 
-    <section aria-labelledby="drills">
+    <DailyGoal />
+
+    <section class="list" aria-labelledby="drills">
       <h2 id="drills">Drills</h2>
       <p>Ten questions at a time, most of them on the words of Sūrat al-Kahf.</p>
       <ul>
@@ -59,7 +63,7 @@ function status(deck: string): string {
       </ul>
     </section>
 
-    <section aria-labelledby="cards">
+    <section class="list" aria-labelledby="cards">
       <h2 id="cards">Flashcards</h2>
       <p>
         Say the answer to yourself, look, and tell the app how well you knew it. It shows a card again
@@ -103,13 +107,13 @@ h1 {
   color: var(--ink-soft);
 }
 
-section {
+.list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
 }
 
-h2 {
+.list h2 {
   font-size: 1.5rem;
 }
 

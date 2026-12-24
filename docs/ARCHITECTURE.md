@@ -73,6 +73,7 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 - **No question where the book is not clear:** a value that isn't one of the choices, such as an empty column, gives no question. What a table adds in brackets, such as “naṣb (in place)”, is shown with the answer. There is no question about the gender of the name of Allah, or of a broken plural, which can be treated as feminine in a sentence.
 - **Two ways to answer:** choosing options (`ChoiceFields.vue`) and putting tiles in places (`PlaceFields.vue`). Tiles are buttons that go to the next empty place, so they work by touch, mouse and keyboard without dragging.
 - **Roots and patterns:** `lib/roots.ts` puts a root into a pattern and compares the result with the word. The pattern drill only asks about nouns whose pattern can be seen in this way, so not about نَارٌ on فَعَلٌ, where a weak letter changed. The other options are the patterns nearest to the right one, without any that the word would fit too.
+- **A second root** that a book gives only in its text, as for اِتَّخَذَ, is in `data/second-roots.ts` with its chapter. The root drill accepts both roots and links the chapter.
 - **A round** has up to five questions that went wrong the last time, then new ones in the order of the sūrah. A round goes on after a look at another page, until the app is closed, and its result stays until the reader starts another one or goes back to the list of drills.
 - **`lib/practice-results.ts`** saves whether the last answer to each question was right.
 
@@ -84,6 +85,12 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 - **When a card comes back** is decided by FSRS-6 (`lib/fsrs.ts`), the method that Anki uses too. It is one small file without a dependency, and `test/fsrs.test.ts` compares it with the test values of the reference implementation.
 - **`lib/card-schedule.ts`** saves what is known about each card. The id of a card is its deck and its front, so a changed front in the book makes a new card. The old one is forgotten when the deck is opened.
 - **Days** start at four in the morning where the reader is (`lib/days.ts`), so an evening that ends after midnight counts as one day. A card that comes back in two days is due from that morning on, whatever the hour of the last answer.
+
+### Daily goal
+
+- **What counts:** `lib/study-time.ts` adds ten seconds at a time while a chapter, an āyah, a reference table, a drill or a deck is open and in view, until three minutes after the last touch, key, scroll or mouse movement. Two windows side by side count once.
+- **`lib/daily-goal.ts`** saves the goal, the seconds of the last day and the days on which the goal was reached. A new goal decides about today, and takes no earlier day away. Today breaks the row of days only when it is over.
+- **`lib/clock.ts`** is a reactive clock, so a page that stays open overnight shows the new day.
 
 ### Offline
 
@@ -112,9 +119,10 @@ There are no accounts and no server, so everything is in the browser's `localSto
 
 - **`lib/storage.ts`** is the only module that touches it. `stored(name, parse)` gives a reactive object that is saved with every change. If the storage is blocked or full, the app goes on with what it has in memory, and `ProgressNote.vue` says that progress isn't saved. Every value that is read goes through `parse`, which replaces anything it doesn't know with the default, so data of an older version can't break a page.
 - **`lib/progress.ts`** holds the last place in each book and the chapters marked as read.
+- **`lib/practice-results.ts`**, **`lib/card-schedule.ts`** and **`lib/daily-goal.ts`** hold what the sections above describe.
 - **`lib/settings.ts`** holds the text sizes and the choice of light or dark.
 - **`lib/reading-place.ts`** finds the place on the page. A place is the index of a block of text in the chapter, not a number of pixels, so it survives a change of screen or text size. After an edit to the book it can be a few paragraphs off. The address `/books/1/3#continue-reading` opens a chapter at that place.
-- **Other tabs:** the browser sends them a `storage` event, and `main.ts` then reads the saved values again.
+- **Other tabs:** the browser sends them a `storage` event, and `main.ts` then reads the saved values again. It also does so when the Back button brings a page back from memory.
 
 ### Text sizes and dark mode
 

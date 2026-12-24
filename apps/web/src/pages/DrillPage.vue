@@ -8,6 +8,8 @@ import ReviewNotice from '@/components/ReviewNotice.vue'
 import WordFacts from '@/components/WordFacts.vue'
 import { chapterPath, PRACTICE_PATH, PRACTICE_TITLE } from '@/content/pages'
 import type { Drill } from '@/content/practice'
+import { now } from '@/lib/clock'
+import { goalText } from '@/lib/daily-goal'
 import { latinForDisplay } from '@/lib/latin'
 import { checkPlaces, pickRound, type Question } from '@/lib/practice'
 import { lastResult, openRounds, saveResult, type Round } from '@/lib/practice-results'
@@ -28,6 +30,7 @@ const question = computed(() => round.value.questions[round.value.position])
 const isChecked = computed(() => round.value.outcomes.length > round.value.position)
 const isRight = computed(() => round.value.outcomes[round.value.position])
 const missed = computed(() => round.value.questions.filter((_, i) => !round.value.outcomes[i]))
+const today = computed(() => goalText(now.value))
 
 function newRound(): Round<Question> {
   const picked = pickRound(questions, (id) => lastResult(drill.id, id))
@@ -162,6 +165,7 @@ async function moveFocus() {
           </li>
         </ul>
       </template>
+      <p v-if="today" class="today">{{ today }}</p>
       <div class="actions">
         <button type="button" class="btn" @click="again">Another round</button>
         <RouterLink class="btn btn-second" :to="PRACTICE_PATH">All drills</RouterLink>
@@ -187,7 +191,8 @@ async function moveFocus() {
 
 .crumbs,
 .taught,
-.count {
+.count,
+.today {
   font-size: var(--small);
   color: var(--ink-soft);
 }

@@ -11,6 +11,9 @@ import { dayNumber, startOfDay } from '../src/lib/days.ts'
 import { cardsForNow, countDue, countStarted, daysToNext, forgetOldCards, parseSchedule, previewAnswer, resetSchedule, saveAnswer, schedule, waitText } from '../src/lib/card-schedule.ts'
 import { Rating } from '../src/lib/fsrs.ts'
 
+// CI runs in UTC, where the clocks never change.
+process.env.TZ = 'Europe/Berlin'
+
 const web = fileURLToPath(new URL('..', import.meta.url))
 let vite: ViteDevServer
 interface Card {
