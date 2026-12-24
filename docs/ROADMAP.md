@@ -36,10 +36,26 @@ Every merge publishes, so each release is useful by itself. All of them work at 
 
 ## Stage 2: Practise (still frontend)
 
-- [ ] Drills generated from data: status / number / gender / type of a word; find the root; weigh a word on فَعَلَ; fill a family's row (ṣarf ṣaghīr)
-- [ ] Flashcards with spaced repetition (FSRS), stored locally
-- [ ] Daily goal and streak (20–30 minutes)
-- [ ] Recitation audio per āyah, from a source whose licence permits it
+Goal: a learner can practise what the books teach, on the words of al-Kahf, in short rounds on a phone and offline.
+
+Every question and every answer comes from a table in the books. Nothing is made up for the drills, and where a table gives two views or leaves a column empty, there is no question about it. Every page says that AI wrote the answers and that no teacher has checked them.
+
+1. [x] **Word drills.** A page with all drills (`/practice`) and rounds of ten words (`/practice/:drill`): ism, fiʿl or ḥarf, and the status, number, gender and type of an ism, for every word of al-Kahf 1–10. Wrong words come back, and the results stay on the device.
+2. [ ] **Root, pattern and verb drills.** Find the three root letters; choose the pattern of a word (weigh it on فَعَلَ); put the forms of a verb in their places (ṣarf ṣaghīr).
+3. [ ] **Flashcards** with spaced repetition (FSRS), stored on the device: grammar terms, particles, pronouns and verb families.
+4. [ ] **Daily goal and streak** (20–30 minutes).
+5. [ ] **Recitation audio per āyah**, from a source whose licence permits it. No such source is known: see “Recitation audio” below.
+
+### Recitation audio
+
+Checked on 24 December 2026. None of these gives a clear written permission to publish recordings on a public website:
+
+- **alquran.cloud** allows personal and educational use, and says that it gives no permission for a specific use. The reciters keep their rights.
+- **EveryAyah** has one file per āyah but states no licence.
+- **Quran Foundation** (Quran.com) allows apps to play its recordings from its own servers, through a developer account and its terms. Copies may be kept for a week at most. This would send each listener's address to that server, and it would not work offline.
+- **King Fahd Complex:** its new website, still in a trial version, has no audio page.
+
+So the owner has to ask a source for permission, or accept the terms of the Quran Foundation.
 
 ## Stage 3: Ask (NestJS API)
 

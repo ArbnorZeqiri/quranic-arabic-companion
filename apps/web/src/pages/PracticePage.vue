@@ -1,0 +1,106 @@
+<script setup lang="ts">
+import ProgressNote from '@/components/ProgressNote.vue'
+import ReviewNotice from '@/components/ReviewNotice.vue'
+import { drillPath, PRACTICE_TITLE } from '@/content/pages'
+import { drills, type Drill } from '@/content/practice'
+import { latinForDisplay } from '@/lib/latin'
+import { countRight } from '@/lib/practice-results'
+
+/** "Book 1, Chapter 1" or "Book 1, Chapters 2–5" */
+function source({ taughtIn }: Drill): string {
+  const chapters = taughtIn.map(({ chapter }) => chapter)
+  const range = chapters.length > 1 ? `Chapters ${chapters[0]}–${chapters.at(-1)}` : `Chapter ${chapters[0]}`
+  return `Book ${taughtIn[0]!.book}, ${range}`
+}
+</script>
+
+<template>
+  <div class="practice wrap">
+    <header>
+      <h1>{{ PRACTICE_TITLE }}</h1>
+      <p>
+        Short drills on the words of Sūrat al-Kahf, ten words at a time. Words that you got wrong come
+        back later.
+      </p>
+      <ProgressNote class="progress" />
+    </header>
+
+    <ul>
+      <li v-for="drill in drills" :key="drill.id">
+        <RouterLink :to="drillPath(drill)">
+          <strong>{{ latinForDisplay(drill.title) }}</strong>
+          <span>{{ drill.description }}</span>
+          <span class="source">
+            From {{ source(drill) }}<template v-if="countRight(drill.id)"> · {{ countRight(drill.id) }} right so far</template>
+          </span>
+        </RouterLink>
+      </li>
+    </ul>
+
+    <ReviewNotice>
+      AI wrote the books that the answers come from, and no one who teaches Arabic has checked them.
+      Compare anything important with a teacher or a trusted grammar book.
+    </ReviewNotice>
+  </div>
+</template>
+
+<style scoped>
+.practice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 7vw, 5rem);
+}
+
+h1 {
+  font-size: clamp(2rem, 4.8vw, 3.2rem);
+  font-variation-settings: 'opsz' 72;
+  letter-spacing: -0.01em;
+  margin-block-end: 0.9rem;
+}
+
+.progress {
+  margin-block-start: 0.75rem;
+  color: var(--ink-soft);
+}
+
+/* As many columns as fit, each at least 20rem wide, or the whole width on a narrow screen. */
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+li a {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  block-size: 100%;
+  padding: 1rem 1.2rem 1.1rem;
+  border: 1px solid var(--control-line);
+  border-radius: 3px;
+  text-decoration: none;
+}
+
+li a:hover {
+  border-color: var(--ink);
+}
+
+li a:hover strong {
+  text-decoration: underline;
+}
+
+strong {
+  font-size: var(--h3);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.source {
+  font-size: var(--small);
+  color: var(--ink-soft);
+}
+</style>

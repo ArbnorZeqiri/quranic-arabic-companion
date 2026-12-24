@@ -3,6 +3,7 @@
  * `vite.config.ts` uses them in Node to write one HTML file per page. So this file imports
  * nothing that only works in one of the two.
  */
+import { drills, type Drill } from './practice.ts'
 import type { Topic } from './reference.ts'
 import type { Book, ChapterSummary, Inline, QuranRef } from './schema.ts'
 
@@ -70,6 +71,17 @@ export function topicTitle(topic: Topic): string {
   return `${topic.title} · ${REFERENCE_TITLE}`
 }
 
+export const PRACTICE_PATH = '/practice'
+export const PRACTICE_TITLE = 'Practise'
+
+export function drillPath(drill: Pick<Drill, 'id'>): string {
+  return `${PRACTICE_PATH}/${drill.id}`
+}
+
+export function drillTitle(drill: Drill): string {
+  return `${drill.title} · ${PRACTICE_TITLE}`
+}
+
 export interface PageInfo {
   path: string
   title: string
@@ -85,7 +97,7 @@ export const searchPage: PageInfo = {
 
 /** Every page except the home page. */
 export function allPages(books: Book[], topics: Topic[]): PageInfo[] {
-  return [...readerPages(books), ...kahfPages(), ...referencePages(topics), searchPage]
+  return [...readerPages(books), ...kahfPages(), ...referencePages(topics), ...practicePages(), searchPage]
 }
 
 function kahfPages(): PageInfo[] {
@@ -132,6 +144,21 @@ function referencePages(topics: Topic[]): PageInfo[] {
       path: topicPath(topic),
       title: topicTitle(topic),
       description: `${topic.title}: reference tables ${source}.`,
+    })),
+  ]
+}
+
+function practicePages(): PageInfo[] {
+  return [
+    {
+      path: PRACTICE_PATH,
+      title: PRACTICE_TITLE,
+      description: 'Short drills on the words of Sūrat al-Kahf, made from six free books on the grammar of the Qur’an.',
+    },
+    ...drills.map((drill) => ({
+      path: drillPath(drill),
+      title: drillTitle(drill),
+      description: `${drill.description} A drill on the words of Sūrat al-Kahf.`,
     })),
   ]
 }
