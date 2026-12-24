@@ -5,8 +5,9 @@ The backend arrives in Stage 3 of the [roadmap](../../docs/ROADMAP.md), for acco
 ## Planned stack
 
 - NestJS with TypeScript (strict)
-- PostgreSQL with Prisma
-- Deployed separately from the static web app
+- PostgreSQL at [Neon](https://neon.com), with Prisma 7 and Neon's driver (`@prisma/adapter-neon`). The app uses the pooled connection, and migrations the direct one ([guide](https://neon.com/docs/guides/prisma))
+- Deployed on [Vercel](https://vercel.com/docs/frameworks/backend/nestjs), which finds `src/main.ts` and runs the whole app as one function. So nothing may rely on memory or files that stay between two requests
+- Separate from the static web app on GitHub Pages, so the API has to allow requests from that address
 
 ## Planned modules
 

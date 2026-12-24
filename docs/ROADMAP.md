@@ -84,9 +84,9 @@ Goal: a learner who wants to can sign in and find the same progress on every dev
 2. [ ] Accounts: sign in, sign out, get a copy of the saved data, delete the account
 3. [ ] Sync: reading places, chapters marked as read, drill results, flashcard schedules and study time. When two devices differ, nothing that was learned gets lost.
 4. [ ] A page that says which data is stored, where and for how long
-5. [ ] Put it online
+5. [ ] Put it online: the API on Vercel and the database at Neon, as the owner decided
 
-The last step needs things that only the owner can set up: a host for the API and its database, and a service that sends the sign-in emails or an app registration for signing in with another account.
+Only the owner can do some of the last step: create the projects at Vercel and Neon, enter the secrets there, and set up how people sign in (a service that sends emails, or an app registration for signing in with another account).
 
 ## Later
 

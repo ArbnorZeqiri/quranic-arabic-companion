@@ -148,3 +148,4 @@ NestJS modules: `auth` and `progress`, later `reviews` and `tutor`. PostgreSQL w
 | 4 | Claude Code is the lead agent; Copilot takes scoped issues | accepted |
 | 5 | An account is optional. Without one, progress stays on the device, as before | accepted |
 | 6 | Albanian under `/sq/`, with English as the source. A translated chapter has exactly the blocks of the English one, so ids and saved progress work in both languages | accepted |
+| 7 | The API runs on Vercel and its PostgreSQL database at Neon (24 December 2026). The web app stays on GitHub Pages | accepted |
