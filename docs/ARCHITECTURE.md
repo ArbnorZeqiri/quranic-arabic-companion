@@ -72,6 +72,7 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 - **No question where the book is not clear:** a value that isn't one of the choices, such as an empty column, gives no question. What a table adds in brackets, such as “naṣb (in place)”, is shown with the answer. There is no question about the gender of the name of Allah, or of a broken plural, which can be treated as feminine in a sentence.
 - **Two ways to answer:** choosing options (`ChoiceFields.vue`) and putting tiles in places (`PlaceFields.vue`). Tiles are buttons that go to the next empty place, so they work by touch, mouse and keyboard without dragging.
 - **Roots and patterns:** `lib/roots.ts` puts a root into a pattern and compares the result with the word. The pattern drill only asks about nouns whose pattern can be seen in this way, so not about نَارٌ on فَعَلٌ, where a weak letter changed. The other options are the patterns nearest to the right one, without any that the word would fit too.
+- **A second root** that a book gives only in its text, as for اِتَّخَذَ, is in `data/second-roots.ts` with its chapter. The root drill accepts both roots and links the chapter.
 - **A round** has up to five questions that went wrong the last time, then new ones in the order of the sūrah. A round goes on after a look at another page, until the app is closed, and its result stays until the reader starts another one or goes back to the list of drills.
 - **`lib/practice-results.ts`** saves whether the last answer to each question was right.
 
