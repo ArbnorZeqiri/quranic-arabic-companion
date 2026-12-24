@@ -54,9 +54,11 @@ test('without storage the app works with the defaults, and changes last until it
   }
   for (const get of [blocked, () => undefined, () => null, () => full]) {
     useStorage(get)
-    const { state, change } = stored('test', parseNumber)
+    const { state, change, reload } = stored('test', parseNumber)
     assert.equal(state.n, 0)
     change({ n: 5 })
+    // Coming back to the page reads the storage again. That must not lose the change.
+    reload()
     assert.equal(state.n, 5)
     assert.equal(load('test'), null)
     assert.equal(saving.works, false)

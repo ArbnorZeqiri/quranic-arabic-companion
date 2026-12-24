@@ -48,9 +48,9 @@ export function stored<T extends object>(name: string, parse: (saved: unknown) =
       Object.assign(state, part)
       save(name, state)
     },
-    /** Takes over what another tab has saved. */
+    /** Takes over what another tab has saved. Without a working storage, there is only the memory. */
     reload() {
-      Object.assign(state, parse(load(name)))
+      if (saving.works) Object.assign(state, parse(load(name)))
     },
   }
 }

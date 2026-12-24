@@ -13,7 +13,7 @@ export interface Study {
   seconds: number
   /** When time was added last, in milliseconds. Two windows side by side must not both add theirs. */
   last: number
-  /** The days on which the goal was reached. A later change of the goal doesn't change them. */
+  /** The days on which the goal was reached. A later change of the goal only changes today. */
   reached: number[]
 }
 
