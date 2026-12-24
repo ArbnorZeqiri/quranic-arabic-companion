@@ -65,11 +65,13 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 
 ### Practice
 
-`/practice` lists the drills, and `/practice/<drill>` is one drill, in rounds of ten words.
+`/practice` lists the drills, and `/practice/<drill>` is one drill, in rounds of ten questions.
 
-- **Questions come from the books.** `content/practice.ts` holds only the title of each drill and the chapters that teach it. `lib/practice.ts` makes a question from each row of the word tables, through the same cards as the āyah pages, so the answers are written only once. `apps/web/test/practice.test.ts` compares every answer with the table.
+- **Questions come from the books.** `content/practice.ts` holds only the title of each drill and the chapters that teach it. `lib/practice.ts` makes a question from each row of a table, so the answers are written only once. Words of al-Kahf come through the same cards as the āyah pages, and verbs from the tables of Books 2 and 6. `apps/web/test/practice.test.ts` compares every answer with the table.
 - **No question where the book is not clear:** a value that isn't one of the choices, such as an empty column, gives no question. What a table adds in brackets, such as “naṣb (in place)”, is shown with the answer. There is no question about the gender of the name of Allah, or of a broken plural, which can be treated as feminine in a sentence.
-- **A round** has up to five words that went wrong the last time, then new ones in the order of the sūrah. An unfinished round goes on after a look at another page, until the app is closed.
+- **Two ways to answer:** choosing options (`ChoiceFields.vue`) and putting tiles in places (`PlaceFields.vue`). Tiles are buttons that go to the next empty place, so they work by touch, mouse and keyboard without dragging.
+- **Roots and patterns:** `lib/roots.ts` puts a root into a pattern and compares the result with the word. The pattern drill only asks about nouns whose pattern can be seen in this way, so not about نَارٌ on فَعَلٌ, where a weak letter changed. The other options are the patterns nearest to the right one, without any that the word would fit too.
+- **A round** has up to five questions that went wrong the last time, then new ones in the order of the sūrah. A round goes on after a look at another page, until the app is closed, and its result stays until the reader starts another one or goes back to the list of drills.
 - **`lib/practice-results.ts`** saves whether the last answer to each question was right.
 
 ### Offline

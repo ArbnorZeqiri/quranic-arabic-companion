@@ -1,15 +1,29 @@
 import { drills, type Drill } from '@/content/practice'
-import { plainText } from '@/content/pages'
-import type { Inline } from '@/content/schema'
+import { ayahPath, chapterLabel, chapterPath, plainText } from '@/content/pages'
+import type { Block, Inline } from '@/content/schema'
+import { secondRoots } from '@/data/second-roots'
+import { loadChapter } from '@/lib/books'
 import { kahfParts, loadAyah, type WordCard } from '@/lib/kahf'
 import { findChapter, type BookChapter } from '@/lib/reference'
+import { distance, letterTiles, rootReadings, weigh } from '@/lib/roots'
 
 /** One thing to choose, such as the status of a word. */
 export interface Choice {
   name: string
-  options: string[]
+  options: Inline[]
   /** Index of the right option. */
   answer: number
+}
+
+/** Places to fill with tiles, such as the letters of a root. */
+export interface Places {
+  /** What belongs in each place. */
+  labels: string[]
+  tiles: Inline[][]
+  /** Letters can stand in several places. The forms of a verb are used once. */
+  reuse: boolean
+  /** The text for each place. There are two where the books give a word two roots. */
+  solutions: string[][]
 }
 
 export interface Question {
@@ -17,12 +31,18 @@ export interface Question {
   id: string
   /** The word as the book's table writes it. It can be a part of a word, such as an ending. */
   word: Inline[]
+  /** One more line below the question. */
+  hint?: Inline[]
   /** Where the word stands in al-Kahf. `words` has the index of each word that it is a part of. */
-  ayah: number
-  words: number[]
+  verse?: { ayah: number; words: number[] }
   choices: Choice[]
+  places?: Places
   /** The word's row in the table, to show with the answer. */
-  card: WordCard
+  card?: WordCard
+  /** What the reader should know in addition, after the answer. */
+  note?: Inline[]
+  /** Where the books say more about it. */
+  source: { path: string; title: Inline[]; short: string }
 }
 
 export interface LoadedDrill {
@@ -35,21 +55,27 @@ export interface LoadedDrill {
 export async function loadDrill(id: string): Promise<LoadedDrill | undefined> {
   const drill = drills.find((drill) => drill.id === id)
   if (!drill) return
-  const columns = drill.id === 'kind' ? ['Kind'] : ['Status', 'Number', 'Gender', 'Type']
-
-  const questions = (await loadWords(1)).flatMap((word): Question[] => {
-    // Verbs have a status too, but not the other three.
-    if (drill.id === 'describe' && !factOf(word.card, 'Kind').startsWith('ism')) return []
-    const asked = hasGender(word.card) ? columns : columns.filter((column) => column !== 'Gender')
-    const choices = asked.flatMap((column) => choiceFrom(column, factOf(word.card, column)) ?? [])
-    return choices.length ? [{ ...word, word: word.card.label, choices }] : []
-  })
-  return { drill, taughtIn: drill.taughtIn.map(findChapter), questions }
+  return { drill, taughtIn: drill.taughtIn.map(findChapter), questions: await QUESTIONS[drill.id](drill) }
 }
 
-/** The words of al-Kahf that the tables of a book analyse, in the order of the sūrah. */
-async function loadWords(book: number): Promise<Pick<Question, 'id' | 'ayah' | 'words' | 'card'>[]> {
-  const ayat = kahfParts().find((part) => part.book.number === book)?.ayat ?? []
+const QUESTIONS: Record<Drill['id'], (drill: Drill) => Promise<Question[]>> = {
+  kind: async () => (await loadWords(1)).flatMap((word) => describe(word, ['Kind'])),
+  describe: async () =>
+    (await loadWords(1))
+      // Verbs have a status too, but not the other three.
+      .filter(({ card }) => factOf(card, 'Kind').startsWith('ism'))
+      .flatMap((word) => describe(word, ['Status', 'Number', 'Gender', 'Type'])),
+  root: async () => (await loadWords(1, 2, 6)).flatMap(rootQuestion),
+  pattern: async () => patternQuestions(await loadWords(2, 6)),
+  'verb-row': verbRows,
+}
+
+/** A question to which only the answer is missing. */
+type Word = Omit<Question, 'choices' | 'card'> & { card: WordCard }
+
+/** The words of al-Kahf that the tables of some books analyse, in the order of the sūrah. */
+async function loadWords(...books: number[]): Promise<Word[]> {
+  const ayat = kahfParts().filter((part) => books.includes(part.book.number)).flatMap((part) => part.ayat)
   const pages = await Promise.all(ayat.map(loadAyah))
   return pages.flatMap((page) => {
     if (!page?.words) return []
@@ -58,9 +84,10 @@ async function loadWords(book: number): Promise<Pick<Question, 'id' | 'ayah' | '
     const cards = [...new Set(words.flat())]
     return cards.map((card, i) => ({
       id: `${ayah}-${i}`,
-      ayah,
-      words: [...words.keys()].filter((word) => words[word]!.includes(card)),
+      word: card.label,
+      verse: { ayah, words: [...words.keys()].filter((word) => words[word]!.includes(card)) },
       card,
+      source: { path: ayahPath(ayah), title: [`What the book says about āyah ${ayah}`], short: `āyah ${ayah}` },
     }))
   })
 }
@@ -80,6 +107,12 @@ const OPTIONS: Record<string, string[]> = {
   Type: ['flexible', 'partly flexible', 'non-flexible'],
 }
 const IN_FULL: Record<string, string> = { 'masc.': 'masculine', 'fem.': 'feminine' }
+
+function describe(word: Word, columns: string[]): Question[] {
+  const asked = hasGender(word.card) ? columns : columns.filter((column) => column !== 'Gender')
+  const choices = asked.flatMap((column) => choiceFrom(column, factOf(word.card, column)) ?? [])
+  return choices.length ? [{ ...word, choices }] : []
+}
 
 /**
  * The tables can say more than the choice has, such as "naṣb (in place)" or "plural (broken)".
@@ -103,11 +136,117 @@ function hasGender(card: WordCard): boolean {
   return letters !== 'الله' && !factOf(card, 'Number').includes('broken')
 }
 
+const arabic = (text: string): Inline => ({ type: 'arabic', text })
+/** One word in Arabic letters, without spaces or signs. */
+const isOneWord = (text: string) => /^[\u0621-\u0652\u0670]+$/.test(text)
+
+function chapterLink(book: number, chapter: string): Inline {
+  return { type: 'chapter-link', book, chapter, content: [`Book ${book}, ${chapterLabel(chapter)}`] }
+}
+
+function rootOf(card: WordCard): string {
+  return card.root?.root ?? factOf(card, 'Root')
+}
+
+function rootQuestion(word: Word): Question[] {
+  const text = plainText(word.word)
+  const root = rootOf(word.card)
+  // Some rows write the verb's forms behind the number of the family.
+  const [family] = (word.card.root?.family ?? factOf(word.card, 'Family / pattern')).split(' ')
+  const other = secondRoots.find((other) => other.root === root && other.family === family)
+  const solutions = [root, ...(other ? [other.second] : [])].flatMap(rootReadings)
+  if (!solutions.length || !isOneWord(text)) return []
+  const labels = ['First letter', 'Second letter', 'Third letter', 'Fourth letter'].slice(0, solutions[0]!.length)
+  const tiles = letterTiles(text, solutions).map((letter) => [arabic(letter)])
+  const note = other && [
+    'Some derive it from the root ',
+    arabic(other.second),
+    ', so that is right too. See ',
+    chapterLink(other.book, other.chapter),
+    '.',
+  ]
+  return [{ ...word, choices: [], places: { labels, tiles, reuse: true, solutions }, note }]
+}
+
+/** The nouns whose pattern can be seen in the word, each with three patterns that are close to it. */
+function patternQuestions(words: Word[]): Question[] {
+  // The same column has the family of a verb, as a number.
+  const nouns = words.filter(({ card }) => isOneWord(factOf(card, 'Family / pattern')))
+  const patterns = [...new Set(nouns.map(({ card }) => factOf(card, 'Family / pattern')))]
+
+  return nouns.flatMap((noun): Question[] => {
+    const text = plainText(noun.word)
+    const right = factOf(noun.card, 'Family / pattern')
+    const [root] = rootReadings(rootOf(noun.card))
+    const fit = root && isOneWord(text) ? weigh(text, right, root) : 0
+    if (!root || !fit) return []
+    const others = patterns
+      .filter((pattern) => pattern !== right && weigh(text, pattern, root) < fit)
+      .sort((a, b) => distance(a, right) - distance(b, right))
+      .slice(0, 6)
+    const options = shuffle([right, ...shuffle(others).slice(0, 3)])
+    const choice = { name: 'Pattern', options: options.map(arabic), answer: options.indexOf(right) }
+    return [{ ...noun, hint: ['Its root is ', arabic(root.join(' ')), '.'], choices: [choice] }]
+  })
+}
+
+/** The rows of the verb tables: "Past | Present | Verbal noun | Doer | …". The past is the question. */
+async function verbRows({ taughtIn }: Drill): Promise<Question[]> {
+  const chapters = await Promise.all(taughtIn.map(async (place) => ({ place, chapter: await loadChapter(place.book, place.chapter) })))
+  return chapters.flatMap(({ place, chapter }) =>
+    chapter!.sections.flatMap((section) =>
+      section.blocks.filter(isVerbTable).flatMap(({ header, rows }) =>
+        rows.map((row): Question => {
+          const [past, ...forms] = row
+          // Book 6 writes the meaning behind the verb: "وَعَدَ promise".
+          const [verb, ...meaning] = past!
+          // "—" means that the verb has no such form, or that it isn't used.
+          const used = forms.map((form, i) => ({ form, label: plainText(header[i + 1]!) })).filter(({ form }) => plainText(form) !== '—')
+          return {
+            id: `${place.book}-${place.chapter}-${plainText(past!)}`,
+            word: [verb!],
+            hint: meaning.length ? ['It means', ...meaning, '.'] : undefined,
+            choices: [],
+            places: {
+              labels: used.map(({ label }) => label),
+              tiles: shuffle(used.map(({ form }) => form)),
+              reuse: false,
+              solutions: [used.map(({ form }) => plainText(form))],
+            },
+            source: {
+              path: `${chapterPath(place.book, place.chapter)}#${section.id}`,
+              title: [`Book ${place.book}: `, ...section.title],
+              short: `Book ${place.book}, ${chapterLabel(place.chapter)}`,
+            },
+          }
+        }),
+      ),
+    ),
+  )
+}
+
+function isVerbTable(block: Block): block is Extract<Block, { type: 'table' }> {
+  if (block.type !== 'table') return false
+  const names = block.header.map(plainText)
+  return names[0] === 'Past' && names.includes('Verbal noun') && names.includes('Doer')
+}
+
+/**
+ * Compares the tiles in the places with the solution that they come closest to. `chosen` has the
+ * index of a tile for each place.
+ */
+export function checkPlaces({ tiles, solutions }: Places, chosen: (number | undefined)[]): { solution: string[]; right: boolean[] } {
+  const texts = solutions[0]!.map((_, place) => plainText(tiles[chosen[place] ?? -1] ?? []))
+  const results = solutions.map((solution) => ({ solution, right: solution.map((text, place) => text === texts[place]) }))
+  const score = ({ right }: { right: boolean[] }) => right.filter(Boolean).length
+  return results.reduce((best, result) => (score(result) > score(best) ? result : best))
+}
+
 const ROUND = 10
 
 /**
  * The questions of one round. Up to half are ones that went wrong the last time. The rest are new,
- * in the order of the sūrah. When there are no new ones left, the round is filled with old ones.
+ * in the order of the drill. When there are no new ones left, the round is filled with old ones.
  */
 export function pickRound<T extends { id: string }>(
   questions: T[],

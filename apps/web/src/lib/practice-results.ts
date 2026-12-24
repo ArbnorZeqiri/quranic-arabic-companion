@@ -6,15 +6,23 @@ export interface Round<T = unknown> {
   position: number
   /** How each answer went. */
   outcomes: boolean[]
-  /** What is chosen for the question at `position`. */
+  /** The answer to the question at `position`: the option of each choice, and the tile in each place. */
   chosen: (number | undefined)[]
+  tiles: (number | undefined)[]
 }
 
 /**
- * The unfinished round of each drill, so that it goes on after a look at another page. It is only
- * kept while the app is open: the results themselves are stored.
+ * The round of each drill, so that it goes on after a look at another page. It is only kept while
+ * the app is open: the results themselves are stored.
  */
 export const openRounds = new Map<string, Round>()
+
+/** The list of drills calls this, so that a drill opened from there starts a new round. */
+export function closeFinishedRounds() {
+  for (const [drill, { position, questions }] of openRounds) {
+    if (position >= questions.length) openRounds.delete(drill)
+  }
+}
 
 /** How the last answer to each question went. A question is written as "kind/1-3". */
 export interface PracticeResults {
