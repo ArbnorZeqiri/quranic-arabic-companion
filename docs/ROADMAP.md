@@ -58,27 +58,38 @@ Checked on 24 December 2026:
 
 Using the Foundation's recordings means accepting its terms, so the owner decides.
 
-## Stage 3: Albanian (no server)
+## Stage 3: Albanian and accounts
 
-Goal: everything that the app has in English is there in Albanian too, under `/sq/`: the interface, the six books, the āyah pages, drills, flashcards, reference tables and search.
+Two parts that don't depend on each other. The owner decided on both on 24 December 2026.
 
-The owner decided on 24 December 2026 that there are no accounts for now. Progress stays on the device, and both languages share it.
+### Albanian (no server)
+
+Goal: everything that the app has in English is there in Albanian too, under `/sq/`: the interface, the six books, the āyah pages, drills, flashcards, reference tables and search. Both languages share the progress on the device.
 
 AI translates the books, and no teacher has checked the result, so every page in Albanian says both. The rules and the list of terms are in `docs/ALBANIAN.md`.
 
 1. [ ] **All interface text in one place** (`apps/web/src/messages/`), so that a page holds no text of its own.
 2. [ ] **A published Albanian translation** of al-Kahf from QuranEnc.com, stored unchanged and checked like the English one.
-3. [ ] **Translated books in the converter**, which compares each chapter with the English one and stops if a block, an Arabic word, an āyah, a number or a link differs.
+3. [ ] **Translated books in the converter**, which compares each chapter with the English one and stops if a line, an Arabic word, an āyah, a number or a link differs.
 4. [ ] **The six books in Albanian,** one pull request for each book. They are not published before all six are there.
 5. [ ] **Switch it on:** the pages under `/sq/`, a language link on every page, drills, cards and search in Albanian, all of it offline too.
 
 Not part of this stage: PDFs in Albanian.
 
-## Later: things that need a server
+### Accounts and progress sync (NestJS API)
 
-Not planned for now. `apps/api/README.md` keeps the ideas.
+Goal: a learner who wants to can sign in and find the same progress on every device. Without an account, everything keeps working as it does today, and the progress stays on the device.
 
-- Accounts and progress sync
+1. [ ] `apps/api` with NestJS, PostgreSQL and Prisma, tested in CI
+2. [ ] Accounts: sign in, sign out, get a copy of the saved data, delete the account
+3. [ ] Sync: reading places, chapters marked as read, drill results, flashcard schedules and study time. When two devices differ, nothing that was learned gets lost.
+4. [ ] A page that says which data is stored, where and for how long
+5. [ ] Put it online
+
+The last step needs things that only the owner can set up: a host for the API and its database, and a service that sends the sign-in emails or an app registration for signing in with another account.
+
+## Later
+
 - Tutor: answers only from the books' content, cites the chapter, labels answers as AI, declines tafsīr and rulings, rate-limited, keys kept on the server
 - Error reports and a review workflow: draft → reviewed → published
 

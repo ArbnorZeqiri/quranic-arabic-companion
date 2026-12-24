@@ -1,6 +1,6 @@
-# API (later, not planned now)
+# API (planned)
 
-The app works without a server, and the owner decided on 24 December 2026 to keep it that way for now: see “Later” in the [roadmap](../../docs/ROADMAP.md). This page keeps the ideas for the day when that changes.
+The backend arrives in Stage 3 of the [roadmap](../../docs/ROADMAP.md), for accounts and progress sync. An account is optional: without one, the app stays fully static.
 
 ## Planned stack
 
@@ -14,8 +14,8 @@ The app works without a server, and the owner decided on 24 December 2026 to kee
 |---|---|
 | `auth` | accounts (email link or OAuth) |
 | `progress` | sync reading progress, drill results and flashcard schedules across devices |
-| `reviews` | error reports and the draft → reviewed → published workflow |
-| `tutor` | answers questions using only passages from `content/books/`, cites chapters, labels answers as AI, declines tafsīr and rulings |
+| `reviews` (later) | error reports and the draft → reviewed → published workflow |
+| `tutor` (later) | answers questions using only passages from `content/books/`, cites chapters, labels answers as AI, declines tafsīr and rulings |
 
 ## Rules
 
