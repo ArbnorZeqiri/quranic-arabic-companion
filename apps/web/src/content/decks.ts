@@ -9,7 +9,7 @@ export interface DeckTable extends ChapterPlace {
   section: string
   /** The heading right before the table, where a section has more than one table. */
   heading?: string
-  /** The name of the column that is the front. */
+  /** The name of the column that is the front, in the English book. */
   front: string
   /** The question on the card. The messages have its text, and also that of the effect. */
   ask: keyof Messages['asks']

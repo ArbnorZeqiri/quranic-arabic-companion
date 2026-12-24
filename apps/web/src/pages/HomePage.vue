@@ -88,7 +88,7 @@ const t = messages.home
         <h3>{{ t.translationTitle }}</h3>
         <p>
           <MessageText :text="t.translation">
-            <template #quranenc="{ text }"><a href="https://quranenc.com/en/browse/english_saheeh">{{ text }}</a></template>
+            <template #quranenc="{ text }"><a :href="`https://quranenc.com/en/browse/${t.translationId}`">{{ text }}</a></template>
           </MessageText>
         </p>
       </div>

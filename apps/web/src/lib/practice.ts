@@ -1,5 +1,5 @@
 import { drills, type Drill } from '@/content/practice'
-import { ayahPath, chapterPath, plainText } from '@/content/pages'
+import { ayahPath, chapterPath, plainText, tableText } from '@/content/pages'
 import type { Block, Inline } from '@/content/schema'
 import type { Messages } from '@/messages/en'
 import { secondRoots } from '@/data/second-roots'
@@ -96,10 +96,9 @@ async function loadWords(...books: number[]): Promise<Word[]> {
   })
 }
 
-/** The text in a column of the word's row, or nothing if the book leaves it out. */
+/** The English text in a column of the word's row, or nothing if the book leaves it out. */
 function factOf(card: WordCard, column: string): string {
-  const fact = card.facts.find(({ name }) => plainText(name) === column)
-  return fact ? plainText(fact.value) : ''
+  return card.facts.find(({ english }) => english.name === column)?.english.value ?? ''
 }
 
 type Column = keyof Messages['columns']
@@ -206,15 +205,17 @@ async function verbRows({ taughtIn }: Drill): Promise<Question[]> {
   const chapters = await Promise.all(taughtIn.map(async (place) => ({ place, chapter: await loadChapter(place.book, place.chapter) })))
   return chapters.flatMap(({ place, chapter }) =>
     chapter!.sections.flatMap((section) =>
-      section.blocks.filter(isVerbTable).flatMap(({ header, rows }) =>
-        rows.map((row): Question => {
+      section.blocks.filter(isVerbTable).flatMap((table) => {
+        const { header, rows } = table
+        const english = tableText(table)
+        return rows.map((row, r): Question => {
           const [past, ...forms] = row
           // Book 6 writes the meaning behind the verb: "وَعَدَ promise".
           const [verb, ...meaning] = past!
           // "—" means that the verb has no such form, or that it isn't used.
           const used = forms.map((form, i) => ({ form, label: plainText(header[i + 1]!) })).filter(({ form }) => plainText(form) !== '—')
           return {
-            id: `${place.book}-${place.chapter}-${plainText(past!)}`,
+            id: `${place.book}-${place.chapter}-${english.rows[r]![0]}`,
             word: [verb!],
             hint: meaning.length ? [t.itMeans, ...meaning, '.'] : undefined,
             choices: [],
@@ -226,19 +227,19 @@ async function verbRows({ taughtIn }: Drill): Promise<Question[]> {
             },
             source: {
               path: `${chapterPath(place.book, place.chapter)}#${section.id}`,
-              title: [messages.bookTitle(place.book, ''), ...section.title],
+              title: [messages.bookPrefix(place.book), ...section.title],
               short: placeName(place.book, place.chapter),
             },
           }
-        }),
-      ),
+        })
+      }),
     ),
   )
 }
 
 function isVerbTable(block: Block): block is Extract<Block, { type: 'table' }> {
   if (block.type !== 'table') return false
-  const names = block.header.map(plainText)
+  const names = tableText(block).header
   return names[0] === 'Past' && names.includes('Verbal noun') && names.includes('Doer')
 }
 

@@ -7,9 +7,7 @@ import { repoUrl } from '@/lib/site'
 const t = messages.privacyPage
 
 /** The day of the last change to the text, which stands in src/messages/. */
-const CHANGED = '2026-12-24'
-// UTC, because a date without a time means midnight there. West of it, it would be the day before.
-const changed = new Date(CHANGED).toLocaleDateString(messages.locale, { dateStyle: 'long', timeZone: 'UTC' })
+const CHANGED = '2026-12-25'
 </script>
 
 <template>
@@ -18,7 +16,7 @@ const changed = new Date(CHANGED).toLocaleDateString(messages.locale, { dateStyl
       <h1>{{ messages.pages.privacy.title }}</h1>
       <p>{{ t.lead }}</p>
       <p class="date">
-        {{ t.changed }} <time :datetime="CHANGED">{{ changed }}</time>
+        {{ t.changed }} <time :datetime="CHANGED">{{ messages.date(new Date(CHANGED)) }}</time>
       </p>
     </header>
 

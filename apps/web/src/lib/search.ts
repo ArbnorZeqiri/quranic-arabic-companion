@@ -3,6 +3,7 @@ import { splitArabic } from '@/content/arabic'
 import { KAHF_AYAH_COUNT } from '@/content/pages'
 import type { QuranRef } from '@/content/schema'
 import type { Passage, RootPlace, SearchIndex, SearchText, StatedRoot } from '@/content/search-index'
+import { language } from '@/lib/language'
 import { latinForDisplay } from '@/lib/latin'
 import { mushafForms, normalise, rootLetters } from '@/lib/normalise'
 import { getQuote, getWords, loadSurahs } from '@/lib/quran'
@@ -59,7 +60,7 @@ interface PreparedPassage {
 }
 
 // `import.meta.glob` instead of `import()`, so that TypeScript doesn't read this large file.
-const files = import.meta.glob<SearchIndex>('../content/generated/search.json', { import: 'default' })
+const files = import.meta.glob<SearchIndex>('../content/generated/*/search.json', { import: 'default' })
 
 /** What has been loaded so far. Reactive, so the results update when more arrives. */
 const loaded = shallowReactive({
@@ -85,7 +86,7 @@ let loadingIndex: Promise<void> | undefined
 /** Loads the index on the first search. A second call waits for the same download. */
 export function loadIndex(): Promise<void> {
   loadingIndex ??= (async () => {
-    const index = await Object.values(files)[0]!()
+    const index = await files[`../content/generated/${language}/search.json`]!()
     quotes = []
     loaded.roots = index.roots
     loaded.passages = index.passages.map((passage) => ({

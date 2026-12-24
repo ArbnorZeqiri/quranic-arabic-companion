@@ -14,7 +14,7 @@ import { mushafForms, normalise, rootLetters } from '../src/lib/normalise.ts'
 const web = fileURLToPath(new URL('..', import.meta.url))
 const content = fileURLToPath(new URL('../../../content/', import.meta.url))
 const readJson = <T>(path: string) => JSON.parse(readFileSync(path, 'utf8')) as T
-const index = readJson<SearchIndex>(`${web}src/content/generated/search.json`)
+const index = readJson<SearchIndex>(`${web}src/content/generated/en/search.json`)
 
 const quran: QuranText = new Map()
 for (const file of readdirSync(`${content}quran`).filter((name) => name.endsWith('.json'))) {

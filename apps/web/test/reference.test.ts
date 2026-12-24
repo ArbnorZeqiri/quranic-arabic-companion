@@ -8,7 +8,7 @@ import { glossary, topicGroups, topics } from '../src/content/reference.ts'
 import type { Block, Book, Chapter } from '../src/content/schema.ts'
 import { filterRows, inLatinLetters, plainLetters } from '../src/lib/filter.ts'
 
-const generated = new URL('../src/content/generated/', import.meta.url)
+const generated = new URL('../src/content/generated/en/', import.meta.url)
 const readJson = <T>(path: string) => JSON.parse(readFileSync(new URL(path, generated), 'utf8')) as T
 const books = readJson<Book[]>('books.json')
 
@@ -104,4 +104,16 @@ test('every Arabic letter is spelled as in the book’s own key', () => {
     const expected = plainLetters(plainText(latin!)).split(' ')[0] // "w / ū"
     assert.equal(plainLetters(inLatinLetters(plainText(letter!))), expected, plainText(letter!))
   }
+})
+
+test('the rows of a translated table keep their English text next to them', () => {
+  const table: Block = {
+    type: 'table',
+    header: [['Termi'], ['Kuptimi']],
+    rows: [[['ism'], ['emër']], [['ḥarf'], ['pjesëz']]],
+    source: { header: ['Term', 'Meaning'], rows: [['ism', 'noun'], ['ḥarf', 'particle']] },
+  }
+  assert.deepEqual(filterRows([table], 'pjesez'), [
+    { ...table, rows: [[['ḥarf'], ['pjesëz']]], source: { header: ['Term', 'Meaning'], rows: [['ḥarf', 'particle']] } },
+  ])
 })

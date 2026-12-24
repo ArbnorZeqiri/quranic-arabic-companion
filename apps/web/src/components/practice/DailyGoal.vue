@@ -11,10 +11,9 @@ const minutes = computed(() => minutesToday(now.value))
 const week = computed(() =>
   lastWeek(now.value).map(({ day, isReached }, i, { length }) => {
     const date = new Date(startOfDay(day))
-    const name = (weekday: 'narrow' | 'long') => date.toLocaleDateString(messages.locale, { weekday })
     const isToday = i === length - 1
     const state = isReached ? t.dayReached : isToday ? t.dayNotYet : t.dayMissed
-    return { day, isReached, isToday, letter: name('narrow'), text: `${isToday ? t.today : name('long')}: ${state}` }
+    return { day, isReached, isToday, letter: messages.weekdayLetter(date), text: `${isToday ? t.today : messages.weekday(date)}: ${state}` }
   }),
 )
 

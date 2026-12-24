@@ -42,11 +42,15 @@ export function filterRows(blocks: Block[], query: string): Block[] {
 
   return blocks.flatMap((block) => {
     if (block.type !== 'table') return []
-    const rows = block.rows.filter((row) => {
+    const matches = block.rows.map((row) => {
       const text = row.map(plainText).join(' ')
       const searched = plainLetters(`${text} ${inLatinLetters(text)}`)
       return words.every((word) => searched.includes(word))
     })
-    return rows.length > 0 ? [{ ...block, rows }] : []
+    if (!matches.includes(true)) return []
+    const matching = <T>(rows: T[]) => rows.filter((_, i) => matches[i])
+    // The rows of a translated table and the English ones belong together.
+    const source = block.source && { ...block.source, rows: matching(block.source.rows) }
+    return [{ ...block, rows: matching(block.rows), ...(source && { source }) }]
   })
 }

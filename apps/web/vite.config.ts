@@ -8,6 +8,7 @@ import { topics } from './src/content/reference.ts'
 import type { Book } from './src/content/schema.ts'
 import { titlesIn } from './src/content/titles.ts'
 import { en } from './src/messages/en.ts'
+import { sq } from './src/messages/sq.ts'
 
 /** The fields to bundle. Keep in step with `SurahFile` in src/lib/quran.ts. */
 interface BundledSurah {
@@ -63,17 +64,20 @@ function htmlPerPage(): Plugin {
     writeBundle({ dir }) {
       if (!dir) return
       const home = readFileSync(join(dir, 'index.html'), 'utf8')
-      const list = new URL('./src/content/generated/books.json', import.meta.url)
-      const books = JSON.parse(readFileSync(list, 'utf8')) as Book[]
-
-      for (const page of titlesIn(en).allPages(books, topics)) {
-        const html = replaceOnce(
-          replaceOnce(home, /<title>[^<]*<\/title>/, `<title>${escapeHtml(`${page.title} · ${en.siteName}`)}</title>`),
-          /(<meta name="description" content=")[^"]*/,
-          `$1${escapeHtml(page.description)}`,
-        )
-        mkdirSync(join(dir, page.path), { recursive: true })
-        writeFileSync(join(dir, page.path, 'index.html'), html)
+      const write = (folder: string, language: string, title: string, description: string) => {
+        let html = replaceOnce(home, /<html lang="en">/, `<html lang="${language}">`)
+        html = replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`)
+        html = replaceOnce(html, /(<meta name="description" content=")[^"]*/, `$1${escapeHtml(description)}`)
+        mkdirSync(join(dir, folder), { recursive: true })
+        writeFileSync(join(dir, folder, 'index.html'), html)
+      }
+      for (const [language, start, messages] of [['en', '', en], ['sq', 'sq', sq]] as const) {
+        const list = new URL(`./src/content/generated/${language}/books.json`, import.meta.url)
+        const books = JSON.parse(readFileSync(list, 'utf8')) as Book[]
+        write(start, language, messages.siteName, messages.siteDescription)
+        for (const page of titlesIn(messages).allPages(books, topics)) {
+          write(join(start, page.path), language, `${page.title} · ${messages.siteName}`, page.description)
+        }
       }
       writeFileSync(join(dir, '404.html'), home)
     },

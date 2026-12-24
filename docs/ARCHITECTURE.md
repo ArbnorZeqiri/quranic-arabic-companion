@@ -116,7 +116,7 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 
 `/search?q=…` searches the six books and every āyah of al-Kahf in the browser, without a search library.
 
-- **Index:** `scripts/books/search.ts` writes `generated/search.json` as part of `npm run content`. A passage is a chapter, a section, a heading or an āyah block, with its texts and its address. An āyah is stored as a place (sūrah, āyah, word indices), never as text. It is a normal file of the build (about 156 KB compressed) that loads with the first search.
+- **Index:** `scripts/books/search.ts` writes `generated/en/search.json` as part of `npm run content`. A passage is a chapter, a section, a heading or an āyah block, with its texts and its address. An āyah is stored as a place (sūrah, āyah, word indices), never as text. It is a normal file of the build (about 156 KB compressed) that loads with the first search.
 - **Comparing letters:** `lib/normalise.ts` reduces what someone types and every word of the index to the same plain letters: no capitals, vowel marks or signs, one form of alif, ى as ي and ة as ه. The muṣḥaf spells some words differently from standard spelling. `content/spelling.ts` holds those rules, and the converter uses the same ones to locate quotes.
 - **Order:** `lib/search.ts` puts titles before running text, and in each of them phrases before whole words, and whole words before parts of words.
 - **Roots:** a root written letter by letter (ك ت ب or ك-ت-ب) finds only the words to which a book gives that root. Written as one word (كتب), it is searched both ways. See `docs/CONTENT.md`.
@@ -149,6 +149,9 @@ There are no accounts and no server, so everything is in the browser's `localSto
 ## The app's own text
 
 - **One file for each language:** `apps/web/src/messages/en.ts` has every text that doesn't come from the books. The type of that object is `Messages`, and a translation has that type, so TypeScript reports a missing text. A test fails if a template has text of its own.
+- **The language is in the address:** `lib/language.ts` reads it once, when the page loads. `/sq/…` is Albanian and everything else is English. The link to the other language is a plain link, so the app starts again with the other texts, books and translation. It also saves the choice, and the plain home page then opens `/sq/`.
+- **Loading:** English texts and the list of books are in the first download. The Albanian ones are loaded with `await` at the top of a file, so every file that uses them waits for them.
+- **The home page's word data:** `data/kahf-1-sq.ts` holds only the Albanian texts and takes the words from `data/kahf-1.ts`.
 - **Numbers and names:** a message that needs one is a function, so each language can use its own plurals.
 - **Links inside a sentence:** a message marks them with a tag, such as `<report>Report it</report>`. `components/MessageText.vue` gives each tag to the slot with that name, and the page draws the link there.
 - **Where it is used:** the app imports `messages` and the functions for titles from `lib/language.ts`. `vite.config.ts` gets the same titles from `content/titles.ts`, for the HTML file of each page.

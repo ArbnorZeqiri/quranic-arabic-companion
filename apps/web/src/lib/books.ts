@@ -1,20 +1,22 @@
-import allBooks from '@/content/generated/books.json'
+import englishBooks from '@/content/generated/en/books.json'
 import type { Block, Book, Chapter, Inline } from '@/content/schema'
+import { language } from '@/lib/language'
 import { loadSurahs } from '@/lib/quran'
 
 // TypeScript reads every `type` in a JSON file as `string`, not as the exact words that the
 // schema lists, so it needs the detour over `unknown`. The converter's tests check the shape.
-export const books = allBooks as unknown as Book[]
+const lists = import.meta.glob<unknown>('../content/generated/sq/books.json', { import: 'default' })
+export const books = (language === 'en' ? englishBooks : await lists[`../content/generated/${language}/books.json`]!()) as Book[]
 
 export function findBook(number: number): Book | undefined {
   return books.find((book) => book.number === number)
 }
 
-const files = import.meta.glob<Chapter>('../content/generated/[0-9]/*.json', { import: 'default' })
+const files = import.meta.glob<Chapter>('../content/generated/*/[0-9]/*.json', { import: 'default' })
 
 /** Loads a chapter together with every sūrah it quotes. Unknown chapters give `undefined`. */
 export async function loadChapter(book: number, id: string): Promise<Chapter | undefined> {
-  const load = files[`../content/generated/${book}/${id}.json`]
+  const load = files[`../content/generated/${language}/${book}/${id}.json`]
   if (!load) return
   const chapter = await load()
   await loadSurahs(quotedSurahs(chapter))
