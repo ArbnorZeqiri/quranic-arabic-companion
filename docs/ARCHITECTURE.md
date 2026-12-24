@@ -58,6 +58,16 @@ npm workspaces, `apps/*`. Shared packages (`packages/content` for the schema, sh
 - **GitHub Pages** only serves files that exist. The build therefore writes an `index.html` for every page, with its own title and description, and a `404.html` that opens the app for any other address.
 - **Tests:** `apps/web/test/reader.test.ts` renders every page in Node. It checks that each Quran quote equals the stored text, that no markup is left over, that every internal link leads somewhere and that the links to chapters don’t change the text.
 
+### Recitation
+
+`/kahf/<āyah>` has a button that plays the āyah.
+
+- **No copies:** the recordings stay on the Quran Foundation's server. `lib/recitation.ts` has only the reciter's name and the rule for the addresses. See `docs/ATTRIBUTIONS.md` for the terms.
+- **Nothing before the first press:** the `Audio` object is made when someone presses “Listen”, so opening a page doesn't contact the Foundation. After that, its server sees what any web server sees, such as the reader's IP address.
+- **The state comes from the browser's events,** not from the button, so it also fits when someone pauses with a headset. A failed recording is thrown away, and the next press loads it again.
+- **Offline** the button stays, but a recording plays only if the browser still has it in its own cache. The Foundation's server tells the browser how long it may reuse the file. The service worker leaves requests to other sites alone.
+- **`test/recitation.test.ts`** runs the player with a stand-in for the browser's audio.
+
 ### Reference pages
 
 `/reference` lists the tables of the appendices by subject, and `/reference/<topic>` shows one subject.

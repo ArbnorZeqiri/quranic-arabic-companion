@@ -7,7 +7,9 @@ import ProgressNote from '@/components/ProgressNote.vue'
 import ReviewNotice from '@/components/ReviewNotice.vue'
 import { bookPath } from '@/content/pages'
 import type { Book } from '@/content/schema'
+import { latinForDisplay } from '@/lib/latin'
 import { lastPlace } from '@/lib/progress'
+import { RECITER } from '@/lib/recitation'
 import { repoUrl } from '@/lib/site'
 
 /** The book that was open last, if there is one. */
@@ -112,6 +114,14 @@ const phases = [
           The pages of Sūrat al-Kahf show the English translation of the Noor International Center,
           version 1.1.2, from <a href="https://quranenc.com/en/browse/english_saheeh">QuranEnc.com</a>.
           It is shown unchanged and with its footnotes.
+        </p>
+      </div>
+      <div>
+        <h3>The recitation</h3>
+        <p>
+          On the same pages you can listen to each āyah, recited by {{ latinForDisplay(RECITER) }}. The
+          recordings come from the <a href="https://quran.foundation">Quran Foundation</a> and play from
+          its server, so your browser connects to it when you press “Listen”.
         </p>
       </div>
       <div>

@@ -45,18 +45,18 @@ Every question and every answer comes from the books, nearly always from a table
 2. [x] **Root, pattern and verb drills.** Find the root letters of the words that Books 1, 2 and 6 analyse; choose the pattern of a noun (weigh it on فَعَلَ); put the forms of a verb in their places (ṣarf ṣaghīr).
 3. [x] **Flashcards** with spaced repetition (FSRS), stored on the device: 128 cards in seven decks (`/practice/cards/:deck`), such as grammar terms, particles, pronouns and verb families.
 4. [x] **Daily goal and days in a row** on `/practice`: 10, 20 or 30 minutes, or no goal. Drills, flashcards and reading count.
-5. [ ] **Recitation audio per āyah**, from a source whose licence permits it. This waits for the owner's decision: see “Recitation audio” below.
+5. [x] **Recitation audio per āyah** of al-Kahf, played from the Quran Foundation's server. See “Recitation audio” below.
 
 ### Recitation audio
 
 Checked on 24 December 2026:
 
-- **Quran Foundation** (Quran.com) is the only source found with written terms that cover this. Its [developer terms](https://api-docs.quran.foundation/legal/developer-terms/) (20 November 2026) let a website play recordings from its servers if the site credits the Foundation and the reciter. Copies on our own server may be kept for a week at most. A reader may download recordings to listen offline, under more conditions. Each time someone plays an āyah, their browser contacts the Foundation's server.
+- **Quran Foundation** (Quran.com) is the only source found with written terms that cover this. Its [developer terms](https://api-docs.quran.foundation/legal/developer-terms/) (20 November 2026) let a website play recordings from its servers if the site credits the Foundation and the reciter. Copies on our own server may be kept for a week at most. A reader may download recordings to listen offline, under more conditions. Whether the duties for websites in section 2.2 also cover an app that only plays them isn't clear: see `ATTRIBUTIONS.md`. Each time someone plays an āyah, their browser contacts the Foundation's server.
 - **alquran.cloud** allows streaming and downloads for personal and educational use, but says that it can't give permission for a specific use. The reciters keep their rights.
 - **EveryAyah** has one file per āyah but states no licence.
 - **King Fahd Complex:** its new website, still in a trial version, has no audio page.
 
-Using the Foundation's recordings means accepting its terms, so the owner decides.
+The owner chose the Foundation's recordings on the same day, and decided to publish them knowing that the point about section 2.2 isn't clear. If the Foundation objects, the button goes. Its other reciters are possible too, but some of their files come from EveryAyah.
 
 ## Stage 3: Albanian and accounts
 

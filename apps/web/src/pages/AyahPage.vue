@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import AyahRecitation from '@/components/AyahRecitation.vue'
 import BlockList from '@/components/reader/BlockList.vue'
 import InlineText from '@/components/reader/InlineText.vue'
 import QuranText from '@/components/QuranText.vue'
@@ -59,6 +60,7 @@ const reportUrl = computed(
         <QuranText :place="{ surah: 18, ayah: data.ayah }" />
         <span class="quran ayah-end" aria-hidden="true">{{ '\u06DD' + toArabicDigits(data.ayah) }}</span>
       </p>
+      <AyahRecitation :key="data.ayah" :place="{ surah: 18, ayah: data.ayah }" />
       <TranslationText :ayah="data.translation" :source="data.translationSource" />
     </section>
 

@@ -36,7 +36,7 @@ import { repoUrl } from '@/lib/site'
         and the copy of the app. To remove everything, delete the data of this site in the settings of
         your browser.
       </p>
-      <p>Your browser’s own history can also keep your searches.</p>
+      <p>Your browser’s own history and cache can also keep your searches and the recordings you played.</p>
     </section>
 
     <section aria-labelledby="others">
@@ -53,6 +53,13 @@ import { repoUrl } from '@/lib/site'
           <strong>Your searches</strong> run on your device. But the words are part of the page’s
           address. So GitHub receives them when your browser loads that address, for example when you
           reload a search or open a link to one.
+        </li>
+        <li>
+          <strong>The Quran Foundation</strong> has the recordings of the recitation. Your browser
+          contacts its server only when you press “Listen” on the page of an āyah. The server can then
+          see your IP address, the kind of browser you use, which āyah you play, and that you came from
+          this site. See
+          <a href="https://quran.com/en/privacy">the Foundation’s privacy policy</a>.
         </li>
         <li><strong>Other websites</strong> that this app links to have their own rules.</li>
       </ul>
