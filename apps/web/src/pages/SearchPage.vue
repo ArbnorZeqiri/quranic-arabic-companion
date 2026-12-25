@@ -261,7 +261,7 @@ const EXAMPLES = {
 }
 
 h1 {
-  font-size: clamp(1.9rem, 4.4vw, 2.9rem);
+  font-size: clamp(min(1.9rem, var(--h1-most)), 4.4vw, 2.9rem);
   font-variation-settings: 'opsz' 60;
   letter-spacing: -0.01em;
 }
@@ -336,7 +336,7 @@ h3 {
 }
 
 .tips h2 {
-  font-size: 1.5rem;
+  font-size: min(1.5rem, var(--h2-most));
 }
 
 .tips dl {

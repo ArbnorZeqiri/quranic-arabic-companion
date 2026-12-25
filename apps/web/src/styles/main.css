@@ -83,8 +83,14 @@
   --text: 1.0625rem;
   --small: 0.875rem;
   --h3: 1.3rem;
-  --h2: clamp(1.75rem, 3.4vw, 2.4rem);
-  --h1: clamp(2.3rem, 5.4vw, 3.9rem);
+  --h2: clamp(min(1.75rem, var(--h2-most)), 3.4vw, 2.4rem);
+  --h1: clamp(min(2.3rem, 15vw), 5.4vw, 3.9rem);
+
+  /* With the largest text on a narrow phone, a heading of one long word would be wider than the
+     screen. `min(1.9rem, var(--h1-most))` takes the smaller size, and `vw` is a part of the width
+     of the window. With text of normal size this changes nothing, down to 320px. */
+  --h1-most: 10.4vw;
+  --h2-most: 10vw;
 }
 
 /* The choices under "Reading settings" (src/lib/appearance.ts sets the attributes). */
@@ -158,6 +164,8 @@ body {
   background: var(--paper);
   font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
+  /* A word that is wider than its line breaks, instead of making the whole page wider. */
+  overflow-wrap: break-word;
 }
 
 h1,
@@ -198,6 +206,7 @@ a {
   font-family: 'Amiri', serif;
   font-style: normal;
   line-height: 1.9;
+  overflow-wrap: normal; /* the letters of a word stay together */
 }
 .ar-inline {
   font-family: 'Amiri', serif;

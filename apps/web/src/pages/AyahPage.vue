@@ -135,7 +135,7 @@ const reportUrl = computed(
 }
 
 h1 {
-  font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+  font-size: clamp(min(1.7rem, var(--h1-most)), 3.6vw, 2.3rem);
   letter-spacing: -0.01em;
   margin-block-start: 0.5rem;
 }
@@ -187,7 +187,9 @@ details[open] summary {
 
 .pager {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Two columns, or one when two of 7.5rem and the gap don't fit: with large text on a narrow phone.
+     A column asks for a little less than half the width, so there are never three. */
+  grid-template-columns: repeat(auto-fill, minmax(max(min(100%, 7.5rem), 50% - 1rem), 1fr));
   gap: 1rem;
 }
 
@@ -213,7 +215,7 @@ details[open] summary {
 }
 
 .next {
-  grid-column: 2;
+  grid-column-end: -1; /* the last column, also when there is only one */
   text-align: end;
 }
 </style>

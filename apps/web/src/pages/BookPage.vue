@@ -67,6 +67,8 @@ const last = computed(() => lastPlace(book))
 <style scoped>
 .book {
   display: grid;
+  /* `1fr` alone is never narrower than the longest word in it, `minmax(0, 1fr)` is */
+  grid-template-columns: minmax(0, 1fr);
   gap: 2.5rem;
   padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 7vw, 5rem);
 }
@@ -77,7 +79,7 @@ const last = computed(() => lastPlace(book))
 }
 
 h1 {
-  font-size: clamp(2rem, 4.8vw, 3.2rem);
+  font-size: clamp(min(2rem, var(--h1-most)), 4.8vw, 3.2rem);
   font-variation-settings: 'opsz' 72;
   letter-spacing: -0.01em;
   margin-block-start: 0.3rem;
@@ -129,7 +131,7 @@ h1 {
 }
 
 h2 {
-  font-size: 1.7rem;
+  font-size: min(1.7rem, var(--h2-most));
 }
 
 ol {
