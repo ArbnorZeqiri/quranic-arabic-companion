@@ -30,7 +30,7 @@
 | Ḥāl (after a definite) | naṣb | Fresh start |
 | Description (after an indefinite) | follows the noun | Connecting sentence after a relative word |
 | Object (quoted speech; verbs of thinking) | naṣb | Answer of an oath |
-| Owned by إِذْ، إِذَا، حِينَ، يَوْمَ، حَيْثُ | jarr | Answer of a non-jazm condition (لَوْ، لَوْلَا، إِذَا) |
+| Owner of إِذْ، إِذَا، حِينَ، يَوْمَ، حَيْثُ | jarr | Answer of a non-jazm condition (لَوْ، لَوْلَا، إِذَا) |
 | Answer of a jazm condition with فَـ or إِذَا | jazm | Explanatory and parenthetical sentences |
 | Follower of any of these | same | Follower of any of these |
 

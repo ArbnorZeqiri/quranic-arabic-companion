@@ -16,7 +16,7 @@ MEAN: Dhe po kështu Ne bëmë që ata të gjendeshin, që (njerëzit) ta dinin 
 | 3 | أَنَّ وَعْدَ اللّٰهِ حَقٌّ | E (nën أَنَّ) | وَعْدَ / حَقٌّ | zë vendin e kundrinorëve të يَعْلَمُوا |
 | 4 | وَأَنَّ السَّاعَةَ لَا رَيْبَ فِيهَا | E (nën أَنَّ) | السَّاعَةَ / fjalia لَا رَيْبَ فِيهَا | e lidhur me 3 |
 | 4a | لَا رَيْبَ فِيهَا | E (brenda) | رَيْبَ / فِيهَا | rafʿ, khabar-i i أَنَّ; lidhësi është ـهَا |
-| 5 | إِذْ يَتَنَازَعُونَ بَيْنَهُمْ أَمْرَهُمْ | F | يَتَنَازَعُ + wāw | jarr, e zotëruar nga إِذْ |
+| 5 | إِذْ يَتَنَازَعُونَ بَيْنَهُمْ أَمْرَهُمْ | F | يَتَنَازَعُ + wāw | jarr, zotëruese e إِذْ |
 | 6 | فَقَالُوا | F | قَالَ + wāw | jarr, e lidhur me 5; ose asnjë, si fillim i ri |
 | 7 | ابْنُوا عَلَيْهِمْ بُنْيَانًا | F (urdhërore) | ابْنُوا + wāw | naṣb, e cituar nga قَالُوا |
 | 8 | رَبُّهُمْ أَعْلَمُ بِهِمْ | E | رَبُّ / أَعْلَمُ | asnjë (një vërejtje e futur brenda ligjërimit) |
@@ -71,7 +71,7 @@ MEAN: përveçse (me fjalët) “nëse do Allahu”. Dhe kujtoje Zotin tënd kur
 | 2 | إِنِّي فَاعِلٌ ذٰلِكَ غَدًا | E (nën إِنَّ) | ـي / فَاعِلٌ | naṣb, e cituar nga تَقُولَنَّ |
 | 3 | إِلَّا أَنْ يَشَاءَ اللّٰهُ | F (si maṣdar) | يَشَاءَ / اللّٰهُ | i përjashtuari: *përveçse (duke e thënë) me vullnetin e Allahut* |
 | 4 | وَاذْكُرْ رَبَّكَ | F (urdhërore) | اذْكُرْ + أَنْتَ i fshehur | asnjë |
-| 5 | إِذَا نَسِيتَ | F | نَسِيَ + تَ | jarr, e zotëruar nga إِذَا |
+| 5 | إِذَا نَسِيتَ | F | نَسِيَ + تَ | jarr, zotëruese e إِذَا |
 | 6 | وَقُلْ | F | قُلْ + أَنْتَ i fshehur | asnjë |
 | 7 | عَسَى أَنْ يَهْدِيَنِ رَبِّي… | F | عَسَى / maṣdar-i أَنْ يَهْدِيَنِي | naṣb, e cituar |
 
@@ -208,6 +208,6 @@ Vërini ajetet 29 dhe 31 krah për krah. Për Zjarrin: **بِئْسَ** الشَ
 
 - Fjali emërore me **khabar të vënë përpara** (لَهُ غَيْبُ…، لَهُمْ جَنَّاتُ…) dhe me **mubtadaʾ të hequr** (ثَلَاثَةٌ، خَمْسَةٌ).
 - **لَا e gjithë llojit**: لَا رَيْبَ فِيهَا، لَا مُبَدِّلَ لِكَلِمَاتِهِ.
-- Fjali si **khabar**, **ḥāl** (يُرِيدُونَ وَجْهَهُ، تُرِيدُ زِينَةَ…), **përshkrim** (أَحَاطَ بِهِمْ سُرَادِقُهَا، يَشْوِي الْوُجُوهَ), **kundrinor** (ligjërata e drejtë) dhe **të zotëruara nga إِذْ / إِذَا**.
+- Fjali si **khabar**, **ḥāl** (يُرِيدُونَ وَجْهَهُ، تُرِيدُ زِينَةَ…), **përshkrim** (أَحَاطَ بِهِمْ سُرَادِقُهَا، يَشْوِي الْوُجُوهَ), **kundrinor** (ligjërata e drejtë) dhe **zotëruese e إِذْ / إِذَا**.
 - Fjali **pa pozicion**: fjalitë lidhëse të الَّذِينَ / مَنْ / مَا, dhe përgjigjja e një betimi (لَنَتَّخِذَنَّ).
 - **Plotësimet manṣūb**: fjalët e kohës (غَدًا، ثَلَاثَ مِائَةٍ), ḥāl-i (مُتَّكِئِينَ), tamyīz-i (رَشَدًا، مُرْتَفَقًا), maṣdar-i përforcues (مِرَاءً ظَاهِرًا), i përjashtuari (إِلَّا أَنْ يَشَاءَ اللّٰهُ).

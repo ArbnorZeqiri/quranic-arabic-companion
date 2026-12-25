@@ -175,7 +175,7 @@ MEAN: I did not make them witness the creation of the heavens and the earth, nor
 
 - مَا أَشْهَدْتُهُمْ خَلْقَ…: Family IV (causative: *made witness*), with **two objects**: ـهُمْ and خَلْقَ.
 - وَلَا خَلْقَ أَنْفُسِهِمْ: joined with لَا, which repeats the negation.
-- مُتَّخِذَ الْمُضِلِّينَ: a Family VIII **doer noun** that, instead of taking its object in naṣb, **owns** it in an iḍāfah. الْمُضِلِّينَ is a Family IV doer noun of ض ل ل.
+- مُتَّخِذَ الْمُضِلِّينَ: a Family VIII **doer noun** that, instead of taking its object in naṣb, is **owned** by it in an iḍāfah. الْمُضِلِّينَ is a Family IV doer noun of ض ل ل.
 - عَضُدًا: the second object. Literally *upper arm*; a single word for *supporters*.
 
 AYAH: 18:52
@@ -191,7 +191,7 @@ MEAN: And the criminals will see the Fire and be certain that they are to fall i
 
 - رَأَى (written رَءَا in the muṣḥaf) is **singular** before its plural doer الْمُجْرِمُونَ.
 - فَظَنُّوا: ظَنَّ here means *to be certain*, as often in the Qurʾān.
-- أَنَّهُمْ مُوَاقِعُوهَا: the khabar is a Family III doer noun, plural, whose nūn has dropped because it **owns** the pronoun ـهَا.
+- أَنَّهُمْ مُوَاقِعُوهَا: the khabar is a Family III doer noun, plural, whose nūn has dropped because it is **owned** by the pronoun ـهَا.
 - مَصْرِفًا: a place noun from ص ر ف: *a place to turn away to*.
 
 ## The response to the Qurʾān

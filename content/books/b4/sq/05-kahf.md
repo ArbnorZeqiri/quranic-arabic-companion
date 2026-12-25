@@ -175,7 +175,7 @@ MEAN: Unë nuk i bëra ata dëshmitarë të krijimit të qiejve dhe të tokës, 
 
 - مَا أَشْهَدْتُهُمْ خَلْقَ…: Familja IV (shkaktore: *bëra dëshmitarë*), me **dy kundrinorë**: ـهُمْ dhe خَلْقَ.
 - وَلَا خَلْقَ أَنْفُسِهِمْ: e lidhur me لَا, që e përsërit mohimin.
-- مُتَّخِذَ الْمُضِلِّينَ: një **emër i vepruesit** i Familjes VIII, i cili nuk e merr kundrinorin e vet në naṣb, por e **zotëron** atë në një iḍāfah. الْمُضِلِّينَ është emër i vepruesit i Familjes IV nga ض ل ل.
+- مُتَّخِذَ الْمُضِلِّينَ: një **emër i vepruesit** i Familjes VIII, i cili nuk e merr kundrinorin e vet në naṣb, por **zotërohet** prej tij në një iḍāfah. الْمُضِلِّينَ është emër i vepruesit i Familjes IV nga ض ل ل.
 - عَضُدًا: kundrinori i dytë. Fjalë për fjalë *krahu i sipërm*; një fjalë e vetme për *përkrahës*.
 
 AYAH: 18:52
@@ -191,7 +191,7 @@ MEAN: Dhe keqbërësit do ta shohin Zjarrin dhe do të jenë të sigurt se do t�
 
 - رَأَى (në mushaf shkruhet رَءَا) është në **njëjës** para vepruesit të vet në shumës, الْمُجْرِمُونَ.
 - فَظَنُّوا: ظَنَّ këtu do të thotë *jam i sigurt*, siç ndodh shpesh në Kuran.
-- أَنَّهُمْ مُوَاقِعُوهَا: khabar-i është emër i vepruesit i Familjes III, në shumës; nūn-i i tij ka rënë, sepse ai e **zotëron** përemrin ـهَا.
+- أَنَّهُمْ مُوَاقِعُوهَا: khabar-i është emër i vepruesit i Familjes III, në shumës; nūn-i i tij ka rënë, sepse ai **zotërohet** nga përemri ـهَا.
 - مَصْرِفًا: emër vendi nga ص ر ف: *vend ku mund të largohesh*.
 
 ## Si i përgjigjen njerëzit Kuranit

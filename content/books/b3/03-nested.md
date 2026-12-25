@@ -46,7 +46,7 @@ The sentence after قَالَ is never translated with *that* in Arabic; it is q
 
 After certain time and place words. **إِذْ** *when (past)*, **إِذَا** *when (future)* and **حَيْثُ** *where* are always owned by a sentence. **حِينَ** *at the time when* and **يَوْمَ** *on the day when* can be owned by a sentence or by a noun.
 
-EX: {q:18:10|إذ أوى الفتية إلى الكهف} | the sentence أَوَى الْفِتْيَةُ… is owned by إِذْ (Kahf 10)
+EX: {q:18:10|إذ أوى الفتية إلى الكهف} | the sentence أَوَى الْفِتْيَةُ… is the owner of إِذْ (Kahf 10)
 EX: {q:18:14|إذ قاموا} | *when they stood* (Kahf 14)
 EX: {q:18:17|إذا طلعت} | *when it rose* (Kahf 17)
 EX: {q:18:24|إذا نسيت} | *when you forget* (Kahf 24)
