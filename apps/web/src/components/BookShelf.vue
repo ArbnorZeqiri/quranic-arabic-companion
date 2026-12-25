@@ -262,7 +262,7 @@ function onKey(event: KeyboardEvent, i: number) {
   }
   .spine-arabic {
     flex-basis: 100%;
-    text-align: end;
+    text-align: end; /* on the right, because this element has no `dir` of its own */
   }
 }
 </style>

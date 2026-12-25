@@ -187,7 +187,9 @@ details[open] summary {
 
 .pager {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Two columns, or one when half the width is less than 7.5rem: with large text on a narrow phone.
+     A column asks for a little less than half, so two always fit beside the gap, and never three. */
+  grid-template-columns: repeat(auto-fill, minmax(max(min(100%, 7.5rem), 50% - 1rem), 1fr));
   gap: 1rem;
 }
 
@@ -213,7 +215,7 @@ details[open] summary {
 }
 
 .next {
-  grid-column: 2;
+  grid-column-end: -1; /* the last column, also when there is only one */
   text-align: end;
 }
 </style>
