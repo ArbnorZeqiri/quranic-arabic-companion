@@ -187,8 +187,8 @@ details[open] summary {
 
 .pager {
   display: grid;
-  /* Two columns, or one when half the width is less than 7.5rem: with large text on a narrow phone.
-     A column asks for a little less than half, so two always fit beside the gap, and never three. */
+  /* Two columns, or one when two of 7.5rem and the gap don't fit: with large text on a narrow phone.
+     A column asks for a little less than half the width, so there are never three. */
   grid-template-columns: repeat(auto-fill, minmax(max(min(100%, 7.5rem), 50% - 1rem), 1fr));
   gap: 1rem;
 }
